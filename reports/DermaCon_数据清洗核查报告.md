@@ -186,7 +186,21 @@ S6 移除数为 0 值得说明。全库只有一对字节完全相同的图像�
 2. **若接受退路，是否同意将补充实验的研究问题改为感染性疾病 vs 炎症性疾病分类。** 该任务样本充足、年龄分组可做，但性质上属另一临床问题，须在报告中明确区分，不得表述为 DDI 恶性识别的外部验证。
 3. **若坚持恶性识别任务，是否转向 PAD-UFES-20。** 该数据集含 2298 张图像、1641 个病变、1373 名患者，有连续年龄字段与患者及病变标识，是《数据库使用.md》列出的首选候选，但目前尚未下载，本轮无法评估。
 
-在上述问题确认前，后续工作暂不启动以下内容：模型训练、预测性能假设检验、DDI 代码修改。已就绪且可立即执行的部分为：按选定方案生成最终分析表、按锁定划分导出训练测试清单、为感染 vs 炎症任务复用同一套清洗与划分流程。
+在上述问题确认前，后续工作暂不启动以下内容：模型训练、预测性能假设检验、DDI 代码修改。
+
+退路方案的数据准备已经跑通，选定后可直接进入建模，无需再等清洗。流程为 `src/27_dermacon_fallback_task.py` 与 `src/28_dermacon_fallback_split.py`，结果见 `DermaCon_Table11` 至 `Table13`。
+
+清洗后保留 3693 张图像、2149 名患者，其中感染类 2104 张。移除项包括 4 张被错归入感染类的蕈样肉芽肿（属皮肤 T 细胞淋巴瘤，不能当作感染类样本）、117 张同时标注炎症与感染的复合子类图像（结局本身归属不清）、1 张假性淋巴瘤、4 张无可见病变图像。三种年龄分组方案的分组阳性率 95%CI 宽度如下：
+
+| 分组方案 | 各组图像数 | 最差组 95%CI 宽度 |
+|---|---|---:|
+| `<20` / `20-59` / `≥60` | 746 / 2616 / 331 | 10.4 个百分点 |
+| `<40` / `40-60` / `≥60` | 2146 / 1216 / 331 | 10.4 个百分点 |
+| `<20` / `20-39` / `≥40` | 746 / 1400 / 1547 | 7.0 个百分点 |
+
+患者级划分同样按年龄组 × 患者标签联合分层、种子 42、20% 入测试集，5 折交叉验证折号一并生成。泄漏核验全部通过：患者不跨集合、图像不跨集合、近重复簇不跨集合、年龄段唯一、折不跨患者，三个年龄组的测试集中两类标签均存在。
+
+需强调的是，该任务的结局是感染与炎症的区分，不是恶性识别，结果不能作为 DDI 恶性结论的外部验证。年龄组间的疾病谱差异会是任何性能差异的直接竞争解释，讨论章节必须写明。
 
 ---
 
@@ -201,6 +215,8 @@ S6 移除数为 0 值得说明。全库只有一对字节完全相同的图像�
 | `src/24_dermacon_age_grouping.py` | 10 种年龄切分枚举与评估 |
 | `src/25_dermacon_summary_tables.py` | 清洗前后年龄段汇总表 |
 | `src/26_dermacon_split.py` | 患者级划分、交叉验证折与泄漏核验 |
+| `src/27_dermacon_fallback_task.py` | 感染 vs 炎症退路任务的清洗与分组 |
+| `src/28_dermacon_fallback_split.py` | 退路任务的患者级划分与泄漏核验 |
 | `outputs/tables/DermaCon_Table0_Provenance.csv` | 官方文件 MD5 核验 |
 | `outputs/tables/DermaCon_Table1_Inclusion_Flow.csv` | 分阶段纳入排除计数 |
 | `outputs/tables/DermaCon_Table2_Label_Mapping.csv` | 245 个病名逐条映射与理由 |
@@ -211,5 +227,8 @@ S6 移除数为 0 值得说明。全库只有一对字节完全相同的图像�
 | `outputs/tables/DermaCon_Table7_AgeBand_Tiers.csv` | 各年龄段标签层级构成 |
 | `outputs/tables/DermaCon_Table8_Malignant_Detail.csv` | 23 例恶性逐图明细 |
 | `outputs/tables/DermaCon_Table9_Preprocessing.csv` | 预处理规范与核验 |
-| `outputs/tables/DermaCon_Table10_Split_Verification.csv` | 划分泄漏核验 |
+| `outputs/tables/DermaCon_Table10_Split_Verification.csv` | 肿瘤任务划分泄漏核验 |
+| `outputs/tables/DermaCon_Table11_Fallback_Flow.csv` | 退路任务纳入排除计数 |
+| `outputs/tables/DermaCon_Table12_Fallback_AgeGroups.csv` | 退路任务年龄分组与区间宽度 |
+| `outputs/tables/DermaCon_Table13_Fallback_Split.csv` | 退路任务划分泄漏核验 |
 | `cache/dermacon/analysis/` | 逐图分析表与划分清单（本地保留，不入库） |
