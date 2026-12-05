@@ -1,9 +1,0 @@
-﻿stage,rule,images,patients,removed_images,removed_patients
-F0,"Main_class in {Infectious, Inflammatory}",3819,2204,,
-F1,exclude non-diagnostic images,3819,2204,0.0,0.0
-F2,exclude images with no discernible pathology,3815,2203,4.0,3.0
-F3,exclude mycosis fungoides: a cutaneous T-cell lymphoma misfiled as infectious,3811,2199,4.0,4.0
-F4,exclude composite inflammation+infection labels: outcome is both,3694,2150,117.0,73.0
-F5,exclude indeterminate lymphoid infiltrate,3693,2149,1.0,1.0
-F6,exclude byte-identical duplicates,3693,2149,0.0,0.0
-F7,exclude patients whose age band differs between images,3693,2149,0.0,0.0

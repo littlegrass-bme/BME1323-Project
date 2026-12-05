@@ -26,6 +26,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 from sklearn.metrics import roc_curve
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -261,11 +262,12 @@ def fig4(stats_res):
         ax1.scatter(med, f, s=64, marker="^", color=MODEL_COLOR[m], zorder=4,
                     edgecolor="white", linewidth=0.8, alpha=0.75)
 
-    # The four classical models all sit between 74 and 85 ms, so a one-letter
-    # label beside each marker collides with its neighbours. Colour already
-    # encodes the model, so identity is carried by the colour keys of a single
-    # legend, and the marker shape carries the metric. This keeps every label
-    # out of the crowded cluster and leaves the plot area itself untouched.
+    # The four classical models sit between 74 and 85 ms, so a one-letter label
+    # next to each marker collides with its neighbours. Colour already encodes
+    # the model and shape encodes the metric, so model identity is keyed in a
+    # compact legend in the upper right, the one region of the axes that holds
+    # no marker; the shape key stays in the lower left, where it never overlaps
+    # a data point either.
     ax1.set_xscale("log")
     ax1.set_xlabel("Per-image total latency (ms, log scale)")
     ax1.set_ylabel("Out-of-fold metric value")
@@ -274,14 +276,21 @@ def fig4(stats_res):
     ax1.set_xlim(12, 165)
     ax1.grid(color="#EEEEEE", lw=0.5, which="both")
     ax1.set_axisbelow(True)
-    shape_handles = [
-        Line2D([0], [0], marker="o", color="w", markerfacecolor="#444444",
-               markersize=6, label="ROC-AUC"),
-        Line2D([0], [0], marker="^", color="w", markerfacecolor="#444444",
-               markersize=6, label="F1-score"),
-    ]
-    ax1.legend(handles=shape_handles, loc="lower left", frameon=False,
-               handlelength=1.0, borderaxespad=0.3, labelspacing=0.3)
+    shape_handles = {
+        "ROC-AUC": Line2D([0], [0], marker="o", color="w", markerfacecolor="#444444",
+                          markersize=6, label="ROC-AUC"),
+        "F1-score": Line2D([0], [0], marker="^", color="w", markerfacecolor="#444444",
+                           markersize=6, label="F1-score"),
+    }
+    model_handles = {m: Patch(facecolor=MODEL_COLOR[m], edgecolor="none", label=m)
+                     for m in MODELS}
+    # The legend is column-major, so this order gives two tidy columns whose rows
+    # pair up: M1/M2, M3a/M3b, M4a/M4b, then the two marker-shape keys.
+    order = ["M1", "M3a", "M4a", "ROC-AUC", "M2", "M3b", "M4b", "F1-score"]
+    handles = [{**model_handles, **shape_handles}[k] for k in order]
+    ax1.legend(handles=handles, loc="upper right", frameon=False, ncol=2,
+               handlelength=1.0, handletextpad=0.45, columnspacing=1.0,
+               borderaxespad=0.35, labelspacing=0.3, fontsize=6.8)
 
     # ---- panel b: latency distribution by skin tone ----
     models_show = ["M1", "M4a", "M4b"]
@@ -331,6 +340,9 @@ def tables_to_markdown():
         "TableS2_Fold_Thresholds": "Table S2. Fold-wise threshold stability",
         "TableS3_Image_Content_Audit": "Table S3. Image content audit",
         "TableS4_Disease_Label_Audit": "Table S4. Disease label audit",
+        "TableS5_Duplicate_Adjudication": "Table S5. Duplicate adjudication",
+        "TableS6_Duplicate_Negative_Control": "Table S6. Duplicate negative control",
+        "TableS7_Inclusion_Manifest_Summary": "Table S7. Inclusion manifest summary",
     }
     for stem, title in names.items():
         csv = TABLES / f"{stem}.csv"

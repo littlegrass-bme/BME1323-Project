@@ -481,8 +481,15 @@ COMPLEXITY = {
 
 
 def measure_inference_ms(model: str, meta: pd.DataFrame, y: np.ndarray, params: dict) -> np.ndarray:
-    """Per-image single-sample predict_proba latency, in milliseconds."""
-    feats = np.load(CACHE / FEATURE_FILES[model])
+    """Per-image single-sample predict_proba latency, in milliseconds.
+
+    meta must carry a `cache_row` column so the full 656-row feature cache can be
+    subset to the analysis sample. Fitting uses the analysis sample; timing then
+    walks the same rows in the same order.
+    """
+    full = np.load(CACHE / FEATURE_FILES[model])
+    rows = meta["cache_row"].to_numpy()
+    feats = full[rows]
     if model in ("M1", "M2", "M4a", "M4b"):
         clf = LogisticRegression(penalty="l2", C=params["C"], max_iter=4000,
                                  solver="lbfgs", random_state=SEED)
@@ -516,6 +523,11 @@ def main() -> int:
 
     oof = pd.read_csv(PRED / "oof_probabilities.csv")
     meta = oof[oof["model"] == "M1"].reset_index(drop=True).copy()
+    # attach the full-cache row index so the 656-row feature caches can be
+    # subset to the analysis sample by DDI_ID rather than by position
+    _key = pd.read_csv(CACHE / "feature_ids.csv")
+    _row_of_id = {int(v): int(r) for r, v in enumerate(_key["DDI_ID"])}
+    meta["cache_row"] = [ _row_of_id[int(i)] for i in meta["DDI_ID"] ]
     y = meta["malignant"].to_numpy().astype(int)
     tone = meta["skin_tone"].to_numpy().astype(int)
     strata = np.array([f"{t}" for t in tone])
@@ -796,6 +808,9 @@ def main() -> int:
     # ------------------------------------------------------------------ runtime
     print("\n-- runtime instrumentation --")
     rt = pd.read_csv(PRED / "per_image_runtime.csv")
+    # per_image_runtime.csv covers all 656 raw images; keep only the analysis
+    # sample, then order it to match the OOF rows by DDI_ID
+    rt = rt[rt["DDI_ID"].isin(meta["DDI_ID"])].copy()
     rt = rt.merge(meta[["DDI_ID", "row_index"]], on="DDI_ID", how="left")
     rt = rt.sort_values("row_index").reset_index(drop=True)
     assert len(rt) == len(meta)

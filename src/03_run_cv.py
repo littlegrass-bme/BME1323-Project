@@ -29,19 +29,40 @@ Per outer fold k:
      frozen tau_k, never touching test labels
 
 No class_weight='balanced', no oversampling: probabilities stay on the
-natural 26.1% prevalence scale so that Brier score and calibration are honest.
+natural prevalence scale so that Brier score and calibration are honest.
+
+Analysis sample (round 3)
+-------------------------
+The raw metadata still holds 656 images, but 5 of them are excluded by the
+derived inclusion manifest (`outputs/predictions/inclusion_manifest.csv`):
+291/405, 292/406, 293/407 are one photograph at two encodings and the
+lower-resolution member is dropped (291, 292, 293); 297 and 546 are the same
+photograph but carry CONFLICTING skin-tone labels, so the whole group is
+excluded rather than inheriting one of two contradictory fairness-axis labels.
+That leaves 651 images / 166 malignant.
+
+The feature caches are keyed by the row order of ALL 656 images
+(`cache/feature_ids.csv`). The 651-row sample is therefore built by looking up
+each included DDI_ID in that key and taking the matching cache row. Row
+position is never used for alignment; `assert_sample_alignment()` proves this by
+recomputing the 24-d M1 vector from the raw image for sampled DDI_IDs and
+requiring an exact match (< 1e-6) against the row reached through the ID lookup,
+while reporting how far the naive "first 651 rows" slice would be off.
 
 Outputs
 -------
-outputs/predictions/oof_probabilities.csv   long format, 656 x 6 models
+outputs/predictions/oof_probabilities.csv   long format, 651 x 6 models
 outputs/predictions/inner_oof_probs.csv     inner OOF probs per outer fold
-outputs/predictions/fold_params.json        per-fold hyper-params, tau_k, timings
+outputs/predictions/fold_params.json        per-fold hyper-params, tau_k, timings,
+                                            plus a _provenance block (sample size,
+                                            excluded DDI_IDs, alignment evidence)
 outputs/tables/TableS2_Fold_Thresholds.csv  tau_k stability across folds
 """
 
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import sys
 import time
@@ -50,6 +71,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from PIL import Image
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import LogisticRegression
@@ -66,15 +88,30 @@ warnings.filterwarnings("ignore", category=UserWarning)
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "cache"
+DATA = ROOT / "ddi_data"
+IMG_DIR = DATA / "Files_files"
 PRED = ROOT / "outputs" / "predictions"
 TABLES = ROOT / "outputs" / "tables"
 for d in (PRED, TABLES):
     d.mkdir(parents=True, exist_ok=True)
 
+MANIFEST = PRED / "inclusion_manifest.csv"
+FEATURE_KEY = CACHE / "feature_ids.csv"
+
+# Round-3 analysis sample, fixed by the derived inclusion manifest
+N_EXPECTED = 651
+N_MAL_EXPECTED = 166
+EXPECTED_STRATA = {
+    "12_False": 159, "12_True": 45,
+    "34_False": 167, "34_True": 73,
+    "56_False": 159, "56_True": 48,
+}
+EXCLUDED_EXPECTED = [291, 292, 293, 297, 546]
+
 SEED = 42
 # Serial execution on purpose: the workspace path contains non-ASCII characters
 # and joblib's memmapping resource tracker crashes on such TEMP paths
-# (UnicodeEncodeError in multiprocessing.resource_tracker). With n=656 the
+# (UnicodeEncodeError in multiprocessing.resource_tracker). With n=651 the
 # multiprocessing overhead is larger than the gain, so n_jobs=1 everywhere.
 N_JOBS = 1
 N_OUTER = 5
@@ -147,6 +184,251 @@ def param_grid(model: str) -> list[dict]:
     if model == "M3b":
         return [{"C": c} for c in SVM_C_GRID]
     raise ValueError(model)
+
+
+# =========================================================================== #
+# analysis sample: 651 images, aligned to the feature caches by DDI_ID
+# =========================================================================== #
+def load_analysis_sample(verbose: bool = True):
+    """Load the 651-image analysis sample and its cache row indices.
+
+    The manifest is the single source of truth for inclusion. Features are
+    keyed by the row order of all 656 images, so the mapping from an included
+    image to its cache row goes through `cache/feature_ids.csv` -> DDI_ID. Row
+    position is never assumed.
+
+    Returns (meta, provenance) where meta carries one row per included image in
+    manifest order with a `cache_row` column pointing into the cache arrays.
+    """
+    man = pd.read_csv(MANIFEST)
+    if list(man.columns[:8]) != ["DDI_ID", "DDI_file", "skin_tone", "malignant",
+                                 "disease", "decision", "decision_reason", "included"]:
+        raise RuntimeError(f"unexpected manifest columns: {man.columns.tolist()}")
+    man["included"] = man["included"].astype(str).str.lower().isin(["true", "1"])
+    man["malignant"] = man["malignant"].astype(str).str.lower().isin(["true", "1"])
+    man["skin_tone"] = man["skin_tone"].astype(int)
+    man["DDI_ID"] = man["DDI_ID"].astype(int)
+
+    key = pd.read_csv(FEATURE_KEY)
+    key["DDI_ID"] = key["DDI_ID"].astype(int)
+    if not key["DDI_ID"].is_unique:
+        dup = key.loc[key["DDI_ID"].duplicated(), "DDI_ID"].tolist()
+        raise RuntimeError(f"cache/feature_ids.csv has duplicated DDI_IDs: {dup[:10]}")
+    cache_row_of = {int(v): i for i, v in enumerate(key["DDI_ID"])}
+
+    inc = man[man["included"]].reset_index(drop=True)
+    exc = man[~man["included"]]
+
+    # ---- sample-size and label-count assertions (the contract of round 3)
+    if len(inc) != N_EXPECTED:
+        raise RuntimeError(f"included images {len(inc)} != {N_EXPECTED}")
+    if int(inc["malignant"].sum()) != N_MAL_EXPECTED:
+        raise RuntimeError(
+            f"included malignant {int(inc['malignant'].sum())} != {N_MAL_EXPECTED}")
+    excluded_ids = sorted(int(v) for v in exc["DDI_ID"])
+    if excluded_ids != sorted(EXCLUDED_EXPECTED):
+        raise RuntimeError(f"excluded DDI_IDs {excluded_ids} != {EXCLUDED_EXPECTED}")
+
+    # ---- every included DDI_ID exists in the cache exactly once
+    missing = [int(v) for v in inc["DDI_ID"] if int(v) not in cache_row_of]
+    if missing:
+        raise RuntimeError(f"{len(missing)} included DDI_IDs absent from the cache: "
+                           f"{missing[:10]}")
+    cache_rows = np.array([cache_row_of[int(v)] for v in inc["DDI_ID"]], dtype=int)
+    if np.unique(cache_rows).size != len(cache_rows):
+        raise RuntimeError("two included images map to the same cache row")
+    if len(inc) + len(exc) != len(key):
+        raise RuntimeError(
+            f"manifest rows {len(man)} do not cover the {len(key)} cached images")
+
+    meta = inc[["DDI_ID", "DDI_file", "skin_tone", "malignant"]].copy()
+    meta["malignant"] = meta["malignant"].astype(bool)
+    meta["cache_row"] = cache_rows
+
+    # ---- joint-stratum sizes must match the pre-specified design
+    strata = (meta["skin_tone"].astype(str) + "_"
+              + meta["malignant"].astype(str))
+    counts = {str(k): int(v) for k, v in strata.value_counts().items()}
+    if counts != EXPECTED_STRATA:
+        raise RuntimeError(f"stratum sizes {counts} != {EXPECTED_STRATA}")
+
+    # ---- manifest and cache must agree on the label columns
+    key_by_id = key.set_index("DDI_ID")
+    for col in ("skin_tone",):
+        got = meta[col].to_numpy()
+        want = key_by_id.loc[meta["DDI_ID"], col].to_numpy().astype(int)
+        if not np.array_equal(got, want):
+            raise RuntimeError(f"manifest and cache disagree on {col}")
+    cache_mal = (key_by_id.loc[meta["DDI_ID"], "malignant"]
+                 .astype(str).str.lower().isin(["true", "1"]).to_numpy())
+    if not np.array_equal(meta["malignant"].to_numpy(), cache_mal):
+        raise RuntimeError("manifest and cache disagree on malignant")
+
+    provenance = {
+        "manifest": str(MANIFEST.relative_to(ROOT)).replace("\\", "/"),
+        "feature_key": str(FEATURE_KEY.relative_to(ROOT)).replace("\\", "/"),
+        "n_images": int(len(meta)),
+        "n_malignant": int(meta["malignant"].sum()),
+        "n_benign": int((~meta["malignant"]).sum()),
+        "n_excluded": int(len(exc)),
+        "excluded_DDI_ID": excluded_ids,
+        "excluded_decisions": [
+            {"DDI_ID": int(r.DDI_ID), "decision": str(r.decision),
+             "reason": str(r.decision_reason), "skin_tone": int(r.skin_tone),
+             "malignant": bool(r.malignant)}
+            for r in exc.itertuples(index=False)
+        ],
+        "strata": counts,
+        "alignment_method": "DDI_ID lookup into cache/feature_ids.csv (never row position)",
+        "sample_order": "manifest row order (included rows only)",
+    }
+
+    if verbose:
+        print(f"analysis sample  : {len(meta)} images "
+              f"({int(meta['malignant'].sum())} malignant, "
+              f"{int((~meta['malignant']).sum())} benign)")
+        print(f"excluded         : {len(exc)} -> {excluded_ids}")
+        print(f"strata           : {counts}")
+        print(f"alignment        : DDI_ID -> cache row, "
+              f"cache rows {cache_rows.min()}..{cache_rows.max()}")
+    return meta, provenance
+
+
+def assert_feature_alignment(meta: pd.DataFrame, n_spot: int = 6) -> dict:
+    """Prove the feature caches are read through the ID lookup, not by position.
+
+    Three independent pieces of evidence:
+
+    1. Recompute the 24-d M1 vector from the raw image for a handful of sampled
+       DDI_IDs, using the exact functions of 02_extract_features.py, and require
+       it to match the cache row reached via DDI_ID to better than 1e-6.
+    2. Report the mismatch of the same recomputation against the cache row at
+       the image's POSITION in the 651-row sample, which is what a positional
+       (row-order) alignment would have used. This number must be large, i.e.
+       positional alignment is demonstrably wrong.
+    3. Cross-matrix consistency: M2's first 24 columns equal M1's 24 columns
+       row by row, and the four duplicate pairs share near-identical deep
+       features when looked up by ID.
+    """
+    spec = importlib.util.spec_from_file_location(
+        "_extract_features_ref", ROOT / "src" / "02_extract_features.py")
+    ref = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ref)
+
+    m1 = np.load(CACHE / "m1_features.npy")
+    m2 = np.load(CACHE / "m2_features.npy")
+    rows = meta["cache_row"].to_numpy()
+
+    # deterministic spread over the sample: ends plus evenly spaced interior
+    positions = sorted(set(
+        [0, len(meta) - 1]
+        + [int(round(x)) for x in np.linspace(0, len(meta) - 1, n_spot + 2)[1:-1]]
+    ))
+
+    spot = []
+    worst_id = 0.0
+    worst_pos = 0.0
+    for p in positions:
+        row = meta.iloc[p]
+        with Image.open(IMG_DIR / row["DDI_file"]) as im:
+            rgb_u8 = np.asarray(im.convert("RGB"), dtype=np.uint8)
+        rgb = rgb_u8.astype(np.float32) / 255.0
+        stack = np.concatenate([rgb, ref.rgb_to_hsv_float(rgb)], axis=-1)
+        recomputed = ref.channel_stats(stack)
+        by_id = m1[int(row["cache_row"])]
+        by_pos = m1[p]  # what a naive positional slice would have used
+        d_id = float(np.abs(recomputed.astype(np.float64)
+                            - by_id.astype(np.float64)).max())
+        d_pos = float(np.abs(recomputed.astype(np.float64)
+                             - by_pos.astype(np.float64)).max())
+        if d_id > 1e-6:
+            raise RuntimeError(
+                f"ID-aligned M1 row for DDI_ID {int(row['DDI_ID'])} differs from the "
+                f"recomputed vector by {d_id:.3e} (> 1e-6): the cache is not aligned "
+                f"the way this script assumes")
+        worst_id = max(worst_id, d_id)
+        worst_pos = max(worst_pos, d_pos)
+        spot.append({
+            "DDI_ID": int(row["DDI_ID"]),
+            "sample_position": int(p),
+            "cache_row_by_id": int(row["cache_row"]),
+            "max_abs_diff_by_id": d_id,
+            "max_abs_diff_by_position": d_pos,
+        })
+
+    # cross-matrix consistency between the two hand-crafted caches
+    m2_head_diff = float(np.abs(m2[rows, :24].astype(np.float64)
+                                - m1[rows].astype(np.float64)).max())
+    if m2_head_diff != 0.0:
+        raise RuntimeError(
+            f"M2[:24] and M1 differ by {m2_head_diff:.3e} on the analysis sample; "
+            f"the two caches are not row-aligned to each other")
+
+    # deep-feature evidence: duplicate pairs must look almost identical by ID.
+    # Both members cannot be in the analysis sample by construction (that is the
+    # point of de-duplication), so look both up in the FULL cache key and check
+    # the near-identity there. This validates that the cache itself is ID-aligned,
+    # which is the property the sample subsetting relies on.
+    pos_of_id = {int(v): int(r) for v, r in zip(meta["DDI_ID"], meta["cache_row"])}
+    full_ids = pd.read_csv(CACHE / "feature_ids.csv")
+    row_of_id_all = {int(v): int(r) for r, v in enumerate(full_ids["DDI_ID"])}
+    pairs = [(291, 405), (292, 406), (293, 407), (297, 546)]
+    pair_stats = []
+    for a, b in pairs:
+        if a not in row_of_id_all or b not in row_of_id_all:
+            raise RuntimeError(f"duplicate pair {a}/{b} is missing from the feature cache key")
+        entry = {"pair": f"{a}-{b}"}
+        for name, fn in (("resnet50", "resnet50_features.npy"),
+                         ("vit_b16", "vit_b16_features.npy")):
+            X = np.load(CACHE / fn)
+            va = X[row_of_id_all[a]].astype(np.float64)
+            vb = X[row_of_id_all[b]].astype(np.float64)
+            cos = float(va @ vb / (np.linalg.norm(va) * np.linalg.norm(vb)))
+            entry[f"{name}_cosine"] = round(cos, 6)
+            if cos < 0.90:
+                raise RuntimeError(
+                    f"duplicate pair {a}/{b} has {name} cosine {cos:.4f} < 0.90; "
+                    f"the deep-feature caches are not ID-aligned")
+        pair_stats.append(entry)
+
+    # and confirm the de-duplication actually took effect: for each pair exactly
+    # one member is in the sample, except the tone-conflict pair where neither is
+    dropped_check = []
+    for a, b in pairs:
+        in_a = a in pos_of_id
+        in_b = b in pos_of_id
+        dropped_check.append({"pair": f"{a}-{b}", "a_included": in_a, "b_included": in_b})
+    n_both = sum(1 for d in dropped_check if d["a_included"] and d["b_included"])
+    if n_both:
+        raise RuntimeError(f"{n_both} duplicate pair(s) still have both members in the sample")
+
+    return {
+        "method": ("recompute 24-d M1 from the raw image with the exact functions of "
+                   "02_extract_features.py and compare against the cache row reached "
+                   "via DDI_ID (tolerance 1e-6); plus M1/M2 row consistency and "
+                   "duplicate-pair deep-feature cosine"),
+        "spot_checks": spot,
+        "n_spot_checks": len(spot),
+        "tolerance": 1e-6,
+        "max_abs_diff_by_id": worst_id,
+        "max_abs_diff_by_position": worst_pos,
+        "by_id_within_tolerance": bool(worst_id <= 1e-6),
+        "positional_alignment_would_fail": bool(worst_pos > 1e-6),
+        "m2_head_equals_m1_max_abs_diff": m2_head_diff,
+        "duplicate_pair_cosine": pair_stats,
+    }
+
+
+def subset_features(model: str, meta: pd.DataFrame) -> np.ndarray:
+    """Cache matrix rows for the analysis sample, selected by parsed cache row."""
+    feats_all = np.load(CACHE / FEATURE_FILES[model])
+    feats = feats_all[meta["cache_row"].to_numpy()]
+    if feats.shape[0] != len(meta):
+        raise RuntimeError(f"{model}: subset has {feats.shape[0]} rows, expected {len(meta)}")
+    if not np.isfinite(feats).all():
+        raise RuntimeError(f"{model}: non-finite features on disk")
+    return feats
+
 
 
 def specificity_threshold(p_benign: np.ndarray, target: float = SPEC_TARGET) -> dict:
@@ -265,18 +547,35 @@ def assert_same_splits(consumed, reference, context: str) -> int:
 def main() -> int:
     t_all = time.perf_counter()
     print("=" * 78)
-    print("STEP 03  NESTED 5x4 CROSS-VALIDATION")
+    print("STEP 03  NESTED 5x4 CROSS-VALIDATION  (651-image analysis sample)")
     print("=" * 78)
 
-    meta = pd.read_csv(CACHE / "feature_ids.csv")
-    meta["malignant"] = meta["malignant"].astype(str).str.lower().isin(["true", "1", "yes"])
-    meta["skin_tone"] = meta["skin_tone"].astype(int)
+    meta, provenance = load_analysis_sample(verbose=True)
     y = meta["malignant"].to_numpy().astype(int)
-    strat = (meta["skin_tone"].astype(str) + "_" + meta["malignant"].astype(str)).to_numpy()
+    strat = (meta["skin_tone"].astype(str) + "_"
+             + meta["malignant"].astype(str)).to_numpy()
     n = len(meta)
     n_strata_all = int(len(np.unique(strat)))
+    if n_strata_all != len(EXPECTED_STRATA):
+        raise RuntimeError(f"expected {len(EXPECTED_STRATA)} joint strata, got {n_strata_all}")
 
-    print(f"images           : {n}")
+    print("\n-- feature alignment proof (ID lookup vs naive row position) --")
+    alignment = assert_feature_alignment(meta)
+    print(f"  spot checks          : {alignment['n_spot_checks']} DDI_IDs, M1 recomputed "
+          f"from the raw image")
+    print(f"  max |diff| via ID    : {alignment['max_abs_diff_by_id']:.2e} "
+          f"(tolerance {alignment['tolerance']:.0e}) -> "
+          f"{'PASS' if alignment['by_id_within_tolerance'] else 'FAIL'}")
+    print(f"  max |diff| by row    : {alignment['max_abs_diff_by_position']:.2e} "
+          f"-> positional alignment would be wrong by this much")
+    print(f"  M1 vs M2[:24]        : max |diff| "
+          f"{alignment['m2_head_equals_m1_max_abs_diff']:.2e}")
+    print("  duplicate pairs by ID: " + ", ".join(
+        f"{d['pair']} cos(resnet)={d['resnet50_cosine']:.4f}" for d in
+        alignment["duplicate_pair_cosine"]))
+    provenance["feature_alignment"] = alignment
+
+    print(f"\nimages           : {n}")
     print(f"malignant        : {y.sum()} ({100*y.mean():.1f}%)")
     print(f"strata           : {dict(pd.Series(strat).value_counts())}")
     print(f"outer folds      : {N_OUTER} (StratifiedKFold, shuffle, seed={SEED})")
@@ -292,9 +591,7 @@ def main() -> int:
     train_times = {m: [] for m in MODELS}
 
     for model in MODELS:
-        feats = np.load(CACHE / FEATURE_FILES[model])
-        if not np.isfinite(feats).all():
-            raise RuntimeError(f"{model}: non-finite features on disk")
+        feats = subset_features(model, meta)
         probs = np.full(n, np.nan)
         folds_assigned = np.zeros(n, dtype=int)
         grid = param_grid(model)

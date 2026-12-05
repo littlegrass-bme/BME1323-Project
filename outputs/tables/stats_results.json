@@ -3,16 +3,16 @@
   "provenance": {
     "n_boot": 1000,
     "seed": 42,
-    "n_images": 656,
-    "n_malignant": 171,
+    "n_images": 651,
+    "n_malignant": 166,
     "n_benign": 485,
     "strata": {
       "34_0": 167,
       "12_0": 159,
       "56_0": 159,
-      "34_1": 74,
-      "12_1": 49,
-      "56_1": 48
+      "34_1": 73,
+      "56_1": 48,
+      "12_1": 45
     },
     "bootstrap": {
       "n_boot": 1000,
@@ -83,18 +83,970 @@
   "metrics": {
     "M1": {
       "Overall": {
-        "n": 656,
-        "n_malignant": 171,
+        "n": 651,
+        "n_malignant": 166,
         "n_benign": 485,
-        "tp": 58,
-        "fn": 113,
+        "tp": 43,
+        "fn": 123,
+        "fp": 86,
+        "tn": 399,
+        "sens": {
+          "point": 0.25903614457831325,
+          "ci95": [
+            0.19879518072289157,
+            0.3253012048192771
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "spec": {
+          "point": 0.822680412371134,
+          "ci95": [
+            0.7876288659793814,
+            0.8536082474226804
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "f1": {
+          "point": 0.2915254237288135,
+          "ci95": [
+            0.2305084745762712,
+            0.3529805233130041
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "auc": {
+          "point": 0.5987206558191529,
+          "ci95": [
+            0.5504828592721401,
+            0.646823997019004
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "brier": {
+          "point": 0.18610732133147925,
+          "ci95": [
+            0.18059722128312192,
+            0.19120146652323167
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        }
+      },
+      "FST I-II": {
+        "n": 204,
+        "n_malignant": 45,
+        "n_benign": 159,
+        "tp": 18,
+        "fn": 27,
+        "fp": 35,
+        "tn": 124,
+        "sens": {
+          "point": 0.4,
+          "ci95": [
+            0.26666666666666666,
+            0.5333333333333333
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "spec": {
+          "point": 0.779874213836478,
+          "ci95": [
+            0.7169811320754716,
+            0.8427672955974843
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "f1": {
+          "point": 0.36734693877551017,
+          "ci95": [
+            0.25286751361161525,
+            0.4827949183303085
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "auc": {
+          "point": 0.6229210342417889,
+          "ci95": [
+            0.5322012578616352,
+            0.7129315164220824
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "brier": {
+          "point": 0.1693491268664294,
+          "ci95": [
+            0.15846540997948352,
+            0.1801534179707622
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        }
+      },
+      "FST III-IV": {
+        "n": 240,
+        "n_malignant": 73,
+        "n_benign": 167,
+        "tp": 17,
+        "fn": 56,
+        "fp": 23,
+        "tn": 144,
+        "sens": {
+          "point": 0.2328767123287671,
+          "ci95": [
+            0.136986301369863,
+            0.3287671232876712
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "spec": {
+          "point": 0.8622754491017964,
+          "ci95": [
+            0.8083832335329342,
+            0.9101796407185628
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "f1": {
+          "point": 0.3008849557522124,
+          "ci95": [
+            0.19469026548672566,
+            0.4000000000000001
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "auc": {
+          "point": 0.6574522188499713,
+          "ci95": [
+            0.5823066196374375,
+            0.7289045197276679
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "brier": {
+          "point": 0.20492965142090575,
+          "ci95": [
+            0.19743542690399787,
+            0.21286408624856165
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        }
+      },
+      "FST V-VI": {
+        "n": 207,
+        "n_malignant": 48,
+        "n_benign": 159,
+        "tp": 8,
+        "fn": 40,
+        "fp": 28,
+        "tn": 131,
+        "sens": {
+          "point": 0.16666666666666666,
+          "ci95": [
+            0.08281250000000002,
+            0.2708333333333333
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "spec": {
+          "point": 0.8238993710691824,
+          "ci95": [
+            0.7610062893081762,
+            0.8805031446540881
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "f1": {
+          "point": 0.1904761904761905,
+          "ci95": [
+            0.09071969696969696,
+            0.30107526881720426
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "auc": {
+          "point": 0.5141509433962265,
+          "ci95": [
+            0.422166535639413,
+            0.6054933176100629
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "brier": {
+          "point": 0.18079965200494683,
+          "ci95": [
+            0.17201380773659916,
+            0.18869990592681843
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        }
+      }
+    },
+    "M2": {
+      "Overall": {
+        "n": 651,
+        "n_malignant": 166,
+        "n_benign": 485,
+        "tp": 43,
+        "fn": 123,
+        "fp": 78,
+        "tn": 407,
+        "sens": {
+          "point": 0.25903614457831325,
+          "ci95": [
+            0.1927710843373494,
+            0.3253012048192771
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "spec": {
+          "point": 0.8391752577319588,
+          "ci95": [
+            0.8082474226804124,
+            0.8701546391752577
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "f1": {
+          "point": 0.2996515679442508,
+          "ci95": [
+            0.22962365591397849,
+            0.3636519837550765
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "auc": {
+          "point": 0.585194385790585,
+          "ci95": [
+            0.5378067941870576,
+            0.6342370512979754
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "brier": {
+          "point": 0.18618375564444054,
+          "ci95": [
+            0.18148807846120288,
+            0.19112981170489426
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        }
+      },
+      "FST I-II": {
+        "n": 204,
+        "n_malignant": 45,
+        "n_benign": 159,
+        "tp": 16,
+        "fn": 29,
+        "fp": 30,
+        "tn": 129,
+        "sens": {
+          "point": 0.35555555555555557,
+          "ci95": [
+            0.2222222222222222,
+            0.4888888888888889
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "spec": {
+          "point": 0.8113207547169812,
+          "ci95": [
+            0.7484276729559748,
+            0.8742138364779874
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "f1": {
+          "point": 0.3516483516483516,
+          "ci95": [
+            0.23255813953488372,
+            0.46157894736842103
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "auc": {
+          "point": 0.6131376659678547,
+          "ci95": [
+            0.5198707197763801,
+            0.7097239692522712
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "brier": {
+          "point": 0.1670652296042908,
+          "ci95": [
+            0.1593315574920645,
+            0.1747184925809266
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        }
+      },
+      "FST III-IV": {
+        "n": 240,
+        "n_malignant": 73,
+        "n_benign": 167,
+        "tp": 20,
+        "fn": 53,
+        "fp": 20,
+        "tn": 147,
+        "sens": {
+          "point": 0.273972602739726,
+          "ci95": [
+            0.1780821917808219,
+            0.3698630136986301
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "spec": {
+          "point": 0.8802395209580839,
+          "ci95": [
+            0.8263473053892215,
+            0.9341317365269461
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "f1": {
+          "point": 0.35398230088495575,
+          "ci95": [
+            0.24295037060908795,
+            0.4628099173553719
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "auc": {
+          "point": 0.6476088918054302,
+          "ci95": [
+            0.5723874169469281,
+            0.7182409154294151
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "brier": {
+          "point": 0.20564973128603253,
+          "ci95": [
+            0.19729305404817307,
+            0.21443507048888139
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        }
+      },
+      "FST V-VI": {
+        "n": 207,
+        "n_malignant": 48,
+        "n_benign": 159,
+        "tp": 7,
+        "fn": 41,
+        "fp": 28,
+        "tn": 131,
+        "sens": {
+          "point": 0.14583333333333334,
+          "ci95": [
+            0.0625,
+            0.2708333333333333
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "spec": {
+          "point": 0.8238993710691824,
+          "ci95": [
+            0.7608490566037737,
+            0.8805031446540881
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "f1": {
+          "point": 0.16867469879518074,
+          "ci95": [
+            0.07142857142857144,
+            0.2934712643678159
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "auc": {
+          "point": 0.4904350104821803,
+          "ci95": [
+            0.39883713312368974,
+            0.5834872903563941
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "brier": {
+          "point": 0.18245595447636548,
+          "ci95": [
+            0.174292080778139,
+            0.1900133794603662
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        }
+      }
+    },
+    "M3a": {
+      "Overall": {
+        "n": 651,
+        "n_malignant": 166,
+        "n_benign": 485,
+        "tp": 52,
+        "fn": 114,
+        "fp": 99,
+        "tn": 386,
+        "sens": {
+          "point": 0.3132530120481928,
+          "ci95": [
+            0.2469879518072289,
+            0.37966867469879506
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "spec": {
+          "point": 0.7958762886597938,
+          "ci95": [
+            0.7608247422680412,
+            0.8288659793814434
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "f1": {
+          "point": 0.3280757097791798,
+          "ci95": [
+            0.2679028513602,
+            0.3877058823529412
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "auc": {
+          "point": 0.6048316979257236,
+          "ci95": [
+            0.5587709601291765,
+            0.6516988572848093
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "brier": {
+          "point": 0.18533508508472155,
+          "ci95": [
+            0.18010146555771392,
+            0.19051850914420948
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        }
+      },
+      "FST I-II": {
+        "n": 204,
+        "n_malignant": 45,
+        "n_benign": 159,
+        "tp": 20,
+        "fn": 25,
+        "fp": 38,
+        "tn": 121,
+        "sens": {
+          "point": 0.4444444444444444,
+          "ci95": [
+            0.3111111111111111,
+            0.6
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "spec": {
+          "point": 0.7610062893081762,
+          "ci95": [
+            0.6981132075471698,
+            0.8238993710691824
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "f1": {
+          "point": 0.3883495145631068,
+          "ci95": [
+            0.28571428571428575,
+            0.5
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "auc": {
+          "point": 0.6360587002096436,
+          "ci95": [
+            0.5449126484975542,
+            0.7322571628232005
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "brier": {
+          "point": 0.16551761612628038,
+          "ci95": [
+            0.1547434795600198,
+            0.1747447163218038
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        }
+      },
+      "FST III-IV": {
+        "n": 240,
+        "n_malignant": 73,
+        "n_benign": 167,
+        "tp": 23,
+        "fn": 50,
+        "fp": 31,
+        "tn": 136,
+        "sens": {
+          "point": 0.3150684931506849,
+          "ci95": [
+            0.21883561643835617,
+            0.4246575342465753
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "spec": {
+          "point": 0.8143712574850299,
+          "ci95": [
+            0.7544910179640718,
+            0.874251497005988
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "f1": {
+          "point": 0.3622047244094488,
+          "ci95": [
+            0.25947545346312767,
+            0.4681017287234043
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "auc": {
+          "point": 0.6202936592568288,
+          "ci95": [
+            0.542902551062259,
+            0.6979759658764663
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "brier": {
+          "point": 0.2085075937140653,
+          "ci95": [
+            0.19903821961809792,
+            0.21778088415316071
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        }
+      },
+      "FST V-VI": {
+        "n": 207,
+        "n_malignant": 48,
+        "n_benign": 159,
+        "tp": 9,
+        "fn": 39,
+        "fp": 30,
+        "tn": 129,
+        "sens": {
+          "point": 0.1875,
+          "ci95": [
+            0.08333333333333333,
+            0.3125
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "spec": {
+          "point": 0.8113207547169812,
+          "ci95": [
+            0.7484276729559748,
+            0.8679245283018868
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "f1": {
+          "point": 0.20689655172413793,
+          "ci95": [
+            0.0963568559954102,
+            0.31818181818181823
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "auc": {
+          "point": 0.5644654088050315,
+          "ci95": [
+            0.478229821802935,
+            0.6597484276729559
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "brier": {
+          "point": 0.1779986676764099,
+          "ci95": [
+            0.168012336142835,
+            0.18726440928204685
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        }
+      }
+    },
+    "M3b": {
+      "Overall": {
+        "n": 651,
+        "n_malignant": 166,
+        "n_benign": 485,
+        "tp": 52,
+        "fn": 114,
+        "fp": 111,
+        "tn": 374,
+        "sens": {
+          "point": 0.3132530120481928,
+          "ci95": [
+            0.24683734939759036,
+            0.3855421686746988
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "spec": {
+          "point": 0.7711340206185567,
+          "ci95": [
+            0.734020618556701,
+            0.8103092783505155
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "f1": {
+          "point": 0.3161094224924012,
+          "ci95": [
+            0.25518248313141434,
+            0.3777257133294285
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "auc": {
+          "point": 0.5849087069929201,
+          "ci95": [
+            0.5334942864240467,
+            0.633577195379456
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "brier": {
+          "point": 0.1881074554908464,
+          "ci95": [
+            0.18351033923741533,
+            0.1928409193887785
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        }
+      },
+      "FST I-II": {
+        "n": 204,
+        "n_malignant": 45,
+        "n_benign": 159,
+        "tp": 13,
+        "fn": 32,
+        "fp": 29,
+        "tn": 130,
+        "sens": {
+          "point": 0.28888888888888886,
+          "ci95": [
+            0.15555555555555556,
+            0.4222222222222222
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "spec": {
+          "point": 0.8176100628930818,
+          "ci95": [
+            0.7608490566037737,
+            0.8805031446540881
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "f1": {
+          "point": 0.29885057471264365,
+          "ci95": [
+            0.17577639751552793,
+            0.41304347826086957
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "auc": {
+          "point": 0.5424178895877009,
+          "ci95": [
+            0.4435674353598882,
+            0.6509014675052411
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "brier": {
+          "point": 0.17140435573687887,
+          "ci95": [
+            0.16211609381185166,
+            0.18022131067792668
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        }
+      },
+      "FST III-IV": {
+        "n": 240,
+        "n_malignant": 73,
+        "n_benign": 167,
+        "tp": 25,
+        "fn": 48,
+        "fp": 36,
+        "tn": 131,
+        "sens": {
+          "point": 0.3424657534246575,
+          "ci95": [
+            0.24623287671232877,
+            0.4520547945205479
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "spec": {
+          "point": 0.7844311377245509,
+          "ci95": [
+            0.7245508982035929,
+            0.844311377245509
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "f1": {
+          "point": 0.3731343283582089,
+          "ci95": [
+            0.2733649444081099,
+            0.46623002819548864
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "auc": {
+          "point": 0.5991305061110656,
+          "ci95": [
+            0.5173591173816751,
+            0.6719916331720122
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "brier": {
+          "point": 0.2116418292934022,
+          "ci95": [
+            0.2047453267511915,
+            0.21928056173001395
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        }
+      },
+      "FST V-VI": {
+        "n": 207,
+        "n_malignant": 48,
+        "n_benign": 159,
+        "tp": 14,
+        "fn": 34,
+        "fp": 46,
+        "tn": 113,
+        "sens": {
+          "point": 0.2916666666666667,
+          "ci95": [
+            0.16666666666666666,
+            0.41718749999999954
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "spec": {
+          "point": 0.710691823899371,
+          "ci95": [
+            0.6415094339622641,
+            0.779874213836478
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "f1": {
+          "point": 0.2592592592592593,
+          "ci95": [
+            0.15996039603960396,
+            0.3636363636363636
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "auc": {
+          "point": 0.6044287211740041,
+          "ci95": [
+            0.5178033280922432,
+            0.685167714884696
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "brier": {
+          "point": 0.1772822508396192,
+          "ci95": [
+            0.17087170865132256,
+            0.18387758414881322
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        }
+      }
+    },
+    "M4a": {
+      "Overall": {
+        "n": 651,
+        "n_malignant": 166,
+        "n_benign": 485,
+        "tp": 92,
+        "fn": 74,
         "fp": 97,
         "tn": 388,
         "sens": {
-          "point": 0.3391812865497076,
+          "point": 0.5542168674698795,
           "ci95": [
-            0.26900584795321636,
-            0.40350877192982454
+            0.4819277108433735,
+            0.6325301204819277
           ],
           "ci_method": "stratified bootstrap percentile, 6 strata",
           "n_boot": 1000,
@@ -103,38 +1055,38 @@
         "spec": {
           "point": 0.8,
           "ci95": [
-            0.7649484536082474,
-            0.833041237113402
+            0.7628865979381443,
+            0.8371134020618557
           ],
           "ci_method": "stratified bootstrap percentile, 6 strata",
           "n_boot": 1000,
           "seed": 42
         },
         "f1": {
-          "point": 0.3558282208588957,
+          "point": 0.5183098591549296,
           "ci95": [
-            0.2931476920632398,
-            0.4179172320217096
+            0.45844067937378014,
+            0.5765907335907335
           ],
           "ci_method": "stratified bootstrap percentile, 6 strata",
           "n_boot": 1000,
           "seed": 42
         },
         "auc": {
-          "point": 0.627563754747694,
+          "point": 0.736927089802509,
           "ci95": [
-            0.5836866220534153,
-            0.6696446011937058
+            0.6904443547385417,
+            0.783394298844864
           ],
           "ci_method": "stratified bootstrap percentile, 6 strata",
           "n_boot": 1000,
           "seed": 42
         },
         "brier": {
-          "point": 0.18552216434356733,
+          "point": 0.1626434906147245,
           "ci95": [
-            0.17959449891337476,
-            0.1914916876877546
+            0.15272642663074057,
+            0.17288488052721254
           ],
           "ci_method": "stratified bootstrap percentile, 6 strata",
           "n_boot": 1000,
@@ -142,58 +1094,58 @@
         }
       },
       "FST I-II": {
-        "n": 208,
-        "n_malignant": 49,
+        "n": 204,
+        "n_malignant": 45,
         "n_benign": 159,
         "tp": 27,
-        "fn": 22,
-        "fp": 43,
-        "tn": 116,
+        "fn": 18,
+        "fp": 38,
+        "tn": 121,
         "sens": {
-          "point": 0.5510204081632653,
+          "point": 0.6,
           "ci95": [
-            0.40816326530612246,
-            0.6938775510204082
+            0.46611111111111114,
+            0.7555555555555555
           ],
           "ci_method": "stratified bootstrap percentile, 6 strata",
           "n_boot": 1000,
           "seed": 42
         },
         "spec": {
-          "point": 0.7295597484276729,
+          "point": 0.7610062893081762,
           "ci95": [
-            0.6665094339622641,
-            0.7924528301886793
+            0.6981132075471698,
+            0.8238993710691824
           ],
           "ci_method": "stratified bootstrap percentile, 6 strata",
           "n_boot": 1000,
           "seed": 42
         },
         "f1": {
-          "point": 0.453781512605042,
+          "point": 0.4909090909090909,
           "ci95": [
-            0.3478260869565218,
-            0.55
+            0.3853211009174312,
+            0.5913043478260869
           ],
           "ci_method": "stratified bootstrap percentile, 6 strata",
           "n_boot": 1000,
           "seed": 42
         },
         "auc": {
-          "point": 0.6824541137209601,
+          "point": 0.7371069182389937,
           "ci95": [
-            0.5938871775125145,
-            0.7691150044923629
+            0.6431586303284417,
+            0.8255800139762404
           ],
           "ci_method": "stratified bootstrap percentile, 6 strata",
           "n_boot": 1000,
           "seed": 42
         },
         "brier": {
-          "point": 0.16950534633889952,
+          "point": 0.14759390627030067,
           "ci95": [
-            0.15640939253981598,
-            0.18198174368524286
+            0.13092951235587005,
+            0.1647200815833366
           ],
           "ci_method": "stratified bootstrap percentile, 6 strata",
           "n_boot": 1000,
@@ -201,18 +1153,256 @@
         }
       },
       "FST III-IV": {
-        "n": 241,
-        "n_malignant": 74,
+        "n": 240,
+        "n_malignant": 73,
         "n_benign": 167,
-        "tp": 20,
-        "fn": 54,
+        "tp": 34,
+        "fn": 39,
         "fp": 23,
         "tn": 144,
         "sens": {
-          "point": 0.2702702702702703,
+          "point": 0.4657534246575342,
           "ci95": [
-            0.17567567567567569,
-            0.36486486486486486
+            0.3561643835616438,
+            0.5753424657534246
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "spec": {
+          "point": 0.8622754491017964,
+          "ci95": [
+            0.8083832335329342,
+            0.9161676646706587
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "f1": {
+          "point": 0.5230769230769231,
+          "ci95": [
+            0.4237195348261783,
+            0.6176470588235294
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "auc": {
+          "point": 0.7649085390862111,
+          "ci95": [
+            0.6965671396932163,
+            0.8283241735706669
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "brier": {
+          "point": 0.18054482753628515,
+          "ci95": [
+            0.16620931363049024,
+            0.19434300765081242
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        }
+      },
+      "FST V-VI": {
+        "n": 207,
+        "n_malignant": 48,
+        "n_benign": 159,
+        "tp": 31,
+        "fn": 17,
+        "fp": 36,
+        "tn": 123,
+        "sens": {
+          "point": 0.6458333333333334,
+          "ci95": [
+            0.5,
+            0.7916666666666666
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "spec": {
+          "point": 0.7735849056603774,
+          "ci95": [
+            0.7044025157232704,
+            0.8364779874213837
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "f1": {
+          "point": 0.5391304347826088,
+          "ci95": [
+            0.4424328783560822,
+            0.6379491451753115
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "auc": {
+          "point": 0.7241876310272537,
+          "ci95": [
+            0.6375556865828093,
+            0.8105345911949685
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "brier": {
+          "point": 0.15671979179872403,
+          "ci95": [
+            0.13794278219562542,
+            0.17516117232653686
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        }
+      }
+    },
+    "M4b": {
+      "Overall": {
+        "n": 651,
+        "n_malignant": 166,
+        "n_benign": 485,
+        "tp": 83,
+        "fn": 83,
+        "fp": 91,
+        "tn": 394,
+        "sens": {
+          "point": 0.5,
+          "ci95": [
+            0.42168674698795183,
+            0.5783132530120482
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "spec": {
+          "point": 0.8123711340206186,
+          "ci95": [
+            0.777319587628866,
+            0.8474226804123711
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "f1": {
+          "point": 0.488235294117647,
+          "ci95": [
+            0.4268988018827557,
+            0.5488178384810388
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "auc": {
+          "point": 0.707651223450503,
+          "ci95": [
+            0.6603769718047448,
+            0.7584256614085206
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "brier": {
+          "point": 0.17111382965492025,
+          "ci95": [
+            0.16107283664394398,
+            0.1809510293551264
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        }
+      },
+      "FST I-II": {
+        "n": 204,
+        "n_malignant": 45,
+        "n_benign": 159,
+        "tp": 24,
+        "fn": 21,
+        "fp": 34,
+        "tn": 125,
+        "sens": {
+          "point": 0.5333333333333333,
+          "ci95": [
+            0.4,
+            0.6888888888888889
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "spec": {
+          "point": 0.7861635220125787,
+          "ci95": [
+            0.7231132075471698,
+            0.8490566037735849
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "f1": {
+          "point": 0.4660194174757281,
+          "ci95": [
+            0.35996226415094346,
+            0.5714285714285715
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "auc": {
+          "point": 0.7125087351502446,
+          "ci95": [
+            0.622037037037037,
+            0.7964011180992313
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        },
+        "brier": {
+          "point": 0.15602809121322242,
+          "ci95": [
+            0.1389276885991544,
+            0.17346490351764676
+          ],
+          "ci_method": "stratified bootstrap percentile, 6 strata",
+          "n_boot": 1000,
+          "seed": 42
+        }
+      },
+      "FST III-IV": {
+        "n": 240,
+        "n_malignant": 73,
+        "n_benign": 167,
+        "tp": 36,
+        "fn": 37,
+        "fp": 23,
+        "tn": 144,
+        "sens": {
+          "point": 0.4931506849315068,
+          "ci95": [
+            0.3835616438356164,
+            0.6027397260273972
           ],
           "ci_method": "stratified bootstrap percentile, 6 strata",
           "n_boot": 1000,
@@ -229,30 +1419,30 @@
           "seed": 42
         },
         "f1": {
-          "point": 0.34188034188034183,
+          "point": 0.5454545454545455,
           "ci95": [
-            0.22640689089417557,
-            0.43860718870346593
+            0.45108993413766973,
+            0.6412356158140594
           ],
           "ci_method": "stratified bootstrap percentile, 6 strata",
           "n_boot": 1000,
           "seed": 42
         },
         "auc": {
-          "point": 0.6663699627771484,
+          "point": 0.7569518497252071,
           "ci95": [
-            0.5902249554944166,
-            0.7338707719695744
+            0.6882946435895333,
+            0.8243909441391191
           ],
           "ci_method": "stratified bootstrap percentile, 6 strata",
           "n_boot": 1000,
           "seed": 42
         },
         "brier": {
-          "point": 0.20492362812434853,
+          "point": 0.18578838039603957,
           "ci95": [
-            0.19615236048866072,
-            0.21508198566980213
+            0.17106903281609903,
+            0.20077427682274346
           ],
           "ci_method": "stratified bootstrap percentile, 6 strata",
           "n_boot": 1000,
@@ -263,135 +1453,15 @@
         "n": 207,
         "n_malignant": 48,
         "n_benign": 159,
-        "tp": 11,
-        "fn": 37,
-        "fp": 31,
-        "tn": 128,
-        "sens": {
-          "point": 0.22916666666666666,
-          "ci95": [
-            0.125,
-            0.3338541666666662
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "spec": {
-          "point": 0.8050314465408805,
-          "ci95": [
-            0.7484276729559748,
-            0.8616352201257862
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "f1": {
-          "point": 0.24444444444444444,
-          "ci95": [
-            0.13333333333333333,
-            0.35420138888888886
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "auc": {
-          "point": 0.5442872117400419,
-          "ci95": [
-            0.4569903039832285,
-            0.6281577568134171
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "brier": {
-          "point": 0.1790281806421308,
-          "ci95": [
-            0.17091216939585951,
-            0.1873826981939407
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        }
-      }
-    },
-    "M2": {
-      "Overall": {
-        "n": 656,
-        "n_malignant": 171,
-        "n_benign": 485,
-        "tp": 56,
-        "fn": 115,
-        "fp": 83,
-        "tn": 402,
-        "sens": {
-          "point": 0.32748538011695905,
-          "ci95": [
-            0.2573099415204678,
-            0.391812865497076
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "spec": {
-          "point": 0.8288659793814434,
-          "ci95": [
-            0.7938144329896907,
-            0.8639175257731959
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "f1": {
-          "point": 0.36129032258064514,
-          "ci95": [
-            0.2948717948717949,
-            0.422834641365892
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "auc": {
-          "point": 0.6098149152951107,
-          "ci95": [
-            0.5627177910411768,
-            0.6570742147464882
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "brier": {
-          "point": 0.18417305999900088,
-          "ci95": [
-            0.17854760870710826,
-            0.19005399261710654
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        }
-      },
-      "FST I-II": {
-        "n": 208,
-        "n_malignant": 49,
-        "n_benign": 159,
-        "tp": 26,
-        "fn": 23,
+        "tp": 23,
+        "fn": 25,
         "fp": 34,
         "tn": 125,
         "sens": {
-          "point": 0.5306122448979592,
+          "point": 0.4791666666666667,
           "ci95": [
-            0.3877551020408163,
-            0.673469387755102
+            0.3333333333333333,
+            0.625
           ],
           "ci_method": "stratified bootstrap percentile, 6 strata",
           "n_boot": 1000,
@@ -401,1107 +1471,37 @@
           "point": 0.7861635220125787,
           "ci95": [
             0.7232704402515723,
-            0.8553459119496856
+            0.8490566037735849
           ],
           "ci_method": "stratified bootstrap percentile, 6 strata",
           "n_boot": 1000,
           "seed": 42
         },
         "f1": {
-          "point": 0.47706422018348627,
+          "point": 0.4380952380952381,
           "ci95": [
-            0.37037037037037035,
-            0.5769329896907216
+            0.3136805180787912,
+            0.5400135135135136
           ],
           "ci_method": "stratified bootstrap percentile, 6 strata",
           "n_boot": 1000,
           "seed": 42
         },
         "auc": {
-          "point": 0.6851495315107174,
+          "point": 0.6597222222222222,
           "ci95": [
-            0.5961847002952124,
-            0.7692465665511488
+            0.5553884958071279,
+            0.7471468815513627
           ],
           "ci_method": "stratified bootstrap percentile, 6 strata",
           "n_boot": 1000,
           "seed": 42
         },
         "brier": {
-          "point": 0.1648495340778286,
+          "point": 0.16896696233239725,
           "ci95": [
-            0.15364662970366563,
-            0.17490219219645797
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        }
-      },
-      "FST III-IV": {
-        "n": 241,
-        "n_malignant": 74,
-        "n_benign": 167,
-        "tp": 21,
-        "fn": 53,
-        "fp": 23,
-        "tn": 144,
-        "sens": {
-          "point": 0.28378378378378377,
-          "ci95": [
-            0.17567567567567569,
-            0.3918918918918919
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "spec": {
-          "point": 0.8622754491017964,
-          "ci95": [
-            0.8083832335329342,
-            0.9101796407185628
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "f1": {
-          "point": 0.3559322033898305,
-          "ci95": [
-            0.23631040131040132,
-            0.46430647840531564
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "auc": {
-          "point": 0.631574688460916,
-          "ci95": [
-            0.5550675675675676,
-            0.7062813562065059
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "brier": {
-          "point": 0.205100172258708,
-          "ci95": [
-            0.1944762217383377,
-            0.21569624572867932
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        }
-      },
-      "FST V-VI": {
-        "n": 207,
-        "n_malignant": 48,
-        "n_benign": 159,
-        "tp": 9,
-        "fn": 39,
-        "fp": 26,
-        "tn": 133,
-        "sens": {
-          "point": 0.1875,
-          "ci95": [
-            0.08333333333333333,
-            0.2916666666666667
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "spec": {
-          "point": 0.8364779874213837,
-          "ci95": [
-            0.779874213836478,
-            0.8930817610062893
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "f1": {
-          "point": 0.21686746987951808,
-          "ci95": [
-            0.1,
-            0.32558139534883723
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "auc": {
-          "point": 0.5239779874213837,
-          "ci95": [
-            0.4431276205450734,
-            0.6137382075471698
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "brier": {
-          "point": 0.17922552056428798,
-          "ci95": [
-            0.17174998019642204,
-            0.18672986388224252
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        }
-      }
-    },
-    "M3a": {
-      "Overall": {
-        "n": 656,
-        "n_malignant": 171,
-        "n_benign": 485,
-        "tp": 58,
-        "fn": 113,
-        "fp": 95,
-        "tn": 390,
-        "sens": {
-          "point": 0.3391812865497076,
-          "ci95": [
-            0.27485380116959063,
-            0.4093567251461988
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "spec": {
-          "point": 0.8041237113402062,
-          "ci95": [
-            0.7690721649484537,
-            0.8392268041237113
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "f1": {
-          "point": 0.35802469135802467,
-          "ci95": [
-            0.30059815950920243,
-            0.42013367729831147
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "auc": {
-          "point": 0.6187013926568999,
-          "ci95": [
-            0.5711834569240972,
-            0.6660770482908301
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "brier": {
-          "point": 0.18608315718985208,
-          "ci95": [
-            0.180197965224972,
-            0.19199852549291477
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        }
-      },
-      "FST I-II": {
-        "n": 208,
-        "n_malignant": 49,
-        "n_benign": 159,
-        "tp": 25,
-        "fn": 24,
-        "fp": 37,
-        "tn": 122,
-        "sens": {
-          "point": 0.5102040816326531,
-          "ci95": [
-            0.3673469387755102,
-            0.6530612244897959
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "spec": {
-          "point": 0.7672955974842768,
-          "ci95": [
-            0.7044025157232704,
-            0.8238993710691824
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "f1": {
-          "point": 0.45045045045045046,
-          "ci95": [
-            0.3447783251231527,
-            0.559388569827707
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "auc": {
-          "point": 0.6602490052624823,
-          "ci95": [
-            0.5652130663586189,
-            0.7533179309459633
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "brier": {
-          "point": 0.16903332628693366,
-          "ci95": [
-            0.15723163528707793,
-            0.18071531932157855
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        }
-      },
-      "FST III-IV": {
-        "n": 241,
-        "n_malignant": 74,
-        "n_benign": 167,
-        "tp": 21,
-        "fn": 53,
-        "fp": 26,
-        "tn": 141,
-        "sens": {
-          "point": 0.28378378378378377,
-          "ci95": [
-            0.17567567567567569,
-            0.37871621621621593
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "spec": {
-          "point": 0.844311377245509,
-          "ci95": [
-            0.7904191616766467,
-            0.8982035928143712
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "f1": {
-          "point": 0.3471074380165289,
-          "ci95": [
-            0.23847789824854046,
-            0.4444444444444445
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "auc": {
-          "point": 0.6238873604143065,
-          "ci95": [
-            0.5451428224631818,
-            0.6941293089496682
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "brier": {
-          "point": 0.20790270946219588,
-          "ci95": [
-            0.1985219403199627,
-            0.21812258821037214
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        }
-      },
-      "FST V-VI": {
-        "n": 207,
-        "n_malignant": 48,
-        "n_benign": 159,
-        "tp": 12,
-        "fn": 36,
-        "fp": 32,
-        "tn": 127,
-        "sens": {
-          "point": 0.25,
-          "ci95": [
-            0.125,
-            0.375
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "spec": {
-          "point": 0.7987421383647799,
-          "ci95": [
-            0.7358490566037735,
-            0.8616352201257862
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "f1": {
-          "point": 0.2608695652173913,
-          "ci95": [
-            0.14285714285714288,
-            0.3636363636363636
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "auc": {
-          "point": 0.5838574423480084,
-          "ci95": [
-            0.4934420859538784,
-            0.6690579140461216
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "brier": {
-          "point": 0.17781191434044225,
-          "ci95": [
-            0.16887833476808742,
-            0.18753859497856892
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        }
-      }
-    },
-    "M3b": {
-      "Overall": {
-        "n": 656,
-        "n_malignant": 171,
-        "n_benign": 485,
-        "tp": 55,
-        "fn": 116,
-        "fp": 92,
-        "tn": 393,
-        "sens": {
-          "point": 0.3216374269005848,
-          "ci95": [
-            0.2571637426900585,
-            0.38596491228070173
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "spec": {
-          "point": 0.8103092783505155,
-          "ci95": [
-            0.7752577319587629,
-            0.845360824742268
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "f1": {
-          "point": 0.3459119496855346,
-          "ci95": [
-            0.28301576464746764,
-            0.4049884304474562
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "auc": {
-          "point": 0.6188701995538675,
-          "ci95": [
-            0.5702526074636763,
-            0.6644739856514137
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "brier": {
-          "point": 0.1888645157104517,
-          "ci95": [
-            0.18487134690224297,
-            0.1930954635680569
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        }
-      },
-      "FST I-II": {
-        "n": 208,
-        "n_malignant": 49,
-        "n_benign": 159,
-        "tp": 18,
-        "fn": 31,
-        "fp": 26,
-        "tn": 133,
-        "sens": {
-          "point": 0.3673469387755102,
-          "ci95": [
-            0.24438775510204083,
-            0.5102040816326531
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "spec": {
-          "point": 0.8364779874213837,
-          "ci95": [
-            0.779874213836478,
-            0.8869496855345911
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "f1": {
-          "point": 0.3870967741935484,
-          "ci95": [
-            0.26373626373626374,
-            0.5054945054945055
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "auc": {
-          "point": 0.6460017969451932,
-          "ci95": [
-            0.548815941470928,
-            0.7418014375561546
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "brier": {
-          "point": 0.17120501822617656,
-          "ci95": [
-            0.16270431516569678,
-            0.1789759730458864
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        }
-      },
-      "FST III-IV": {
-        "n": 241,
-        "n_malignant": 74,
-        "n_benign": 167,
-        "tp": 28,
-        "fn": 46,
-        "fp": 30,
-        "tn": 137,
-        "sens": {
-          "point": 0.3783783783783784,
-          "ci95": [
-            0.2702702702702703,
-            0.4864864864864865
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "spec": {
-          "point": 0.8203592814371258,
-          "ci95": [
-            0.7604790419161677,
-            0.874251497005988
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "f1": {
-          "point": 0.42424242424242425,
-          "ci95": [
-            0.3192990832696715,
-            0.5191320803130411
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "auc": {
-          "point": 0.625020229810649,
-          "ci95": [
-            0.5460390030749313,
-            0.6966378054701408
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "brier": {
-          "point": 0.21097259870875798,
-          "ci95": [
-            0.2037887910768863,
-            0.21909313195840835
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        }
-      },
-      "FST V-VI": {
-        "n": 207,
-        "n_malignant": 48,
-        "n_benign": 159,
-        "tp": 9,
-        "fn": 39,
-        "fp": 36,
-        "tn": 123,
-        "sens": {
-          "point": 0.1875,
-          "ci95": [
-            0.08333333333333333,
-            0.2916666666666667
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "spec": {
-          "point": 0.7735849056603774,
-          "ci95": [
-            0.7044025157232704,
-            0.8427672955974843
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "f1": {
-          "point": 0.19354838709677422,
-          "ci95": [
-            0.09523809523809525,
-            0.2916666666666667
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "auc": {
-          "point": 0.572982180293501,
-          "ci95": [
-            0.48426035115303984,
-            0.6547595649895178
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "brier": {
-          "point": 0.18086996244541517,
-          "ci95": [
-            0.17577705310417496,
-            0.1863039574961829
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        }
-      }
-    },
-    "M4a": {
-      "Overall": {
-        "n": 656,
-        "n_malignant": 171,
-        "n_benign": 485,
-        "tp": 97,
-        "fn": 74,
-        "fp": 97,
-        "tn": 388,
-        "sens": {
-          "point": 0.5672514619883041,
-          "ci95": [
-            0.49707602339181284,
-            0.6432748538011696
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "spec": {
-          "point": 0.8,
-          "ci95": [
-            0.7649484536082474,
-            0.8350515463917526
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "f1": {
-          "point": 0.5315068493150684,
-          "ci95": [
-            0.4741073104090196,
-            0.5963425509647557
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "auc": {
-          "point": 0.7451257008500634,
-          "ci95": [
-            0.7011264845963706,
-            0.7898342075119069
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "brier": {
-          "point": 0.1639313465893832,
-          "ci95": [
-            0.15305925159270167,
-            0.17348463022283614
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        }
-      },
-      "FST I-II": {
-        "n": 208,
-        "n_malignant": 49,
-        "n_benign": 159,
-        "tp": 30,
-        "fn": 19,
-        "fp": 38,
-        "tn": 121,
-        "sens": {
-          "point": 0.6122448979591837,
-          "ci95": [
-            0.46938775510204084,
-            0.7551020408163265
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "spec": {
-          "point": 0.7610062893081762,
-          "ci95": [
-            0.6918238993710691,
-            0.8301886792452831
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "f1": {
-          "point": 0.5128205128205129,
-          "ci95": [
-            0.40366201526482154,
-            0.6140350877192982
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "auc": {
-          "point": 0.7553587472724939,
-          "ci95": [
-            0.6667725580798357,
-            0.8365132845591067
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "brier": {
-          "point": 0.151914044958766,
-          "ci95": [
-            0.1342204896996956,
-            0.16821270626902066
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        }
-      },
-      "FST III-IV": {
-        "n": 241,
-        "n_malignant": 74,
-        "n_benign": 167,
-        "tp": 38,
-        "fn": 36,
-        "fp": 23,
-        "tn": 144,
-        "sens": {
-          "point": 0.5135135135135135,
-          "ci95": [
-            0.40540540540540543,
-            0.6216216216216216
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "spec": {
-          "point": 0.8622754491017964,
-          "ci95": [
-            0.8083832335329342,
-            0.9101796407185628
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "f1": {
-          "point": 0.562962962962963,
-          "ci95": [
-            0.47133640552995393,
-            0.65218162195498
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "auc": {
-          "point": 0.7788477099854345,
-          "ci95": [
-            0.7207456708205211,
-            0.842146787506069
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "brier": {
-          "point": 0.17936770311742034,
-          "ci95": [
-            0.1651793628573289,
-            0.19246112109404348
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        }
-      },
-      "FST V-VI": {
-        "n": 207,
-        "n_malignant": 48,
-        "n_benign": 159,
-        "tp": 29,
-        "fn": 19,
-        "fp": 36,
-        "tn": 123,
-        "sens": {
-          "point": 0.6041666666666666,
-          "ci95": [
-            0.4583333333333333,
-            0.75
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "spec": {
-          "point": 0.7735849056603774,
-          "ci95": [
-            0.7044025157232704,
-            0.8427672955974843
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "f1": {
-          "point": 0.5132743362831858,
-          "ci95": [
-            0.40739921337266466,
-            0.6194690265486725
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "auc": {
-          "point": 0.7158018867924528,
-          "ci95": [
-            0.619880110062893,
-            0.8063482704402516
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "brier": {
-          "point": 0.1580349060865398,
-          "ci95": [
-            0.13748307072596577,
-            0.1782752228283402
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        }
-      }
-    },
-    "M4b": {
-      "Overall": {
-        "n": 656,
-        "n_malignant": 171,
-        "n_benign": 485,
-        "tp": 84,
-        "fn": 87,
-        "fp": 87,
-        "tn": 398,
-        "sens": {
-          "point": 0.49122807017543857,
-          "ci95": [
-            0.42105263157894735,
-            0.5673976608187133
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "spec": {
-          "point": 0.8206185567010309,
-          "ci95": [
-            0.7835051546391752,
-            0.8556701030927835
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "f1": {
-          "point": 0.49122807017543857,
-          "ci95": [
-            0.4315898994622399,
-            0.5542342781530747
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "auc": {
-          "point": 0.7243503948875626,
-          "ci95": [
-            0.6812772050400916,
-            0.7700144691625972
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "brier": {
-          "point": 0.17025631036468955,
-          "ci95": [
-            0.159953308827309,
-            0.1803148343638328
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        }
-      },
-      "FST I-II": {
-        "n": 208,
-        "n_malignant": 49,
-        "n_benign": 159,
-        "tp": 27,
-        "fn": 22,
-        "fp": 37,
-        "tn": 122,
-        "sens": {
-          "point": 0.5510204081632653,
-          "ci95": [
-            0.40816326530612246,
-            0.6938775510204082
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "spec": {
-          "point": 0.7672955974842768,
-          "ci95": [
-            0.7042452830188679,
-            0.8364779874213837
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "f1": {
-          "point": 0.4778761061946903,
-          "ci95": [
-            0.37091684935797054,
-            0.5789596655189374
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "auc": {
-          "point": 0.7560005134129123,
-          "ci95": [
-            0.6765370299063022,
-            0.828654858169683
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "brier": {
-          "point": 0.15610776238009574,
-          "ci95": [
-            0.13936716298180868,
-            0.1727720700234383
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        }
-      },
-      "FST III-IV": {
-        "n": 241,
-        "n_malignant": 74,
-        "n_benign": 167,
-        "tp": 35,
-        "fn": 39,
-        "fp": 20,
-        "tn": 147,
-        "sens": {
-          "point": 0.47297297297297297,
-          "ci95": [
-            0.36486486486486486,
-            0.5945945945945946
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "spec": {
-          "point": 0.8802395209580839,
-          "ci95": [
-            0.8263473053892215,
-            0.9281437125748503
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "f1": {
-          "point": 0.5426356589147288,
-          "ci95": [
-            0.43697478991596644,
-            0.6399999999999999
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "auc": {
-          "point": 0.7688137239035443,
-          "ci95": [
-            0.7009872147596699,
-            0.8373563683443923
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "brier": {
-          "point": 0.18343061414438938,
-          "ci95": [
-            0.16644313942019212,
-            0.1985023937865567
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        }
-      },
-      "FST V-VI": {
-        "n": 207,
-        "n_malignant": 48,
-        "n_benign": 159,
-        "tp": 22,
-        "fn": 26,
-        "fp": 30,
-        "tn": 129,
-        "sens": {
-          "point": 0.4583333333333333,
-          "ci95": [
-            0.3125,
-            0.6041666666666666
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "spec": {
-          "point": 0.8113207547169812,
-          "ci95": [
-            0.7421383647798742,
-            0.8679245283018868
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "f1": {
-          "point": 0.43999999999999995,
-          "ci95": [
-            0.3260300207039338,
-            0.5545725540295965
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "auc": {
-          "point": 0.660377358490566,
-          "ci95": [
-            0.5655070754716981,
-            0.7497412211740042
-          ],
-          "ci_method": "stratified bootstrap percentile, 6 strata",
-          "n_boot": 1000,
-          "seed": 42
-        },
-        "brier": {
-          "point": 0.16913500973612847,
-          "ci95": [
-            0.15064773169418338,
-            0.18769196322864246
+            0.15027759040088506,
+            0.18837790265829546
           ],
           "ci_method": "stratified bootstrap percentile, 6 strata",
           "n_boot": 1000,
@@ -1513,295 +1513,295 @@
   "gap": {
     "M1": {
       "contrast": "FST V-VI minus FST I-II",
-      "dsens": -0.3218537414965986,
+      "dsens": -0.23333333333333336,
       "dsens_ci95": [
-        -0.5059630102040816,
-        -0.1364795918367347
+        -0.4083333333333333,
+        -0.056944444444444436
       ],
-      "dsens_p_raw": 0.000999000999000999,
-      "dsens_p_holm": 0.005994005994005994,
+      "dsens_p_raw": 0.008,
+      "dsens_p_holm": 0.042,
       "dsens_holm_family": "family1_dsens_vvi_vs_iii",
-      "df1": -0.20933706816059758,
+      "df1": -0.17687074829931967,
       "df1_ci95": [
-        -0.35718868410403554,
-        -0.05363566099339853
+        -0.33223299493647585,
+        -0.01647689345314515
       ],
-      "df1_p_raw": 0.005,
-      "dauc": -0.1381669019809182,
+      "df1_p_raw": 0.026,
+      "dauc": -0.10877009084556244,
       "dauc_ci95": [
-        -0.2569290019466906,
-        -0.013680314893252938
+        -0.24176930468204047,
+        0.022225061146051737
       ],
-      "dauc_p_raw": 0.027,
-      "dbrier": 0.009522834303231281,
+      "dauc_p_raw": 0.103,
+      "dbrier": 0.011450525138517437,
       "dbrier_ci95": [
-        -0.005133808660012203,
-        0.023868757817725544
+        -0.002043180590963628,
+        0.024644838247717626
       ],
-      "dbrier_p_raw": 0.192,
+      "dbrier_p_raw": 0.098,
       "dsens_ci": [
-        -0.5059630102040816,
-        -0.1364795918367347
+        -0.4083333333333333,
+        -0.056944444444444436
       ],
-      "dsens_p": 0.000999000999000999,
+      "dsens_p": 0.008,
       "df1_ci": [
-        -0.35718868410403554,
-        -0.05363566099339853
+        -0.33223299493647585,
+        -0.01647689345314515
       ],
-      "df1_p": 0.005,
+      "df1_p": 0.026,
       "dauc_ci": [
-        -0.2569290019466906,
-        -0.013680314893252938
+        -0.24176930468204047,
+        0.022225061146051737
       ],
-      "dauc_p": 0.027,
+      "dauc_p": 0.103,
       "dbrier_ci": [
-        -0.005133808660012203,
-        0.023868757817725544
+        -0.002043180590963628,
+        0.024644838247717626
       ],
-      "dbrier_p": 0.192
+      "dbrier_p": 0.098
     },
     "M2": {
       "contrast": "FST V-VI minus FST I-II",
-      "dsens": -0.3431122448979592,
+      "dsens": -0.20972222222222223,
       "dsens_ci95": [
-        -0.5272215136054422,
-        -0.17771045918367348
+        -0.38333333333333336,
+        -0.043020833333333376
       ],
-      "dsens_p_raw": 0.001,
-      "dsens_p_holm": 0.005994005994005994,
+      "dsens_p_raw": 0.014,
+      "dsens_p_holm": 0.056,
       "dsens_holm_family": "family1_dsens_vvi_vs_iii",
-      "df1": -0.26019675030396816,
+      "df1": -0.18297365285317088,
       "df1_ci95": [
-        -0.4120445526695527,
-        -0.10879250631035074
+        -0.3416745493417005,
+        -0.025442814417573414
       ],
-      "df1_p_raw": 0.001,
-      "dauc": -0.16117154408933376,
+      "df1_p_raw": 0.022,
+      "dauc": -0.12270265548567438,
       "dauc_ci95": [
-        -0.2790611763573354,
-        -0.03498822091729769
+        -0.2585530223619846,
+        0.006729122990915386
       ],
-      "dauc_p_raw": 0.01,
-      "dbrier": 0.01437598648645938,
+      "dauc_p_raw": 0.072,
+      "dbrier": 0.015390724872074685,
       "dbrier_ci95": [
-        0.002397449752547952,
-        0.027389042033813874
+        0.004110481513368978,
+        0.026611357900432276
       ],
-      "dbrier_p_raw": 0.025,
+      "dbrier_p_raw": 0.006,
       "dsens_ci": [
-        -0.5272215136054422,
-        -0.17771045918367348
+        -0.38333333333333336,
+        -0.043020833333333376
       ],
-      "dsens_p": 0.001,
+      "dsens_p": 0.014,
       "df1_ci": [
-        -0.4120445526695527,
-        -0.10879250631035074
+        -0.3416745493417005,
+        -0.025442814417573414
       ],
-      "df1_p": 0.001,
+      "df1_p": 0.022,
       "dauc_ci": [
-        -0.2790611763573354,
-        -0.03498822091729769
+        -0.2585530223619846,
+        0.006729122990915386
       ],
-      "dauc_p": 0.01,
+      "dauc_p": 0.072,
       "dbrier_ci": [
-        0.002397449752547952,
-        0.027389042033813874
+        0.004110481513368978,
+        0.026611357900432276
       ],
-      "dbrier_p": 0.025
+      "dbrier_p": 0.006
     },
     "M3a": {
       "contrast": "FST V-VI minus FST I-II",
-      "dsens": -0.2602040816326531,
+      "dsens": -0.2569444444444444,
       "dsens_ci95": [
-        -0.4477253401360545,
-        -0.09396258503401361
+        -0.4486458333333333,
+        -0.08190972222222227
       ],
-      "dsens_p_raw": 0.004,
-      "dsens_p_holm": 0.016,
+      "dsens_p_raw": 0.007,
+      "dsens_p_holm": 0.042,
       "dsens_holm_family": "family1_dsens_vvi_vs_iii",
-      "df1": -0.18958088523305916,
+      "df1": -0.18145296283896886,
       "df1_ci95": [
-        -0.35373440394146827,
-        -0.046809161864017707
+        -0.3422062564351039,
+        -0.029619554718439176
       ],
-      "df1_p_raw": 0.016,
-      "dauc": -0.07639156291447391,
+      "df1_p_raw": 0.029,
+      "dauc": -0.07159329140461212,
       "dauc_ci95": [
-        -0.20201247165532882,
-        0.05187796816839936
+        -0.19874039133473093,
+        0.056920204402515655
       ],
-      "dauc_p_raw": 0.253,
-      "dbrier": 0.00877858805350859,
+      "dauc_p_raw": 0.273,
+      "dbrier": 0.012481051550129518,
       "dbrier_ci95": [
-        -0.005518842059808945,
-        0.023818589703602597
+        -0.0007407054681500588,
+        0.026623687441913145
       ],
-      "dbrier_p_raw": 0.226,
+      "dbrier_p_raw": 0.078,
       "dsens_ci": [
-        -0.4477253401360545,
-        -0.09396258503401361
+        -0.4486458333333333,
+        -0.08190972222222227
       ],
-      "dsens_p": 0.004,
+      "dsens_p": 0.007,
       "df1_ci": [
-        -0.35373440394146827,
-        -0.046809161864017707
+        -0.3422062564351039,
+        -0.029619554718439176
       ],
-      "df1_p": 0.016,
+      "df1_p": 0.029,
       "dauc_ci": [
-        -0.20201247165532882,
-        0.05187796816839936
+        -0.19874039133473093,
+        0.056920204402515655
       ],
-      "dauc_p": 0.253,
+      "dauc_p": 0.273,
       "dbrier_ci": [
-        -0.005518842059808945,
-        0.023818589703602597
+        -0.0007407054681500588,
+        0.026623687441913145
       ],
-      "dbrier_p": 0.226
+      "dbrier_p": 0.078
     },
     "M3b": {
       "contrast": "FST V-VI minus FST I-II",
-      "dsens": -0.17984693877551022,
+      "dsens": 0.0027777777777778234,
       "dsens_ci95": [
-        -0.34438775510204084,
-        0.004676870748299311
+        -0.1739236111111111,
+        0.175
       ],
-      "dsens_p_raw": 0.043,
-      "dsens_p_holm": 0.129,
+      "dsens_p_raw": 0.95,
+      "dsens_p_holm": 1.0,
       "dsens_holm_family": "family1_dsens_vvi_vs_iii",
-      "df1": -0.19354838709677416,
+      "df1": -0.039591315453384346,
       "df1_ci95": [
-        -0.3528930621484587,
-        -0.031108527131783036
+        -0.19523858290919802,
+        0.11595989132639999
       ],
-      "df1_p_raw": 0.015,
-      "dauc": -0.07301961665169221,
+      "df1_p_raw": 0.605,
+      "dauc": 0.06201083158630327,
       "dauc_ci95": [
-        -0.19873398258674532,
-        0.052753310443674255
+        -0.07185075995807126,
+        0.19102092068483573
       ],
-      "dauc_p_raw": 0.258,
-      "dbrier": 0.009664944219238608,
+      "dauc_p_raw": 0.351,
+      "dbrier": 0.005877895102740338,
       "dbrier_ci95": [
-        0.00027289139930213334,
-        0.019295458028539034
+        -0.005427297612949246,
+        0.017061186589685865
       ],
-      "dbrier_p_raw": 0.048,
+      "dbrier_p_raw": 0.293,
       "dsens_ci": [
-        -0.34438775510204084,
-        0.004676870748299311
+        -0.1739236111111111,
+        0.175
       ],
-      "dsens_p": 0.043,
+      "dsens_p": 0.95,
       "df1_ci": [
-        -0.3528930621484587,
-        -0.031108527131783036
+        -0.19523858290919802,
+        0.11595989132639999
       ],
-      "df1_p": 0.015,
+      "df1_p": 0.605,
       "dauc_ci": [
-        -0.19873398258674532,
-        0.052753310443674255
+        -0.07185075995807126,
+        0.19102092068483573
       ],
-      "dauc_p": 0.258,
+      "dauc_p": 0.351,
       "dbrier_ci": [
-        0.00027289139930213334,
-        0.019295458028539034
+        -0.005427297612949246,
+        0.017061186589685865
       ],
-      "dbrier_p": 0.048
+      "dbrier_p": 0.293
     },
     "M4a": {
       "contrast": "FST V-VI minus FST I-II",
-      "dsens": -0.008078231292517057,
+      "dsens": 0.04583333333333339,
       "dsens_ci95": [
-        -0.19472789115646255,
-        0.19984056122448976
+        -0.15003472222222214,
+        0.24475694444444412
       ],
-      "dsens_p_raw": 0.926,
-      "dsens_p_holm": 0.926,
+      "dsens_p_raw": 0.641,
+      "dsens_p_holm": 1.0,
       "dsens_holm_family": "family1_dsens_vvi_vs_iii",
-      "df1": 0.00045382346267286433,
+      "df1": 0.0482213438735179,
       "df1_ci95": [
-        -0.14332365121153431,
-        0.1620523826968195
+        -0.09408979018899255,
+        0.19721661356089776
       ],
-      "df1_p_raw": 0.997,
-      "dauc": -0.039556860480041034,
+      "df1_p_raw": 0.486,
+      "dauc": -0.01291928721173996,
       "dauc_ci95": [
-        -0.15532926614041842,
-        0.08711721323749624
+        -0.13389412997903558,
+        0.11507708770090845
       ],
-      "dauc_p_raw": 0.542,
-      "dbrier": 0.006120861127773797,
+      "dauc_p_raw": 0.836,
+      "dbrier": 0.009125885528423361,
       "dbrier_ci95": [
-        -0.019991490820497712,
-        0.03235240300121429
+        -0.015504449408321425,
+        0.0332253703621929
       ],
-      "dbrier_p_raw": 0.659,
+      "dbrier_p_raw": 0.481,
       "dsens_ci": [
-        -0.19472789115646255,
-        0.19984056122448976
+        -0.15003472222222214,
+        0.24475694444444412
       ],
-      "dsens_p": 0.926,
+      "dsens_p": 0.641,
       "df1_ci": [
-        -0.14332365121153431,
-        0.1620523826968195
+        -0.09408979018899255,
+        0.19721661356089776
       ],
-      "df1_p": 0.997,
+      "df1_p": 0.486,
       "dauc_ci": [
-        -0.15532926614041842,
-        0.08711721323749624
+        -0.13389412997903558,
+        0.11507708770090845
       ],
-      "dauc_p": 0.542,
+      "dauc_p": 0.836,
       "dbrier_ci": [
-        -0.019991490820497712,
-        0.03235240300121429
+        -0.015504449408321425,
+        0.0332253703621929
       ],
-      "dbrier_p": 0.659
+      "dbrier_p": 0.481
     },
     "M4b": {
       "contrast": "FST V-VI minus FST I-II",
-      "dsens": -0.09268707482993194,
+      "dsens": -0.05416666666666664,
       "dsens_ci95": [
-        -0.27934736394557824,
-        0.11224489795918369
+        -0.2722222222222222,
+        0.13749999999999996
       ],
-      "dsens_p_raw": 0.364,
-      "dsens_p_holm": 0.728,
+      "dsens_p_raw": 0.603,
+      "dsens_p_holm": 1.0,
       "dsens_holm_family": "family1_dsens_vvi_vs_iii",
-      "df1": -0.03787610619469034,
+      "df1": -0.027924179380490022,
       "df1_ci95": [
-        -0.18473516221713995,
-        0.11779297686876669
+        -0.18443104514533082,
+        0.12096584016732721
       ],
-      "df1_p_raw": 0.637,
-      "dauc": -0.0956231549223463,
+      "df1_p_raw": 0.715,
+      "dauc": -0.05278651292802239,
       "dauc_ci95": [
-        -0.21479518301031103,
-        0.01903398151713511
+        -0.18830843815513626,
+        0.07224646226415078
       ],
-      "dauc_p_raw": 0.112,
-      "dbrier": 0.013027247356032723,
+      "dauc_p_raw": 0.42,
+      "dbrier": 0.012938871119174827,
       "dbrier_ci95": [
-        -0.011986803824488287,
-        0.03753423821969357
+        -0.0129964811989444,
+        0.03977169242853321
       ],
       "dbrier_p_raw": 0.315,
       "dsens_ci": [
-        -0.27934736394557824,
-        0.11224489795918369
+        -0.2722222222222222,
+        0.13749999999999996
       ],
-      "dsens_p": 0.364,
+      "dsens_p": 0.603,
       "df1_ci": [
-        -0.18473516221713995,
-        0.11779297686876669
+        -0.18443104514533082,
+        0.12096584016732721
       ],
-      "df1_p": 0.637,
+      "df1_p": 0.715,
       "dauc_ci": [
-        -0.21479518301031103,
-        0.01903398151713511
+        -0.18830843815513626,
+        0.07224646226415078
       ],
-      "dauc_p": 0.112,
+      "dauc_p": 0.42,
       "dbrier_ci": [
-        -0.011986803824488287,
-        0.03753423821969357
+        -0.0129964811989444,
+        0.03977169242853321
       ],
       "dbrier_p": 0.315
     }
@@ -1809,328 +1809,328 @@
   "group_tests": {
     "M1": {
       "sens_3grp": {
-        "chi2": 13.970341218677838,
-        "p": 0.0009255053832898796,
+        "chi2": 7.052768950117026,
+        "p": 0.02941106028954288,
         "method": "Pearson chi-square",
-        "min_expected": 16.280701754385966,
+        "min_expected": 11.656626506024097,
         "note": "",
-        "p_holm": 0.005224213723839211,
+        "p_holm": 0.16979677292098225,
         "p_family": "family2a_sens_3group"
       },
       "spec_3grp": {
-        "chi2": 9.003879034384061,
-        "p": 0.011087471329474075,
+        "chi2": 3.793599587449407,
+        "p": 0.15004803636417594,
         "method": "Pearson chi-square",
-        "min_expected": 31.8,
+        "min_expected": 28.19381443298969,
         "note": "",
-        "p_holm": 0.06652482797684445,
+        "p_holm": 0.4993384168460237,
         "p_family": "family2b_spec_3group"
       },
       "sens_fisher_vvi_vs_iii": {
-        "p": 0.0016958282211870794,
+        "p": 0.019901082136369326,
         "table": [
           [
-            11,
-            37
+            8,
+            40
           ],
           [
-            27,
-            22
+            18,
+            27
           ]
         ]
       },
       "spec_fisher_vvi_vs_iii": {
-        "p": 0.14403878126395725,
+        "p": 0.3987100622079187,
         "table": [
           [
-            128,
-            31
+            131,
+            28
           ],
           [
-            116,
-            43
+            124,
+            35
           ]
         ]
       },
       "sens_fisher_pairs": {
-        "FST I-II vs FST III-IV": 0.0023646726134817406,
-        "FST I-II vs FST V-VI": 0.0016958282211870788,
-        "FST III-IV vs FST V-VI": 0.6741820374689782
+        "FST I-II vs FST III-IV": 0.06373638325192223,
+        "FST I-II vs FST V-VI": 0.01990108213636933,
+        "FST III-IV vs FST V-VI": 0.49246015122301967
       },
       "spec_fisher_pairs": {
-        "FST I-II vs FST III-IV": 0.0036293825849671047,
-        "FST I-II vs FST V-VI": 0.14403878126395725,
-        "FST III-IV vs FST V-VI": 0.18164212025428933
+        "FST I-II vs FST III-IV": 0.059935261384717296,
+        "FST I-II vs FST V-VI": 0.3987100622079187,
+        "FST III-IV vs FST V-VI": 0.3632906660754681
       },
       "delong_independent": {
         "FST I-II vs FST III-IV": {
-          "auc1": 0.6824541137209601,
-          "auc2": 0.6663699627771484,
-          "diff": 0.01608415094381166,
-          "z": 0.2855325404589027,
-          "p": 0.7752361778627168
+          "auc1": 0.622921034241789,
+          "auc2": 0.6574522188499713,
+          "diff": -0.034531184608182275,
+          "z": -0.5815918695841779,
+          "p": 0.5608416206734272
         },
         "FST I-II vs FST V-VI": {
-          "auc1": 0.6824541137209601,
-          "auc2": 0.5442872117400419,
-          "diff": 0.1381669019809182,
-          "z": 2.1731536708377925,
-          "p": 0.02976875336267073
+          "auc1": 0.622921034241789,
+          "auc2": 0.5141509433962265,
+          "diff": 0.10877009084556255,
+          "z": 1.6475689952512789,
+          "p": 0.09944114714519571
         },
         "FST III-IV vs FST V-VI": {
-          "auc1": 0.6663699627771484,
-          "auc2": 0.5442872117400419,
-          "diff": 0.12208275103710653,
-          "z": 2.060069134926863,
-          "p": 0.039391932049146844
+          "auc1": 0.6574522188499713,
+          "auc2": 0.5141509433962265,
+          "diff": 0.14330127545374483,
+          "z": 2.4202972404314242,
+          "p": 0.015507825016483633
         }
       }
     },
     "M2": {
       "sens_3grp": {
-        "chi2": 14.092420890317682,
-        "p": 0.0008707022873065351,
+        "chi2": 5.47379209254554,
+        "p": 0.06477108163658823,
         "method": "Pearson chi-square",
-        "min_expected": 15.719298245614034,
+        "min_expected": 11.656626506024097,
         "note": "",
-        "p_holm": 0.005224213723839211,
+        "p_holm": 0.25908432654635294,
         "p_family": "family2a_sens_3group"
       },
       "spec_3grp": {
-        "chi2": 3.42307531501289,
-        "p": 0.18058789668258463,
+        "chi2": 3.2755940947105775,
+        "p": 0.1944078421765131,
         "method": "Pearson chi-square",
-        "min_expected": 27.210309278350515,
+        "min_expected": 25.57113402061856,
         "note": "",
-        "p_holm": 0.5417636900477538,
+        "p_holm": 0.4993384168460237,
         "p_family": "family2b_spec_3group"
       },
       "sens_fisher_vvi_vs_iii": {
-        "p": 0.0006348622868173719,
+        "p": 0.02947428205237068,
         "table": [
           [
-            9,
-            39
+            7,
+            41
           ],
           [
-            26,
-            23
+            16,
+            29
           ]
         ]
       },
       "spec_fisher_vvi_vs_iii": {
-        "p": 0.315732195679564,
+        "p": 0.8846533673505919,
         "table": [
           [
-            133,
-            26
+            131,
+            28
           ],
           [
-            125,
-            34
+            129,
+            30
           ]
         ]
       },
       "sens_fisher_pairs": {
-        "FST I-II vs FST III-IV": 0.007900886176581202,
-        "FST I-II vs FST V-VI": 0.0006348622868173719,
-        "FST III-IV vs FST V-VI": 0.28414776406961895
+        "FST I-II vs FST III-IV": 0.41201938777493186,
+        "FST I-II vs FST V-VI": 0.02947428205237068,
+        "FST III-IV vs FST V-VI": 0.120452228628792
       },
       "spec_fisher_pairs": {
-        "FST I-II vs FST III-IV": 0.08061237317707882,
-        "FST I-II vs FST V-VI": 0.315732195679564,
-        "FST III-IV vs FST V-VI": 0.5384911340113844
+        "FST I-II vs FST III-IV": 0.09236859625495025,
+        "FST I-II vs FST V-VI": 0.8846533673505919,
+        "FST III-IV vs FST V-VI": 0.1622781320402116
       },
       "delong_independent": {
         "FST I-II vs FST III-IV": {
-          "auc1": 0.6851495315107176,
-          "auc2": 0.6315746884609159,
-          "diff": 0.053574843049801646,
-          "z": 0.9180317452203847,
-          "p": 0.35860224640039506
+          "auc1": 0.6131376659678547,
+          "auc2": 0.6476088918054302,
+          "diff": -0.03447122583757556,
+          "z": -0.5560884190291737,
+          "p": 0.5781504116211877
         },
         "FST I-II vs FST V-VI": {
-          "auc1": 0.6851495315107176,
-          "auc2": 0.5239779874213837,
-          "diff": 0.16117154408933387,
-          "z": 2.5309537826078246,
-          "p": 0.011375283626558855
+          "auc1": 0.6131376659678547,
+          "auc2": 0.4904350104821803,
+          "diff": 0.12270265548567438,
+          "z": 1.817339151204195,
+          "p": 0.06916519864178387
         },
         "FST III-IV vs FST V-VI": {
-          "auc1": 0.6315746884609159,
-          "auc2": 0.5239779874213837,
-          "diff": 0.10759670103953223,
-          "z": 1.8016577284379443,
-          "p": 0.07159927264023272
+          "auc1": 0.6476088918054302,
+          "auc2": 0.4904350104821803,
+          "diff": 0.15717388132324994,
+          "z": 2.648354605257851,
+          "p": 0.008088463341417922
         }
       }
     },
     "M3a": {
       "sens_3grp": {
-        "chi2": 9.110694664260643,
-        "p": 0.010510848842507296,
+        "chi2": 7.129824959380657,
+        "p": 0.028299462153497042,
         "method": "Pearson chi-square",
-        "min_expected": 16.280701754385966,
+        "min_expected": 14.096385542168674,
         "note": "",
-        "p_holm": 0.042043395370029185,
+        "p_holm": 0.16979677292098225,
         "p_family": "family2a_sens_3group"
       },
       "spec_3grp": {
-        "chi2": 3.1107552928161946,
-        "p": 0.21110964278687094,
+        "chi2": 1.7751255182902788,
+        "p": 0.4116578403986677,
         "method": "Pearson chi-square",
-        "min_expected": 31.144329896907216,
+        "min_expected": 32.455670103092785,
         "note": "",
-        "p_holm": 0.5417636900477538,
+        "p_holm": 0.4993384168460237,
         "p_family": "family2b_spec_3group"
       },
       "sens_fisher_vvi_vs_iii": {
-        "p": 0.011908845030663584,
-        "table": [
-          [
-            12,
-            36
-          ],
-          [
-            25,
-            24
-          ]
-        ]
-      },
-      "spec_fisher_vvi_vs_iii": {
-        "p": 0.586519541179816,
-        "table": [
-          [
-            127,
-            32
-          ],
-          [
-            122,
-            37
-          ]
-        ]
-      },
-      "sens_fisher_pairs": {
-        "FST I-II vs FST III-IV": 0.013718834651141931,
-        "FST I-II vs FST V-VI": 0.01190884503066358,
-        "FST III-IV vs FST V-VI": 0.8350533252229091
-      },
-      "spec_fisher_pairs": {
-        "FST I-II vs FST III-IV": 0.09237432131325744,
-        "FST I-II vs FST V-VI": 0.586519541179816,
-        "FST III-IV vs FST V-VI": 0.3121850128457244
-      },
-      "delong_independent": {
-        "FST I-II vs FST III-IV": {
-          "auc1": 0.6602490052624824,
-          "auc2": 0.6238873604143065,
-          "diff": 0.036361644848175945,
-          "z": 0.5862335064315612,
-          "p": 0.5577186080668399
-        },
-        "FST I-II vs FST V-VI": {
-          "auc1": 0.6602490052624824,
-          "auc2": 0.5838574423480084,
-          "diff": 0.07639156291447402,
-          "z": 1.1590701059791435,
-          "p": 0.24642760994846802
-        },
-        "FST III-IV vs FST V-VI": {
-          "auc1": 0.6238873604143065,
-          "auc2": 0.5838574423480084,
-          "diff": 0.040029918066298076,
-          "z": 0.6723072826565578,
-          "p": 0.5013880944307822
-        }
-      }
-    },
-    "M3b": {
-      "sens_3grp": {
-        "chi2": 5.519495470496085,
-        "p": 0.0633077366559214,
-        "method": "Pearson chi-square",
-        "min_expected": 15.43859649122807,
-        "note": "",
-        "p_holm": 0.1899232099677642,
-        "p_family": "family2a_sens_3group"
-      },
-      "spec_3grp": {
-        "chi2": 2.213226068283333,
-        "p": 0.33067705843459216,
-        "method": "Pearson chi-square",
-        "min_expected": 30.16082474226804,
-        "note": "",
-        "p_holm": 0.5417636900477538,
-        "p_family": "family2b_spec_3group"
-      },
-      "sens_fisher_vvi_vs_iii": {
-        "p": 0.06940074574704547,
+        "p": 0.01304475178261005,
         "table": [
           [
             9,
             39
           ],
           [
-            18,
-            31
+            20,
+            25
           ]
         ]
       },
       "spec_fisher_vvi_vs_iii": {
-        "p": 0.20245531192905755,
+        "p": 0.3384143341215115,
         "table": [
           [
-            123,
-            36
+            129,
+            30
           ],
           [
-            133,
-            26
+            121,
+            38
           ]
         ]
       },
       "sens_fisher_pairs": {
-        "FST I-II vs FST III-IV": 1.0,
-        "FST I-II vs FST V-VI": 0.06940074574704545,
-        "FST III-IV vs FST V-VI": 0.027937695663922235
+        "FST I-II vs FST III-IV": 0.1725859175098506,
+        "FST I-II vs FST V-VI": 0.013044751782610053,
+        "FST III-IV vs FST V-VI": 0.1431400025697202
       },
       "spec_fisher_pairs": {
-        "FST I-II vs FST III-IV": 0.769524269598125,
-        "FST I-II vs FST V-VI": 0.20245531192905755,
-        "FST III-IV vs FST V-VI": 0.335153023780786
+        "FST I-II vs FST III-IV": 0.2782481411954198,
+        "FST I-II vs FST V-VI": 0.3384143341215115,
+        "FST III-IV vs FST V-VI": 1.0
       },
       "delong_independent": {
         "FST I-II vs FST III-IV": {
-          "auc1": 0.6460017969451932,
-          "auc2": 0.6250202298106491,
-          "diff": 0.020981567134544132,
-          "z": 0.33822161053848027,
-          "p": 0.7351961916374823
+          "auc1": 0.6360587002096436,
+          "auc2": 0.6202936592568289,
+          "diff": 0.015765040952814724,
+          "z": 0.24819684918235616,
+          "p": 0.8039821040860556
         },
         "FST I-II vs FST V-VI": {
-          "auc1": 0.6460017969451932,
-          "auc2": 0.5729821802935011,
-          "diff": 0.0730196166516921,
-          "z": 1.1272817909129593,
-          "p": 0.25962335868416875
+          "auc1": 0.6360587002096436,
+          "auc2": 0.5644654088050315,
+          "diff": 0.07159329140461212,
+          "z": 1.0640525120126754,
+          "p": 0.287304911700334
         },
         "FST III-IV vs FST V-VI": {
-          "auc1": 0.6250202298106491,
-          "auc2": 0.5729821802935011,
-          "diff": 0.052038049517147966,
-          "z": 0.8913219728435944,
-          "p": 0.372756464031607
+          "auc1": 0.6202936592568289,
+          "auc2": 0.5644654088050315,
+          "diff": 0.0558282504517974,
+          "z": 0.9270367811256256,
+          "p": 0.3539074376520245
+        }
+      }
+    },
+    "M3b": {
+      "sens_3grp": {
+        "chi2": 0.5177260048024291,
+        "p": 0.7719287681877978,
+        "method": "Pearson chi-square",
+        "min_expected": 14.096385542168674,
+        "note": "",
+        "p_holm": 1.0,
+        "p_family": "family2a_sens_3group"
+      },
+      "spec_3grp": {
+        "chi2": 5.404608605011351,
+        "p": 0.06705082919563253,
+        "method": "Pearson chi-square",
+        "min_expected": 36.38969072164949,
+        "note": "",
+        "p_holm": 0.33525414597816267,
+        "p_family": "family2b_spec_3group"
+      },
+      "sens_fisher_vvi_vs_iii": {
+        "p": 1.0,
+        "table": [
+          [
+            14,
+            34
+          ],
+          [
+            13,
+            32
+          ]
+        ]
+      },
+      "spec_fisher_vvi_vs_iii": {
+        "p": 0.034138812356591934,
+        "table": [
+          [
+            113,
+            46
+          ],
+          [
+            130,
+            29
+          ]
+        ]
+      },
+      "sens_fisher_pairs": {
+        "FST I-II vs FST III-IV": 0.685397746215771,
+        "FST I-II vs FST V-VI": 1.0,
+        "FST III-IV vs FST V-VI": 0.6913137945851267
+      },
+      "spec_fisher_pairs": {
+        "FST I-II vs FST III-IV": 0.4898434238385594,
+        "FST I-II vs FST V-VI": 0.034138812356591934,
+        "FST III-IV vs FST V-VI": 0.12816577775853932
+      },
+      "delong_independent": {
+        "FST I-II vs FST III-IV": {
+          "auc1": 0.542417889587701,
+          "auc2": 0.5991305061110656,
+          "diff": -0.05671261652336457,
+          "z": -0.8529351742575731,
+          "p": 0.39369525440115705
+        },
+        "FST I-II vs FST V-VI": {
+          "auc1": 0.542417889587701,
+          "auc2": 0.6044287211740043,
+          "diff": -0.06201083158630327,
+          "z": -0.8967157988562299,
+          "p": 0.3698705880460754
+        },
+        "FST III-IV vs FST V-VI": {
+          "auc1": 0.5991305061110656,
+          "auc2": 0.6044287211740043,
+          "diff": -0.005298215062938705,
+          "z": -0.09021834006400062,
+          "p": 0.9281137104940601
         }
       }
     },
     "M4a": {
       "sens_3grp": {
-        "chi2": 1.5410877661442375,
-        "p": 0.4627613118104593,
+        "chi2": 4.3248428185481504,
+        "p": 0.11504620953617246,
         "method": "Pearson chi-square",
-        "min_expected": 20.771929824561404,
+        "min_expected": 20.06024096385542,
         "note": "",
-        "p_holm": 0.9255226236209186,
+        "p_holm": 0.3451386286085174,
         "p_family": "family2a_sens_3group"
       },
       "spec_3grp": {
@@ -2139,19 +2139,19 @@
         "method": "Pearson chi-square",
         "min_expected": 31.8,
         "note": "",
-        "p_holm": 0.17554515204611534,
+        "p_holm": 0.26331772806917303,
         "p_family": "family2b_spec_3group"
       },
       "sens_fisher_vvi_vs_iii": {
-        "p": 1.0,
+        "p": 0.6739904824349271,
         "table": [
           [
-            29,
-            19
+            31,
+            17
           ],
           [
-            30,
-            19
+            27,
+            18
           ]
         ]
       },
@@ -2169,9 +2169,9 @@
         ]
       },
       "sens_fisher_pairs": {
-        "FST I-II vs FST III-IV": 0.35479405799443464,
-        "FST I-II vs FST V-VI": 1.0,
-        "FST III-IV vs FST V-VI": 0.35634920785840773
+        "FST I-II vs FST III-IV": 0.1862932578685224,
+        "FST I-II vs FST V-VI": 0.6739904824349271,
+        "FST III-IV vs FST V-VI": 0.06334719687973026
       },
       "spec_fisher_pairs": {
         "FST I-II vs FST III-IV": 0.022875689177452148,
@@ -2180,104 +2180,104 @@
       },
       "delong_independent": {
         "FST I-II vs FST III-IV": {
-          "auc1": 0.755358747272494,
-          "auc2": 0.7788477099854345,
-          "diff": -0.023488962712940542,
-          "z": -0.44075321940366585,
-          "p": 0.6593916637219184
+          "auc1": 0.7371069182389938,
+          "auc2": 0.7649085390862111,
+          "diff": -0.02780162084721738,
+          "z": -0.4904936831400566,
+          "p": 0.6237845986952371
         },
         "FST I-II vs FST V-VI": {
-          "auc1": 0.755358747272494,
-          "auc2": 0.7158018867924528,
-          "diff": 0.039556860480041145,
-          "z": 0.637663960633244,
-          "p": 0.5236924503500485
+          "auc1": 0.7371069182389938,
+          "auc2": 0.7241876310272537,
+          "diff": 0.012919287211740071,
+          "z": 0.20170747231697536,
+          "p": 0.8401454206091172
         },
         "FST III-IV vs FST V-VI": {
-          "auc1": 0.7788477099854345,
-          "auc2": 0.7158018867924528,
-          "diff": 0.06304582319298169,
-          "z": 1.126411805524125,
-          "p": 0.2599912520831783
+          "auc1": 0.7649085390862111,
+          "auc2": 0.7241876310272537,
+          "diff": 0.04072090805895745,
+          "z": 0.7261081482201345,
+          "p": 0.46777247425332236
         }
       }
     },
     "M4b": {
       "sens_3grp": {
-        "chi2": 1.0074321267583064,
-        "p": 0.6042809359866104,
+        "chi2": 0.2970319634703197,
+        "p": 0.8619862310247599,
         "method": "Pearson chi-square",
-        "min_expected": 23.57894736842105,
+        "min_expected": 22.5,
         "note": "",
-        "p_holm": 0.9255226236209186,
+        "p_holm": 1.0,
         "p_family": "family2a_sens_3group"
       },
       "spec_3grp": {
-        "chi2": 7.197264536151885,
-        "p": 0.027361119543539134,
+        "chi2": 4.161531168290562,
+        "p": 0.12483460421150593,
         "method": "Pearson chi-square",
-        "min_expected": 28.521649484536084,
+        "min_expected": 29.83298969072165,
         "note": "",
-        "p_holm": 0.13680559771769568,
+        "p_holm": 0.4993384168460237,
         "p_family": "family2b_spec_3group"
       },
       "sens_fisher_vvi_vs_iii": {
-        "p": 0.41918751533655074,
+        "p": 0.6798941252147503,
         "table": [
           [
-            22,
-            26
+            23,
+            25
           ],
           [
-            27,
-            22
+            24,
+            21
           ]
         ]
       },
       "spec_fisher_vvi_vs_iii": {
-        "p": 0.4094613099825021,
+        "p": 1.0,
         "table": [
           [
-            129,
-            30
+            125,
+            34
           ],
           [
-            122,
-            37
+            125,
+            34
           ]
         ]
       },
       "sens_fisher_pairs": {
-        "FST I-II vs FST III-IV": 0.46267461754734657,
-        "FST I-II vs FST V-VI": 0.41918751533655074,
+        "FST I-II vs FST III-IV": 0.707768868945148,
+        "FST I-II vs FST V-VI": 0.6798941252147503,
         "FST III-IV vs FST V-VI": 1.0
       },
       "spec_fisher_pairs": {
-        "FST I-II vs FST III-IV": 0.008529159538672797,
-        "FST I-II vs FST V-VI": 0.4094613099825021,
-        "FST III-IV vs FST V-VI": 0.09236859625495025
+        "FST I-II vs FST III-IV": 0.08061237317707882,
+        "FST I-II vs FST V-VI": 1.0,
+        "FST III-IV vs FST V-VI": 0.08061237317707882
       },
       "delong_independent": {
         "FST I-II vs FST III-IV": {
-          "auc1": 0.7560005134129124,
-          "auc2": 0.7688137239035442,
-          "diff": -0.012813210490631777,
-          "z": -0.24819640600440313,
-          "p": 0.8039824469656174
+          "auc1": 0.7125087351502446,
+          "auc2": 0.7569518497252071,
+          "diff": -0.04444311457496253,
+          "z": -0.7712361096569252,
+          "p": 0.4405669944335351
         },
         "FST I-II vs FST V-VI": {
-          "auc1": 0.7560005134129124,
-          "auc2": 0.6603773584905661,
-          "diff": 0.0956231549223463,
-          "z": 1.5559165261955763,
-          "p": 0.11972794305132421
+          "auc1": 0.7125087351502446,
+          "auc2": 0.6597222222222222,
+          "diff": 0.05278651292802239,
+          "z": 0.8008011401036047,
+          "p": 0.42324677888859663
         },
         "FST III-IV vs FST V-VI": {
-          "auc1": 0.7688137239035442,
-          "auc2": 0.6603773584905661,
-          "diff": 0.10843636541297808,
-          "z": 1.840853392692946,
-          "p": 0.06564304597470108
+          "auc1": 0.7569518497252071,
+          "auc2": 0.6597222222222222,
+          "diff": 0.09722962750298492,
+          "z": 1.6158636307803724,
+          "p": 0.10612380041376579
         }
       }
     }
@@ -2290,63 +2290,63 @@
       "m": 6,
       "members": [
         {
-          "test": "M1",
-          "p_raw": 0.000999000999000999,
-          "p_holm": 0.005994005994005994,
+          "test": "M3a",
+          "p_raw": 0.007,
+          "p_holm": 0.042,
           "rank": 1,
           "multiplier": 6
         },
         {
-          "test": "M2",
-          "p_raw": 0.001,
-          "p_holm": 0.005994005994005994,
+          "test": "M1",
+          "p_raw": 0.008,
+          "p_holm": 0.042,
           "rank": 2,
           "multiplier": 5
         },
         {
-          "test": "M3a",
-          "p_raw": 0.004,
-          "p_holm": 0.016,
+          "test": "M2",
+          "p_raw": 0.014,
+          "p_holm": 0.056,
           "rank": 3,
           "multiplier": 4
         },
         {
-          "test": "M3b",
-          "p_raw": 0.043,
-          "p_holm": 0.129,
+          "test": "M4b",
+          "p_raw": 0.603,
+          "p_holm": 1.0,
           "rank": 4,
           "multiplier": 3
         },
         {
-          "test": "M4b",
-          "p_raw": 0.364,
-          "p_holm": 0.728,
+          "test": "M4a",
+          "p_raw": 0.641,
+          "p_holm": 1.0,
           "rank": 5,
           "multiplier": 2
         },
         {
-          "test": "M4a",
-          "p_raw": 0.926,
-          "p_holm": 0.926,
+          "test": "M3b",
+          "p_raw": 0.95,
+          "p_holm": 1.0,
           "rank": 6,
           "multiplier": 1
         }
       ],
       "p_holm": {
-        "M1": 0.005994005994005994,
-        "M2": 0.005994005994005994,
-        "M3a": 0.016,
-        "M3b": 0.129,
-        "M4a": 0.926,
-        "M4b": 0.728
+        "M1": 0.042,
+        "M2": 0.056,
+        "M3a": 0.042,
+        "M3b": 1.0,
+        "M4a": 1.0,
+        "M4b": 1.0
       },
       "p_raw": {
-        "M1": 0.000999000999000999,
-        "M2": 0.001,
-        "M3a": 0.004,
-        "M3b": 0.043,
-        "M4a": 0.926,
-        "M4b": 0.364
+        "M1": 0.008,
+        "M2": 0.014,
+        "M3a": 0.007,
+        "M3b": 0.95,
+        "M4a": 0.641,
+        "M4b": 0.603
       }
     },
     "family2a_sens_3group": {
@@ -2356,63 +2356,63 @@
       "m": 6,
       "members": [
         {
-          "test": "M2",
-          "p_raw": 0.0008707022873065351,
-          "p_holm": 0.005224213723839211,
+          "test": "M3a",
+          "p_raw": 0.028299462153497042,
+          "p_holm": 0.16979677292098225,
           "rank": 1,
           "multiplier": 6
         },
         {
           "test": "M1",
-          "p_raw": 0.0009255053832898796,
-          "p_holm": 0.005224213723839211,
+          "p_raw": 0.02941106028954288,
+          "p_holm": 0.16979677292098225,
           "rank": 2,
           "multiplier": 5
         },
         {
-          "test": "M3a",
-          "p_raw": 0.010510848842507296,
-          "p_holm": 0.042043395370029185,
+          "test": "M2",
+          "p_raw": 0.06477108163658823,
+          "p_holm": 0.25908432654635294,
           "rank": 3,
           "multiplier": 4
         },
         {
-          "test": "M3b",
-          "p_raw": 0.0633077366559214,
-          "p_holm": 0.1899232099677642,
+          "test": "M4a",
+          "p_raw": 0.11504620953617246,
+          "p_holm": 0.3451386286085174,
           "rank": 4,
           "multiplier": 3
         },
         {
-          "test": "M4a",
-          "p_raw": 0.4627613118104593,
-          "p_holm": 0.9255226236209186,
+          "test": "M3b",
+          "p_raw": 0.7719287681877978,
+          "p_holm": 1.0,
           "rank": 5,
           "multiplier": 2
         },
         {
           "test": "M4b",
-          "p_raw": 0.6042809359866104,
-          "p_holm": 0.9255226236209186,
+          "p_raw": 0.8619862310247599,
+          "p_holm": 1.0,
           "rank": 6,
           "multiplier": 1
         }
       ],
       "p_holm": {
-        "M1": 0.005224213723839211,
-        "M2": 0.005224213723839211,
-        "M3a": 0.042043395370029185,
-        "M3b": 0.1899232099677642,
-        "M4a": 0.9255226236209186,
-        "M4b": 0.9255226236209186
+        "M1": 0.16979677292098225,
+        "M2": 0.25908432654635294,
+        "M3a": 0.16979677292098225,
+        "M3b": 1.0,
+        "M4a": 0.3451386286085174,
+        "M4b": 1.0
       },
       "p_raw": {
-        "M1": 0.0009255053832898796,
-        "M2": 0.0008707022873065351,
-        "M3a": 0.010510848842507296,
-        "M3b": 0.0633077366559214,
-        "M4a": 0.4627613118104593,
-        "M4b": 0.6042809359866104
+        "M1": 0.02941106028954288,
+        "M2": 0.06477108163658823,
+        "M3a": 0.028299462153497042,
+        "M3b": 0.7719287681877978,
+        "M4a": 0.11504620953617246,
+        "M4b": 0.8619862310247599
       }
     },
     "family2b_spec_3group": {
@@ -2422,209 +2422,209 @@
       "m": 6,
       "members": [
         {
-          "test": "M1",
-          "p_raw": 0.011087471329474075,
-          "p_holm": 0.06652482797684445,
+          "test": "M4a",
+          "p_raw": 0.043886288011528836,
+          "p_holm": 0.26331772806917303,
           "rank": 1,
           "multiplier": 6
         },
         {
-          "test": "M4b",
-          "p_raw": 0.027361119543539134,
-          "p_holm": 0.13680559771769568,
+          "test": "M3b",
+          "p_raw": 0.06705082919563253,
+          "p_holm": 0.33525414597816267,
           "rank": 2,
           "multiplier": 5
         },
         {
-          "test": "M4a",
-          "p_raw": 0.043886288011528836,
-          "p_holm": 0.17554515204611534,
+          "test": "M4b",
+          "p_raw": 0.12483460421150593,
+          "p_holm": 0.4993384168460237,
           "rank": 3,
           "multiplier": 4
         },
         {
-          "test": "M2",
-          "p_raw": 0.18058789668258463,
-          "p_holm": 0.5417636900477538,
+          "test": "M1",
+          "p_raw": 0.15004803636417594,
+          "p_holm": 0.4993384168460237,
           "rank": 4,
           "multiplier": 3
         },
         {
-          "test": "M3a",
-          "p_raw": 0.21110964278687094,
-          "p_holm": 0.5417636900477538,
+          "test": "M2",
+          "p_raw": 0.1944078421765131,
+          "p_holm": 0.4993384168460237,
           "rank": 5,
           "multiplier": 2
         },
         {
-          "test": "M3b",
-          "p_raw": 0.33067705843459216,
-          "p_holm": 0.5417636900477538,
+          "test": "M3a",
+          "p_raw": 0.4116578403986677,
+          "p_holm": 0.4993384168460237,
           "rank": 6,
           "multiplier": 1
         }
       ],
       "p_holm": {
-        "M1": 0.06652482797684445,
-        "M2": 0.5417636900477538,
-        "M3a": 0.5417636900477538,
-        "M3b": 0.5417636900477538,
-        "M4a": 0.17554515204611534,
-        "M4b": 0.13680559771769568
+        "M1": 0.4993384168460237,
+        "M2": 0.4993384168460237,
+        "M3a": 0.4993384168460237,
+        "M3b": 0.33525414597816267,
+        "M4a": 0.26331772806917303,
+        "M4b": 0.4993384168460237
       },
       "p_raw": {
-        "M1": 0.011087471329474075,
-        "M2": 0.18058789668258463,
-        "M3a": 0.21110964278687094,
-        "M3b": 0.33067705843459216,
+        "M1": 0.15004803636417594,
+        "M2": 0.1944078421765131,
+        "M3a": 0.4116578403986677,
+        "M3b": 0.06705082919563253,
         "M4a": 0.043886288011528836,
-        "M4b": 0.027361119543539134
+        "M4b": 0.12483460421150593
       }
     }
   },
   "paired": {
     "M4a": {
       "delong_overall": {
-        "auc1": 0.7451257008500632,
-        "auc2": 0.627563754747694,
-        "diff": 0.11756194610236925,
-        "z": 4.180465953806877,
-        "p": 2.9091236757749863e-05
+        "auc1": 0.7369270898025091,
+        "auc2": 0.5987206558191529,
+        "diff": 0.1382064339833562,
+        "z": 4.533079777972811,
+        "p": 5.812984746454499e-06
       },
       "delong_by_group": {
         "FST I-II": {
-          "auc1": 0.755358747272494,
-          "auc2": 0.6824541137209601,
-          "diff": 0.07290463355153387,
-          "z": 1.4831086714345545,
-          "p": 0.1380455404951093
+          "auc1": 0.7371069182389938,
+          "auc2": 0.622921034241789,
+          "diff": 0.11418588399720475,
+          "z": 2.1274057743496066,
+          "p": 0.033386382789276206
         },
         "FST III-IV": {
-          "auc1": 0.7788477099854345,
-          "auc2": 0.6663699627771484,
-          "diff": 0.11247774720828607,
-          "z": 2.8939093278208303,
-          "p": 0.0038047801495447813
+          "auc1": 0.7649085390862111,
+          "auc2": 0.6574522188499713,
+          "diff": 0.10745632023623986,
+          "z": 2.5110087109441253,
+          "p": 0.012038672625897362
         },
         "FST V-VI": {
-          "auc1": 0.7158018867924528,
-          "auc2": 0.5442872117400419,
-          "diff": 0.17151467505241091,
-          "z": 2.781511738972832,
-          "p": 0.005410637385056184
+          "auc1": 0.7241876310272537,
+          "auc2": 0.5141509433962265,
+          "diff": 0.21003668763102723,
+          "z": 3.251354890621454,
+          "p": 0.0011485638978826446
         }
       },
       "mcnemar_malignant": {
-        "b": 56,
-        "c": 17,
-        "p": 5.268675318129165e-06,
-        "stat": 17.0,
-        "challenger_only_detected": 56,
-        "m1_only_detected": 17
+        "b": 62,
+        "c": 13,
+        "p": 8.396008067237178e-09,
+        "stat": 13.0,
+        "challenger_only_detected": 62,
+        "m1_only_detected": 13
       },
       "boot": {
-        "dauc": 0.11756194610236936,
+        "dauc": 0.13820643398335608,
         "dauc_ci": [
-          0.06491288358352919,
-          0.1714318442153494
+          0.08013383430629736,
+          0.1978775928456092
         ],
         "dauc_p": 0.000999000999000999,
-        "df1": 0.17567862845617271,
+        "df1": 0.22678443542611604,
         "df1_ci": [
-          0.10085572014461687,
-          0.25721840188758477
+          0.14533915290868732,
+          0.30460005672920243
         ],
         "df1_p": 0.000999000999000999,
-        "dbrier": -0.021590817754184144,
+        "dbrier": -0.023463830716754758,
         "dbrier_ci": [
-          -0.03225030995089458,
-          -0.011749184401789662
+          -0.03344322188833374,
+          -0.013472804139720372
         ],
         "dbrier_p": 0.000999000999000999,
-        "dsens": 0.22807017543859653,
+        "dsens": 0.29518072289156627,
         "dsens_ci": [
-          0.1403508771929825,
-          0.31578947368421056
+          0.20481927710843373,
+          0.3855421686746988
         ],
         "dsens_p": 0.000999000999000999,
-        "dd_sens": 0.31377551020408156,
+        "dd_sens": 0.2791666666666668,
         "dd_sens_ci": [
-          0.06674107142857136,
-          0.5616602891156462
+          0.026388888888888934,
+          0.5152777777777777
         ],
-        "dd_sens_p": 0.013
+        "dd_sens_p": 0.017
       }
     },
     "M4b": {
       "delong_overall": {
-        "auc1": 0.7243503948875625,
-        "auc2": 0.627563754747694,
-        "diff": 0.09678664013986849,
-        "z": 3.361972689236501,
-        "p": 0.0007738777725522924
+        "auc1": 0.707651223450503,
+        "auc2": 0.5987206558191529,
+        "diff": 0.10893056763135012,
+        "z": 3.6167800477890597,
+        "p": 0.0002982905665714811
       },
       "delong_by_group": {
         "FST I-II": {
-          "auc1": 0.7560005134129124,
-          "auc2": 0.6824541137209601,
-          "diff": 0.07354639969195231,
-          "z": 1.3719513206827592,
-          "p": 0.1700785924156657
+          "auc1": 0.7125087351502446,
+          "auc2": 0.622921034241789,
+          "diff": 0.08958770090845558,
+          "z": 1.5766921607199735,
+          "p": 0.11486637505804986
         },
         "FST III-IV": {
-          "auc1": 0.7688137239035442,
-          "auc2": 0.6663699627771484,
-          "diff": 0.10244376112639575,
-          "z": 2.458938441969412,
-          "p": 0.013934850897495103
+          "auc1": 0.7569518497252071,
+          "auc2": 0.6574522188499713,
+          "diff": 0.09949963087523583,
+          "z": 2.3312952551399393,
+          "p": 0.019737796252590187
         },
         "FST V-VI": {
-          "auc1": 0.6603773584905661,
-          "auc2": 0.5442872117400419,
-          "diff": 0.1160901467505242,
-          "z": 1.9531069982915035,
-          "p": 0.05080691789731695
+          "auc1": 0.6597222222222222,
+          "auc2": 0.5141509433962265,
+          "diff": 0.14557127882599574,
+          "z": 2.365634256289443,
+          "p": 0.017999215916483974
         }
       },
       "mcnemar_malignant": {
-        "b": 48,
-        "c": 22,
-        "p": 0.0025475648982539578,
-        "stat": 22.0,
-        "challenger_only_detected": 48,
-        "m1_only_detected": 22
+        "b": 56,
+        "c": 16,
+        "p": 2.397319809534421e-06,
+        "stat": 16.0,
+        "challenger_only_detected": 56,
+        "m1_only_detected": 16
       },
       "boot": {
-        "dauc": 0.0967866401398686,
+        "dauc": 0.10893056763135012,
         "dauc_ci": [
-          0.0440818110568517,
-          0.15397901971423403
+          0.051876474972053145,
+          0.16688827474847845
         ],
         "dauc_p": 0.000999000999000999,
-        "df1": 0.13539984931654286,
+        "df1": 0.19670987038883347,
         "df1_ci": [
-          0.05917136069776927,
-          0.2185808444960441
+          0.1164506249160692,
+          0.2758018013690614
         ],
-        "df1_p": 0.001,
-        "dbrier": -0.01526585397887778,
+        "df1_p": 0.000999000999000999,
+        "dbrier": -0.014993491676559001,
         "dbrier_ci": [
-          -0.026193112612829125,
-          -0.005113967489229352
+          -0.02477327541501878,
+          -0.005717891881895822
         ],
-        "dbrier_p": 0.001,
-        "dsens": 0.15204678362573099,
+        "dbrier_p": 0.005,
+        "dsens": 0.24096385542168675,
         "dsens_ci": [
-          0.06432748538011696,
-          0.25146198830409355
+          0.1506024096385542,
+          0.3373493975903614
         ],
-        "dsens_p": 0.001,
-        "dd_sens": 0.22916666666666669,
+        "dsens_p": 0.000999000999000999,
+        "dd_sens": 0.17916666666666672,
         "dd_sens_ci": [
-          -0.01743197278911557,
-          0.4766262755102041
+          -0.05833333333333329,
+          0.4319444444444445
         ],
-        "dd_sens_p": 0.066
+        "dd_sens_p": 0.154
       }
     }
   },
@@ -2632,492 +2632,492 @@
     "M1": {
       "shapiro": {
         "FST I-II": {
-          "W": 0.864196923499212,
-          "p": 1.150202316052295e-12
+          "W": 0.8668160614734597,
+          "p": 2.191623707333945e-12
         },
         "FST III-IV": {
-          "W": 0.887088453697368,
-          "p": 1.9982264345819867e-12
+          "W": 0.8864842408126135,
+          "p": 1.9633683218273267e-12
         },
         "FST V-VI": {
-          "W": 0.927782837028079,
-          "p": 1.4449648353569127e-08
+          "W": 0.9277206806752619,
+          "p": 1.4286711266402848e-08
         }
       },
       "levene": {
-        "W": 121.89624587428571,
-        "p": 1.0356847705468144e-45
+        "W": 118.02444870016384,
+        "p": 1.9587768832777684e-44
       },
       "normal": false,
       "test_used": "Kruskal-Wallis / Mann-Whitney U",
       "overall": {
-        "stat": 139.4318417039276,
-        "p": 5.281536350421336e-31
+        "stat": 137.7611879658375,
+        "p": 1.2176938790902208e-30
       },
       "pairwise": {
         "I-II vs III-IV": {
-          "stat": 17757.0,
-          "p": 9.870266941004761e-08
+          "stat": 17443.0,
+          "p": 1.768890612586811e-07
         },
         "III-IV vs V-VI": {
-          "stat": 39796.0,
-          "p": 1.589245678673228e-27
+          "stat": 39583.0,
+          "p": 2.617902400366051e-27
         },
         "I-II vs V-VI": {
-          "stat": 31345.0,
-          "p": 9.360845767511146e-16
+          "stat": 30719.0,
+          "p": 1.504482755580849e-15
         }
       },
       "spearman_time_vs_megapixel": {
-        "rho": 0.9945881774932316,
+        "rho": 0.9947576560664936,
         "p": 0.0
       },
       "per_megapixel": {
-        "kw_stat": 41.61296854328157,
-        "kw_p": 9.20150132553655e-10,
-        "mwu_i_ii_vs_v_vi_p": 0.5444410335684016,
+        "kw_stat": 42.068892414059974,
+        "kw_p": 7.32581728124412e-10,
+        "mwu_i_ii_vs_v_vi_p": 0.768441808376981,
         "group_median": {
-          "FST I-II": 192.43222802107235,
-          "FST III-IV": 185.09991755866773,
-          "FST V-VI": 191.35475514486788
+          "FST I-II": 191.90869952790823,
+          "FST III-IV": 184.97184835213193,
+          "FST V-VI": 191.28459206812525
         }
       },
       "within_megapixel_quartile": {
         "p_by_quartile": {
-          "0": 0.6374412445967199,
-          "1": 0.013406718609699518,
-          "2": 0.9176890271856787
+          "0": 0.619952173352103,
+          "1": 0.018952799795405973,
+          "2": 0.894553414630055
         },
         "n_quartiles_significant": 1,
         "n_quartiles_tested": 3
       },
       "group_median": {
-        "FST I-II": 74.02049999999895,
-        "FST III-IV": 130.73460000000557,
-        "FST V-VI": 41.56419999999494
+        "FST I-II": 74.0549500000023,
+        "FST III-IV": 128.76294999999848,
+        "FST V-VI": 41.253999999994576
       },
       "group_iqr": {
         "FST I-II": [
-          47.70522500000207,
-          109.49797499999792
+          47.69492500000205,
+          110.28362499999788
         ],
         "FST III-IV": [
-          56.17560000000754,
-          256.6031000000106
+          56.12240000000457,
+          256.4002750000032
         ],
         "FST V-VI": [
-          23.352300000002657,
-          69.69795000000124
+          23.41484999999932,
+          69.68215000000133
         ]
       }
     },
     "M2": {
       "shapiro": {
         "FST I-II": {
-          "W": 0.8639694564766487,
-          "p": 1.1188879785900955e-12
+          "W": 0.8662550325048871,
+          "p": 2.0466706343161384e-12
         },
         "FST III-IV": {
-          "W": 0.8881129578953045,
-          "p": 2.3206074028343245e-12
+          "W": 0.8875573544720577,
+          "p": 2.294546445680041e-12
         },
         "FST V-VI": {
-          "W": 0.9263033185274558,
-          "p": 1.1048905760129598e-08
+          "W": 0.9264944350447487,
+          "p": 1.1436478266761856e-08
         }
       },
       "levene": {
-        "W": 122.04241902696738,
-        "p": 9.311304405931676e-46
+        "W": 117.88662206841528,
+        "p": 2.1670389387983454e-44
       },
       "normal": false,
       "test_used": "Kruskal-Wallis / Mann-Whitney U",
       "overall": {
-        "stat": 140.10608650833547,
-        "p": 3.770073995224026e-31
+        "stat": 138.65847986387917,
+        "p": 7.774879432536758e-31
       },
       "pairwise": {
         "I-II vs III-IV": {
-          "stat": 17750.0,
-          "p": 9.596574262974129e-08
+          "stat": 17437.0,
+          "p": 1.7268349158427202e-07
         },
         "III-IV vs V-VI": {
-          "stat": 39827.0,
-          "p": 1.2389861152639623e-27
+          "stat": 39618.0,
+          "p": 1.9768570996813866e-27
         },
         "I-II vs V-VI": {
-          "stat": 31383.0,
-          "p": 7.260023471766013e-16
+          "stat": 30781.0,
+          "p": 9.902002191961036e-16
         }
       },
       "spearman_time_vs_megapixel": {
-        "rho": 0.9950472215127008,
+        "rho": 0.9952186161047205,
         "p": 0.0
       },
       "per_megapixel": {
-        "kw_stat": 40.02992259413577,
-        "kw_p": 2.0305456293691995e-09,
-        "mwu_i_ii_vs_v_vi_p": 0.18014140414160862,
+        "kw_stat": 39.227511195941815,
+        "kw_p": 3.0328726478198134e-09,
+        "mwu_i_ii_vs_v_vi_p": 0.18268157169169064,
         "group_median": {
-          "FST I-II": 205.7957295663048,
-          "FST III-IV": 198.54034427465385,
-          "FST V-VI": 204.25372121170767
+          "FST I-II": 205.66010371604244,
+          "FST III-IV": 198.47525825042595,
+          "FST V-VI": 204.06547400165226
         }
       },
       "within_megapixel_quartile": {
         "p_by_quartile": {
-          "0": 0.6526631069176922,
-          "1": 0.016886134825852845,
-          "2": 0.9366778255539505
+          "0": 0.6281750854128193,
+          "1": 0.026112269934535984,
+          "2": 0.9136888433433064
         },
         "n_quartiles_significant": 1,
         "n_quartiles_tested": 3
       },
       "group_median": {
-        "FST I-II": 79.5465499999981,
-        "FST III-IV": 140.69980000000947,
-        "FST V-VI": 43.823999999993205
+        "FST I-II": 79.56929999999795,
+        "FST III-IV": 138.1760500000031,
+        "FST V-VI": 43.817899999993415
       },
       "group_iqr": {
         "FST I-II": [
-          51.51194999999775,
-          118.05377499999835
+          51.50444999999782,
+          118.70699999999945
         ],
         "FST III-IV": [
-          59.93200000000476,
-          275.5270999999957
+          59.90270000000086,
+          275.03302499999927
         ],
         "FST V-VI": [
-          24.980799999998915,
-          74.01315000000275
+          24.97179999999899,
+          74.00290000000287
         ]
       }
     },
     "M3a": {
       "shapiro": {
         "FST I-II": {
-          "W": 0.8637379344690095,
-          "p": 1.0879259682315947e-12
+          "W": 0.8667041311220307,
+          "p": 2.1618730323745334e-12
         },
         "FST III-IV": {
-          "W": 0.8875164835719165,
-          "p": 2.126838216647953e-12
+          "W": 0.8873299309906708,
+          "p": 2.2198002560910297e-12
         },
         "FST V-VI": {
-          "W": 0.9263585159791659,
-          "p": 1.1159411190739244e-08
+          "W": 0.9265727524367791,
+          "p": 1.1599384855191398e-08
         }
       },
       "levene": {
-        "W": 121.85859081621528,
-        "p": 1.0644758589988933e-45
+        "W": 118.69160785276829,
+        "p": 1.2016158277147422e-44
       },
       "normal": false,
       "test_used": "Kruskal-Wallis / Mann-Whitney U",
       "overall": {
-        "stat": 140.4365499395376,
-        "p": 3.195881383116949e-31
+        "stat": 138.6420023054011,
+        "p": 7.839199543565748e-31
       },
       "pairwise": {
         "I-II vs III-IV": {
-          "stat": 17730.0,
-          "p": 8.854465209965215e-08
+          "stat": 17431.0,
+          "p": 1.6857466904731415e-07
         },
         "III-IV vs V-VI": {
-          "stat": 39863.0,
-          "p": 9.273080841597731e-28
+          "stat": 39620.0,
+          "p": 1.9453444118108202e-27
         },
         "I-II vs V-VI": {
-          "stat": 31358.0,
-          "p": 8.582249315345199e-16
+          "stat": 30772.0,
+          "p": 1.0523593117245735e-15
         }
       },
       "spearman_time_vs_megapixel": {
-        "rho": 0.9948178907890193,
+        "rho": 0.9948625442654164,
         "p": 0.0
       },
       "per_megapixel": {
-        "kw_stat": 155.0950361177347,
-        "kw_p": 2.0967218535171665e-34,
-        "mwu_i_ii_vs_v_vi_p": 1.1304898925709268e-07,
+        "kw_stat": 157.25147802202173,
+        "kw_p": 7.133052359870462e-35,
+        "mwu_i_ii_vs_v_vi_p": 6.775282979299976e-08,
         "group_median": {
-          "FST I-II": 222.90916642837936,
-          "FST III-IV": 208.059914557286,
-          "FST V-VI": 231.29607763218164
+          "FST I-II": 223.53857467565183,
+          "FST III-IV": 208.42471497204008,
+          "FST V-VI": 231.5483312829042
         }
       },
       "within_megapixel_quartile": {
         "p_by_quartile": {
-          "0": 0.5325884714519867,
-          "1": 0.019514146757602737,
-          "2": 0.9389513143069882
+          "0": 0.5369193440382108,
+          "1": 0.028861185115939294,
+          "2": 0.9353700074944862
         },
         "n_quartiles_significant": 1,
         "n_quartiles_tested": 3
       },
       "group_median": {
-        "FST I-II": 85.32634999999877,
-        "FST III-IV": 146.1261000000098,
-        "FST V-VI": 50.032699999992936
+        "FST I-II": 85.40954999999873,
+        "FST III-IV": 145.10495000000077,
+        "FST V-VI": 50.47029999999353
       },
       "group_iqr": {
         "FST I-II": [
-          57.33172499999806,
-          124.33534999999952
+          57.078149999999496,
+          125.7280749999994
         ],
         "FST III-IV": [
-          65.21710000000525,
-          280.9892000000005
+          65.57647500000118,
+          280.8074249999992
         ],
         "FST V-VI": [
-          31.56885000000509,
-          79.53159999999926
+          30.816450000004103,
+          79.70135000000144
         ]
       }
     },
     "M3b": {
       "shapiro": {
         "FST I-II": {
-          "W": 0.863937616854171,
-          "p": 1.1145761272070377e-12
+          "W": 0.8663112755698108,
+          "p": 2.0607407414267738e-12
         },
         "FST III-IV": {
-          "W": 0.8881376307299096,
-          "p": 2.329007950746296e-12
+          "W": 0.8875592950698395,
+          "p": 2.2951954118217393e-12
         },
         "FST V-VI": {
-          "W": 0.9265605050623407,
-          "p": 1.1573750050645014e-08
+          "W": 0.9265458575496058,
+          "p": 1.1543169348706546e-08
         }
       },
       "levene": {
-        "W": 121.9984013202899,
-        "p": 9.614494818386563e-46
+        "W": 117.8456590383105,
+        "p": 2.2331161492955373e-44
       },
       "normal": false,
       "test_used": "Kruskal-Wallis / Mann-Whitney U",
       "overall": {
-        "stat": 140.01784197075585,
-        "p": 3.9401425286408656e-31
+        "stat": 138.65680052084053,
+        "p": 7.781410518962224e-31
       },
       "pairwise": {
         "I-II vs III-IV": {
-          "stat": 17750.0,
-          "p": 9.596574262974129e-08
+          "stat": 17434.0,
+          "p": 1.706171221324292e-07
         },
         "III-IV vs V-VI": {
-          "stat": 39822.0,
-          "p": 1.2897956048541154e-27
+          "stat": 39623.0,
+          "p": 1.899007138447849e-27
         },
         "I-II vs V-VI": {
-          "stat": 31379.0,
-          "p": 7.457206489082862e-16
+          "stat": 30771.0,
+          "p": 1.0594987875768993e-15
         }
       },
       "spearman_time_vs_megapixel": {
-        "rho": 0.9950565307672857,
+        "rho": 0.9952344265381887,
         "p": 0.0
       },
       "per_megapixel": {
-        "kw_stat": 40.102013380645076,
-        "kw_p": 1.958657220001632e-09,
-        "mwu_i_ii_vs_v_vi_p": 0.2079267938025363,
+        "kw_stat": 39.53917445011416,
+        "kw_p": 2.5952389982346207e-09,
+        "mwu_i_ii_vs_v_vi_p": 0.2331873124030056,
         "group_median": {
-          "FST I-II": 205.83228156322363,
-          "FST III-IV": 198.7258656559925,
-          "FST V-VI": 204.4782776708748
+          "FST I-II": 205.72288551129012,
+          "FST III-IV": 198.8142703176066,
+          "FST V-VI": 204.16398187722254
         }
       },
       "within_megapixel_quartile": {
         "p_by_quartile": {
-          "0": 0.6606792373170385,
-          "1": 0.0166730747505718,
-          "2": 0.9354115852161882
+          "0": 0.6238108782001934,
+          "1": 0.02599214741779541,
+          "2": 0.9208213928352872
         },
         "n_quartiles_significant": 1,
         "n_quartiles_tested": 3
       },
       "group_median": {
-        "FST I-II": 79.5666999999982,
-        "FST III-IV": 140.6989000000092,
-        "FST V-VI": 43.853699999993445
+        "FST I-II": 79.5866499999982,
+        "FST III-IV": 138.21325000000328,
+        "FST V-VI": 43.84499999999303
       },
       "group_iqr": {
         "FST I-II": [
-          51.53277499999742,
-          118.09277499999803
+          51.55854999999798,
+          118.73892499999883
         ],
         "FST III-IV": [
-          59.94550000000576,
-          275.853000000005
+          59.93167500000052,
+          275.05582499999946
         ],
         "FST V-VI": [
-          25.196500000003397,
-          74.02900000000257
+          25.180799999998893,
+          74.03625000000247
         ]
       }
     },
     "M4a": {
       "shapiro": {
         "FST I-II": {
-          "W": 0.943469982909784,
-          "p": 2.950863158789298e-07
+          "W": 0.9443359282528474,
+          "p": 4.43966419097459e-07
         },
         "FST III-IV": {
-          "W": 0.9383816576135006,
-          "p": 1.594294358037207e-08
+          "W": 0.9382117696879835,
+          "p": 1.6238545613023444e-08
         },
         "FST V-VI": {
-          "W": 0.9574073289459528,
-          "p": 7.4207628796469475e-06
+          "W": 0.9571878071629921,
+          "p": 7.031476777793525e-06
         }
       },
       "levene": {
-        "W": 38.99894906474527,
-        "p": 1.0012391539804183e-16
+        "W": 38.274127670153646,
+        "p": 1.9430851360451065e-16
       },
       "normal": false,
       "test_used": "Kruskal-Wallis / Mann-Whitney U",
       "overall": {
-        "stat": 119.55098108165203,
-        "p": 1.0960599402277175e-26
+        "stat": 117.51501336151387,
+        "p": 3.0334656266599237e-26
       },
       "pairwise": {
         "I-II vs III-IV": {
-          "stat": 20270.0,
-          "p": 0.0004719257107328226
+          "stat": 19875.0,
+          "p": 0.000632651378408941
         },
         "III-IV vs V-VI": {
-          "stat": 38943.0,
-          "p": 1.2284954678579962e-24
+          "stat": 38711.0,
+          "p": 2.3181185873659677e-24
         },
         "I-II vs V-VI": {
-          "stat": 31225.0,
-          "p": 2.0756556590237833e-15
+          "stat": 30534.0,
+          "p": 5.16065876298946e-15
         }
       },
       "spearman_time_vs_megapixel": {
-        "rho": 0.9518771474250615,
+        "rho": 0.9519425237897087,
         "p": 0.0
       },
       "per_megapixel": {
-        "kw_stat": 161.1328697403983,
-        "kw_p": 1.0243347572726061e-35,
-        "mwu_i_ii_vs_v_vi_p": 8.209909852812855e-14,
+        "kw_stat": 160.51264366239775,
+        "kw_p": 1.3967616129568603e-35,
+        "mwu_i_ii_vs_v_vi_p": 4.0411441823335857e-14,
         "group_median": {
-          "FST I-II": 49.23771688414644,
-          "FST III-IV": 30.100949388347274,
-          "FST V-VI": 64.76975694760092
+          "FST I-II": 49.18490815824229,
+          "FST III-IV": 30.315045251503943,
+          "FST V-VI": 65.44603524228575
         }
       },
       "within_megapixel_quartile": {
         "p_by_quartile": {
-          "0": 0.4031492548362271,
-          "1": 0.21195155009962516,
-          "2": 0.01471838961907587
+          "0": 0.3862069832425026,
+          "1": 0.24955330962348907,
+          "2": 0.016888903815658197
         },
         "n_quartiles_significant": 1,
         "n_quartiles_tested": 3
       },
       "group_median": {
-        "FST I-II": 19.164800000000426,
-        "FST III-IV": 22.140199999999943,
-        "FST V-VI": 14.707299999981771
+        "FST I-II": 19.20339999999765,
+        "FST III-IV": 22.12734999999988,
+        "FST V-VI": 14.74450000001326
       },
       "group_iqr": {
         "FST I-II": [
-          15.338124999993985,
-          24.756349999996765
+          15.333349999994805,
+          24.911749999990906
         ],
         "FST III-IV": [
-          15.813899999993277,
-          31.232000000014363
+          15.808624999998024,
+          31.27232500000976
         ],
         "FST V-VI": [
-          11.157150000006055,
-          17.98559999999494
+          11.190550000006017,
+          17.98419999999501
         ]
       }
     },
     "M4b": {
       "shapiro": {
         "FST I-II": {
-          "W": 0.9622587063727519,
-          "p": 2.4224952070933613e-05
+          "W": 0.962277592492995,
+          "p": 2.9239773898069037e-05
         },
         "FST III-IV": {
-          "W": 0.9292706165243166,
-          "p": 2.442891313429405e-09
+          "W": 0.9293923244819182,
+          "p": 2.652112857815407e-09
         },
         "FST V-VI": {
-          "W": 0.9529790001720209,
-          "p": 2.5698292094008138e-06
+          "W": 0.9535250682023061,
+          "p": 2.92026738577975e-06
         }
       },
       "levene": {
-        "W": 41.00955320044007,
-        "p": 1.6697501521891926e-17
+        "W": 40.26382144485746,
+        "p": 3.294477446303894e-17
       },
       "normal": false,
       "test_used": "Kruskal-Wallis / Mann-Whitney U",
       "overall": {
-        "stat": 112.59188466058367,
-        "p": 3.5561730992965334e-25
+        "stat": 112.44888601851153,
+        "p": 3.8197474795185036e-25
       },
       "pairwise": {
         "I-II vs III-IV": {
-          "stat": 20504.0,
-          "p": 0.0008824932402597475
+          "stat": 20080.0,
+          "p": 0.001094348826736341
         },
         "III-IV vs V-VI": {
-          "stat": 38421.0,
-          "p": 5.943802484053551e-23
+          "stat": 38261.0,
+          "p": 6.561726557759654e-23
         },
         "I-II vs V-VI": {
-          "stat": 31124.0,
-          "p": 4.0275166052073444e-15
+          "stat": 30572.0,
+          "p": 4.013952955054378e-15
         }
       },
       "spearman_time_vs_megapixel": {
-        "rho": 0.9613225126638886,
+        "rho": 0.9621446246244343,
         "p": 0.0
       },
       "per_megapixel": {
-        "kw_stat": 167.13391449190885,
-        "kw_p": 5.09719911038207e-37,
-        "mwu_i_ii_vs_v_vi_p": 9.053478112547501e-16,
+        "kw_stat": 165.21116243459755,
+        "kw_p": 1.3330667706961931e-36,
+        "mwu_i_ii_vs_v_vi_p": 8.302396362272059e-16,
         "group_median": {
-          "FST I-II": 55.91766344687687,
-          "FST III-IV": 32.50175841941549,
-          "FST V-VI": 74.60603596281913
+          "FST I-II": 55.603122280937235,
+          "FST III-IV": 32.78754079673538,
+          "FST V-VI": 74.65573326109622
         }
       },
       "within_megapixel_quartile": {
         "p_by_quartile": {
-          "0": 0.7858054112137698,
-          "1": 0.06772482607086575,
-          "2": 0.004742343200907723
+          "0": 0.7276232972132362,
+          "1": 0.1208919717384602,
+          "2": 0.005419200846029225
         },
         "n_quartiles_significant": 1,
         "n_quartiles_tested": 3
       },
       "group_median": {
-        "FST I-II": 21.40579999999659,
-        "FST III-IV": 23.93889999998855,
-        "FST V-VI": 17.153500000000932
+        "FST I-II": 21.438349999999495,
+        "FST III-IV": 23.807149999991672,
+        "FST V-VI": 17.09810000000367
       },
       "group_iqr": {
         "FST I-II": [
-          17.317375000004187,
-          26.29469999999623
+          17.333525000006844,
+          26.32682499999661
         ],
         "FST III-IV": [
-          18.413800000001146,
-          33.55199999999492
+          18.373250000001562,
+          33.54362499999341
         ],
         "FST V-VI": [
-          13.201600000001257,
-          20.53760000000171
+          13.155799999999829,
+          20.381850000002366
         ]
       }
     }
@@ -3127,18 +3127,18 @@
       "Model": "M1",
       "Feature dim": 24,
       "Theoretical complexity": "O(N d) per fit, O(d) per image",
-      "Mean fold training time (s)": 0.002,
-      "Overall median [IQR] (ms)": "69.041 [37.075-129.264]",
-      "FST I-II median [IQR] (ms)": "74.020 [47.705-109.498]",
-      "FST III-IV median [IQR] (ms)": "130.735 [56.176-256.603]",
-      "FST V-VI median [IQR] (ms)": "41.564 [23.352-69.698]",
-      "Shapiro p (min over groups)": "1.150e-12",
-      "Levene p": "1.036e-45",
+      "Mean fold training time (s)": 0.0018,
+      "Overall median [IQR] (ms)": "68.999 [36.539-129.370]",
+      "FST I-II median [IQR] (ms)": "74.055 [47.695-110.284]",
+      "FST III-IV median [IQR] (ms)": "128.763 [56.122-256.400]",
+      "FST V-VI median [IQR] (ms)": "41.254 [23.415-69.682]",
+      "Shapiro p (min over groups)": "1.963e-12",
+      "Levene p": "1.959e-44",
       "Omnibus test": "Kruskal-Wallis / Mann-Whitney U",
-      "3-group p": "5.282e-31",
-      "MWU I-II vs V-VI p": "9.361e-16",
-      "KW p (per megapixel)": "9.202e-10",
-      "MWU I-II vs V-VI p (per megapixel)": "5.444e-01",
+      "3-group p": "1.218e-30",
+      "MWU I-II vs V-VI p": "1.504e-15",
+      "KW p (per megapixel)": "7.326e-10",
+      "MWU I-II vs V-VI p (per megapixel)": "7.684e-01",
       "Within-MP-quartile KW significant": "1/3",
       "Spearman rho (time vs megapixels)": "0.995",
       "Spearman p": "0.000e+00"
@@ -3147,18 +3147,18 @@
       "Model": "M2",
       "Feature dim": 36,
       "Theoretical complexity": "O(N d) per fit, O(d) per image",
-      "Mean fold training time (s)": 0.0016,
-      "Overall median [IQR] (ms)": "74.003 [39.692-138.532]",
-      "FST I-II median [IQR] (ms)": "79.547 [51.512-118.054]",
-      "FST III-IV median [IQR] (ms)": "140.700 [59.932-275.527]",
-      "FST V-VI median [IQR] (ms)": "43.824 [24.981-74.013]",
-      "Shapiro p (min over groups)": "1.119e-12",
-      "Levene p": "9.311e-46",
+      "Mean fold training time (s)": 0.0017,
+      "Overall median [IQR] (ms)": "73.937 [39.074-138.748]",
+      "FST I-II median [IQR] (ms)": "79.569 [51.504-118.707]",
+      "FST III-IV median [IQR] (ms)": "138.176 [59.903-275.033]",
+      "FST V-VI median [IQR] (ms)": "43.818 [24.972-74.003]",
+      "Shapiro p (min over groups)": "2.047e-12",
+      "Levene p": "2.167e-44",
       "Omnibus test": "Kruskal-Wallis / Mann-Whitney U",
-      "3-group p": "3.770e-31",
-      "MWU I-II vs V-VI p": "7.260e-16",
-      "KW p (per megapixel)": "2.031e-09",
-      "MWU I-II vs V-VI p (per megapixel)": "1.801e-01",
+      "3-group p": "7.775e-31",
+      "MWU I-II vs V-VI p": "9.902e-16",
+      "KW p (per megapixel)": "3.033e-09",
+      "MWU I-II vs V-VI p (per megapixel)": "1.827e-01",
       "Within-MP-quartile KW significant": "1/3",
       "Spearman rho (time vs megapixels)": "0.995",
       "Spearman p": "0.000e+00"
@@ -3167,18 +3167,18 @@
       "Model": "M3a",
       "Feature dim": 36,
       "Theoretical complexity": "O(T N log N d) per fit, O(T depth) per image",
-      "Mean fold training time (s)": 0.3549,
-      "Overall median [IQR] (ms)": "79.673 [45.059-145.392]",
-      "FST I-II median [IQR] (ms)": "85.326 [57.332-124.335]",
-      "FST III-IV median [IQR] (ms)": "146.126 [65.217-280.989]",
-      "FST V-VI median [IQR] (ms)": "50.033 [31.569-79.532]",
-      "Shapiro p (min over groups)": "1.088e-12",
-      "Levene p": "1.064e-45",
+      "Mean fold training time (s)": 0.3092,
+      "Overall median [IQR] (ms)": "79.682 [44.935-144.890]",
+      "FST I-II median [IQR] (ms)": "85.410 [57.078-125.728]",
+      "FST III-IV median [IQR] (ms)": "145.105 [65.576-280.807]",
+      "FST V-VI median [IQR] (ms)": "50.470 [30.816-79.701]",
+      "Shapiro p (min over groups)": "2.162e-12",
+      "Levene p": "1.202e-44",
       "Omnibus test": "Kruskal-Wallis / Mann-Whitney U",
-      "3-group p": "3.196e-31",
-      "MWU I-II vs V-VI p": "8.582e-16",
-      "KW p (per megapixel)": "2.097e-34",
-      "MWU I-II vs V-VI p (per megapixel)": "1.130e-07",
+      "3-group p": "7.839e-31",
+      "MWU I-II vs V-VI p": "1.052e-15",
+      "KW p (per megapixel)": "7.133e-35",
+      "MWU I-II vs V-VI p (per megapixel)": "6.775e-08",
       "Within-MP-quartile KW significant": "1/3",
       "Spearman rho (time vs megapixels)": "0.995",
       "Spearman p": "0.000e+00"
@@ -3187,18 +3187,18 @@
       "Model": "M3b",
       "Feature dim": 36,
       "Theoretical complexity": "O(N^2 d) to O(N^3) per fit, O(N_SV d) per image",
-      "Mean fold training time (s)": 0.0239,
-      "Overall median [IQR] (ms)": "74.014 [39.723-138.555]",
-      "FST I-II median [IQR] (ms)": "79.567 [51.533-118.093]",
-      "FST III-IV median [IQR] (ms)": "140.699 [59.946-275.853]",
-      "FST V-VI median [IQR] (ms)": "43.854 [25.197-74.029]",
-      "Shapiro p (min over groups)": "1.115e-12",
-      "Levene p": "9.614e-46",
+      "Mean fold training time (s)": 0.0259,
+      "Overall median [IQR] (ms)": "74.029 [39.216-138.783]",
+      "FST I-II median [IQR] (ms)": "79.587 [51.559-118.739]",
+      "FST III-IV median [IQR] (ms)": "138.213 [59.932-275.056]",
+      "FST V-VI median [IQR] (ms)": "43.845 [25.181-74.036]",
+      "Shapiro p (min over groups)": "2.061e-12",
+      "Levene p": "2.233e-44",
       "Omnibus test": "Kruskal-Wallis / Mann-Whitney U",
-      "3-group p": "3.940e-31",
-      "MWU I-II vs V-VI p": "7.457e-16",
-      "KW p (per megapixel)": "1.959e-09",
-      "MWU I-II vs V-VI p (per megapixel)": "2.079e-01",
+      "3-group p": "7.781e-31",
+      "MWU I-II vs V-VI p": "1.059e-15",
+      "KW p (per megapixel)": "2.595e-09",
+      "MWU I-II vs V-VI p (per megapixel)": "2.332e-01",
       "Within-MP-quartile KW significant": "1/3",
       "Spearman rho (time vs megapixels)": "0.995",
       "Spearman p": "0.000e+00"
@@ -3207,18 +3207,18 @@
       "Model": "M4a",
       "Feature dim": 2048,
       "Theoretical complexity": "O(N d) probe; backbone O(1) per image (constant heavy)",
-      "Mean fold training time (s)": 0.0188,
-      "Overall median [IQR] (ms)": "18.116 [13.678-25.000]",
-      "FST I-II median [IQR] (ms)": "19.165 [15.338-24.756]",
-      "FST III-IV median [IQR] (ms)": "22.140 [15.814-31.232]",
-      "FST V-VI median [IQR] (ms)": "14.707 [11.157-17.986]",
-      "Shapiro p (min over groups)": "1.594e-08",
-      "Levene p": "1.001e-16",
+      "Mean fold training time (s)": 0.0186,
+      "Overall median [IQR] (ms)": "18.116 [13.623-25.013]",
+      "FST I-II median [IQR] (ms)": "19.203 [15.333-24.912]",
+      "FST III-IV median [IQR] (ms)": "22.127 [15.809-31.272]",
+      "FST V-VI median [IQR] (ms)": "14.745 [11.191-17.984]",
+      "Shapiro p (min over groups)": "1.624e-08",
+      "Levene p": "1.943e-16",
       "Omnibus test": "Kruskal-Wallis / Mann-Whitney U",
-      "3-group p": "1.096e-26",
-      "MWU I-II vs V-VI p": "2.076e-15",
-      "KW p (per megapixel)": "1.024e-35",
-      "MWU I-II vs V-VI p (per megapixel)": "8.210e-14",
+      "3-group p": "3.033e-26",
+      "MWU I-II vs V-VI p": "5.161e-15",
+      "KW p (per megapixel)": "1.397e-35",
+      "MWU I-II vs V-VI p (per megapixel)": "4.041e-14",
       "Within-MP-quartile KW significant": "1/3",
       "Spearman rho (time vs megapixels)": "0.952",
       "Spearman p": "0.000e+00"
@@ -3227,64 +3227,64 @@
       "Model": "M4b",
       "Feature dim": 768,
       "Theoretical complexity": "O(N d) probe; backbone O(1) per image (constant heavy)",
-      "Mean fold training time (s)": 0.0084,
-      "Overall median [IQR] (ms)": "20.512 [15.904-26.538]",
-      "FST I-II median [IQR] (ms)": "21.406 [17.317-26.295]",
-      "FST III-IV median [IQR] (ms)": "23.939 [18.414-33.552]",
-      "FST V-VI median [IQR] (ms)": "17.154 [13.202-20.538]",
-      "Shapiro p (min over groups)": "2.443e-09",
-      "Levene p": "1.670e-17",
+      "Mean fold training time (s)": 0.0089,
+      "Overall median [IQR] (ms)": "20.449 [15.849-26.563]",
+      "FST I-II median [IQR] (ms)": "21.438 [17.334-26.327]",
+      "FST III-IV median [IQR] (ms)": "23.807 [18.373-33.544]",
+      "FST V-VI median [IQR] (ms)": "17.098 [13.156-20.382]",
+      "Shapiro p (min over groups)": "2.652e-09",
+      "Levene p": "3.294e-17",
       "Omnibus test": "Kruskal-Wallis / Mann-Whitney U",
-      "3-group p": "3.556e-25",
-      "MWU I-II vs V-VI p": "4.028e-15",
-      "KW p (per megapixel)": "5.097e-37",
-      "MWU I-II vs V-VI p (per megapixel)": "9.053e-16",
+      "3-group p": "3.820e-25",
+      "MWU I-II vs V-VI p": "4.014e-15",
+      "KW p (per megapixel)": "1.333e-36",
+      "MWU I-II vs V-VI p (per megapixel)": "8.302e-16",
       "Within-MP-quartile KW significant": "1/3",
-      "Spearman rho (time vs megapixels)": "0.961",
+      "Spearman rho (time vs megapixels)": "0.962",
       "Spearman p": "0.000e+00"
     }
   ],
   "point": {
     "M1": {
       "Overall": {
-        "n": 656,
-        "n_mal": 171,
+        "n": 651,
+        "n_mal": 166,
         "n_ben": 485,
-        "sens": 0.3391812865497076,
-        "spec": 0.8,
-        "f1": 0.3558282208588957,
-        "auc": 0.627563754747694,
-        "brier": 0.18552216434356733,
-        "tp": 58,
-        "fn": 113,
-        "fp": 97,
-        "tn": 388
+        "sens": 0.25903614457831325,
+        "spec": 0.822680412371134,
+        "f1": 0.2915254237288135,
+        "auc": 0.5987206558191529,
+        "brier": 0.18610732133147925,
+        "tp": 43,
+        "fn": 123,
+        "fp": 86,
+        "tn": 399
       },
       "FST I-II": {
-        "n": 208,
-        "n_mal": 49,
+        "n": 204,
+        "n_mal": 45,
         "n_ben": 159,
-        "sens": 0.5510204081632653,
-        "spec": 0.7295597484276729,
-        "f1": 0.453781512605042,
-        "auc": 0.6824541137209601,
-        "brier": 0.16950534633889952,
-        "tp": 27,
-        "fn": 22,
-        "fp": 43,
-        "tn": 116
+        "sens": 0.4,
+        "spec": 0.779874213836478,
+        "f1": 0.36734693877551017,
+        "auc": 0.6229210342417889,
+        "brier": 0.1693491268664294,
+        "tp": 18,
+        "fn": 27,
+        "fp": 35,
+        "tn": 124
       },
       "FST III-IV": {
-        "n": 241,
-        "n_mal": 74,
+        "n": 240,
+        "n_mal": 73,
         "n_ben": 167,
-        "sens": 0.2702702702702703,
+        "sens": 0.2328767123287671,
         "spec": 0.8622754491017964,
-        "f1": 0.34188034188034183,
-        "auc": 0.6663699627771484,
-        "brier": 0.20492362812434853,
-        "tp": 20,
-        "fn": 54,
+        "f1": 0.3008849557522124,
+        "auc": 0.6574522188499713,
+        "brier": 0.20492965142090575,
+        "tp": 17,
+        "fn": 56,
         "fp": 23,
         "tn": 144
       },
@@ -3292,289 +3292,57 @@
         "n": 207,
         "n_mal": 48,
         "n_ben": 159,
-        "sens": 0.22916666666666666,
-        "spec": 0.8050314465408805,
-        "f1": 0.24444444444444444,
-        "auc": 0.5442872117400419,
-        "brier": 0.1790281806421308,
-        "tp": 11,
-        "fn": 37,
-        "fp": 31,
-        "tn": 128
+        "sens": 0.16666666666666666,
+        "spec": 0.8238993710691824,
+        "f1": 0.1904761904761905,
+        "auc": 0.5141509433962265,
+        "brier": 0.18079965200494683,
+        "tp": 8,
+        "fn": 40,
+        "fp": 28,
+        "tn": 131
       }
     },
     "M2": {
       "Overall": {
-        "n": 656,
-        "n_mal": 171,
+        "n": 651,
+        "n_mal": 166,
         "n_ben": 485,
-        "sens": 0.32748538011695905,
-        "spec": 0.8288659793814434,
-        "f1": 0.36129032258064514,
-        "auc": 0.6098149152951107,
-        "brier": 0.18417305999900088,
-        "tp": 56,
-        "fn": 115,
-        "fp": 83,
-        "tn": 402
+        "sens": 0.25903614457831325,
+        "spec": 0.8391752577319588,
+        "f1": 0.2996515679442508,
+        "auc": 0.585194385790585,
+        "brier": 0.18618375564444054,
+        "tp": 43,
+        "fn": 123,
+        "fp": 78,
+        "tn": 407
       },
       "FST I-II": {
-        "n": 208,
-        "n_mal": 49,
+        "n": 204,
+        "n_mal": 45,
         "n_ben": 159,
-        "sens": 0.5306122448979592,
-        "spec": 0.7861635220125787,
-        "f1": 0.47706422018348627,
-        "auc": 0.6851495315107174,
-        "brier": 0.1648495340778286,
-        "tp": 26,
-        "fn": 23,
-        "fp": 34,
-        "tn": 125
-      },
-      "FST III-IV": {
-        "n": 241,
-        "n_mal": 74,
-        "n_ben": 167,
-        "sens": 0.28378378378378377,
-        "spec": 0.8622754491017964,
-        "f1": 0.3559322033898305,
-        "auc": 0.631574688460916,
-        "brier": 0.205100172258708,
-        "tp": 21,
-        "fn": 53,
-        "fp": 23,
-        "tn": 144
-      },
-      "FST V-VI": {
-        "n": 207,
-        "n_mal": 48,
-        "n_ben": 159,
-        "sens": 0.1875,
-        "spec": 0.8364779874213837,
-        "f1": 0.21686746987951808,
-        "auc": 0.5239779874213837,
-        "brier": 0.17922552056428798,
-        "tp": 9,
-        "fn": 39,
-        "fp": 26,
-        "tn": 133
-      }
-    },
-    "M3a": {
-      "Overall": {
-        "n": 656,
-        "n_mal": 171,
-        "n_ben": 485,
-        "sens": 0.3391812865497076,
-        "spec": 0.8041237113402062,
-        "f1": 0.35802469135802467,
-        "auc": 0.6187013926568999,
-        "brier": 0.18608315718985208,
-        "tp": 58,
-        "fn": 113,
-        "fp": 95,
-        "tn": 390
-      },
-      "FST I-II": {
-        "n": 208,
-        "n_mal": 49,
-        "n_ben": 159,
-        "sens": 0.5102040816326531,
-        "spec": 0.7672955974842768,
-        "f1": 0.45045045045045046,
-        "auc": 0.6602490052624823,
-        "brier": 0.16903332628693366,
-        "tp": 25,
-        "fn": 24,
-        "fp": 37,
-        "tn": 122
-      },
-      "FST III-IV": {
-        "n": 241,
-        "n_mal": 74,
-        "n_ben": 167,
-        "sens": 0.28378378378378377,
-        "spec": 0.844311377245509,
-        "f1": 0.3471074380165289,
-        "auc": 0.6238873604143065,
-        "brier": 0.20790270946219588,
-        "tp": 21,
-        "fn": 53,
-        "fp": 26,
-        "tn": 141
-      },
-      "FST V-VI": {
-        "n": 207,
-        "n_mal": 48,
-        "n_ben": 159,
-        "sens": 0.25,
-        "spec": 0.7987421383647799,
-        "f1": 0.2608695652173913,
-        "auc": 0.5838574423480084,
-        "brier": 0.17781191434044225,
-        "tp": 12,
-        "fn": 36,
-        "fp": 32,
-        "tn": 127
-      }
-    },
-    "M3b": {
-      "Overall": {
-        "n": 656,
-        "n_mal": 171,
-        "n_ben": 485,
-        "sens": 0.3216374269005848,
-        "spec": 0.8103092783505155,
-        "f1": 0.3459119496855346,
-        "auc": 0.6188701995538675,
-        "brier": 0.1888645157104517,
-        "tp": 55,
-        "fn": 116,
-        "fp": 92,
-        "tn": 393
-      },
-      "FST I-II": {
-        "n": 208,
-        "n_mal": 49,
-        "n_ben": 159,
-        "sens": 0.3673469387755102,
-        "spec": 0.8364779874213837,
-        "f1": 0.3870967741935484,
-        "auc": 0.6460017969451932,
-        "brier": 0.17120501822617656,
-        "tp": 18,
-        "fn": 31,
-        "fp": 26,
-        "tn": 133
-      },
-      "FST III-IV": {
-        "n": 241,
-        "n_mal": 74,
-        "n_ben": 167,
-        "sens": 0.3783783783783784,
-        "spec": 0.8203592814371258,
-        "f1": 0.42424242424242425,
-        "auc": 0.625020229810649,
-        "brier": 0.21097259870875798,
-        "tp": 28,
-        "fn": 46,
+        "sens": 0.35555555555555557,
+        "spec": 0.8113207547169812,
+        "f1": 0.3516483516483516,
+        "auc": 0.6131376659678547,
+        "brier": 0.1670652296042908,
+        "tp": 16,
+        "fn": 29,
         "fp": 30,
-        "tn": 137
-      },
-      "FST V-VI": {
-        "n": 207,
-        "n_mal": 48,
-        "n_ben": 159,
-        "sens": 0.1875,
-        "spec": 0.7735849056603774,
-        "f1": 0.19354838709677422,
-        "auc": 0.572982180293501,
-        "brier": 0.18086996244541517,
-        "tp": 9,
-        "fn": 39,
-        "fp": 36,
-        "tn": 123
-      }
-    },
-    "M4a": {
-      "Overall": {
-        "n": 656,
-        "n_mal": 171,
-        "n_ben": 485,
-        "sens": 0.5672514619883041,
-        "spec": 0.8,
-        "f1": 0.5315068493150684,
-        "auc": 0.7451257008500634,
-        "brier": 0.1639313465893832,
-        "tp": 97,
-        "fn": 74,
-        "fp": 97,
-        "tn": 388
-      },
-      "FST I-II": {
-        "n": 208,
-        "n_mal": 49,
-        "n_ben": 159,
-        "sens": 0.6122448979591837,
-        "spec": 0.7610062893081762,
-        "f1": 0.5128205128205129,
-        "auc": 0.7553587472724939,
-        "brier": 0.151914044958766,
-        "tp": 30,
-        "fn": 19,
-        "fp": 38,
-        "tn": 121
+        "tn": 129
       },
       "FST III-IV": {
-        "n": 241,
-        "n_mal": 74,
+        "n": 240,
+        "n_mal": 73,
         "n_ben": 167,
-        "sens": 0.5135135135135135,
-        "spec": 0.8622754491017964,
-        "f1": 0.562962962962963,
-        "auc": 0.7788477099854345,
-        "brier": 0.17936770311742034,
-        "tp": 38,
-        "fn": 36,
-        "fp": 23,
-        "tn": 144
-      },
-      "FST V-VI": {
-        "n": 207,
-        "n_mal": 48,
-        "n_ben": 159,
-        "sens": 0.6041666666666666,
-        "spec": 0.7735849056603774,
-        "f1": 0.5132743362831858,
-        "auc": 0.7158018867924528,
-        "brier": 0.1580349060865398,
-        "tp": 29,
-        "fn": 19,
-        "fp": 36,
-        "tn": 123
-      }
-    },
-    "M4b": {
-      "Overall": {
-        "n": 656,
-        "n_mal": 171,
-        "n_ben": 485,
-        "sens": 0.49122807017543857,
-        "spec": 0.8206185567010309,
-        "f1": 0.49122807017543857,
-        "auc": 0.7243503948875626,
-        "brier": 0.17025631036468955,
-        "tp": 84,
-        "fn": 87,
-        "fp": 87,
-        "tn": 398
-      },
-      "FST I-II": {
-        "n": 208,
-        "n_mal": 49,
-        "n_ben": 159,
-        "sens": 0.5510204081632653,
-        "spec": 0.7672955974842768,
-        "f1": 0.4778761061946903,
-        "auc": 0.7560005134129123,
-        "brier": 0.15610776238009574,
-        "tp": 27,
-        "fn": 22,
-        "fp": 37,
-        "tn": 122
-      },
-      "FST III-IV": {
-        "n": 241,
-        "n_mal": 74,
-        "n_ben": 167,
-        "sens": 0.47297297297297297,
+        "sens": 0.273972602739726,
         "spec": 0.8802395209580839,
-        "f1": 0.5426356589147288,
-        "auc": 0.7688137239035443,
-        "brier": 0.18343061414438938,
-        "tp": 35,
-        "fn": 39,
+        "f1": 0.35398230088495575,
+        "auc": 0.6476088918054302,
+        "brier": 0.20564973128603253,
+        "tp": 20,
+        "fn": 53,
         "fp": 20,
         "tn": 147
       },
@@ -3582,15 +3350,247 @@
         "n": 207,
         "n_mal": 48,
         "n_ben": 159,
-        "sens": 0.4583333333333333,
+        "sens": 0.14583333333333334,
+        "spec": 0.8238993710691824,
+        "f1": 0.16867469879518074,
+        "auc": 0.4904350104821803,
+        "brier": 0.18245595447636548,
+        "tp": 7,
+        "fn": 41,
+        "fp": 28,
+        "tn": 131
+      }
+    },
+    "M3a": {
+      "Overall": {
+        "n": 651,
+        "n_mal": 166,
+        "n_ben": 485,
+        "sens": 0.3132530120481928,
+        "spec": 0.7958762886597938,
+        "f1": 0.3280757097791798,
+        "auc": 0.6048316979257236,
+        "brier": 0.18533508508472155,
+        "tp": 52,
+        "fn": 114,
+        "fp": 99,
+        "tn": 386
+      },
+      "FST I-II": {
+        "n": 204,
+        "n_mal": 45,
+        "n_ben": 159,
+        "sens": 0.4444444444444444,
+        "spec": 0.7610062893081762,
+        "f1": 0.3883495145631068,
+        "auc": 0.6360587002096436,
+        "brier": 0.16551761612628038,
+        "tp": 20,
+        "fn": 25,
+        "fp": 38,
+        "tn": 121
+      },
+      "FST III-IV": {
+        "n": 240,
+        "n_mal": 73,
+        "n_ben": 167,
+        "sens": 0.3150684931506849,
+        "spec": 0.8143712574850299,
+        "f1": 0.3622047244094488,
+        "auc": 0.6202936592568288,
+        "brier": 0.2085075937140653,
+        "tp": 23,
+        "fn": 50,
+        "fp": 31,
+        "tn": 136
+      },
+      "FST V-VI": {
+        "n": 207,
+        "n_mal": 48,
+        "n_ben": 159,
+        "sens": 0.1875,
         "spec": 0.8113207547169812,
-        "f1": 0.43999999999999995,
-        "auc": 0.660377358490566,
-        "brier": 0.16913500973612847,
-        "tp": 22,
-        "fn": 26,
+        "f1": 0.20689655172413793,
+        "auc": 0.5644654088050315,
+        "brier": 0.1779986676764099,
+        "tp": 9,
+        "fn": 39,
         "fp": 30,
         "tn": 129
+      }
+    },
+    "M3b": {
+      "Overall": {
+        "n": 651,
+        "n_mal": 166,
+        "n_ben": 485,
+        "sens": 0.3132530120481928,
+        "spec": 0.7711340206185567,
+        "f1": 0.3161094224924012,
+        "auc": 0.5849087069929201,
+        "brier": 0.1881074554908464,
+        "tp": 52,
+        "fn": 114,
+        "fp": 111,
+        "tn": 374
+      },
+      "FST I-II": {
+        "n": 204,
+        "n_mal": 45,
+        "n_ben": 159,
+        "sens": 0.28888888888888886,
+        "spec": 0.8176100628930818,
+        "f1": 0.29885057471264365,
+        "auc": 0.5424178895877009,
+        "brier": 0.17140435573687887,
+        "tp": 13,
+        "fn": 32,
+        "fp": 29,
+        "tn": 130
+      },
+      "FST III-IV": {
+        "n": 240,
+        "n_mal": 73,
+        "n_ben": 167,
+        "sens": 0.3424657534246575,
+        "spec": 0.7844311377245509,
+        "f1": 0.3731343283582089,
+        "auc": 0.5991305061110656,
+        "brier": 0.2116418292934022,
+        "tp": 25,
+        "fn": 48,
+        "fp": 36,
+        "tn": 131
+      },
+      "FST V-VI": {
+        "n": 207,
+        "n_mal": 48,
+        "n_ben": 159,
+        "sens": 0.2916666666666667,
+        "spec": 0.710691823899371,
+        "f1": 0.2592592592592593,
+        "auc": 0.6044287211740041,
+        "brier": 0.1772822508396192,
+        "tp": 14,
+        "fn": 34,
+        "fp": 46,
+        "tn": 113
+      }
+    },
+    "M4a": {
+      "Overall": {
+        "n": 651,
+        "n_mal": 166,
+        "n_ben": 485,
+        "sens": 0.5542168674698795,
+        "spec": 0.8,
+        "f1": 0.5183098591549296,
+        "auc": 0.736927089802509,
+        "brier": 0.1626434906147245,
+        "tp": 92,
+        "fn": 74,
+        "fp": 97,
+        "tn": 388
+      },
+      "FST I-II": {
+        "n": 204,
+        "n_mal": 45,
+        "n_ben": 159,
+        "sens": 0.6,
+        "spec": 0.7610062893081762,
+        "f1": 0.4909090909090909,
+        "auc": 0.7371069182389937,
+        "brier": 0.14759390627030067,
+        "tp": 27,
+        "fn": 18,
+        "fp": 38,
+        "tn": 121
+      },
+      "FST III-IV": {
+        "n": 240,
+        "n_mal": 73,
+        "n_ben": 167,
+        "sens": 0.4657534246575342,
+        "spec": 0.8622754491017964,
+        "f1": 0.5230769230769231,
+        "auc": 0.7649085390862111,
+        "brier": 0.18054482753628515,
+        "tp": 34,
+        "fn": 39,
+        "fp": 23,
+        "tn": 144
+      },
+      "FST V-VI": {
+        "n": 207,
+        "n_mal": 48,
+        "n_ben": 159,
+        "sens": 0.6458333333333334,
+        "spec": 0.7735849056603774,
+        "f1": 0.5391304347826088,
+        "auc": 0.7241876310272537,
+        "brier": 0.15671979179872403,
+        "tp": 31,
+        "fn": 17,
+        "fp": 36,
+        "tn": 123
+      }
+    },
+    "M4b": {
+      "Overall": {
+        "n": 651,
+        "n_mal": 166,
+        "n_ben": 485,
+        "sens": 0.5,
+        "spec": 0.8123711340206186,
+        "f1": 0.488235294117647,
+        "auc": 0.707651223450503,
+        "brier": 0.17111382965492025,
+        "tp": 83,
+        "fn": 83,
+        "fp": 91,
+        "tn": 394
+      },
+      "FST I-II": {
+        "n": 204,
+        "n_mal": 45,
+        "n_ben": 159,
+        "sens": 0.5333333333333333,
+        "spec": 0.7861635220125787,
+        "f1": 0.4660194174757281,
+        "auc": 0.7125087351502446,
+        "brier": 0.15602809121322242,
+        "tp": 24,
+        "fn": 21,
+        "fp": 34,
+        "tn": 125
+      },
+      "FST III-IV": {
+        "n": 240,
+        "n_mal": 73,
+        "n_ben": 167,
+        "sens": 0.4931506849315068,
+        "spec": 0.8622754491017964,
+        "f1": 0.5454545454545455,
+        "auc": 0.7569518497252071,
+        "brier": 0.18578838039603957,
+        "tp": 36,
+        "fn": 37,
+        "fp": 23,
+        "tn": 144
+      },
+      "FST V-VI": {
+        "n": 207,
+        "n_mal": 48,
+        "n_ben": 159,
+        "sens": 0.4791666666666667,
+        "spec": 0.7861635220125787,
+        "f1": 0.4380952380952381,
+        "auc": 0.6597222222222222,
+        "brier": 0.16896696233239725,
+        "tp": 23,
+        "fn": 25,
+        "fp": 34,
+        "tn": 125
       }
     }
   },
