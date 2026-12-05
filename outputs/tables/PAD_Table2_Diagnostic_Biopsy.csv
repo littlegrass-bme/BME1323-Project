@@ -1,0 +1,7 @@
+﻿diagnostic,images,lesions,patients,biopsied,biopsy_pct,class
+ACK,730,621,525,178,24.4,premalignant
+BCC,845,652,513,845,100.0,malignant
+MEL,52,36,36,52,100.0,malignant
+NEV,244,215,185,60,24.6,benign
+SCC,192,145,133,192,100.0,malignant
+SEK,235,198,176,15,6.4,benign

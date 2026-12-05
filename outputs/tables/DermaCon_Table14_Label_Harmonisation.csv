@@ -1,0 +1,19 @@
+﻿ddi_disease,ddi_images,ddi_malignant,shared_concept,relation,dermacon_images,dermacon_malignant,agreement
+basal-cell-carcinoma,41,True,Basal Cell Carcinoma,exact,10,True,agree
+mycosis-fungoides,32,True,Mycosis fungoides,exact,4,True,agree
+squamous-cell-carcinoma-in-situ,28,True,(no separate label),DDI only,0,,no counterpart
+squamous-cell-carcinoma,17,True,Squamous Cell Carcinoma,exact,5,True,agree
+squamous-cell-carcinoma-keratoacanthoma,8,True,Keratoacanthoma,"DDI calls it malignant, shared concept",1,True,agree
+melanoma,7,True,Melanoma,exact,2,True,agree
+melanoma-acral-lentiginous,7,True,Melanoma,subtype,2,True,agree
+melanoma-in-situ,6,True,(no separate label),DDI only,0,,no counterpart
+basal-cell-carcinoma-nodular,6,True,Basal Cell Carcinoma,subtype,10,True,agree
+kaposi-sarcoma,6,True,(no separate label),DDI only,0,,no counterpart
+metastatic-carcinoma,5,True,Bowen's Metastasis,both are metastatic/secondary; not identical,1,True,agree
+basal-cell-carcinoma-superficial,2,True,Basal Cell Carcinoma,subtype,10,True,agree
+sebaceous-carcinoma,1,True,(no separate label),DDI only,0,,no counterpart
+blastic-plasmacytoid-dendritic-cell-neoplasm,1,True,(no separate label),DDI only,0,,no counterpart
+nodular-melanoma-(nm),1,True,Melanoma,subtype,2,True,agree
+leukemia-cutis,1,True,(no separate label),DDI only,0,,no counterpart
+subcutaneous-t-cell-lymphoma,1,True,(no separate label),DDI only,0,,no counterpart
+atypical-spindle-cell-nevus-of-reed,1,True,(no separate label),DDI calls it malignant; contested entity,0,,no counterpart

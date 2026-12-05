@@ -1,0 +1,93 @@
+{
+  "seed": 42,
+  "test_fraction": 0.2,
+  "n_folds": 5,
+  "unit": "patient (Subject_ID)",
+  "stratification": [
+    "age_group",
+    "patient_label"
+  ],
+  "all_checks_pass": true,
+  "checks": [
+    {
+      "check": "V1 patient crosses parts",
+      "violations": 0,
+      "pass": true
+    },
+    {
+      "check": "V2 image in more than one part",
+      "violations": 0,
+      "pass": true
+    },
+    {
+      "check": "V3 near-duplicate cluster spans parts",
+      "violations": 0,
+      "pass": true
+    },
+    {
+      "check": "V4 patient with more than one age band",
+      "violations": 0,
+      "pass": true
+    },
+    {
+      "check": "V5 patient in more than one of 5 folds",
+      "violations": 0,
+      "pass": true
+    },
+    {
+      "check": "V6 age group with a single class in test (none)",
+      "violations": 0,
+      "pass": true
+    }
+  ],
+  "composition": [
+    {
+      "part": "test",
+      "age_group": "40-60",
+      "images": 259,
+      "patients": 140,
+      "infectious_images": 155,
+      "non_infectious_images": 104
+    },
+    {
+      "part": "test",
+      "age_group": "<40",
+      "images": 432,
+      "patients": 259,
+      "infectious_images": 257,
+      "non_infectious_images": 175
+    },
+    {
+      "part": "test",
+      "age_group": ">=60",
+      "images": 65,
+      "patients": 31,
+      "infectious_images": 27,
+      "non_infectious_images": 38
+    },
+    {
+      "part": "train",
+      "age_group": "40-60",
+      "images": 957,
+      "patients": 560,
+      "infectious_images": 525,
+      "non_infectious_images": 432
+    },
+    {
+      "part": "train",
+      "age_group": "<40",
+      "images": 1714,
+      "patients": 1037,
+      "infectious_images": 1042,
+      "non_infectious_images": 672
+    },
+    {
+      "part": "train",
+      "age_group": ">=60",
+      "images": 266,
+      "patients": 122,
+      "infectious_images": 98,
+      "non_infectious_images": 168
+    }
+  ]
+}

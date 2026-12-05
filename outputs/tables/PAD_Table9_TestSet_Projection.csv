@@ -1,0 +1,4 @@
+﻿age_group,test_patients,test_images,test_malignant_lesions,test_benign_lesions,sens_ci_width_pp_at_0.80,sens_ci_width_pp_at_0.90,spec_ci_width_pp_at_0.80,spec_ci_width_pp_at_0.90
+40-59,65,95,72,23,18.1,13.9,32.2,24.4
+<40,31,46,8,38,51.9,44.8,25.3,20.0
+>=60,101,166,131,35,13.6,10.3,25.8,19.4

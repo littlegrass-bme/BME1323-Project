@@ -1,0 +1,56 @@
+{
+  "rule": {
+    "duplicate_keep": "higher native resolution",
+    "tone_conflict": "exclude whole duplicate group, no label chosen",
+    "raw_metadata_modified": false
+  },
+  "n_raw": 656,
+  "n_included": 651,
+  "n_excluded": 5,
+  "excluded": [
+    {
+      "DDI_ID": 291,
+      "reason": "exclude_lower_resolution",
+      "duplicate_partner": 405,
+      "resolution_MP": 0.3619,
+      "tone": 12
+    },
+    {
+      "DDI_ID": 292,
+      "reason": "exclude_lower_resolution",
+      "duplicate_partner": 406,
+      "resolution_MP": 0.3719,
+      "tone": 12
+    },
+    {
+      "DDI_ID": 293,
+      "reason": "exclude_lower_resolution",
+      "duplicate_partner": 407,
+      "resolution_MP": 0.2121,
+      "tone": 12
+    },
+    {
+      "DDI_ID": 297,
+      "reason": "exclude_tone_conflict",
+      "duplicate_partner": 546,
+      "resolution_MP": 0.3567,
+      "tone": 12
+    },
+    {
+      "DDI_ID": 546,
+      "reason": "exclude_tone_conflict",
+      "duplicate_partner": 297,
+      "resolution_MP": 1.3796,
+      "tone": 34
+    }
+  ],
+  "strata_included": {
+    "12_False": 159,
+    "12_True": 45,
+    "34_False": 167,
+    "34_True": 73,
+    "56_False": 159,
+    "56_True": 48
+  },
+  "nested_cv_feasible": true
+}

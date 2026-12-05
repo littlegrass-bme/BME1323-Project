@@ -1,0 +1,32 @@
+{
+  "analysis_set": {
+    "lesions": 1247,
+    "patients": 969,
+    "images": 1568,
+    "malignant_lesions": 833,
+    "benign_lesions": 414,
+    "excluded_ack_images": 730,
+    "excluded_ack_lesions": 644,
+    "patients_with_both_classes": 28
+  },
+  "schemes": {
+    "A_40_60": "<40 / 40-59 / >=60",
+    "B_45_65": "<45 / 45-64 / >=65",
+    "C_50_70": "<50 / 50-69 / >=70",
+    "D_40_65": "<40 / 40-64 / >=65",
+    "E_50_65": "<50 / 50-64 / >=65"
+  },
+  "best_scheme_by_coverage": "C_50_70",
+  "age_conflict": {
+    "patients_affected": 46,
+    "lesions_affected": 122,
+    "max_gap_years": 30,
+    "default_rule": "max (oldest recorded age)",
+    "note": "The rule is left open for the reviewer; Table 7 shows the effect of max / mean / drop on group counts under scheme A."
+  },
+  "reference_standard_dependency": "Sensitivity rests on 100% biopsy-proven malignant lesions. Specificity rests on benign lesions of which only 15.7% are biopsy-proven, so the specificity estimate carries reference-standard uncertainty that no sample size fixes.",
+  "not_verified": [
+    "Image readability, exact duplicates and near duplicates require the image archive, which has not been downloaded in this round.",
+    "The report must not claim file-level integrity checks until then."
+  ]
+}

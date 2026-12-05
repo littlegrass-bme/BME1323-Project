@@ -1,0 +1,385 @@
+{
+  "n_images": 216,
+  "n_patients": 155,
+  "age_band_images": {
+    "0 - 10": 12,
+    "10 - 20": 13,
+    "20 - 40": 90,
+    "40 - 60": 69,
+    "60 - 80": 26,
+    "80 - 100": 6
+  },
+  "all_cut_schemes": {
+    "cut12_<10_10-20_20plus": {
+      "name": "cut12_<10_10-20_20plus",
+      "cut_edges": [
+        10,
+        20
+      ],
+      "groups_label": "<10 | 10-20 | 20+",
+      "clinical_note": "childhood | adolescence | adulthood; the two youngest bands are too small and contain no malignant case to stand alone",
+      "clinically_acceptable": false,
+      "groups": {
+        "10-20": {
+          "images": 13,
+          "malignant_images": 0,
+          "patients": 11,
+          "malignant_patients": 0,
+          "sens95_width_at_0p80_images": NaN
+        },
+        "<10": {
+          "images": 12,
+          "malignant_images": 0,
+          "patients": 8,
+          "malignant_patients": 0,
+          "sens95_width_at_0p80_images": NaN
+        },
+        ">=20": {
+          "images": 191,
+          "malignant_images": 23,
+          "patients": 136,
+          "malignant_patients": 17,
+          "sens95_width_at_0p80_images": 32.2
+        }
+      },
+      "every_group_has_malignant": false,
+      "worst_group_sens95_width": 32.2
+    },
+    "cut13_<10_10-40_40plus": {
+      "name": "cut13_<10_10-40_40plus",
+      "cut_edges": [
+        10,
+        40
+      ],
+      "groups_label": "<10 | 10-40 | 40+",
+      "clinical_note": "childhood | rest of the younger population | 40+; a useful paediatric cut but the middle group mixes children and adults",
+      "clinically_acceptable": false,
+      "groups": {
+        "10-40": {
+          "images": 103,
+          "malignant_images": 4,
+          "patients": 74,
+          "malignant_patients": 3,
+          "sens95_width_at_0p80_images": 65.4
+        },
+        "<10": {
+          "images": 12,
+          "malignant_images": 0,
+          "patients": 8,
+          "malignant_patients": 0,
+          "sens95_width_at_0p80_images": NaN
+        },
+        ">=40": {
+          "images": 101,
+          "malignant_images": 19,
+          "patients": 73,
+          "malignant_patients": 14,
+          "sens95_width_at_0p80_images": 34.8
+        }
+      },
+      "every_group_has_malignant": false,
+      "worst_group_sens95_width": 65.4
+    },
+    "cut14_<10_10-60_60plus": {
+      "name": "cut14_<10_10-60_60plus",
+      "cut_edges": [
+        10,
+        60
+      ],
+      "groups_label": "<10 | 10-60 | 60+",
+      "clinical_note": "childhood | 10-59 | 60+; isolates very young children only",
+      "clinically_acceptable": false,
+      "groups": {
+        "10-60": {
+          "images": 172,
+          "malignant_images": 9,
+          "patients": 124,
+          "malignant_patients": 7,
+          "sens95_width_at_0p80_images": 48.4
+        },
+        "<10": {
+          "images": 12,
+          "malignant_images": 0,
+          "patients": 8,
+          "malignant_patients": 0,
+          "sens95_width_at_0p80_images": NaN
+        },
+        ">=60": {
+          "images": 32,
+          "malignant_images": 14,
+          "patients": 23,
+          "malignant_patients": 10,
+          "sens95_width_at_0p80_images": 40.0
+        }
+      },
+      "every_group_has_malignant": false,
+      "worst_group_sens95_width": 48.4
+    },
+    "cut15_<10_10-80_80plus": {
+      "name": "cut15_<10_10-80_80plus",
+      "cut_edges": [
+        10,
+        80
+      ],
+      "groups_label": "<10 | 10-80 | 80+",
+      "clinical_note": "childhood | 10-79 | 80+; the oldest band alone is 26 images",
+      "clinically_acceptable": false,
+      "groups": {
+        "10-80": {
+          "images": 198,
+          "malignant_images": 20,
+          "patients": 144,
+          "malignant_patients": 15,
+          "sens95_width_at_0p80_images": 33.5
+        },
+        "<10": {
+          "images": 12,
+          "malignant_images": 0,
+          "patients": 8,
+          "malignant_patients": 0,
+          "sens95_width_at_0p80_images": NaN
+        },
+        ">=80": {
+          "images": 6,
+          "malignant_images": 3,
+          "patients": 3,
+          "malignant_patients": 2,
+          "sens95_width_at_0p80_images": 73.1
+        }
+      },
+      "every_group_has_malignant": false,
+      "worst_group_sens95_width": 73.1
+    },
+    "cut23_<20_20-40_40plus": {
+      "name": "cut23_<20_20-40_40plus",
+      "cut_edges": [
+        20,
+        40
+      ],
+      "groups_label": "<20 | 20-40 | 40+",
+      "clinical_note": "paediatric (<20) | young adult (20-39) | 40+; standard paediatric cut, but the <20 group has no malignant case",
+      "clinically_acceptable": true,
+      "groups": {
+        "20-40": {
+          "images": 90,
+          "malignant_images": 4,
+          "patients": 63,
+          "malignant_patients": 3,
+          "sens95_width_at_0p80_images": 65.4
+        },
+        "<20": {
+          "images": 25,
+          "malignant_images": 0,
+          "patients": 19,
+          "malignant_patients": 0,
+          "sens95_width_at_0p80_images": NaN
+        },
+        ">=40": {
+          "images": 101,
+          "malignant_images": 19,
+          "patients": 73,
+          "malignant_patients": 14,
+          "sens95_width_at_0p80_images": 34.8
+        }
+      },
+      "every_group_has_malignant": false,
+      "worst_group_sens95_width": 65.4
+    },
+    "cut24_<20_20-60_60plus": {
+      "name": "cut24_<20_20-60_60plus",
+      "cut_edges": [
+        20,
+        60
+      ],
+      "groups_label": "<20 | 20-60 | 60+",
+      "clinical_note": "paediatric (<20) | adult (20-59) | older adult (60+); the most common convention in dermatology and oncology literally applied",
+      "clinically_acceptable": true,
+      "groups": {
+        "20-60": {
+          "images": 159,
+          "malignant_images": 9,
+          "patients": 113,
+          "malignant_patients": 7,
+          "sens95_width_at_0p80_images": 48.4
+        },
+        "<20": {
+          "images": 25,
+          "malignant_images": 0,
+          "patients": 19,
+          "malignant_patients": 0,
+          "sens95_width_at_0p80_images": NaN
+        },
+        ">=60": {
+          "images": 32,
+          "malignant_images": 14,
+          "patients": 23,
+          "malignant_patients": 10,
+          "sens95_width_at_0p80_images": 40.0
+        }
+      },
+      "every_group_has_malignant": false,
+      "worst_group_sens95_width": 48.4
+    },
+    "cut25_<20_20-80_80plus": {
+      "name": "cut25_<20_20-80_80plus",
+      "cut_edges": [
+        20,
+        80
+      ],
+      "groups_label": "<20 | 20-80 | 80+",
+      "clinical_note": "paediatric (<20) | 20-79 | 80+; isolates the very old",
+      "clinically_acceptable": true,
+      "groups": {
+        "20-80": {
+          "images": 185,
+          "malignant_images": 20,
+          "patients": 133,
+          "malignant_patients": 15,
+          "sens95_width_at_0p80_images": 33.5
+        },
+        "<20": {
+          "images": 25,
+          "malignant_images": 0,
+          "patients": 19,
+          "malignant_patients": 0,
+          "sens95_width_at_0p80_images": NaN
+        },
+        ">=80": {
+          "images": 6,
+          "malignant_images": 3,
+          "patients": 3,
+          "malignant_patients": 2,
+          "sens95_width_at_0p80_images": 73.1
+        }
+      },
+      "every_group_has_malignant": false,
+      "worst_group_sens95_width": 73.1
+    },
+    "cut34_<40_40-60_60plus": {
+      "name": "cut34_<40_40-60_60plus",
+      "cut_edges": [
+        40,
+        60
+      ],
+      "groups_label": "<40 | 40-60 | 60+",
+      "clinical_note": "younger (<40) | mid adult (40-59) | older adult (60+); merges the two youngest bands into the reference group, which is the only way to give every group a malignant case at round cut points",
+      "clinically_acceptable": true,
+      "groups": {
+        "40-60": {
+          "images": 69,
+          "malignant_images": 5,
+          "patients": 50,
+          "malignant_patients": 4,
+          "sens95_width_at_0p80_images": 58.8
+        },
+        "<40": {
+          "images": 115,
+          "malignant_images": 4,
+          "patients": 82,
+          "malignant_patients": 3,
+          "sens95_width_at_0p80_images": 65.4
+        },
+        ">=60": {
+          "images": 32,
+          "malignant_images": 14,
+          "patients": 23,
+          "malignant_patients": 10,
+          "sens95_width_at_0p80_images": 40.0
+        }
+      },
+      "every_group_has_malignant": true,
+      "worst_group_sens95_width": 65.4
+    },
+    "cut35_<40_40-80_80plus": {
+      "name": "cut35_<40_40-80_80plus",
+      "cut_edges": [
+        40,
+        80
+      ],
+      "groups_label": "<40 | 40-80 | 80+",
+      "clinical_note": "younger (<40) | 40-79 | 80+; isolates the very old",
+      "clinically_acceptable": true,
+      "groups": {
+        "40-80": {
+          "images": 95,
+          "malignant_images": 16,
+          "patients": 70,
+          "malignant_patients": 12,
+          "sens95_width_at_0p80_images": 36.4
+        },
+        "<40": {
+          "images": 115,
+          "malignant_images": 4,
+          "patients": 82,
+          "malignant_patients": 3,
+          "sens95_width_at_0p80_images": 65.4
+        },
+        ">=80": {
+          "images": 6,
+          "malignant_images": 3,
+          "patients": 3,
+          "malignant_patients": 2,
+          "sens95_width_at_0p80_images": 73.1
+        }
+      },
+      "every_group_has_malignant": true,
+      "worst_group_sens95_width": 73.1
+    },
+    "cut45_<60_60-80_80plus": {
+      "name": "cut45_<60_60-80_80plus",
+      "cut_edges": [
+        60,
+        80
+      ],
+      "groups_label": "<60 | 60-80 | 80+",
+      "clinical_note": "<60 | 60-80 | 80+; the elderly split, useless as a fairness grouping because it discards the younger population",
+      "clinically_acceptable": false,
+      "groups": {
+        "60-80": {
+          "images": 26,
+          "malignant_images": 11,
+          "patients": 20,
+          "malignant_patients": 8,
+          "sens95_width_at_0p80_images": 42.6
+        },
+        "<60": {
+          "images": 184,
+          "malignant_images": 9,
+          "patients": 132,
+          "malignant_patients": 7,
+          "sens95_width_at_0p80_images": 48.4
+        },
+        ">=80": {
+          "images": 6,
+          "malignant_images": 3,
+          "patients": 3,
+          "malignant_patients": 2,
+          "sens95_width_at_0p80_images": 73.1
+        }
+      },
+      "every_group_has_malignant": true,
+      "worst_group_sens95_width": 73.1
+    }
+  },
+  "recommended_cut": "cut3_4 (<40 | 40-60 | >=60)",
+  "recommended_reason": "Only three-group partition at round cut points (40, 60) in which every group holds at least one malignant case. <20 | 20-59 | >=60 is clinically the most conventional, but its <20 group contains zero malignant images, so the group sensitivity is undefined rather than merely imprecise.",
+  "rejected_scheme_reason": "Schemes that move cut points to equalise malignant counts per group are outcome-driven regrouping and are excluded by the protocol.",
+  "official_split_t2": [
+    {
+      "official_split": "test",
+      "images": 52,
+      "patients": 36,
+      "malignant_images": 7,
+      "malignant_patients": 5
+    },
+    {
+      "official_split": "train",
+      "images": 164,
+      "patients": 119,
+      "malignant_images": 16,
+      "malignant_patients": 12
+    }
+  ],
+  "multi_image_patients_t2": 40,
+  "max_images_per_patient_t2": 7
+}

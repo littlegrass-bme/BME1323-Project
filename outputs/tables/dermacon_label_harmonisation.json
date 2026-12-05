@@ -1,0 +1,42 @@
+{
+  "ddi": {
+    "images": 656,
+    "malignant_images": 171,
+    "malignant_prevalence_pct": 26.1,
+    "n_disease_labels": 78,
+    "n_malignant_labels": 18
+  },
+  "dermacon_t2": {
+    "images": 216,
+    "malignant_images": 23,
+    "malignant_prevalence_pct": 10.6,
+    "n_malignant_labels": 6
+  },
+  "agreement_counts": {
+    "agree": 10,
+    "no counterpart": 8
+  },
+  "ddi_only_concepts": [
+    "squamous-cell-carcinoma-in-situ",
+    "melanoma-in-situ",
+    "kaposi-sarcoma",
+    "sebaceous-carcinoma",
+    "blastic-plasmacytoid-dendritic-cell-neoplasm",
+    "leukemia-cutis",
+    "subcutaneous-t-cell-lymphoma",
+    "atypical-spindle-cell-nevus-of-reed"
+  ],
+  "dermacon_only_entities": [
+    "Bowen's Metastasis",
+    "Epidermodysplasia Verruciformis"
+  ],
+  "benign_name_matches": 15,
+  "discussion_points": [
+    "Both datasets label BCC, SCC, melanoma, mycosis fungoides and keratoacanthoma as malignant, so the malignant concept agrees on the shared entities.",
+    "DDI additionally treats in-situ SCC, in-situ melanoma, Kaposi sarcoma, sebaceous carcinoma and leukaemia cutis as malignant; DermaCon has no equivalent labels, so its malignant class is narrower.",
+    "DermaCon contributes Bowen's metastasis, which DDI does not label.",
+    "Malignant prevalence differs by an order of magnitude (DDI 26.1% vs DermaCon T2 10.6%), so a shared threshold calibration is not transferable.",
+    "Imaging differs: DDI is dermatoscopic/clinical mix from a US academic setting, DermaCon is smartphone photography from South Indian outpatient clinics. Colour, illumination and resolution are not comparable.",
+    "Reference standard differs: DDI labels are histopathology-backed for the malignant class; DermaCon reports biopsy evidence for cancers only, with non-uniform standards elsewhere."
+  ]
+}

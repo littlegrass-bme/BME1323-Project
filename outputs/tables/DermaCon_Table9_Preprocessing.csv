@@ -1,0 +1,8 @@
+﻿step,contract,verified
+decode,PIL opens and fully loads every JPEG/PNG,"5450/5450 decoded, 0 failures"
+orientation,apply EXIF orientation before any resize,27 images carry a non-default EXIF orientation tag
+colour,"convert to RGB, dropping any alpha channel",11 images are not RGB on disk (RGBA PNG)
+resize,bilinear resize to 224x224,5450/5450 produce a 224x224x3 array
+scale,"divide by 255, keep float32 in [0, 1]",all arrays finite; min pixel std 0.0615 (no constant image)
+blank screen,flag frames with pixel std < 0.02,0 flagged
+cache,"features cached under cache/dermacon/features/, never tracked",not built in this round; no model training was run

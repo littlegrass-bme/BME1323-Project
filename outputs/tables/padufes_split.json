@@ -1,0 +1,137 @@
+{
+  "seed": 42,
+  "test_fraction": 0.2,
+  "n_folds": 5,
+  "group_key": "patient_id",
+  "stratification": "age_group x has_malignant x has_benign",
+  "patients": 969,
+  "patients_with_malignant": 643,
+  "patients_with_benign": 354,
+  "patients_with_both": 28,
+  "leakage_checks": [
+    {
+      "check": "L1 patient crosses train/test",
+      "n": 0,
+      "pass": true
+    },
+    {
+      "check": "L2 lesion crosses train/test",
+      "n": 0,
+      "pass": true
+    },
+    {
+      "check": "L3 lesion_id shared by more than one patient (would merge unrelated patients if id were used as the group key)",
+      "n": 86,
+      "pass": true
+    },
+    {
+      "check": "L4 patient in more than one of 5 folds",
+      "n": 0,
+      "pass": true
+    },
+    {
+      "check": "L5 duplicate image id",
+      "n": 0,
+      "pass": true
+    },
+    {
+      "check": "L6 age group with one class only in test (none)",
+      "n": 0,
+      "pass": true
+    }
+  ],
+  "all_required_checks_pass": true,
+  "composition": [
+    {
+      "part": "test",
+      "age_group": "40-59",
+      "images": 95,
+      "lesions": 76,
+      "patients": 65,
+      "malignant_lesions": 72,
+      "benign_lesions": 23
+    },
+    {
+      "part": "test",
+      "age_group": "<40",
+      "images": 46,
+      "lesions": 38,
+      "patients": 31,
+      "malignant_lesions": 8,
+      "benign_lesions": 38
+    },
+    {
+      "part": "test",
+      "age_group": ">=60",
+      "images": 166,
+      "lesions": 134,
+      "patients": 101,
+      "malignant_lesions": 131,
+      "benign_lesions": 35
+    },
+    {
+      "part": "train",
+      "age_group": "40-59",
+      "images": 413,
+      "lesions": 319,
+      "patients": 255,
+      "malignant_lesions": 307,
+      "benign_lesions": 106
+    },
+    {
+      "part": "train",
+      "age_group": "<40",
+      "images": 165,
+      "lesions": 141,
+      "patients": 117,
+      "malignant_lesions": 36,
+      "benign_lesions": 129
+    },
+    {
+      "part": "train",
+      "age_group": ">=60",
+      "images": 683,
+      "lesions": 518,
+      "patients": 405,
+      "malignant_lesions": 535,
+      "benign_lesions": 148
+    }
+  ],
+  "test_projection": [
+    {
+      "age_group": "40-59",
+      "test_patients": 65,
+      "test_images": 95,
+      "test_malignant_lesions": 72,
+      "test_benign_lesions": 23,
+      "sens_ci_width_pp_at_0.80": 18.1,
+      "sens_ci_width_pp_at_0.90": 13.9,
+      "spec_ci_width_pp_at_0.80": 32.2,
+      "spec_ci_width_pp_at_0.90": 24.4
+    },
+    {
+      "age_group": "<40",
+      "test_patients": 31,
+      "test_images": 46,
+      "test_malignant_lesions": 8,
+      "test_benign_lesions": 38,
+      "sens_ci_width_pp_at_0.80": 51.9,
+      "sens_ci_width_pp_at_0.90": 44.8,
+      "spec_ci_width_pp_at_0.80": 25.3,
+      "spec_ci_width_pp_at_0.90": 20.0
+    },
+    {
+      "age_group": ">=60",
+      "test_patients": 101,
+      "test_images": 166,
+      "test_malignant_lesions": 131,
+      "test_benign_lesions": 35,
+      "sens_ci_width_pp_at_0.80": 13.6,
+      "sens_ci_width_pp_at_0.90": 10.3,
+      "spec_ci_width_pp_at_0.80": 25.8,
+      "spec_ci_width_pp_at_0.90": 19.4
+    }
+  ],
+  "known_risk_not_yet_verified": "Repeated photographs of the same lesion are the dominant duplicate risk (361 lesions carry 2-8 images). Metadata cannot show whether two images are near-identical; exact and near-duplicate detection needs the image archive and is scheduled before any modelling.",
+  "single_split_caveat": "A single 20% test split leaves few malignant lesions in the youngest group, so the per-group sensitivity interval will be wide. Patient-level cross-validation over all 969 patients gives a tighter estimate and is the recommended primary analysis; the held-out split is best used as a secondary confirmation."
+}

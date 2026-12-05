@@ -1,0 +1,148 @@
+{
+  "provenance": [
+    {
+      "item": "dataset",
+      "value": "PAD-UFES-20"
+    },
+    {
+      "item": "doi",
+      "value": "10.17632/zr7vgbcyr2.1"
+    },
+    {
+      "item": "version",
+      "value": "1 (published 2020-07-07)"
+    },
+    {
+      "item": "licence",
+      "value": "CC BY 4.0"
+    },
+    {
+      "item": "source",
+      "value": "https://data.mendeley.com/datasets/zr7vgbcyr2/1"
+    },
+    {
+      "item": "data paper",
+      "value": "doi:10.1016/j.dib.2020.106221"
+    },
+    {
+      "item": "ethics",
+      "value": "UFES committee 500002/478; Plataforma Brasil 4.007.097"
+    },
+    {
+      "item": "metadata sha256",
+      "value": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527"
+    },
+    {
+      "item": "sha256 matches record",
+      "value": "True"
+    },
+    {
+      "item": "metadata rows x cols",
+      "value": "2298 x 26"
+    }
+  ],
+  "identifiers": {
+    "patients": 1373,
+    "lesions_global_id": 1641,
+    "patient_lesion_pairs": 1891,
+    "images": 2298,
+    "img_id_duplicates": 0,
+    "lesion_id_spans_patients": 250
+  },
+  "lesion_id_note": "lesion_id is NOT globally unique: 1641 distinct values cover 1891 patient-lesion pairs. The composite key (patient_id, lesion_id) must be used for any lesion-level grouping, otherwise lesions belonging to different patients are merged.",
+  "nulls": {
+    "smoke": 804,
+    "drink": 804,
+    "background_father": 818,
+    "background_mother": 822,
+    "pesticide": 804,
+    "gender": 804,
+    "skin_cancer_history": 804,
+    "cancer_history": 804,
+    "has_piped_water": 804,
+    "has_sewage_system": 804,
+    "fitspatrick": 804,
+    "diameter_1": 804,
+    "diameter_2": 804
+  },
+  "demographic_fill_pattern": {
+    "0": 804,
+    "11": 12,
+    "12": 8,
+    "13": 1474
+  },
+  "demographic_fill_note": "804 rows carry none of the optional demographics and 1494 carry all of them. Gender and Fitzpatrick are therefore stored once per patient, not once per image: 794/1373 patients have them at all. Age is present on every row, which is what makes this dataset usable for the extension.",
+  "patients_with_gender": 794,
+  "patients_with_fitzpatrick": 794,
+  "age": {
+    "age_missing_rows": 0,
+    "min": 6,
+    "max": 94,
+    "mean": 60.5,
+    "median": 62.0,
+    "patients_under_18": 23,
+    "patients_with_conflicting_age": 90,
+    "max_conflict_years": 30
+  },
+  "by_class": [
+    {
+      "cls": "benign",
+      "images": 479,
+      "patients": 354,
+      "biopsied": 75,
+      "biopsy_pct": 15.7
+    },
+    {
+      "cls": "malignant",
+      "images": 1089,
+      "patients": 643,
+      "biopsied": 1089,
+      "biopsy_pct": 100.0
+    },
+    {
+      "cls": "premalignant",
+      "images": 730,
+      "patients": 525,
+      "biopsied": 178,
+      "biopsy_pct": 24.4
+    }
+  ],
+  "reference_standard_note": "Every malignant image (BCC 845, SCC 192, MEL 52 = 1089) is biopsy-proven. Only 75 of 479 benign images (NEV 60/244, SEK 15/235) are biopsy-proven; the rest rest on dermatologist consensus. Sensitivity therefore has a histological reference while specificity has a partly clinical one, so a low specificity must be read as possible reference-standard noise rather than pure model error.",
+  "skin_tone": {
+    "field": "fitspatrick (Fitzpatrick scale 1-6)",
+    "rows_available": 1494,
+    "patients_available": 794,
+    "distribution": {
+      "1": 153,
+      "2": 876,
+      "3": 392,
+      "4": 62,
+      "5": 10,
+      "6": 1
+    },
+    "note": "Heavily skewed to FST 1-2 (1029 of 1494 rows). Usable as a secondary analysis on the subset that has it, not as a primary grouping: 579 of 1373 patients have no value at all."
+  },
+  "duplicate_risk": {
+    "images_per_patient": {
+      "1": 829,
+      "2": 328,
+      "3": 132,
+      "4": 42,
+      "5": 21,
+      "6": 12,
+      "7": 6,
+      "10": 3
+    },
+    "images_per_lesion": {
+      "1": 1530,
+      "2": 324,
+      "3": 31,
+      "4": 4,
+      "5": 1,
+      "6": 1
+    },
+    "lesions_with_multiple_images": 361,
+    "patients_with_multiple_lesions": 355,
+    "note": "Multiple images of the same lesion are the main leakage risk and are expected by design (up to 8 images per lesion). Grouping must be done at patient level; a lesion-level split alone would still leak across a patient's other lesions. Exact-duplicate detection on file content is pending the image download."
+  }
+}

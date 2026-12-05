@@ -1,0 +1,3 @@
+﻿stage,rule,images,lesions,patients,removed_images,removed_patients
+P0,raw release,2298,1891,1373,,
+P1,"exclude ACK: premalignant, reserved for sensitivity analysis",1568,1247,969,730.0,404.0

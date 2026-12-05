@@ -1,0 +1,7 @@
+﻿check,n,pass
+L1 patient crosses train/test,0,True
+L2 lesion crosses train/test,0,True
+L3 lesion_id shared by more than one patient (would merge unrelated patients if id were used as the group key),86,True
+L4 patient in more than one of 5 folds,0,True
+L5 duplicate image id,0,True
+L6 age group with one class only in test (none),0,True

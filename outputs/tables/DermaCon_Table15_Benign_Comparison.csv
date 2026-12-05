@@ -1,0 +1,61 @@
+﻿ddi_benign_disease,dermacon_label,dermacon_tier,dermacon_images
+abrasions-ulcerations-and-physical-injuries,,,0
+abscess,,,0
+acne-cystic,,,0
+acquired-digital-fibrokeratoma,,,0
+acral-melanotic-macule,,,0
+acrochordon,Acrochordon,benign_neoplasm,21
+actinic-keratosis,,,0
+angioleiomyoma,,,0
+angioma,,,0
+arteriovenous-hemangioma,,,0
+benign-keratosis,,,0
+blue-nevus,,,0
+cellular-neurothekeoma,,,0
+chondroid-syringoma,,,0
+clear-cell-acanthoma,,,0
+coccidioidomycosis,,,0
+condyloma-accuminatum,,,0
+dermatofibroma,Dermatofibroma,benign_neoplasm,1
+dermatomyositis,,,0
+dysplastic-nevus,,,0
+eccrine-poroma,,,0
+eczema-spongiotic-dermatitis,,,0
+epidermal-cyst,,,0
+epidermal-nevus,Epidermal nevus,benign_neoplasm,10
+fibrous-papule,,,0
+focal-acral-hyperkeratosis,,,0
+folliculitis,Folliculitis,non_neoplastic,23
+foreign-body-granuloma,,,0
+glomangioma,,,0
+graft-vs-host-disease,,,0
+hematoma,,,0
+hyperpigmentation,,,0
+inverted-follicular-keratosis,,,0
+keloid,Keloid,benign_tumourlike,21
+lichenoid-keratosis,,,0
+lipoma,Lipoma,benign_neoplasm,5
+lymphocytic-infiltrations,,,0
+melanocytic-nevi,,,0
+molluscum-contagiosum,Molluscum Contagiosum,non_neoplastic,14
+morphea,Morphea,non_neoplastic,1
+neurofibroma,Neurofibroma,benign_neoplasm,2
+neuroma,,,0
+nevus-lipomatosus-superficialis,,,0
+onychomycosis,Onychomycosis,non_neoplastic,44
+pigmented-spindle-cell-nevus-of-reed,,,0
+prurigo-nodularis,Prurigo nodularis,non_neoplastic,34
+pyogenic-granuloma,,,0
+reactive-lymphoid-hyperplasia,,,0
+scar,,,0
+seborrheic-keratosis,Seborrheic Keratosis,benign_neoplasm,7
+seborrheic-keratosis-irritated,,,0
+solar-lentigo,,,0
+syringocystadenoma-papilliferum,,,0
+tinea-pedis,Tinea pedis,non_neoplastic,16
+trichilemmoma,,,0
+trichofolliculoma,,,0
+verruca-vulgaris,Verruca Vulgaris,non_neoplastic,12
+verruciform-xanthoma,,,0
+wart,Wart,non_neoplastic,27
+xanthogranuloma,,,0

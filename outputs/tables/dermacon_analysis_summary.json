@@ -1,0 +1,57 @@
+{
+  "t2_images": 216,
+  "t2_patients": 155,
+  "t2_malignant_images": 23,
+  "t2_benign_images": 193,
+  "t2_malignant_patients": 17,
+  "t1_images": 135,
+  "t1_patients": 102,
+  "multi_image_patients": 40,
+  "max_images_per_patient": 7,
+  "mixed_patients": 0,
+  "label_inconsistent_patients": 0,
+  "by_age_band": {
+    "0 - 10": {
+      "images": 12,
+      "patients": 8,
+      "malignant_images": 0,
+      "benign_images": 12,
+      "malignant_patients": 0
+    },
+    "10 - 20": {
+      "images": 13,
+      "patients": 11,
+      "malignant_images": 0,
+      "benign_images": 13,
+      "malignant_patients": 0
+    },
+    "20 - 40": {
+      "images": 90,
+      "patients": 63,
+      "malignant_images": 4,
+      "benign_images": 86,
+      "malignant_patients": 3
+    },
+    "40 - 60": {
+      "images": 69,
+      "patients": 50,
+      "malignant_images": 5,
+      "benign_images": 64,
+      "malignant_patients": 4
+    },
+    "60 - 80": {
+      "images": 26,
+      "patients": 20,
+      "malignant_images": 11,
+      "benign_images": 15,
+      "malignant_patients": 8
+    },
+    "80 - 100": {
+      "images": 6,
+      "patients": 3,
+      "malignant_images": 3,
+      "benign_images": 3,
+      "malignant_patients": 2
+    }
+  }
+}

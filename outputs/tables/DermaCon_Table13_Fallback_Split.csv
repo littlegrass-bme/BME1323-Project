@@ -1,0 +1,7 @@
+﻿check,violations,pass
+V1 patient crosses parts,0,True
+V2 image in more than one part,0,True
+V3 near-duplicate cluster spans parts,0,True
+V4 patient with more than one age band,0,True
+V5 patient in more than one of 5 folds,0,True
+V6 age group with a single class in test (none),0,True

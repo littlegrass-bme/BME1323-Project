@@ -1,0 +1,8 @@
+﻿Age,images,patients,images_pct,images_per_patient,note
+0 - 10,532,274,9.8,1.94,
+10 - 20,642,352,11.8,1.82,
+20 - 40,2131,1239,39.1,1.72,
+40 - 60,1685,926,30.9,1.82,
+60 - 80,434,202,8.0,2.15,
+80 - 100,26,10,0.5,2.6,
+All,5450,3002,100.0,1.82,"per-band patient counts sum to 3003; 1 patient appears in two bands, distinct patients = 3002"
