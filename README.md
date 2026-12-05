@@ -1,0 +1,81 @@
+# BME1323-Project
+
+Pilot experiment, statistical testing and visualisation for the BME1323 course project.
+
+**Topic.** Performance, calibration and skin-tone fairness of classical image statistics,
+traditional machine learning, and deep features in malignant skin lesion classification on
+the Stanford Diverse Dermatology Images (DDI) dataset.
+
+## What is here
+
+```
+src/
+  01_audit_data.py        metadata and image-readability audit, resolution profile
+  02_extract_features.py  M1 (24-d), M2 (36-d) hand-crafted; frozen ResNet50 (2048-d)
+                          and ViT-B/16 (768-d); per-image runtime instrumentation
+  03_run_cv.py            outer 5-fold x inner 4-fold nested CV, leak-free tau_k
+  04_stats_analysis.py    group tests, DeLong, bootstrap CIs, McNemar, runtime tests
+  05_robustness.py        threshold robustness (80% specificity vs 0.5 vs Youden's J)
+  06_plot_figures.py      Fig1-Fig4 (300 DPI PNG + vector PDF) and Markdown tables
+  07_check_figures.py     renderer-bbox layout audit for clipping and overlap
+  08_final_selfcheck.py   delivery gate: OOF integrity, inventory, report cross-check
+scripts/
+  precommit_size_check.ps1  blocks any commit with a file > 5 MB or a data/weight path
+outputs/
+  predictions/  per-image OOF probabilities and runtime (light CSV only)
+  tables/       Table1-Table5, TableS1-S2, each as .csv and .md, plus stats_results.json
+  figures/      Fig1-Fig4 as PNG and PDF
+reports/
+  pilot_summary.md   all key numbers, CIs, p-values, deviations and caveats
+```
+
+`ddi_data/`, `DermaCon_data/`, `cache/` and the archive folder are git-ignored and never
+committed: raw images, extracted feature caches and any model weight stay local.
+
+## Environment
+
+Windows, Python 3.9, PyTorch with CUDA. Verified stack:
+
+```
+torch 2.8.0+cu128        torchvision 0.23.0+cu128
+scikit-learn 1.6.1       scipy 1.13.1
+statsmodels 0.14.6       pandas 2.3.3
+numpy 2.0.2              matplotlib 3.9.2
+seaborn 0.13.2           tabulate
+```
+
+GPU used: NVIDIA RTX 5060 Ti (sm_120), CUDA 12.8.
+
+## Reproduce
+
+Run from the project root, in order. Each script is idempotent.
+
+```powershell
+python src/01_audit_data.py
+python src/02_extract_features.py     # ~2 min, caches to cache/
+python src/03_run_cv.py               # ~90 s
+python src/04_stats_analysis.py
+python src/05_robustness.py
+python src/06_plot_figures.py
+python src/07_check_figures.py        # layout audit, exits non-zero on defects
+python src/08_final_selfcheck.py      # delivery gate
+```
+
+## Protocol summary
+
+- Stratification key `skin_tone x malignant` (6 strata), `seed = 42` everywhere.
+- Outer `StratifiedKFold(5)`, inner `StratifiedKFold(4)` inside each outer training fold.
+- Hyper-parameters chosen by minimum inner CV log loss; standardisation fitted per fold.
+- Decision threshold `tau_k` = 80th percentile of inner out-of-fold benign scores, frozen
+  before the outer test fold is predicted. No test-fold label ever touches the threshold.
+- No `class_weight='balanced'` and no resampling, so probabilities stay on the natural
+  26.1% prevalence scale and Brier/calibration remain interpretable.
+
+## Notes
+
+- `n_jobs=1` throughout: the workspace and TEMP paths contain non-ASCII characters which
+  crash joblib's memmapping resource tracker. With n = 656 the serial run is fast enough.
+- Per-image latency is dominated by native image resolution (Spearman rho = 0.995 for the
+  hand-crafted pipeline). Skin-tone groups differ systematically in resolution, so the
+  raw group-wise latency test is confounded; `Table4` reports a within-megapixel-quartile
+  test alongside it. See `reports/pilot_summary.md` section 6.

@@ -4,7 +4,7 @@
 
 $ErrorActionPreference = "Stop"
 
-$MaxBytes = 5 MB
+$MaxBytes = 5MB
 $Forbidden = @("ddi_data/", "DermaCon_data/", "cache/", "weights/", "checkpoints/", "data/", "归档/")
 $ForbiddenExt = @(".npy", ".npz", ".pth", ".pt", ".bin", ".ckpt", ".safetensors", ".onnx", ".pkl", ".joblib", ".h5", ".zip", ".tar", ".gz", ".7z", ".rar")
 

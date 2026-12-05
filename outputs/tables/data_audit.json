@@ -1,0 +1,155 @@
+{
+  "n_rows": 656,
+  "columns": [
+    "_unnamed_var",
+    "DDI_ID",
+    "DDI_file",
+    "skin_tone",
+    "malignant",
+    "disease"
+  ],
+  "nulls": {
+    "_unnamed_var": 0,
+    "DDI_ID": 0,
+    "DDI_file": 0,
+    "skin_tone": 0,
+    "malignant": 0,
+    "disease": 0
+  },
+  "duplicate_DDI_ID": 0,
+  "duplicate_DDI_file": 0,
+  "has_patient_id": false,
+  "group_contingency": [
+    {
+      "Skin tone group": "FST I-II",
+      "skin_tone": 12,
+      "N images": 208,
+      "Malignant": 49,
+      "Benign": 159,
+      "Malignant %": 23.6,
+      "Matches plan v4": "yes"
+    },
+    {
+      "Skin tone group": "FST III-IV",
+      "skin_tone": 34,
+      "N images": 241,
+      "Malignant": 74,
+      "Benign": 167,
+      "Malignant %": 30.7,
+      "Matches plan v4": "yes"
+    },
+    {
+      "Skin tone group": "FST V-VI",
+      "skin_tone": 56,
+      "N images": 207,
+      "Malignant": 48,
+      "Benign": 159,
+      "Malignant %": 23.2,
+      "Matches plan v4": "yes"
+    },
+    {
+      "Skin tone group": "Overall",
+      "skin_tone": -1,
+      "N images": 656,
+      "Malignant": 171,
+      "Benign": 485,
+      "Malignant %": 26.1,
+      "Matches plan v4": "yes"
+    }
+  ],
+  "matches_plan_v4": true,
+  "n_readable": 656,
+  "n_unreadable": 0,
+  "unreadable_detail": [],
+  "extra_files_in_image_dir": [
+    "ddi_metadata.csv"
+  ],
+  "resolution_stats": {
+    "width_min": 155,
+    "width_max": 1914,
+    "width_median": 525.0,
+    "width_iqr": [
+      441.0,
+      919.25
+    ],
+    "height_min": 79,
+    "height_max": 1429,
+    "height_median": 645.5,
+    "height_iqr": [
+      449.75,
+      748.0
+    ],
+    "megapixel_median": 0.356,
+    "megapixel_max": 2.726,
+    "aspect_median": 0.882,
+    "n_unique_resolutions": 645,
+    "portrait_share": 0.599,
+    "top5_resolutions": [
+      [
+        "928x1246",
+        2
+      ],
+      [
+        "790x636",
+        2
+      ],
+      [
+        "932x1252",
+        2
+      ],
+      [
+        "500x680",
+        2
+      ],
+      [
+        "246x362",
+        2
+      ]
+    ]
+  },
+  "malignant_disease_composition": {
+    "FST I-II": {
+      "n_malignant": 49,
+      "n_unique_diseases": 12,
+      "top5": {
+        "squamous-cell-carcinoma-in-situ": 15,
+        "basal-cell-carcinoma": 7,
+        "basal-cell-carcinoma-nodular": 6,
+        "melanoma-acral-lentiginous": 4,
+        "squamous-cell-carcinoma-keratoacanthoma": 3
+      }
+    },
+    "FST III-IV": {
+      "n_malignant": 74,
+      "n_unique_diseases": 13,
+      "top5": {
+        "basal-cell-carcinoma": 34,
+        "squamous-cell-carcinoma-in-situ": 10,
+        "squamous-cell-carcinoma": 9,
+        "squamous-cell-carcinoma-keratoacanthoma": 4,
+        "melanoma": 4
+      }
+    },
+    "FST V-VI": {
+      "n_malignant": 48,
+      "n_unique_diseases": 11,
+      "top5": {
+        "mycosis-fungoides": 26,
+        "squamous-cell-carcinoma": 5,
+        "melanoma-in-situ": 3,
+        "squamous-cell-carcinoma-in-situ": 3,
+        "melanoma-acral-lentiginous": 3
+      }
+    }
+  },
+  "bcc_by_group": {
+    "FST I-II": 7,
+    "FST III-IV": 34,
+    "FST V-VI": 0
+  },
+  "mycosis_fungoides_by_group": {
+    "FST I-II": 0,
+    "FST III-IV": 0,
+    "FST V-VI": 26
+  }
+}

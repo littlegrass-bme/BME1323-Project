@@ -1,0 +1,16 @@
+  Fig1_Fairness_Metrics_by_SkinTone.png  2937x904px  300 DPI
+  Fig1_Fairness_Metrics_by_SkinTone.pdf  21 KB
+PASS  Fig1_Fairness_Metrics_by_SkinTone
+      no clipping, no text overlap, no legend-on-data
+  Fig2_ROC_and_Calibration_Curves.png  2848x1134px  300 DPI
+  Fig2_ROC_and_Calibration_Curves.pdf  24 KB
+PASS  Fig2_ROC_and_Calibration_Curves
+      no clipping, no text overlap, no legend-on-data
+  Fig3_Fairness_Gap_ForestPlot.png  2927x888px  300 DPI
+  Fig3_Fairness_Gap_ForestPlot.pdf  16 KB
+PASS  Fig3_Fairness_Gap_ForestPlot
+      no clipping, no text overlap, no legend-on-data
+  Fig4_Runtime_and_Tradeoff.png  2937x977px  300 DPI
+  Fig4_Runtime_and_Tradeoff.pdf  24 KB
+PASS  Fig4_Runtime_and_Tradeoff
+      no clipping, no text overlap, no legend-on-data

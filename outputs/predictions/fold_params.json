@@ -1,0 +1,475 @@
+{
+  "M1": {
+    "description": "RGB+HSV statistics (24-d) + L2 logistic regression",
+    "feature_dim": 24,
+    "folds": [
+      {
+        "outer_fold": 1,
+        "n_train": 524,
+        "n_test": 132,
+        "best_params": {
+          "C": 0.1
+        },
+        "inner_log_loss": 0.556769,
+        "tau_k": 0.30534,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.3235,
+        "fit_seconds": 0.0018
+      },
+      {
+        "outer_fold": 2,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "C": 0.1
+        },
+        "inner_log_loss": 0.552714,
+        "tau_k": 0.310157,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.3577,
+        "fit_seconds": 0.0016
+      },
+      {
+        "outer_fold": 3,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "C": 0.1
+        },
+        "inner_log_loss": 0.565854,
+        "tau_k": 0.317804,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.2774,
+        "fit_seconds": 0.0017
+      },
+      {
+        "outer_fold": 4,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "C": 0.01
+        },
+        "inner_log_loss": 0.565366,
+        "tau_k": 0.288588,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.3212,
+        "fit_seconds": 0.0011
+      },
+      {
+        "outer_fold": 5,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "C": 0.1
+        },
+        "inner_log_loss": 0.564547,
+        "tau_k": 0.303778,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.3066,
+        "fit_seconds": 0.0015
+      }
+    ],
+    "tau_mean": 0.305133,
+    "tau_sd": 0.01074,
+    "tau_min": 0.288588,
+    "tau_max": 0.317804,
+    "tau_cv": 0.0352,
+    "mean_fit_seconds": 0.0015,
+    "sd_fit_seconds": 0.0002
+  },
+  "M2": {
+    "description": "M1 + center-outer contrast (36-d) + L2 logistic regression",
+    "feature_dim": 36,
+    "folds": [
+      {
+        "outer_fold": 1,
+        "n_train": 524,
+        "n_test": 132,
+        "best_params": {
+          "C": 0.1
+        },
+        "inner_log_loss": 0.561292,
+        "tau_k": 0.313173,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.3088,
+        "fit_seconds": 0.0017
+      },
+      {
+        "outer_fold": 2,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "C": 0.1
+        },
+        "inner_log_loss": 0.559569,
+        "tau_k": 0.315404,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.3431,
+        "fit_seconds": 0.0021
+      },
+      {
+        "outer_fold": 3,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "C": 0.1
+        },
+        "inner_log_loss": 0.568374,
+        "tau_k": 0.320585,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.2701,
+        "fit_seconds": 0.002
+      },
+      {
+        "outer_fold": 4,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "C": 0.1
+        },
+        "inner_log_loss": 0.561719,
+        "tau_k": 0.315769,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.3139,
+        "fit_seconds": 0.0017
+      },
+      {
+        "outer_fold": 5,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "C": 0.1
+        },
+        "inner_log_loss": 0.559691,
+        "tau_k": 0.307566,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.2993,
+        "fit_seconds": 0.0016
+      }
+    ],
+    "tau_mean": 0.314499,
+    "tau_sd": 0.004725,
+    "tau_min": 0.307566,
+    "tau_max": 0.320585,
+    "tau_cv": 0.015,
+    "mean_fit_seconds": 0.0018,
+    "sd_fit_seconds": 0.0002
+  },
+  "M3a": {
+    "description": "M2 features + random forest",
+    "feature_dim": 36,
+    "folds": [
+      {
+        "outer_fold": 1,
+        "n_train": 524,
+        "n_test": 132,
+        "best_params": {
+          "max_depth": 5,
+          "min_samples_leaf": 5
+        },
+        "inner_log_loss": 0.569485,
+        "tau_k": 0.315958,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.3235,
+        "fit_seconds": 0.478
+      },
+      {
+        "outer_fold": 2,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "max_depth": 5,
+          "min_samples_leaf": 5
+        },
+        "inner_log_loss": 0.553659,
+        "tau_k": 0.316858,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.4015,
+        "fit_seconds": 0.3995
+      },
+      {
+        "outer_fold": 3,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "max_depth": 5,
+          "min_samples_leaf": 2
+        },
+        "inner_log_loss": 0.56126,
+        "tau_k": 0.31252,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.3212,
+        "fit_seconds": 0.5363
+      },
+      {
+        "outer_fold": 4,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "max_depth": 12,
+          "min_samples_leaf": 2
+        },
+        "inner_log_loss": 0.559267,
+        "tau_k": 0.341408,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.3942,
+        "fit_seconds": 0.6439
+      },
+      {
+        "outer_fold": 5,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "max_depth": 5,
+          "min_samples_leaf": 2
+        },
+        "inner_log_loss": 0.565948,
+        "tau_k": 0.302867,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.3285,
+        "fit_seconds": 0.4799
+      }
+    ],
+    "tau_mean": 0.317922,
+    "tau_sd": 0.014251,
+    "tau_min": 0.302867,
+    "tau_max": 0.341408,
+    "tau_cv": 0.0448,
+    "mean_fit_seconds": 0.5075,
+    "sd_fit_seconds": 0.0904
+  },
+  "M3b": {
+    "description": "M2 features + RBF-SVM (Platt scaling)",
+    "feature_dim": 36,
+    "folds": [
+      {
+        "outer_fold": 1,
+        "n_train": 524,
+        "n_test": 132,
+        "best_params": {
+          "C": 50.0
+        },
+        "inner_log_loss": 0.569769,
+        "tau_k": 0.283499,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.3235,
+        "fit_seconds": 0.0537
+      },
+      {
+        "outer_fold": 2,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "C": 1.0
+        },
+        "inner_log_loss": 0.556523,
+        "tau_k": 0.287608,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.3358,
+        "fit_seconds": 0.0226
+      },
+      {
+        "outer_fold": 3,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "C": 50.0
+        },
+        "inner_log_loss": 0.570675,
+        "tau_k": 0.290168,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.3139,
+        "fit_seconds": 0.0618
+      },
+      {
+        "outer_fold": 4,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "C": 0.1
+        },
+        "inner_log_loss": 0.553832,
+        "tau_k": 0.275573,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.4015,
+        "fit_seconds": 0.0422
+      },
+      {
+        "outer_fold": 5,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "C": 0.1
+        },
+        "inner_log_loss": 0.561058,
+        "tau_k": 0.275656,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.3285,
+        "fit_seconds": 0.0527
+      }
+    ],
+    "tau_mean": 0.282501,
+    "tau_sd": 0.006721,
+    "tau_min": 0.275573,
+    "tau_max": 0.290168,
+    "tau_cv": 0.0238,
+    "mean_fit_seconds": 0.0466,
+    "sd_fit_seconds": 0.0151
+  },
+  "M4a": {
+    "description": "frozen ResNet50 features (2048-d) + L2 logistic regression",
+    "feature_dim": 2048,
+    "folds": [
+      {
+        "outer_fold": 1,
+        "n_train": 524,
+        "n_test": 132,
+        "best_params": {
+          "C": 0.001
+        },
+        "inner_log_loss": 0.502091,
+        "tau_k": 0.279221,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.5735,
+        "fit_seconds": 0.0221
+      },
+      {
+        "outer_fold": 2,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "C": 0.001
+        },
+        "inner_log_loss": 0.538864,
+        "tau_k": 0.303059,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.4745,
+        "fit_seconds": 0.0203
+      },
+      {
+        "outer_fold": 3,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "C": 0.001
+        },
+        "inner_log_loss": 0.508181,
+        "tau_k": 0.304463,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.5182,
+        "fit_seconds": 0.0233
+      },
+      {
+        "outer_fold": 4,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "C": 0.001
+        },
+        "inner_log_loss": 0.519794,
+        "tau_k": 0.297006,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.5109,
+        "fit_seconds": 0.0299
+      },
+      {
+        "outer_fold": 5,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "C": 0.001
+        },
+        "inner_log_loss": 0.510567,
+        "tau_k": 0.296739,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.5109,
+        "fit_seconds": 0.0217
+      }
+    ],
+    "tau_mean": 0.296098,
+    "tau_sd": 0.010056,
+    "tau_min": 0.279221,
+    "tau_max": 0.304463,
+    "tau_cv": 0.034,
+    "mean_fit_seconds": 0.0235,
+    "sd_fit_seconds": 0.0038
+  },
+  "M4b": {
+    "description": "frozen ViT-B/16 features (768-d) + L2 logistic regression",
+    "feature_dim": 768,
+    "folds": [
+      {
+        "outer_fold": 1,
+        "n_train": 524,
+        "n_test": 132,
+        "best_params": {
+          "C": 0.001
+        },
+        "inner_log_loss": 0.51447,
+        "tau_k": 0.309971,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.4926,
+        "fit_seconds": 0.0099
+      },
+      {
+        "outer_fold": 2,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "C": 0.001
+        },
+        "inner_log_loss": 0.515913,
+        "tau_k": 0.303043,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.4964,
+        "fit_seconds": 0.0138
+      },
+      {
+        "outer_fold": 3,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "C": 0.001
+        },
+        "inner_log_loss": 0.508125,
+        "tau_k": 0.31798,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.4891,
+        "fit_seconds": 0.0123
+      },
+      {
+        "outer_fold": 4,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "C": 0.001
+        },
+        "inner_log_loss": 0.524446,
+        "tau_k": 0.303139,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.5401,
+        "fit_seconds": 0.0098
+      },
+      {
+        "outer_fold": 5,
+        "n_train": 525,
+        "n_test": 131,
+        "best_params": {
+          "C": 0.01
+        },
+        "inner_log_loss": 0.497291,
+        "tau_k": 0.316085,
+        "inner_specificity_at_tau": 0.799,
+        "inner_sensitivity_at_tau": 0.5182,
+        "fit_seconds": 0.0098
+      }
+    ],
+    "tau_mean": 0.310044,
+    "tau_sd": 0.007003,
+    "tau_min": 0.303043,
+    "tau_max": 0.31798,
+    "tau_cv": 0.0226,
+    "mean_fit_seconds": 0.0111,
+    "sd_fit_seconds": 0.0019
+  }
+}

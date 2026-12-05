@@ -1,0 +1,140 @@
+
+[A] OOF integrity
+  PASS  oof_probabilities.csv has 3936 rows (expected 3936)
+  PASS  M1: 656 OOF rows (got 656)
+  PASS  M1: no NaN probabilities
+  PASS  M1: probabilities within [0, 1] (min 0.0082, max 0.7629)
+  PASS  M1: each image predicted exactly once
+  PASS  M1: all 5 outer folds present
+  PASS  M1: no duplicate image inside a fold
+  PASS  M1: realised specificity 0.788 within 0.75-0.85
+  PASS  M1: fold_params.json records all 5 folds
+  PASS  M2: 656 OOF rows (got 656)
+  PASS  M2: no NaN probabilities
+  PASS  M2: probabilities within [0, 1] (min 0.0004, max 0.7960)
+  PASS  M2: each image predicted exactly once
+  PASS  M2: all 5 outer folds present
+  PASS  M2: no duplicate image inside a fold
+  PASS  M2: realised specificity 0.812 within 0.75-0.85
+  PASS  M2: fold_params.json records all 5 folds
+  PASS  M3a: 656 OOF rows (got 656)
+  PASS  M3a: no NaN probabilities
+  PASS  M3a: probabilities within [0, 1] (min 0.0684, max 0.6083)
+  PASS  M3a: each image predicted exactly once
+  PASS  M3a: all 5 outer folds present
+  PASS  M3a: no duplicate image inside a fold
+  PASS  M3a: realised specificity 0.804 within 0.75-0.85
+  PASS  M3a: fold_params.json records all 5 folds
+  PASS  M3b: 656 OOF rows (got 656)
+  PASS  M3b: no NaN probabilities
+  PASS  M3b: probabilities within [0, 1] (min 0.1297, max 0.7094)
+  PASS  M3b: each image predicted exactly once
+  PASS  M3b: all 5 outer folds present
+  PASS  M3b: no duplicate image inside a fold
+  PASS  M3b: realised specificity 0.796 within 0.75-0.85
+  PASS  M3b: fold_params.json records all 5 folds
+  PASS  M4a: 656 OOF rows (got 656)
+  PASS  M4a: no NaN probabilities
+  PASS  M4a: probabilities within [0, 1] (min 0.0265, max 0.8443)
+  PASS  M4a: each image predicted exactly once
+  PASS  M4a: all 5 outer folds present
+  PASS  M4a: no duplicate image inside a fold
+  PASS  M4a: realised specificity 0.800 within 0.75-0.85
+  PASS  M4a: fold_params.json records all 5 folds
+  PASS  M4b: 656 OOF rows (got 656)
+  PASS  M4b: no NaN probabilities
+  PASS  M4b: probabilities within [0, 1] (min 0.0088, max 0.9598)
+  PASS  M4b: each image predicted exactly once
+  PASS  M4b: all 5 outer folds present
+  PASS  M4b: no duplicate image inside a fold
+  PASS  M4b: realised specificity 0.831 within 0.75-0.85
+  PASS  M4b: fold_params.json records all 5 folds
+  PASS  inner_oof_probs.csv covers 6 models x 5 folds (got 30)
+  PASS  inner OOF probabilities contain no NaN
+
+[B] Threshold stability
+  PASS  TableS2 has 6 model rows (got 6)
+  PASS  M1: tau mean 0.305133 in (0, 1)
+  PASS  M1: tau CV 0.0352 below 0.10
+  PASS  M2: tau mean 0.314499 in (0, 1)
+  PASS  M2: tau CV 0.015 below 0.10
+  PASS  M3a: tau mean 0.317922 in (0, 1)
+  PASS  M3a: tau CV 0.0448 below 0.10
+  PASS  M3b: tau mean 0.282501 in (0, 1)
+  PASS  M3b: tau CV 0.0238 below 0.10
+  PASS  M4a: tau mean 0.296098 in (0, 1)
+  PASS  M4a: tau CV 0.034 below 0.10
+  PASS  M4b: tau mean 0.310044 in (0, 1)
+  PASS  M4b: tau CV 0.0226 below 0.10
+
+[C] Table and figure inventory
+  PASS  Table1_Main_Performance_Fairness.csv exists and is non-trivial
+  PASS  Table1_Main_Performance_Fairness.md exists and is non-trivial
+  PASS  Table2_SkinTone_Group_Tests.csv exists and is non-trivial
+  PASS  Table2_SkinTone_Group_Tests.md exists and is non-trivial
+  PASS  Table3_Model_Paired_Tests.csv exists and is non-trivial
+  PASS  Table3_Model_Paired_Tests.md exists and is non-trivial
+  PASS  Table4_Runtime_Complexity_Tests.csv exists and is non-trivial
+  PASS  Table4_Runtime_Complexity_Tests.md exists and is non-trivial
+  PASS  Table5_Robustness_Thresholds.csv exists and is non-trivial
+  PASS  Table5_Robustness_Thresholds.md exists and is non-trivial
+  PASS  Fig1_Fairness_Metrics_by_SkinTone.png exists
+  PASS  Fig1_Fairness_Metrics_by_SkinTone.pdf exists
+  PASS  Fig1_Fairness_Metrics_by_SkinTone.png is 300 DPI (need 300)
+  PASS  Fig1_Fairness_Metrics_by_SkinTone.png width 2937px sufficient for print
+  PASS  Fig1_Fairness_Metrics_by_SkinTone.png is a rendered plot, not blank
+  PASS  Fig1_Fairness_Metrics_by_SkinTone.pdf non-trivial
+  PASS  Fig1_Fairness_Metrics_by_SkinTone.png under 5 MB
+  PASS  Fig2_ROC_and_Calibration_Curves.png exists
+  PASS  Fig2_ROC_and_Calibration_Curves.pdf exists
+  PASS  Fig2_ROC_and_Calibration_Curves.png is 300 DPI (need 300)
+  PASS  Fig2_ROC_and_Calibration_Curves.png width 2848px sufficient for print
+  PASS  Fig2_ROC_and_Calibration_Curves.png is a rendered plot, not blank
+  PASS  Fig2_ROC_and_Calibration_Curves.pdf non-trivial
+  PASS  Fig2_ROC_and_Calibration_Curves.png under 5 MB
+  PASS  Fig3_Fairness_Gap_ForestPlot.png exists
+  PASS  Fig3_Fairness_Gap_ForestPlot.pdf exists
+  PASS  Fig3_Fairness_Gap_ForestPlot.png is 300 DPI (need 300)
+  PASS  Fig3_Fairness_Gap_ForestPlot.png width 2927px sufficient for print
+  PASS  Fig3_Fairness_Gap_ForestPlot.png is a rendered plot, not blank
+  PASS  Fig3_Fairness_Gap_ForestPlot.pdf non-trivial
+  PASS  Fig3_Fairness_Gap_ForestPlot.png under 5 MB
+  PASS  Fig4_Runtime_and_Tradeoff.png exists
+  PASS  Fig4_Runtime_and_Tradeoff.pdf exists
+  PASS  Fig4_Runtime_and_Tradeoff.png is 300 DPI (need 300)
+  PASS  Fig4_Runtime_and_Tradeoff.png width 2937px sufficient for print
+  PASS  Fig4_Runtime_and_Tradeoff.png is a rendered plot, not blank
+  PASS  Fig4_Runtime_and_Tradeoff.pdf non-trivial
+  PASS  Fig4_Runtime_and_Tradeoff.png under 5 MB
+  PASS  pilot_summary.md exists (16894 bytes)
+
+[D] Summary-report numbers match the statistics
+  PASS  M1 overall AUC 0.626 appears in the report
+  PASS  M2 overall AUC 0.629 appears in the report
+  PASS  M3a overall AUC 0.629 appears in the report
+  PASS  M3b overall AUC 0.594 appears in the report
+  PASS  M4a overall AUC 0.745 appears in the report
+  PASS  M4b overall AUC 0.738 appears in the report
+  PASS  M1 dSens -0.301 appears in the report
+  PASS  M1 dSens CI [-0.486, -0.115] appears in the report
+  PASS  M2 dSens -0.343 appears in the report
+  PASS  M2 dSens CI [-0.527, -0.178] appears in the report
+  PASS  M3a dSens -0.177 appears in the report
+  PASS  M3a dSens CI [-0.383, +0.008] appears in the report
+  PASS  M3b dSens -0.159 appears in the report
+  PASS  M3b dSens CI [-0.342, +0.007] appears in the report
+  PASS  M4a dSens -0.008 appears in the report
+  PASS  M4a dSens CI [-0.195, +0.200] appears in the report
+  PASS  M4b dSens -0.051 appears in the report
+  PASS  M4b dSens CI [-0.257, +0.155] appears in the report
+  PASS  M4a vs M1 paired DeLong p = 2.28e-05 is < 0.001
+  PASS  M4b vs M1 paired DeLong p = 8.60e-05 is < 0.001
+  PASS  exactly 2 of 6 models fail the 3-group sensitivity test (got 2)
+  PASS  report discusses the megapixel confound
+  PASS  report states the latency-resolution correlation
+
+[E] Git staging hygiene
+  4 changed paths in working tree
+  PASS  no data/weight/cache paths in git status (offenders: [])
+  PASS  pre-commit size gate script present
+  PASS  largest figure Fig2_ROC_and_Calibration_Curves.png = 342 KB < 5 MB
