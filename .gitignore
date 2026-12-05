@@ -1,0 +1,68 @@
+# ============================================================
+# BME1323 Project .gitignore
+# Hard rule: no raw data, no model weights, no feature cache,
+# no single file larger than 5 MB is ever committed.
+# ============================================================
+
+# ---- Raw data (never commit) ----
+ddi_data/
+data/
+DermaCon_data/
+归档/
+*.csv.bak
+
+# ---- Feature cache / weights / checkpoints ----
+cache/
+weights/
+checkpoints/
+models/
+*.npy
+*.npz
+*.pth
+*.pt
+*.bin
+*.ckpt
+*.safetensors
+*.onnx
+*.pkl
+*.joblib
+*.h5
+*.hdf5
+
+# ---- Archives ----
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.7z
+*.rar
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Editors / OS ----
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---- Local logs / scratch ----
+*.log
+logs/
+tmp/
+scratch/
+
+# NOTE: do NOT ignore *.png / *.pdf globally.
+# outputs/figures/*.png and *.pdf are deliverables and must be committed.
