@@ -2,7 +2,7 @@
 
 ## 1. 工作目录与核心约束
 - **工作根目录**：`D:\大三上\医学统计与数据分析\project`
-- **研究方案依据**：`D:\大三上\医学统计与数据分析\project\BME1323_Research_Plan_v4.md`
+- **研究方案依据**：`D:\大三上\医学统计与数据分析\project\docs\BME1323_Research_Plan_v4.md`
 - **当前数据集目录**：`D:\大三上\医学统计与数据分析\project\ddi_data`（先检查目录内 `ddi_metadata.csv` 与图像实际路径；已核实全量 656 张图像，无缺失值，不含 `patient_id`，FST I–II 208/恶性 49，FST III–IV 241/恶性 74，FST V–VI 207/恶性 48）
 - **数据合规**：所有图像处理、特征提取与训练完全在本地执行，禁止向外部 API 上传任何原始图像或元数据。
 - **阶段边界**：
@@ -23,8 +23,13 @@
 在根目录初始化如下结构：
 ```text
 project/
-├── BME1323_Research_Plan_v4.md
-├── AI_EXECUTION_PLAN.md
+├── docs/                       # 研究方案、执行规范、课程要求与统计说明
+│   ├── BME1323_Research_Plan_v4.md
+│   ├── AI_EXECUTION_PLAN.md
+│   ├── Final Project 项目要求.md
+│   ├── 统计学分析.md
+│   ├── 数据库使用.md
+│   └── worklogs/               # 过程记录
 ├── .gitignore
 ├── requirements.txt
 ├── README.md
@@ -36,7 +41,9 @@ project/
 │   ├── 03_run_cv.py            # 外层 5 折 × 内层 4 折训练、无泄漏阈值标定、OOF 预测保存
 │   ├── 04_stats_analysis.py    # 组间差异检验、耗时检验、M4 vs M1 配对检验、Bootstrap CI
 │   ├── 05_robustness.py        # 替代阈值 (0.5 / Youden's J) 稳健性检验
-│   └── 06_plot_figures.py      # 生成英文高分辨率图表
+│   ├── 06_plot_figures.py      # 生成英文高分辨率图表
+│   ├── 07_check_figures.py     # 图表版面自检（越界、重叠、图例压数据）
+│   └── 08_final_selfcheck.py   # 交付前总自检（OOF 完整性、清单、报告数字核对）
 ├── outputs/
 │   ├── predictions/            # 仅保存轻量 CSV（656 行 OOF 概率与预测标签，<200KB）
 │   ├── tables/                 # 自动生成 .csv 与 .md 表格

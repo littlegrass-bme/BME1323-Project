@@ -9,6 +9,13 @@ the Stanford Diverse Dermatology Images (DDI) dataset.
 ## What is here
 
 ```
+docs/
+  BME1323_Research_Plan_v4.md   研究方案（分组口径、模型阶梯、统计方法）
+  AI_EXECUTION_PLAN.md          详细执行规范与验收标准
+  Final Project 项目要求.md       课程要求原文
+  统计学分析.md                  统计方法说明
+  数据库使用.md                  数据集筛选与纳入排除清单
+  worklogs/                     过程记录
 src/
   01_audit_data.py        metadata and image-readability audit, resolution profile
   02_extract_features.py  M1 (24-d), M2 (36-d) hand-crafted; frozen ResNet50 (2048-d)
