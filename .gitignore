@@ -64,5 +64,30 @@ logs/
 tmp/
 scratch/
 
+# ---- Regenerable per-image intermediates under outputs/predictions/ ----
+# These are rebuildable by src/03 and src/05, so they stay local.
+# The core deliverable outputs/predictions/oof_probabilities.csv stays TRACKED
+# (the negation below only works because the directory itself is not ignored,
+#  so every rule here is an explicit per-file pattern).
+/outputs/predictions/inner_oof_probs.csv
+/outputs/predictions/oof_by_threshold.csv
+/outputs/predictions/per_image_runtime.csv
+/outputs/predictions/fold_params.json
+!/outputs/predictions/oof_probabilities.csv
+
+# ---- Supplementary-dataset (DermaCon) audit artifacts ----
+# cache/dermacon/ holds the 89 MB thumbnail matrix, the per-image manifest and
+# the derived analysis tables. All of it is rebuildable from src/20-26 and none
+# of it may reach the remote. The numbered DermaCon_Table*.csv deliverables and
+# their JSON counterparts are small and stay commit-able.
+cache/dermacon/
+
+# Intermediate run logs for the supplementary-dataset scripts. *.log is already
+# ignored globally; these are listed so the intent is explicit.
+/outputs/_run2*.log
+/outputs/_dermacon_disease_list.txt
+
 # NOTE: do NOT ignore *.png / *.pdf globally.
 # outputs/figures/*.png and *.pdf are deliverables and must be committed.
+!/outputs/figures/*.png
+!/outputs/figures/*.pdf

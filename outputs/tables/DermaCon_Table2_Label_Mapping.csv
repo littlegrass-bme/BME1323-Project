@@ -1,0 +1,246 @@
+﻿Disease_label,n_images,n_patients,Main_class,tier,tier_note,mapping_rationale,main_class_consistent
+Acrochordon,21,21,Skin Appendages Disorders,benign_neoplasm,definite benign tumour or hamartoma,benign fibroepithelial polyp (skin tag),False
+Nevocytic nevus,17,16,Pigmentary Disorders,benign_neoplasm,definite benign tumour or hamartoma,benign melanocytic naevus,False
+Dermatosis Papulosa Nigra,17,9,Neoplasms and tumors,benign_neoplasm,definite benign tumour or hamartoma,"benign follicular tumour, SK variant",True
+Hemangioma,12,8,Pigmentary Disorders,benign_neoplasm,definite benign tumour or hamartoma,benign vascular tumour,False
+Epidermal nevus,10,9,Pigmentary Disorders,benign_neoplasm,definite benign tumour or hamartoma,benign epidermal hamartoma,False
+Cherry Angioma,7,5,Pigmentary Disorders,benign_neoplasm,definite benign tumour or hamartoma,benign vascular lesion,False
+Seborrheic Keratosis,7,4,Keratanisation Disorders,benign_neoplasm,definite benign tumour or hamartoma,benign epidermal tumour,False
+Trichoepithelioma,5,3,Neoplasms and tumors,benign_neoplasm,definite benign tumour or hamartoma,benign follicular tumour,True
+Lipoma,5,3,Neoplasms and tumors,benign_neoplasm,definite benign tumour or hamartoma,benign adipocytic tumour,True
+Granuloma pyogenic,4,3,Other skin disorders,benign_neoplasm,definite benign tumour or hamartoma,lobular capillary haemangioma,False
+Neurofibroma,2,2,Neoplasms and tumors,benign_neoplasm,definite benign tumour or hamartoma,benign nerve sheath tumour,False
+Syringoma,1,1,Skin Appendages Disorders,benign_neoplasm,definite benign tumour or hamartoma,benign eccrine tumour,False
+Dermatofibroma,1,1,Other skin disorders,benign_neoplasm,definite benign tumour or hamartoma,benign fibrous histiocytoma,False
+Becker nevus,1,1,Pigmentary Disorders,benign_neoplasm,definite benign tumour or hamartoma,benign epidermal hamartoma,False
+Nevus sebaceous,1,1,Pigmentary Disorders,benign_neoplasm,definite benign tumour or hamartoma,benign follicular/epidermal hamartoma,False
+Steatocystoma Multiplex,1,1,Skin Appendages Disorders,benign_neoplasm,definite benign tumour or hamartoma,benign sebaceous duct hamartoma,False
+Keloid,21,15,Other skin disorders,benign_tumourlike,benign tumour-like lesion or cyst (DDI-comparable benign class),benign fibrotic scar; DDI counts keloid as benign,True
+Hypertrophic Scar / Keloid,12,4,Other skin disorders,benign_tumourlike,benign tumour-like lesion or cyst (DDI-comparable benign class),benign fibrotic scar,True
+Sebaceous Cyst,12,11,Skin Appendages Disorders,benign_tumourlike,benign tumour-like lesion or cyst (DDI-comparable benign class),benign cyst; DDI counts epidermal-cyst as benign,True
+Milia,11,7,Other skin disorders,benign_tumourlike,benign tumour-like lesion or cyst (DDI-comparable benign class),benign keratin cyst,True
+Port wine stain,8,5,Pigmentary Disorders,benign_tumourlike,benign tumour-like lesion or cyst (DDI-comparable benign class),benign vascular malformation,True
+Cutaneous amyloidosis,6,3,Neoplasms and tumors,benign_tumourlike,benign tumour-like lesion or cyst (DDI-comparable benign class),benign localised deposition; filed under Neoplasms in source,True
+Keloid Milium,5,2,Other skin disorders,benign_tumourlike,benign tumour-like lesion or cyst (DDI-comparable benign class),benign fibrotic papule,True
+Myxoid Cyst,1,1,Skin Appendages Disorders,benign_tumourlike,benign tumour-like lesion or cyst (DDI-comparable benign class),benign digital mucous cyst,True
+Mucus Cyst,1,1,Other skin disorders,benign_tumourlike,benign tumour-like lesion or cyst (DDI-comparable benign class),benign mucous cyst,True
+Cyst,1,1,Other skin disorders,benign_tumourlike,benign tumour-like lesion or cyst (DDI-comparable benign class),"benign cyst, subtype not specified",True
+Inflammatory Linear Verrucous Epidermal Nevus,1,1,Pigmentary Disorders,benign_tumourlike,benign tumour-like lesion or cyst (DDI-comparable benign class),benign epidermal hamartoma,True
+Xanthoma,1,1,Other skin disorders,benign_tumourlike,benign tumour-like lesion or cyst (DDI-comparable benign class),benign lipid deposition,True
+Xanthelasma Palpebrarum,1,1,Other skin disorders,benign_tumourlike,benign tumour-like lesion or cyst (DDI-comparable benign class),benign lipid deposition,True
+Pseudolymphoma,1,1,Other skin disorders,indeterminate,benign vs malignant cannot be resolved from the label,reactive vs clonal lymphoid infiltrate cannot be resolved,True
+Pseudo lymphoma,1,1,Inflammatory Disorders,indeterminate,benign vs malignant cannot be resolved from the label,spelling variant of Pseudolymphoma,True
+Basal Cell Carcinoma,10,6,Neoplasms and tumors,malignant,invasive or in-situ skin cancer / cutaneous lymphoma,invasive BCC; DDI malignant,True
+Squamous Cell Carcinoma,5,4,Neoplasms and tumors,malignant,invasive or in-situ skin cancer / cutaneous lymphoma,invasive SCC; DDI malignant,True
+Mycosis fungoides,4,4,Infectious Disorders,malignant,invasive or in-situ skin cancer / cutaneous lymphoma,"cutaneous T-cell lymphoma; DDI malignant (source file files it under Infectious Disorders, a taxonomy error)",False
+Melanoma,2,1,Neoplasms and tumors,malignant,invasive or in-situ skin cancer / cutaneous lymphoma,melanoma; DDI malignant,True
+Bowen's Metastasis,1,1,Neoplasms and tumors,malignant,invasive or in-situ skin cancer / cutaneous lymphoma,SCC in situ with metastasis; in-situ SCC is malignant in DDI,True
+Keratoacanthoma,1,1,Neoplasms and tumors,malignant,invasive or in-situ skin cancer / cutaneous lymphoma,borderline SCC variant; DDI labels squamous-cell-carcinoma-keratoacanthoma malignant,True
+Vitiligo,601,317,Pigmentary Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Tinea Cruris,545,417,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Tinea Corporis,323,244,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Scabies,183,120,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Acne,181,92,Skin Appendages Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Psoriasis,159,73,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Eczema,156,103,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Contact Dermatitis,141,103,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Tinea Faciei,137,94,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Steroid Modified Tinea,114,82,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Candidal Intertrigo,112,101,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Alopecia Areata,83,47,Skin Appendages Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Melasma,80,48,Pigmentary Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Tinea Versicolor,78,59,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Acne Conglobata,76,38,Skin Appendages Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Infected Eczema,73,47,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Topical Steroid Damaged Face,64,29,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Seborrheic Dermatitis,60,46,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Lichen Planus,57,30,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Photodermatitis,55,34,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Scrotal Dermatitis,54,43,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Post-Inflammatory hyperpigmentation,54,33,Pigmentary Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Urticaria,52,28,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Xerosis,48,25,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Pruritic Urticarial Papules,48,35,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Pyoderma,45,36,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Onychomycosis,44,32,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Candidal Balanoposthitis,42,39,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Palmoplantar Keratoderma,41,20,Keratanisation Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Pemphigus vulgaris,39,8,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Insect Bite Reaction,37,33,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+No Definite Diagnosis,37,35,No Definite Diagnosis,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Truncal Acne,35,28,Skin Appendages Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Prurigo nodularis,34,17,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Nodular Scabies,34,32,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Herpes Zoster,33,24,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Chronic plaque psoriasis,33,11,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Polymorphous Light Eruption,33,19,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Furuncle,32,26,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Allergic Contact Dermatitis,32,19,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Scabies Infected,32,18,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Tinea Capitis,32,23,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Atopic Dermatitis,30,13,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Lichen Simplex Chronicus,29,16,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Pityriasis Alba,27,19,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Wart,27,22,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Androgenic Alopecia,26,18,Skin Appendages Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Impetigo,24,16,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Candidal Vulvovaginitis,24,22,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Folliculitis,23,17,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Guttate Psoriasis,22,9,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Tinea,22,15,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Lichen Planus pigmentosus,21,9,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Cheilitis,20,18,Other skin disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Acne Scars,20,13,Skin Appendages Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Tinea Manuum,17,14,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Traction alopecia,17,13,Skin Appendages Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Actinic Dermatitis,16,7,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Tinea pedis,16,11,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Textile Dermatitis,15,12,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Chronic actinic dermatitis,15,6,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Phytophotodermatitis,14,5,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Fixed Drug Eruption,14,9,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Lichen nitidus,14,6,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Burn of skin,14,11,Other skin disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Molluscum Contagiosum,14,9,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Prurigo Simplex,14,7,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Hidradenitis,14,5,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Chickenpox exanthem,13,7,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Scar Condition,13,8,Other skin disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Verruca Vulgaris,12,11,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Ear Eczema,12,10,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Discoid Lupus Erythematosus,12,5,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Vasculitis,12,7,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Epidermolysis Bullosa Simplex,12,3,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Hansen's disease,11,3,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Keratoderma,10,7,Keratanisation Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Hypertrophic Lichen Planus,10,4,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Pustular Scabies,10,4,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Post-Inflammatory hypopigmentation,10,6,Pigmentary Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Sweat Dermatitis,10,10,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Disseminated Eczema,9,5,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Pityriasis rosea,9,5,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Keratosis pilaris,9,4,Keratanisation Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Diabetic Ulcer,9,3,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Fissure Foot,9,7,Other skin disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Idiopathic Guttate Hypomelanosis,9,5,Pigmentary Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Chromoblastomycosis,8,1,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Psoriasis Vulgaris,8,1,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Chronic Bullous Disease of Childhood,8,2,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Pityriasis lichenoides chronica,8,1,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Steroid Induced Facies,8,2,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Mycetoma,7,2,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Epidermolysis Bullosa,7,2,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Dryness (xerosis),7,5,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Pruritic dermatitis,7,5,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Xerosis vulgaris,7,1,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Acanthosis nigricans,7,7,Pigmentary Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Folliculitis Decalvans,7,5,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Paederus dermatitis,7,5,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Scleroderma,7,3,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Striae,7,5,Other skin disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Pellagra dermatitis,7,2,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Lichen sclerosus,6,4,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Viral exanthem,6,3,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Diaper Dermatitis,6,5,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Infected Keratoderma,6,2,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Lichen planopilaris,5,3,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Drug eruption,5,2,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Oral Candidiasis,5,3,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Prurigo,5,4,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Infected Tinea,5,4,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Darier's disease,5,1,Keratanisation Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Varicella Zoster,5,2,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Phrynoderma,5,4,Other skin disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Ecthyma,4,3,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Phimosis,4,4,Other skin disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Lupus vulgaris,4,3,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Kumkum Dermatitis,4,4,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Urticarial vasculitis,4,4,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Ulcer,4,4,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Herpes genitalis,4,4,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Lichenoid eruption,4,2,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Sunburn,4,4,Other skin disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Sun damaged skin,4,4,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Facial hypermelanosis,3,1,Pigmentary Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Demodicosis,3,2,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Varicose vein,3,3,Other skin disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Reticulate acropigmentation of Dohi,3,2,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Seborrheic Melanosis,3,1,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Keratolysis Exfoliativa,3,2,Keratanisation Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Tinea Infected with secondary bacterial Infection,3,3,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Syphilis,3,2,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Dry Discoid Eczema,3,2,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Herpes Labialis,3,2,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Erythema Annulare Centrifugum,3,2,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Mucosal Ulcer or Cyst,3,2,Other skin disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Rosacea,3,1,Skin Appendages Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Palmar psoriasis,3,3,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Lichen striatus,3,3,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Bullous Pemphigoid,3,2,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Maduromycosis,3,1,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Skin ulcer,3,3,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Drug Rash,3,2,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Cutaneous sarcoidosis,3,2,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Acne Keloidalis,3,3,Skin Appendages Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Paronychia,3,3,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Nail dystrophy,2,1,Other skin disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Foot ulcer,2,1,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Pseudomonas,2,1,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Granuloma annulare,2,2,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Necrotizing Fasciitis,2,1,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Linear Lichen Planus,2,2,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Pyoderma gangrenosum,2,2,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Staphylococcal Scalded Skin Syndrome,2,1,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Congenital Disease,2,1,Other skin disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Nevus anemicus,2,1,Pigmentary Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Contact purpura,2,2,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Nevus Depigmentosis,2,2,Pigmentary Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Crusted eczematous dermatitis,2,2,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Ecchymosis,2,2,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Angioedema,2,2,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Erythema multiforme,2,1,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Corn,2,1,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+GeographicTongue,2,2,Other skin disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Lichen spinulosus,2,2,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Itchy skin eruption,2,2,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Anetoderma,2,2,Other skin disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Zoon's Balanitis,2,2,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Contact Dermatitis with secondary infection,2,2,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Ophiasis,2,2,Skin Appendages Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Haemorrhoids,1,1,Other skin disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Trophic Ulcer,1,1,Other skin disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Pemphigus foliaceus,1,1,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Kerion,1,1,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Lichen simplex,1,1,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Pigmented purpuric eruption,1,1,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Nodular vasculitis,1,1,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Balanitis,1,1,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Ochronosis,1,1,Pigmentary Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Hyper Hydrosis,1,1,Other skin disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Erythrasma,1,1,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Perioral dermatitis,1,1,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Cellulitis,1,1,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Cutaneous Anthrax,1,1,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Nutritional Dermatitis,1,1,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Keratoderma with Secondary Infection,1,1,Keratanisation Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Miliaria,1,1,Skin Appendages Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Eczemated Tinea,1,1,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+White piedra,1,1,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Morphea,1,1,Other skin disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Tick bite,1,1,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Infected Nodule,1,1,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Cutaneous larva migrans,1,1,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Bullous Fixed Drug Eruption,1,1,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Gutted Lichen Planus,1,1,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Pseudoepitheliomatous keratotic & micaceous balanitis,1,1,Keratanisation Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Pseudofolliculitis barbae,1,1,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Inverse psoriasis,1,1,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Mongolian spot,1,1,Pigmentary Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Kyrle���������s Disease,1,1,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Hyperpigmentation disorder,1,1,Pigmentary Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Infection of toe web,1,1,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Purpuric Dermatoses,1,1,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Chronic eczema with secondary infection,1,1,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Pustular psoriasis,1,1,Infectious Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+SLE - Systemic lupus erythematosus-related syndrome,1,1,Inflammatory Disorders,non_neoplastic,inflammatory / infectious / pigmentary / appendage / hair / other dermatosis,no neoplastic or malignant component in the label,True
+Epidermodysplasia Verruciformis,2,1,Infectious Disorders,premalignant,"high progression risk, not yet invasive cancer","inherited HPV susceptibility with high SCC risk; not a precursor lesion, therefore not malignant",True

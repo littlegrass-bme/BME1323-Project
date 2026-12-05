@@ -1,0 +1,24 @@
+﻿Subject_ID,Image_name,Age,Sex,skin_tone_fst,Disease_label,official_split,Confidence
+SUB00622,IMG_2807.jpg,20 - 40,Female,III-IV,Melanoma,train,5
+SUB00622,IMG_2809.jpg,20 - 40,Female,III-IV,Melanoma,train,5
+SUB02146,IMG_9460_2.jpg,20 - 40,Female,III-IV,Keratoacanthoma,train,3
+SUB02711,IMG_20230619_115403_1.jpg,20 - 40,Female,V-VI,Mycosis fungoides,train,5
+SUB00041,IMG_0166.jpg,40 - 60,Female,III-IV,Squamous Cell Carcinoma,test,5
+SUB02279,IMG20240410101146.jpg,40 - 60,Female,III-IV,Mycosis fungoides,test,5
+SUB02498,IMG_20230105_203256.jpg,40 - 60,Male,V-VI,Basal Cell Carcinoma,train,5
+SUB02498,IMG_20230105_203258_1.jpg,40 - 60,Male,V-VI,Basal Cell Carcinoma,train,5
+SUB02730,IMG_20230627_115604_1.jpg,40 - 60,Female,III-IV,Mycosis fungoides,train,5
+SUB00431,IMG_1834.jpg,60 - 80,Male,V-VI,Squamous Cell Carcinoma,train,5
+SUB00489,IMG_20240611_132130_1.jpg,60 - 80,Male,V-VI,Basal Cell Carcinoma,train,5
+SUB00792,IMG_3447.jpg,60 - 80,Male,III-IV,Basal Cell Carcinoma,test,5
+SUB02133,IMG_9406_1.jpg,60 - 80,Female,unknown,Bowen's Metastasis,train,5
+SUB02170,IMG_9544_2.jpg,60 - 80,Female,III-IV,Basal Cell Carcinoma,test,5
+SUB02170,IMG_9920_1.jpg,60 - 80,Female,III-IV,Basal Cell Carcinoma,test,5
+SUB02170,IMG_9922.jpg,60 - 80,Female,III-IV,Basal Cell Carcinoma,test,5
+SUB02239,IMG_20230720_122930_BURST3_1.jpg,60 - 80,Female,III-IV,Basal Cell Carcinoma,train,5
+SUB02239,IMG_9943_1.jpg,60 - 80,Female,III-IV,Basal Cell Carcinoma,train,5
+SUB02391,IMG20240705125445_1.jpg,60 - 80,Female,III-IV,Basal Cell Carcinoma,train,5
+SUB02568,IMG_20230322_131900_1.jpg,60 - 80,Male,III-IV,Mycosis fungoides,train,5
+SUB01947,IMG_20190712_105158.jpg,80 - 100,Female,III-IV,Squamous Cell Carcinoma,train,5
+SUB01947,IMG_20190816_122607_1.jpg,80 - 100,Female,III-IV,Squamous Cell Carcinoma,train,5
+SUB02874,IMG_20231117_140137_1.jpg,80 - 100,Female,V-VI,Squamous Cell Carcinoma,test,5
