@@ -43,15 +43,22 @@ ROOT = Path(__file__).resolve().parents[1]
 PRED = ROOT / "outputs" / "predictions"
 TABLES = ROOT / "outputs" / "tables"
 FIGS = ROOT / "outputs" / "figures"
-REPORT = ROOT / "reports" / "pilot_summary.md"
+REPORT = ROOT / "reports" / "中文实验进展报告.md"
 STATS = TABLES / "stats_results.json"
 
 MODELS = ["M1", "M2", "M3a", "M3b", "M4a", "M4b"]
 SCOPES = ["Overall", "FST I-II", "FST III-IV", "FST V-VI"]
 METRICS = ["sens", "spec", "f1", "auc", "brier"]
 
-# After the statistics rerun three models fail the 3-group sensitivity test.
-EXPECTED_SIGNIFICANT = {"M1", "M2", "M3a"}
+# Analysis cohort after Stage 1 de-duplication. The raw metadata holds 656 rows;
+# five images are excluded by the derived inclusion manifest (three lower-
+# resolution encodings and one tone-conflicting duplicate pair), leaving 651.
+N_EXPECTED = 651
+N_MALIGNANT_EXPECTED = 166
+
+# On the 651 cohort the Holm-adjusted 3-group sensitivity test leaves M1 and M3a
+# significant; M2 sits just above the threshold at Holm p = 0.056.
+EXPECTED_SIGNIFICANT = {"M1", "M3a"}
 
 MAIN_TABLES = [
     "Table1_Main_Performance_Fairness",
@@ -87,15 +94,17 @@ REGENERABLE = [
     "outputs/predictions/fold_params.json",
 ]
 # Raw data / cache paths that must stay ignored.
+# NOTE: the supplementary-dataset (DermaCon / PAD-UFES) artifacts are produced by
+# a SEPARATE workstream that has deliberately committed its own summaries. This
+# self-check governs the DDI main analysis only, so those paths are not asserted
+# here; what matters for this project is that no DDI raw data, feature cache or
+# regenerable per-image intermediate ever reaches the remote.
 MUST_IGNORE = [
     "ddi_data/",
     "DermaCon_data/",
     "cache/",
     "cache/dermacon/",
     "outputs/predictions/probe.npy",
-    "outputs/tables/dermacon_audit.json",
-    "outputs/tables/DermaCon_Table0_Provenance.csv",
-    "outputs/_dermacon_disease_list.txt",
 ] + REGENERABLE
 # Deliverables that must stay commit-able (never ignored).
 MUST_NOT_IGNORE = ["outputs/predictions/oof_probabilities.csv"] + [
@@ -168,8 +177,8 @@ def git_ignored(rel_path: str) -> tuple[bool, str]:
 def section_a() -> None:
     section("[A] OOF integrity")
     oof = pd.read_csv(PRED / "oof_probabilities.csv")
-    check(len(oof) == 656 * 6,
-          f"oof_probabilities.csv has {len(oof)} rows (expected 3936)")
+    check(len(oof) == N_EXPECTED * 6,
+          f"oof_probabilities.csv has {len(oof)} rows (expected {N_EXPECTED * 6})")
 
     fp = json.loads((PRED / "fold_params.json").read_text(encoding="utf-8"))
     for m in MODELS:
@@ -177,12 +186,13 @@ def section_a() -> None:
             check(False, f"{m}: fold_params.json missing this model")
             continue
         s = oof[oof["model"] == m]
-        check(len(s) == 656, f"{m}: 656 OOF rows (got {len(s)})")
+        check(len(s) == N_EXPECTED,
+              f"{m}: {N_EXPECTED} OOF rows (got {len(s)})")
         check(not s["prob"].isna().any(), f"{m}: no NaN probabilities")
         check(bool((s["prob"] >= 0).all() and (s["prob"] <= 1).all()),
               f"{m}: probabilities within [0, 1] "
               f"(min {s['prob'].min():.4f}, max {s['prob'].max():.4f})")
-        check(sorted(s["row_index"].tolist()) == list(range(656)),
+        check(sorted(s["row_index"].tolist()) == list(range(N_EXPECTED)),
               f"{m}: each image predicted exactly once")
         check(set(s["outer_fold"].unique()) == {1, 2, 3, 4, 5},
               f"{m}: all 5 outer folds present")
@@ -319,8 +329,8 @@ def section_d() -> None:
             blk = s["metrics"][m][scope]
             check(blk["n_malignant"] + blk["n_benign"] == blk["n"],
                   f"{m} / {scope}: n_malignant + n_benign = n ({blk['n']})")
-    check(s["metrics"]["M1"]["Overall"]["n"] == 656,
-          f"Overall n = {s['metrics']['M1']['Overall']['n']} (expected 656)")
+    check(s["metrics"]["M1"]["Overall"]["n"] == N_EXPECTED,
+          f"Overall n = {s['metrics']['M1']['Overall']['n']} (expected {N_EXPECTED})")
 
 
 def section_e() -> None:
