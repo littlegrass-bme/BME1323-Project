@@ -291,8 +291,20 @@ def main() -> int:
                     "max": float(ctrl[k].max()),
                 } for k in ("ncc", "ssim", "agreement", "hf", "mae")
             },
-            "decision_rule": ("SAME_PHOTO when both NCC and photometric agreement exceed "
-                              "every value observed in the same-disease negative control"),
+            "decision_rule": (
+                "SAME_PHOTO when BOTH the common-resolution NCC and the photometric "
+                "agreement exceed every value observed in the same-disease negative "
+                "control (400 pairs). A secondary branch also accepts SSIM above the "
+                "control maximum together with NCC above it. SSIM is reported but is "
+                "not required by the primary rule: it is sensitive to residual "
+                "sharpness differences between two encodings of the same photograph, "
+                "so it exceeded the control maximum in only 2 of the 4 pairs."),
+            "per_metric_exceedance": {
+                "ncc": int(sum(1 for p in records if p["above_ctrl_max_ncc"])),
+                "ssim": int(sum(1 for p in records if p["above_ctrl_max_ssim"])),
+                "agreement": int(sum(1 for p in records if p["above_ctrl_max_agreement"])),
+                "n_pairs": len(records),
+            },
             "pairs": records,
             "n_same_photo": int((df["verdict"] == "SAME_PHOTO").sum()),
             "n_different_photo": int((df["verdict"] == "DIFFERENT_PHOTO").sum()),
