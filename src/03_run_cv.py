@@ -7,13 +7,23 @@ Design (fixed by AI_EXECUTION_PLAN.md sections 4.1-4.2)
 Outer : StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
         stratification key = skin_tone + "_" + malignant  (6 joint strata)
 Inner : StratifiedKFold(n_splits=4, shuffle=True, random_state=42)
-        run only on the 4/5 outer-training data
+        run only on the 4/5 outer-training data, and *explicitly* stratified on
+        the same 6-level joint key. The resulting split list is built once per
+        outer fold and handed as `cv=` to both cross_val_score and
+        cross_val_predict, so the hyper-parameter search and the threshold
+        calibration see exactly the same inner folds. Passing the splitter
+        object instead would silently re-derive the splits from y alone
+        (malignancy only) and leak the skin-tone balance across inner folds.
 
 Per outer fold k:
   1. inner CV picks the hyper-parameter minimising neg_log_loss
   2. inner OOF probabilities p_inner are produced with that hyper-parameter
-  3. tau_k = 80th percentile of p_inner over inner BENIGN cases only
-     (this realises "overall specificity = 80%" on unseen data)
+  3. tau_k = empirical ROC operating point on p_inner over inner BENIGN cases:
+     the smallest observed benign score whose realised specificity
+     mean(p_benign < tau) is still at or above the 80% target, i.e. the tightest
+     attainable cut point. Ties at the cut count as positive, so the realised
+     specificity is an exact value the score distribution can produce, not an
+     interpolated quantile.
   4. the model is refitted on the whole 4/5 training fold
   5. p_test is predicted for the held-out 1/5 fold and thresholded with the
      frozen tau_k, never touching test labels
@@ -31,6 +41,7 @@ outputs/tables/TableS2_Fold_Thresholds.csv  tau_k stability across folds
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 import time
@@ -138,13 +149,117 @@ def param_grid(model: str) -> list[dict]:
     raise ValueError(model)
 
 
-def specificity_threshold(p_benign: np.ndarray, target: float = SPEC_TARGET) -> float:
-    """Score threshold giving `target` specificity on benign cases.
+def specificity_threshold(p_benign: np.ndarray, target: float = SPEC_TARGET) -> dict:
+    """Empirical ROC operating point realising `target` specificity.
 
-    Predict positive when p >= tau. With tau at the (1-target) quantile of the
-    benign score distribution, a fraction `target` of benign cases fall below it.
+    Predict positive when p >= tau. Only *observed* score values are eligible as
+    cut points, so the returned threshold is always realisable: no linear
+    interpolation between two benign scores can produce a tau that no classifier
+    output actually hits.
+
+    Ties matter. If several benign cases sit exactly at tau they all count as
+    positive (p >= tau), which lowers the realised specificity below the nominal
+    1 - target quantile. Enumerating the unique benign scores descending and
+    evaluating mean(p_benign < tau) explicitly accounts for that.
+
+    Selection rule
+    --------------
+    The target is a floor on specificity, so the operating point must not fall
+    below it. Among the candidates whose realised specificity is at least
+    `target` (within 1e-12), the tightest one is chosen: the smallest tau, hence
+    the realised specificity closest to the target from above. If no candidate
+    reaches the target (possible only with heavy ties that jump over it), the
+    closest attainable value from below is used instead. Either way the returned
+    specificity is an exact value realised by the observed score distribution.
+
+    Returns a dict with tau, the realised specificity at it, the tie count at the
+    cut, and the nearest attainable values on both sides for verification.
     """
-    return float(np.quantile(p_benign, target, method="linear"))
+    p_benign = np.asarray(p_benign, dtype=float)
+    if p_benign.size == 0:
+        raise ValueError("no benign scores to calibrate the threshold on")
+    n_ben = p_benign.size
+    tol = 1e-12
+
+    candidates = np.unique(p_benign)[::-1]  # descending: spec increases left->right
+    specs = np.array([np.mean(p_benign < t) for t in candidates])
+    # tie count: benign cases scoring exactly at the cut, classified positive
+    ties = np.array([np.count_nonzero(p_benign == t) for t in candidates])
+
+    ok = np.flatnonzero(specs >= target - tol)  # attainable, not below target
+    if ok.size:
+        idx = int(ok[-1])       # tightest point at or above the target
+        attained = True
+    else:
+        idx = int(np.argmax(specs))  # nothing reaches the target: closest below
+        attained = False
+
+    above = specs[specs >= target - tol]
+    below = specs[specs <= target + tol]
+    return {
+        "tau": float(candidates[idx]),
+        "realised_specificity": float(specs[idx]),
+        "tied_benign_at_cut": int(ties[idx]),
+        "target": float(target),
+        "target_attainable": bool(abs(specs[idx] - target) <= tol),
+        "specificity_floor_met": bool(attained),
+        "nearest_attainable_above": float(above.min()) if above.size else float("nan"),
+        "nearest_attainable_below": float(below.max()) if below.size else float("nan"),
+        "n_benign": int(n_ben),
+        "n_candidates": int(candidates.size),
+    }
+
+
+def splits_digest(splits) -> str:
+    """Short stable fingerprint of a split list, used to prove both calls match."""
+    h = hashlib.sha1()
+    for itr, iva in splits:
+        h.update(np.asarray(itr, dtype=np.int64).tobytes())
+        h.update(b"|")
+        h.update(np.asarray(iva, dtype=np.int64).tobytes())
+        h.update(b"#")
+    return h.hexdigest()[:12]
+
+
+class RecordingSplits(list):
+    """List of (train, valid) index pairs that records the pairs it hands out.
+
+    sklearn accepts any iterable of splits as `cv` (it wraps it in
+    _CVIterableWrapper, which materialises it once with list(cv)), so wrapping
+    the list lets us prove that cross_val_score and cross_val_predict really
+    consumed the same splits instead of silently re-deriving their own from y.
+    """
+
+    def __init__(self, splits):
+        super().__init__(splits)
+        self.consumed = []
+
+    def __iter__(self):
+        for pair in super().__iter__():
+            self.consumed.append(pair)
+            yield pair
+
+    def reset(self):
+        self.consumed = []
+
+
+def assert_same_splits(consumed, reference, context: str) -> int:
+    """Raise unless `consumed` consists only of copies of `reference` splits."""
+    n = len(reference)
+    if not consumed:
+        raise RuntimeError(f"{context}: sklearn consumed no splits at all")
+    if len(consumed) % n != 0:
+        raise RuntimeError(
+            f"{context}: consumed {len(consumed)} split pairs, not a multiple of {n}"
+        )
+    ref = splits_digest(reference)
+    for start in range(0, len(consumed), n):
+        if splits_digest(consumed[start:start + n]) != ref:
+            raise RuntimeError(
+                f"{context}: consumed inner splits differ from the explicit joint-key "
+                f"splits (pass {start // n + 1}); sklearn re-derived its own folds"
+            )
+    return len(consumed) // n
 
 
 def main() -> int:
@@ -159,13 +274,16 @@ def main() -> int:
     y = meta["malignant"].to_numpy().astype(int)
     strat = (meta["skin_tone"].astype(str) + "_" + meta["malignant"].astype(str)).to_numpy()
     n = len(meta)
+    n_strata_all = int(len(np.unique(strat)))
 
     print(f"images           : {n}")
     print(f"malignant        : {y.sum()} ({100*y.mean():.1f}%)")
     print(f"strata           : {dict(pd.Series(strat).value_counts())}")
     print(f"outer folds      : {N_OUTER} (StratifiedKFold, shuffle, seed={SEED})")
-    print(f"inner folds      : {N_INNER}")
-    print(f"threshold rule   : tau_k = Q80(p_inner[benign])  -> specificity {SPEC_TARGET:.0%}")
+    print(f"inner folds      : {N_INNER} (explicit splits from the {n_strata_all}-level "
+          f"joint key, shared by search and calibration)")
+    print(f"threshold rule   : tau_k = empirical ROC point on p_inner[benign], "
+          f"realised specificity nearest {SPEC_TARGET:.0%}")
     print(f"class_weight     : none (probabilities on natural prevalence scale)")
 
     oof_rows = []
@@ -194,13 +312,38 @@ def main() -> int:
             strat_tr = strat[tr_idx]
 
             inner = StratifiedKFold(n_splits=N_INNER, shuffle=True, random_state=SEED)
+            # Build the inner splits ONCE from the 6-level joint key and reuse the
+            # exact same index list for both cross_val_score and
+            # cross_val_predict. Handing sklearn the splitter object would make it
+            # call split(X_tr, y_tr) internally and stratify on malignancy alone,
+            # losing the skin-tone balance between inner folds.
+            inner_splits = list(inner.split(X_tr, strat_tr))
+            if len(inner_splits) != N_INNER:
+                raise RuntimeError(f"unexpected inner fold count {len(inner_splits)}")
+            for j, (itr, iva) in enumerate(inner_splits):
+                n_strata_tr = len(np.unique(strat_tr[itr]))
+                n_strata_va = len(np.unique(strat_tr[iva]))
+                if n_strata_tr != n_strata_all or n_strata_va != n_strata_all:
+                    raise RuntimeError(
+                        f"{model} fold {k} inner {j}: only {n_strata_tr} strata in "
+                        f"inner-train / {n_strata_va} in inner-valid, "
+                        f"expected {n_strata_all}"
+                    )
+            digest = splits_digest(inner_splits)
 
             # --- 1. inner hyper-parameter search by log loss ----------------
             losses, configs = [], []
+            search_cv = RecordingSplits(inner_splits)
             for params in grid:
                 est = build_estimator(model, params)
+                search_cv.reset()
                 scores = cross_val_score(
-                    est, X_tr, y_tr, cv=inner, scoring="neg_log_loss", n_jobs=N_JOBS
+                    est, X_tr, y_tr, cv=search_cv, scoring="neg_log_loss",
+                    n_jobs=N_JOBS,
+                )
+                assert_same_splits(
+                    search_cv.consumed, inner_splits,
+                    f"{model} fold {k} inner log-loss search",
                 )
                 losses.append(-float(np.mean(scores)))
                 configs.append(params)
@@ -210,14 +353,35 @@ def main() -> int:
 
             # --- 2. inner OOF probabilities with the selected config --------
             est = build_estimator(model, best)
+            calib_cv = RecordingSplits(inner_splits)
             p_inner = cross_val_predict(
-                est, X_tr, y_tr, cv=inner, method="predict_proba", n_jobs=N_JOBS
+                est, X_tr, y_tr, cv=calib_cv, method="predict_proba",
+                n_jobs=N_JOBS,
             )[:, 1]
+            assert_same_splits(
+                calib_cv.consumed, inner_splits,
+                f"{model} fold {k} inner threshold calibration",
+            )
+            if p_inner.shape[0] != len(tr_idx):
+                raise RuntimeError("inner OOF length mismatch")
+            inner_fold_of_case = np.full(len(tr_idx), -1, dtype=int)
+            for j, (_, iva) in enumerate(inner_splits):
+                inner_fold_of_case[iva] = j + 1
+            if (inner_fold_of_case < 1).any():
+                raise RuntimeError("some inner cases were never in a validation fold")
 
             # --- 3. leak-free threshold from inner benign scores ------------
-            tau = specificity_threshold(p_inner[y_tr == 0])
+            # Empirical ROC operating point on the inner OOF benign scores only:
+            # the outer test fold plays no part in this choice.
+            cal = specificity_threshold(p_inner[y_tr == 0])
+            tau = cal["tau"]
             inner_spec = float(np.mean(p_inner[y_tr == 0] < tau))
             inner_sens = float(np.mean(p_inner[y_tr == 1] >= tau))
+            if abs(inner_spec - cal["realised_specificity"]) > 1e-12:
+                raise RuntimeError(
+                    f"{model} fold {k}: realised specificity {inner_spec:.6f} does not "
+                    f"match the calibrated value {cal['realised_specificity']:.6f}"
+                )
 
             # --- 4. refit on the full outer-training fold -------------------
             t_fit0 = time.perf_counter()
@@ -235,6 +399,7 @@ def main() -> int:
                     {
                         "model": model,
                         "outer_fold": k,
+                        "inner_fold": int(inner_fold_of_case[local_i]),
                         "row_index": int(global_i),
                         "DDI_ID": int(meta.loc[global_i, "DDI_ID"]),
                         "skin_tone": int(meta.loc[global_i, "skin_tone"]),
@@ -251,15 +416,32 @@ def main() -> int:
                     "best_params": best,
                     "inner_log_loss": round(best_loss, 6),
                     "tau_k": round(tau, 6),
+                    "tau_rule": "empirical ROC operating point on inner benign scores",
                     "inner_specificity_at_tau": round(inner_spec, 4),
+                    "inner_specificity_target": SPEC_TARGET,
+                    "inner_specificity_gap": round(inner_spec - SPEC_TARGET, 6),
+                    "inner_specificity_target_attainable": bool(cal["target_attainable"]),
+                    "inner_specificity_floor_met": bool(cal["specificity_floor_met"]),
+                    "inner_specificity_nearest_above": round(
+                        cal["nearest_attainable_above"], 6),
+                    "inner_specificity_nearest_below": round(
+                        cal["nearest_attainable_below"], 6),
+                    "inner_n_benign": int(cal["n_benign"]),
+                    "inner_benign_tied_at_cut": int(cal["tied_benign_at_cut"]),
                     "inner_sensitivity_at_tau": round(inner_sens, 4),
+                    "inner_folds_all_strata": int(len(inner_splits) * n_strata_all),
+                    "inner_splits_digest": digest,
                     "fit_seconds": round(t_fit, 4),
                 }
             )
             print(
                 f"  fold {k}: best={best} logloss={best_loss:.4f} "
-                f"tau_k={tau:.4f} inSpec={inner_spec:.3f} inSens={inner_sens:.3f} "
-                f"fit={t_fit:.2f}s"
+                f"tau_k={tau:.6f} inSpec={inner_spec:.4f} "
+                f"(target {SPEC_TARGET:.2f}, gap {inner_spec-SPEC_TARGET:+.4f}, "
+                f"ties={cal['tied_benign_at_cut']}) inSens={inner_sens:.3f} "
+                f"| inner {N_INNER} folds x {n_strata_all} strata OK "
+                f"| splits {digest} "
+                f"| fit={t_fit:.2f}s"
             )
 
         # --- OOF sanity -----------------------------------------------------
@@ -307,6 +489,9 @@ def main() -> int:
     summary = {}
     for m in MODELS:
         taus = [r["tau_k"] for r in fold_records[m]]
+        evolved = [r["inner_specificity_at_tau"] for r in fold_records[m]]
+        ties = [r["inner_benign_tied_at_cut"] for r in fold_records[m]]
+        attainable = [r["inner_specificity_target_attainable"] for r in fold_records[m]]
         summary[m] = {
             "description": DESCRIPTIONS[m],
             "feature_dim": int(np.load(CACHE / FEATURE_FILES[m], mmap_mode="r").shape[1]),
@@ -316,6 +501,17 @@ def main() -> int:
             "tau_min": round(float(np.min(taus)), 6),
             "tau_max": round(float(np.max(taus)), 6),
             "tau_cv": round(float(np.std(taus, ddof=1) / np.mean(taus)), 4),
+            "tau_rule": "empirical ROC operating point on inner benign scores",
+            "specificity_target": SPEC_TARGET,
+            "inner_specificity_mean": round(float(np.mean(evolved)), 4),
+            "inner_specificity_min": round(float(np.min(evolved)), 4),
+            "inner_specificity_max": round(float(np.max(evolved)), 4),
+            "inner_specificity_max_abs_gap": round(
+                float(max(abs(e - SPEC_TARGET) for e in evolved)), 4),
+            "n_folds_target_exactly_attained": int(sum(attainable)),
+            "inner_benign_tied_at_cut_total": int(sum(ties)),
+            "inner_splits_stratified_on_joint_key": True,
+            "inner_strata_per_fold": n_strata_all,
             "mean_fit_seconds": round(float(np.mean(train_times[m])), 4),
             "sd_fit_seconds": round(float(np.std(train_times[m], ddof=1)), 4),
         }
@@ -340,6 +536,13 @@ def main() -> int:
                 "tau SD": s["tau_sd"],
                 "tau range": f"{s['tau_min']:.4f}-{s['tau_max']:.4f}",
                 "tau CV": s["tau_cv"],
+                "Realised inner specificity mean": s["inner_specificity_mean"],
+                "Realised inner specificity range":
+                    f"{s['inner_specificity_min']:.3f}-{s['inner_specificity_max']:.3f}",
+                "Max abs gap to 0.80": s["inner_specificity_max_abs_gap"],
+                "Folds hitting target exactly": f"{s['n_folds_target_exactly_attained']}/5",
+                "Benign cases tied at cut (sum)": s["inner_benign_tied_at_cut_total"],
+                "Inner strata per fold": s["inner_strata_per_fold"],
                 "Mean fit time (s)": s["mean_fit_seconds"],
             }
         )
@@ -349,15 +552,29 @@ def main() -> int:
     print("\n" + "=" * 78)
     print("THRESHOLD STABILITY ACROSS OUTER FOLDS")
     print("=" * 78)
-    print(f"{'Model':<6}{'tau mean':>10}{'tau SD':>9}{'tau min':>9}{'tau max':>9}{'CV':>8}{'fit(s)':>9}")
+    print(f"{'Model':<6}{'tau mean':>10}{'tau SD':>9}{'tau min':>9}{'tau max':>9}{'CV':>8}"
+          f"{'inSpec':>8}{'maxgap':>8}{'fit(s)':>9}")
     for m in MODELS:
         s = summary[m]
         print(
             f"{m:<6}{s['tau_mean']:>10.4f}{s['tau_sd']:>9.4f}{s['tau_min']:>9.4f}"
-            f"{s['tau_max']:>9.4f}{s['tau_cv']:>8.3f}{s['mean_fit_seconds']:>9.2f}"
+            f"{s['tau_max']:>9.4f}{s['tau_cv']:>8.3f}"
+            f"{s['inner_specificity_mean']:>8.3f}"
+            f"{s['inner_specificity_max_abs_gap']:>8.3f}{s['mean_fit_seconds']:>9.2f}"
         )
 
-    print("\n-- OOF realised operating points (tau = fold-specific Q80 benign) --")
+    print("\n-- per-fold tau_k and realised inner specificity (target 0.80) --")
+    for m in MODELS:
+        parts = [
+            f"f{r['outer_fold']}:{r['tau_k']:.4f}/{r['inner_specificity_at_tau']:.3f}"
+            + (f"(tie={r['inner_benign_tied_at_cut']})"
+               if r["inner_benign_tied_at_cut"] > 1 else "")
+            for r in summary[m]["folds"]
+        ]
+        print(f"  {m:<5} " + "  ".join(parts)
+              + f"  | exact target in {summary[m]['n_folds_target_exactly_attained']}/5 folds")
+
+    print("\n-- OOF realised operating points (tau = empirical inner ROC point) --")
     print(f"{'Model':<6}{'Sens':>8}{'Spec':>8}{'AUC':>8}{'Brier':>8}")
     from sklearn.metrics import brier_score_loss, roc_auc_score
 

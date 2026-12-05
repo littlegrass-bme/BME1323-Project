@@ -1,0 +1,698 @@
+{
+  "generated_utc": "2026-12-05T18:06:41Z",
+  "snapshot_local": "2026-12-06T02:06:41+0800",
+  "script": "src/11_git_blob_hook_audit.py",
+  "read_only_commands_only": true,
+  "branch": "main",
+  "head": "7313c0ddca45bd3bec864ed8813d95db7aba1482",
+  "head_subject": "docs: move project documents into docs/ and fix stale paths",
+  "max_bytes_rule": 5242880,
+  "forbidden_prefixes": [
+    "ddi_data/",
+    "DermaCon_data/",
+    "cache/",
+    "weights/",
+    "checkpoints/",
+    "data/",
+    "归档/"
+  ],
+  "forbidden_extensions": [
+    ".npy",
+    ".npz",
+    ".pth",
+    ".pt",
+    ".bin",
+    ".ckpt",
+    ".safetensors",
+    ".onnx",
+    ".pkl",
+    ".joblib",
+    ".h5",
+    ".hdf5",
+    ".zip",
+    ".tar",
+    ".gz",
+    ".7z",
+    ".rar"
+  ],
+  "tracked_files": 49,
+  "tracked_total_worktree_bytes": 2872952,
+  "tracked_total_head_blob_bytes": 2693118,
+  "largest_worktree_bytes": 647560,
+  "largest_head_blob_bytes": 635547,
+  "top12_by_worktree_bytes": [
+    {
+      "path": "outputs/predictions/oof_by_threshold.csv",
+      "worktree_bytes": 647560,
+      "head_blob_bytes": 635547,
+      "delta_bytes": 12013
+    },
+    {
+      "path": "outputs/predictions/inner_oof_probs.csv",
+      "worktree_bytes": 643682,
+      "head_blob_bytes": 596479,
+      "delta_bytes": 47203
+    },
+    {
+      "path": "outputs/figures/Fig2_ROC_and_Calibration_Curves.png",
+      "worktree_bytes": 350499,
+      "head_blob_bytes": 350499,
+      "delta_bytes": 0
+    },
+    {
+      "path": "outputs/predictions/oof_probabilities.csv",
+      "worktree_bytes": 239567,
+      "head_blob_bytes": 235361,
+      "delta_bytes": 4206
+    },
+    {
+      "path": "outputs/figures/Fig4_Runtime_and_Tradeoff.png",
+      "worktree_bytes": 172128,
+      "head_blob_bytes": 172128,
+      "delta_bytes": 0
+    },
+    {
+      "path": "outputs/predictions/per_image_runtime.csv",
+      "worktree_bytes": 117923,
+      "head_blob_bytes": 117266,
+      "delta_bytes": 657
+    },
+    {
+      "path": "outputs/figures/Fig3_Fairness_Gap_ForestPlot.png",
+      "worktree_bytes": 117810,
+      "head_blob_bytes": 117810,
+      "delta_bytes": 0
+    },
+    {
+      "path": "outputs/tables/stats_results.json",
+      "worktree_bytes": 99373,
+      "head_blob_bytes": 44330,
+      "delta_bytes": 55043
+    },
+    {
+      "path": "outputs/figures/Fig1_Fairness_Metrics_by_SkinTone.png",
+      "worktree_bytes": 86833,
+      "head_blob_bytes": 86833,
+      "delta_bytes": 0
+    },
+    {
+      "path": "src/04_stats_analysis.py",
+      "worktree_bytes": 56137,
+      "head_blob_bytes": 38799,
+      "delta_bytes": 17338
+    },
+    {
+      "path": "outputs/predictions/fold_params.json",
+      "worktree_bytes": 30846,
+      "head_blob_bytes": 11813,
+      "delta_bytes": 19033
+    },
+    {
+      "path": "src/03_run_cv.py",
+      "worktree_bytes": 26292,
+      "head_blob_bytes": 15059,
+      "delta_bytes": 11233
+    }
+  ],
+  "all_tracked": [
+    {
+      "path": "outputs/predictions/oof_by_threshold.csv",
+      "worktree_bytes": 647560,
+      "head_blob_bytes": 635547,
+      "delta_bytes": 12013,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": false
+    },
+    {
+      "path": "outputs/predictions/inner_oof_probs.csv",
+      "worktree_bytes": 643682,
+      "head_blob_bytes": 596479,
+      "delta_bytes": 47203,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": false
+    },
+    {
+      "path": "outputs/figures/Fig2_ROC_and_Calibration_Curves.png",
+      "worktree_bytes": 350499,
+      "head_blob_bytes": 350499,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    },
+    {
+      "path": "outputs/predictions/oof_probabilities.csv",
+      "worktree_bytes": 239567,
+      "head_blob_bytes": 235361,
+      "delta_bytes": 4206,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": false
+    },
+    {
+      "path": "outputs/figures/Fig4_Runtime_and_Tradeoff.png",
+      "worktree_bytes": 172128,
+      "head_blob_bytes": 172128,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    },
+    {
+      "path": "outputs/predictions/per_image_runtime.csv",
+      "worktree_bytes": 117923,
+      "head_blob_bytes": 117266,
+      "delta_bytes": 657,
+      "delta_is_pure_crlf": true,
+      "content_matches_head": true
+    },
+    {
+      "path": "outputs/figures/Fig3_Fairness_Gap_ForestPlot.png",
+      "worktree_bytes": 117810,
+      "head_blob_bytes": 117810,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    },
+    {
+      "path": "outputs/tables/stats_results.json",
+      "worktree_bytes": 99373,
+      "head_blob_bytes": 44330,
+      "delta_bytes": 55043,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": false
+    },
+    {
+      "path": "outputs/figures/Fig1_Fairness_Metrics_by_SkinTone.png",
+      "worktree_bytes": 86833,
+      "head_blob_bytes": 86833,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    },
+    {
+      "path": "src/04_stats_analysis.py",
+      "worktree_bytes": 56137,
+      "head_blob_bytes": 38799,
+      "delta_bytes": 17338,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": false
+    },
+    {
+      "path": "outputs/predictions/fold_params.json",
+      "worktree_bytes": 30846,
+      "head_blob_bytes": 11813,
+      "delta_bytes": 19033,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": false
+    },
+    {
+      "path": "src/03_run_cv.py",
+      "worktree_bytes": 26292,
+      "head_blob_bytes": 15059,
+      "delta_bytes": 11233,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": false
+    },
+    {
+      "path": "outputs/figures/Fig4_Runtime_and_Tradeoff.pdf",
+      "worktree_bytes": 24613,
+      "head_blob_bytes": 24613,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    },
+    {
+      "path": "outputs/figures/Fig2_ROC_and_Calibration_Curves.pdf",
+      "worktree_bytes": 24335,
+      "head_blob_bytes": 24335,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    },
+    {
+      "path": "outputs/figures/Fig1_Fairness_Metrics_by_SkinTone.pdf",
+      "worktree_bytes": 21923,
+      "head_blob_bytes": 21923,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    },
+    {
+      "path": "reports/pilot_summary.md",
+      "worktree_bytes": 17347,
+      "head_blob_bytes": 16894,
+      "delta_bytes": 453,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": false
+    },
+    {
+      "path": "src/05_robustness.py",
+      "worktree_bytes": 16820,
+      "head_blob_bytes": 8519,
+      "delta_bytes": 8301,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": false
+    },
+    {
+      "path": "outputs/figures/Fig3_Fairness_Gap_ForestPlot.pdf",
+      "worktree_bytes": 16071,
+      "head_blob_bytes": 16071,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    },
+    {
+      "path": "docs/AI_EXECUTION_PLAN.md",
+      "worktree_bytes": 15988,
+      "head_blob_bytes": 15988,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    },
+    {
+      "path": "src/06_plot_figures.py",
+      "worktree_bytes": 15881,
+      "head_blob_bytes": 15881,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    },
+    {
+      "path": "docs/BME1323_Research_Plan_v4.md",
+      "worktree_bytes": 12606,
+      "head_blob_bytes": 12606,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    },
+    {
+      "path": "src/02_extract_features.py",
+      "worktree_bytes": 11765,
+      "head_blob_bytes": 11765,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    },
+    {
+      "path": "docs/数据库使用.md",
+      "worktree_bytes": 8960,
+      "head_blob_bytes": 8960,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    },
+    {
+      "path": "src/01_audit_data.py",
+      "worktree_bytes": 8862,
+      "head_blob_bytes": 8862,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    },
+    {
+      "path": "src/08_final_selfcheck.py",
+      "worktree_bytes": 8793,
+      "head_blob_bytes": 8793,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    },
+    {
+      "path": "src/07_check_figures.py",
+      "worktree_bytes": 7412,
+      "head_blob_bytes": 7412,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    },
+    {
+      "path": "outputs/tables/Table1_Main_Performance_Fairness.md",
+      "worktree_bytes": 7252,
+      "head_blob_bytes": 7218,
+      "delta_bytes": 34,
+      "delta_is_pure_crlf": true,
+      "content_matches_head": true
+    },
+    {
+      "path": "outputs/final_selfcheck.txt",
+      "worktree_bytes": 7048,
+      "head_blob_bytes": 6909,
+      "delta_bytes": 139,
+      "delta_is_pure_crlf": true,
+      "content_matches_head": true
+    },
+    {
+      "path": "docs/统计学分析.md",
+      "worktree_bytes": 6518,
+      "head_blob_bytes": 6518,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    },
+    {
+      "path": "outputs/tables/Table5_Robustness_Thresholds.md",
+      "worktree_bytes": 6215,
+      "head_blob_bytes": 6193,
+      "delta_bytes": 22,
+      "delta_is_pure_crlf": true,
+      "content_matches_head": true
+    },
+    {
+      "path": "docs/Final Project 项目要求.md",
+      "worktree_bytes": 6031,
+      "head_blob_bytes": 6031,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    },
+    {
+      "path": "outputs/tables/Table2_SkinTone_Group_Tests.md",
+      "worktree_bytes": 4847,
+      "head_blob_bytes": 4837,
+      "delta_bytes": 10,
+      "delta_is_pure_crlf": true,
+      "content_matches_head": true
+    },
+    {
+      "path": "outputs/tables/Table4_Runtime_Complexity_Tests.md",
+      "worktree_bytes": 4149,
+      "head_blob_bytes": 4139,
+      "delta_bytes": 10,
+      "delta_is_pure_crlf": true,
+      "content_matches_head": true
+    },
+    {
+      "path": "README.md",
+      "worktree_bytes": 4022,
+      "head_blob_bytes": 4022,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    },
+    {
+      "path": "outputs/tables/Table1_Main_Performance_Fairness.csv",
+      "worktree_bytes": 3960,
+      "head_blob_bytes": 3289,
+      "delta_bytes": 671,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": false
+    },
+    {
+      "path": "outputs/tables/Table5_Robustness_Thresholds.csv",
+      "worktree_bytes": 3954,
+      "head_blob_bytes": 1774,
+      "delta_bytes": 2180,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": false
+    },
+    {
+      "path": "outputs/tables/data_audit.json",
+      "worktree_bytes": 3319,
+      "head_blob_bytes": 3165,
+      "delta_bytes": 154,
+      "delta_is_pure_crlf": true,
+      "content_matches_head": true
+    },
+    {
+      "path": "outputs/tables/Table3_Model_Paired_Tests.md",
+      "worktree_bytes": 2359,
+      "head_blob_bytes": 2353,
+      "delta_bytes": 6,
+      "delta_is_pure_crlf": true,
+      "content_matches_head": true
+    },
+    {
+      "path": "outputs/tables/Table2_SkinTone_Group_Tests.csv",
+      "worktree_bytes": 2355,
+      "head_blob_bytes": 1649,
+      "delta_bytes": 706,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": false
+    },
+    {
+      "path": "outputs/tables/Table4_Runtime_Complexity_Tests.csv",
+      "worktree_bytes": 1997,
+      "head_blob_bytes": 1990,
+      "delta_bytes": 7,
+      "delta_is_pure_crlf": true,
+      "content_matches_head": false
+    },
+    {
+      "path": "scripts/precommit_size_check.ps1",
+      "worktree_bytes": 1962,
+      "head_blob_bytes": 1962,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    },
+    {
+      "path": "outputs/tables/TableS2_Fold_Thresholds.md",
+      "worktree_bytes": 1789,
+      "head_blob_bytes": 1779,
+      "delta_bytes": 10,
+      "delta_is_pure_crlf": true,
+      "content_matches_head": true
+    },
+    {
+      "path": "outputs/tables/TableS2_Fold_Thresholds.csv",
+      "worktree_bytes": 1366,
+      "head_blob_bytes": 987,
+      "delta_bytes": 379,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": false
+    },
+    {
+      "path": ".gitignore",
+      "worktree_bytes": 987,
+      "head_blob_bytes": 987,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    },
+    {
+      "path": "outputs/tables/Table3_Model_Paired_Tests.csv",
+      "worktree_bytes": 932,
+      "head_blob_bytes": 934,
+      "delta_bytes": -2,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": false
+    },
+    {
+      "path": "outputs/figure_layout_check.txt",
+      "worktree_bytes": 778,
+      "head_blob_bytes": 763,
+      "delta_bytes": 15,
+      "delta_is_pure_crlf": true,
+      "content_matches_head": true
+    },
+    {
+      "path": "outputs/tables/TableS1_Data_Audit.md",
+      "worktree_bytes": 692,
+      "head_blob_bytes": 684,
+      "delta_bytes": 8,
+      "delta_is_pure_crlf": true,
+      "content_matches_head": true
+    },
+    {
+      "path": "outputs/tables/TableS1_Data_Audit.csv",
+      "worktree_bytes": 215,
+      "head_blob_bytes": 210,
+      "delta_bytes": 5,
+      "delta_is_pure_crlf": true,
+      "content_matches_head": true
+    },
+    {
+      "path": "requirements.txt",
+      "worktree_bytes": 179,
+      "head_blob_bytes": 179,
+      "delta_bytes": 0,
+      "delta_is_pure_crlf": false,
+      "content_matches_head": true
+    }
+  ],
+  "over_5mb_or_forbidden": [],
+  "size_disagreements": {
+    "n": 27,
+    "n_pure_crlf": 13,
+    "n_real_content_change": 15,
+    "files_real_content_change": [
+      {
+        "path": "outputs/predictions/oof_by_threshold.csv",
+        "worktree_bytes": 647560,
+        "head_blob_bytes": 635547,
+        "delta_bytes": 12013
+      },
+      {
+        "path": "outputs/predictions/inner_oof_probs.csv",
+        "worktree_bytes": 643682,
+        "head_blob_bytes": 596479,
+        "delta_bytes": 47203
+      },
+      {
+        "path": "outputs/predictions/oof_probabilities.csv",
+        "worktree_bytes": 239567,
+        "head_blob_bytes": 235361,
+        "delta_bytes": 4206
+      },
+      {
+        "path": "outputs/tables/stats_results.json",
+        "worktree_bytes": 99373,
+        "head_blob_bytes": 44330,
+        "delta_bytes": 55043
+      },
+      {
+        "path": "src/04_stats_analysis.py",
+        "worktree_bytes": 56137,
+        "head_blob_bytes": 38799,
+        "delta_bytes": 17338
+      },
+      {
+        "path": "outputs/predictions/fold_params.json",
+        "worktree_bytes": 30846,
+        "head_blob_bytes": 11813,
+        "delta_bytes": 19033
+      },
+      {
+        "path": "src/03_run_cv.py",
+        "worktree_bytes": 26292,
+        "head_blob_bytes": 15059,
+        "delta_bytes": 11233
+      },
+      {
+        "path": "reports/pilot_summary.md",
+        "worktree_bytes": 17347,
+        "head_blob_bytes": 16894,
+        "delta_bytes": 453
+      },
+      {
+        "path": "src/05_robustness.py",
+        "worktree_bytes": 16820,
+        "head_blob_bytes": 8519,
+        "delta_bytes": 8301
+      },
+      {
+        "path": "outputs/tables/Table1_Main_Performance_Fairness.csv",
+        "worktree_bytes": 3960,
+        "head_blob_bytes": 3289,
+        "delta_bytes": 671
+      },
+      {
+        "path": "outputs/tables/Table5_Robustness_Thresholds.csv",
+        "worktree_bytes": 3954,
+        "head_blob_bytes": 1774,
+        "delta_bytes": 2180
+      },
+      {
+        "path": "outputs/tables/Table2_SkinTone_Group_Tests.csv",
+        "worktree_bytes": 2355,
+        "head_blob_bytes": 1649,
+        "delta_bytes": 706
+      },
+      {
+        "path": "outputs/tables/Table4_Runtime_Complexity_Tests.csv",
+        "worktree_bytes": 1997,
+        "head_blob_bytes": 1990,
+        "delta_bytes": 7
+      },
+      {
+        "path": "outputs/tables/TableS2_Fold_Thresholds.csv",
+        "worktree_bytes": 1366,
+        "head_blob_bytes": 987,
+        "delta_bytes": 379
+      },
+      {
+        "path": "outputs/tables/Table3_Model_Paired_Tests.csv",
+        "worktree_bytes": 932,
+        "head_blob_bytes": 934,
+        "delta_bytes": -2
+      }
+    ],
+    "line_ending_config": {
+      "core.autocrlf": "true",
+      "core.eol": "(unset)"
+    }
+  },
+  "hooks": {
+    "hooks_dir_entries": [
+      "applypatch-msg.sample",
+      "commit-msg.sample",
+      "fsmonitor-watchman.sample",
+      "post-update.sample",
+      "pre-applypatch.sample",
+      "pre-commit.sample",
+      "pre-merge-commit.sample",
+      "pre-push.sample",
+      "pre-rebase.sample",
+      "pre-receive.sample",
+      "prepare-commit-msg.sample",
+      "push-to-checkout.sample",
+      "sendemail-validate.sample",
+      "update.sample"
+    ],
+    "non_sample_hooks": [],
+    "core_hooksPath_local": null,
+    "core_hooksPath_global": null,
+    "pre_commit_installed": false,
+    "manual_gate_script": "scripts/precommit_size_check.ps1",
+    "manual_gate_present": true,
+    "ci_config_present": false,
+    "relies_on_manual_gate_only": true
+  },
+  "staged": {
+    "n_files": 0,
+    "total_bytes": 0,
+    "max_blob_bytes": 0,
+    "violations": [],
+    "rows": []
+  },
+  "prediction_artefacts": [
+    {
+      "file": "oof_probabilities.csv",
+      "bytes": 239567,
+      "rows": 3936,
+      "tracked": true,
+      "recommend_track": true,
+      "role": "core deliverable, 656x6 OOF probabilities"
+    },
+    {
+      "file": "inner_oof_probs.csv",
+      "bytes": 643682,
+      "rows": 15744,
+      "tracked": true,
+      "recommend_track": false,
+      "role": "regenerable inner-fold OOF probabilities"
+    },
+    {
+      "file": "oof_by_threshold.csv",
+      "bytes": 647560,
+      "rows": 11808,
+      "tracked": true,
+      "recommend_track": false,
+      "role": "regenerable threshold sweep predictions"
+    },
+    {
+      "file": "per_image_runtime.csv",
+      "bytes": 117923,
+      "rows": 656,
+      "tracked": true,
+      "recommend_track": false,
+      "role": "per-image latency instrumentation"
+    },
+    {
+      "file": "fold_params.json",
+      "bytes": 30846,
+      "rows": null,
+      "tracked": true,
+      "recommend_track": false,
+      "role": "regenerable per-fold hyper-parameters"
+    }
+  ],
+  "bulky_regenerable_total_bytes": 1440011,
+  "proposed_gitignore_block": [
+    "# keep the 656-row core deliverable",
+    "!outputs/predictions/oof_probabilities.csv",
+    "# keep bulky regenerable intermediates local",
+    "outputs/predictions/inner_oof_probs.csv",
+    "outputs/predictions/oof_by_threshold.csv",
+    "outputs/predictions/per_image_runtime.csv",
+    "outputs/predictions/fold_params.json"
+  ]
+}

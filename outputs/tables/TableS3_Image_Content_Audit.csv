@@ -1,0 +1,92 @@
+section,metric,FST I-II,FST III-IV,FST V-VI,Overall,note
+dataset,images in metadata,208,241,207,656,
+dataset,images decoded,208,241,207,656,
+dataset,unreadable images,0,0,0,0,missing or failed decode
+duplicates,images in exact-duplicate groups,0,0,0,0,identical SHA-256
+duplicates,images in near-duplicate pairs,33,21,15,69,aHash Hamming <= 4
+duplicates,near-duplicate images (corroborated),7,1,0,8,both hashes <= 4 and 64x64 pixel NCC >= 0.98
+duplicates,near-duplicate pairs (corroborated),4,0,0,4,per-column = pair anchored in that group
+duplicates,near-duplicate pairs (loose aHash),49,19,2,70,"upper bound, mostly false positives"
+pairing,filenames matching zero-padded DDI_ID,,,,656/656,stem must equal DDI_ID as 6 digits
+pairing,pairing exceptions,,,,0,
+format,PNG share (%),100.0,100.0,100.0,100.0,all images are PNG
+mode,mode RGB (n),158,182,88,428,raw counts
+mode,mode RGB share (%),76.0,75.5,42.5,65.2,share of that group's images
+mode,mode RGBA (n),50,59,119,228,raw counts
+mode,mode RGBA share (%),24.0,24.5,57.5,34.8,share of that group's images
+mode,dominant mode,RGB,RGB,RGBA,RGB,"flag = group dominated by a mode other than overall, or >=20 pp share shift"
+resolution,median W x H (FST I-II),,,,544 x 643,
+resolution,median W x H (FST III-IV),,,,926 x 797,
+resolution,median W x H (FST V-VI),,,,468 x 488,
+resolution,median megapixels,0.371,0.716,0.227,,
+verdict,verdict,,,,PASS,
+near_duplicate_pair,DDI_ID 291 vs 405,,,,aHash=0 dHash=1 ncc=0.9942 same_sha=False same_size=False,CORROBORATED near duplicate
+near_duplicate_pair,DDI_ID 413 vs 84,,,,aHash=0 dHash=29 ncc=0.7588 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 274 vs 531,,,,aHash=1 dHash=24 ncc=0.8926 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 291 vs 443,,,,aHash=1 dHash=33 ncc=0.6165 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 292 vs 406,,,,aHash=1 dHash=2 ncc=0.9808 same_sha=False same_size=False,CORROBORATED near duplicate
+near_duplicate_pair,DDI_ID 297 vs 546,,,,aHash=1 dHash=0 ncc=0.9842 same_sha=False same_size=False,CORROBORATED near duplicate
+near_duplicate_pair,DDI_ID 405 vs 443,,,,aHash=1 dHash=34 ncc=0.6195 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 268 vs 84,,,,aHash=2 dHash=29 ncc=0.8844 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 383 vs 52,,,,aHash=2 dHash=24 ncc=0.6751 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 396 vs 22,,,,aHash=2 dHash=24 ncc=0.8429 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 413 vs 268,,,,aHash=2 dHash=34 ncc=0.8116 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 426 vs 27,,,,aHash=2 dHash=16 ncc=0.8242 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 48 vs 194,,,,aHash=3 dHash=29 ncc=0.6547 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 259 vs 22,,,,aHash=3 dHash=27 ncc=0.8463 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 268 vs 21,,,,aHash=3 dHash=29 ncc=0.7776 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 268 vs 599,,,,aHash=3 dHash=27 ncc=0.9216 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 268 vs 620,,,,aHash=3 dHash=23 ncc=0.7733 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 274 vs 84,,,,aHash=3 dHash=35 ncc=0.8910 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 274 vs 268,,,,aHash=3 dHash=26 ncc=0.9506 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 274 vs 576,,,,aHash=3 dHash=30 ncc=0.7100 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 285 vs 271,,,,aHash=3 dHash=28 ncc=0.7610 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 293 vs 407,,,,aHash=3 dHash=1 ncc=0.9914 same_sha=False same_size=False,CORROBORATED near duplicate
+near_duplicate_pair,DDI_ID 325 vs 220,,,,aHash=3 dHash=20 ncc=0.7783 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 396 vs 586,,,,aHash=3 dHash=28 ncc=0.8195 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 413 vs 274,,,,aHash=3 dHash=32 ncc=0.8067 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 413 vs 599,,,,aHash=3 dHash=31 ncc=0.8306 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 461 vs 22,,,,aHash=3 dHash=28 ncc=0.8841 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 461 vs 546,,,,aHash=3 dHash=28 ncc=0.8669 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 461 vs 562,,,,aHash=3 dHash=25 ncc=0.8074 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 531 vs 21,,,,aHash=3 dHash=27 ncc=0.7044 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 531 vs 237,,,,aHash=3 dHash=24 ncc=0.7016 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 599 vs 84,,,,aHash=3 dHash=30 ncc=0.8323 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 613 vs 453,,,,aHash=3 dHash=31 ncc=0.7649 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 620 vs 546,,,,aHash=3 dHash=33 ncc=0.7291 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 635 vs 25,,,,aHash=3 dHash=17 ncc=0.8173 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 42 vs 271,,,,aHash=4 dHash=23 ncc=0.6843 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 48 vs 461,,,,aHash=4 dHash=27 ncc=0.8636 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 57 vs 75,,,,aHash=4 dHash=31 ncc=0.7103 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 61 vs 22,,,,aHash=4 dHash=31 ncc=0.7641 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 62 vs 214,,,,aHash=4 dHash=24 ncc=0.8666 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 72 vs 399,,,,aHash=4 dHash=16 ncc=0.6968 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 248 vs 231,,,,aHash=4 dHash=12 ncc=0.7327 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 252 vs 599,,,,aHash=4 dHash=38 ncc=0.8165 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 259 vs 62,,,,aHash=4 dHash=19 ncc=0.9260 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 259 vs 461,,,,aHash=4 dHash=31 ncc=0.9099 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 268 vs 396,,,,aHash=4 dHash=32 ncc=0.8410 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 268 vs 531,,,,aHash=4 dHash=30 ncc=0.8730 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 268 vs 546,,,,aHash=4 dHash=30 ncc=0.8417 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 271 vs 551,,,,aHash=4 dHash=13 ncc=0.8667 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 274 vs 21,,,,aHash=4 dHash=27 ncc=0.7625 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 274 vs 237,,,,aHash=4 dHash=28 ncc=0.6962 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 285 vs 351,,,,aHash=4 dHash=16 ncc=0.6538 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 296 vs 364,,,,aHash=4 dHash=8 ncc=0.8850 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 297 vs 461,,,,aHash=4 dHash=28 ncc=0.8666 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 297 vs 620,,,,aHash=4 dHash=33 ncc=0.7311 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 306 vs 257,,,,aHash=4 dHash=18 ncc=0.7359 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 336 vs 48,,,,aHash=4 dHash=29 ncc=0.7113 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 336 vs 344,,,,aHash=4 dHash=30 ncc=0.6835 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 365 vs 214,,,,aHash=4 dHash=30 ncc=0.7679 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 379 vs 220,,,,aHash=4 dHash=15 ncc=0.6217 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 413 vs 531,,,,aHash=4 dHash=32 ncc=0.7524 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 424 vs 118,,,,aHash=4 dHash=25 ncc=0.6561 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 465 vs 647,,,,aHash=4 dHash=25 ncc=0.7439 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 531 vs 84,,,,aHash=4 dHash=13 ncc=0.8724 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 531 vs 576,,,,aHash=4 dHash=26 ncc=0.7139 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 539 vs 499,,,,aHash=4 dHash=22 ncc=0.6764 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 546 vs 22,,,,aHash=4 dHash=24 ncc=0.8684 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 546 vs 61,,,,aHash=4 dHash=21 ncc=0.7813 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 635 vs 65,,,,aHash=4 dHash=18 ncc=0.8138 same_sha=False same_size=False,candidate only (not corroborated)
+near_duplicate_pair,DDI_ID 640 vs 34,,,,aHash=4 dHash=17 ncc=0.7008 same_sha=False same_size=False,candidate only (not corroborated)

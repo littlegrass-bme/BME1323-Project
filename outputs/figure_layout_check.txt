@@ -6,11 +6,14 @@ PASS  Fig1_Fairness_Metrics_by_SkinTone
   Fig2_ROC_and_Calibration_Curves.pdf  24 KB
 PASS  Fig2_ROC_and_Calibration_Curves
       no clipping, no text overlap, no legend-on-data
-  Fig3_Fairness_Gap_ForestPlot.png  2927x888px  300 DPI
-  Fig3_Fairness_Gap_ForestPlot.pdf  16 KB
+  Fig3_Fairness_Gap_ForestPlot.png  2932x885px  300 DPI
+  Fig3_Fairness_Gap_ForestPlot.pdf  20 KB
 PASS  Fig3_Fairness_Gap_ForestPlot
       no clipping, no text overlap, no legend-on-data
-  Fig4_Runtime_and_Tradeoff.png  2937x977px  300 DPI
-  Fig4_Runtime_and_Tradeoff.pdf  24 KB
-PASS  Fig4_Runtime_and_Tradeoff
-      no clipping, no text overlap, no legend-on-data
+  Fig4_Runtime_and_Tradeoff.png  2937x1007px  300 DPI
+  Fig4_Runtime_and_Tradeoff.pdf  22 KB
+FAIL  Fig4_Runtime_and_Tradeoff
+      OVERLAP annot 'M1' <-> annot 'M3b' area=7.8px^2
+      OVERLAP annot 'M2' <-> annot 'M3a' area=9.4px^2
+      OVERLAP annot 'M2' <-> annot 'M3b' area=66.7px^2
+      OVERLAP annot 'M3a' <-> annot 'M3b' area=90.0px^2

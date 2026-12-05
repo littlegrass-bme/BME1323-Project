@@ -7,13 +7,21 @@ Implements
 * DeLong AUC variance (fast midrank algorithm), used in two forms:
     - paired DeLong: same 656 images, two models (covariance term retained)
     - independent DeLong: disjoint skin-tone groups, same model
-* Stratified bootstrap (1000 replicates, strata = skin_tone x malignant)
+* Stratified bootstrap (1000 replicates, strata = skin_tone x malignant) giving
+  95% CIs for all five metrics (Sensitivity, Specificity, F1, ROC-AUC, Brier)
+  in every scope, Overall and the middle FST III-IV group included
+* Holm-Bonferroni step-down correction for two pre-specified test families,
+  with the raw p-values retained alongside the adjusted ones:
+    family1_dsens_vvi_vs_iii : 6 models, bootstrap p of the dSens V-VI vs I-II gap
+    family2a_sens_3group     : 6 models, 3-group sensitivity chi-square p
+    family2b_spec_3group     : 6 models, 3-group specificity chi-square p
 * R x 2 chi-square with automatic exact / Monte-Carlo fallback
 * Fisher exact test for two-group sensitivity / specificity contrasts
 * Exact McNemar (binomial) on the 171 malignant cases
 * Shapiro-Wilk, Levene, Kruskal-Wallis, Mann-Whitney U for runtime
 
-Outputs Table1..Table4 as .csv (and .md via 06).
+Outputs Table1..Table4 as .csv, plus stats_results.json, the single source of
+truth every downstream consumer reads for metric values and CIs.
 """
 
 from __future__ import annotations
@@ -46,7 +54,12 @@ SEED = 42
 N_BOOT = 1000
 MODELS = ["M1", "M2", "M3a", "M3b", "M4a", "M4b"]
 GROUPS = [("Overall", None), ("FST I-II", 12), ("FST III-IV", 34), ("FST V-VI", 56)]
+SCOPES = [g for g, _ in GROUPS]
+METRIC_KEYS = ["sens", "spec", "f1", "auc", "brier"]
+# bootstrap array suffixes: o_* for the overall scope, *_lo / *_mid / *_hi per group
+SCOPE_BOOT_SUFFIX = {"Overall": "o", "FST I-II": "lo", "FST III-IV": "mid", "FST V-VI": "hi"}
 RNG = np.random.default_rng(SEED)
+SCHEMA_VERSION = "2.0.0"
 
 
 # =========================================================================== #
@@ -192,6 +205,47 @@ def stratified_index_arrays(strata: np.ndarray, n_boot: int, rng) -> np.ndarray:
     return out
 
 
+def holm_bonferroni(p_raw: dict, family: str, description: str) -> dict:
+    """Holm-Bonferroni step-down adjustment for one pre-specified test family.
+
+    Sort the m raw p-values ascending, multiply the i-th smallest (1-based) by
+    (m - i + 1), then enforce monotonicity with a running maximum and cap at 1.
+    Raw p-values are kept untouched in the output; adjusted values are additive.
+    """
+    names = list(p_raw.keys())
+    m = len(names)
+    if m == 0:
+        return {"family": family, "description": description, "m": 0, "members": []}
+    p = np.array([float(p_raw[n]) for n in names], dtype=float)
+    if not np.isfinite(p).all():
+        raise ValueError(f"{family}: non-finite raw p-value")
+    order = np.argsort(p, kind="mergesort")  # ascending, ties keep input order
+    adjusted = np.empty(m, dtype=float)
+    running = 0.0
+    for rank, idx in enumerate(order, start=1):
+        val = min(1.0, (m - rank + 1) * p[idx])
+        running = max(running, val)  # monotone non-decreasing in the sorted order
+        adjusted[idx] = running
+    members = []
+    for rank, idx in enumerate(order, start=1):
+        members.append({
+            "test": names[idx],
+            "p_raw": float(p[idx]),
+            "p_holm": float(adjusted[idx]),
+            "rank": rank,
+            "multiplier": m - rank + 1,
+        })
+    return {
+        "family": family,
+        "description": description,
+        "method": "Holm-Bonferroni step-down (monotone, capped at 1.0)",
+        "m": int(m),
+        "members": members,
+        "p_holm": {names[i]: float(adjusted[i]) for i in range(m)},
+        "p_raw": {names[i]: float(p[i]) for i in range(m)},
+    }
+
+
 def bootstrap_gap(
     y, pred_map, strata, tone, n_boot=N_BOOT, rng=None
 ):
@@ -200,47 +254,57 @@ def bootstrap_gap(
     strata : skin_tone x malignant key used for resampling (keeps both the
              group sizes and the within-group prevalence fixed)
     tone   : integer skin-tone code per image, used to select groups
+
+    Collects all five metrics for the Overall scope, for the two extreme groups
+    (FST I-II and FST V-VI) and for the middle group (FST III-IV), so Table 1 can
+    report bootstrap CIs for every scope rather than only for the extremes.
     """
     if rng is None:
         rng = np.random.default_rng(SEED)
     boot = stratified_index_arrays(strata, n_boot, rng)
-    out = {m: {"sens_lo": [], "sens_hi": [], "f1_lo": [], "f1_hi": [],
-               "auc_lo": [], "auc_hi": [], "brier_lo": [], "brier_hi": [],
-               "spec_lo": [], "spec_hi": [],
-               "o_sens": [], "o_spec": [], "o_f1": [], "o_auc": [], "o_brier": [],
-               "dsens": [], "df1": [], "dauc": [], "dbrier": []} for m in MODELS}
+    keys = ["sens", "spec", "f1", "auc", "brier"]
+    out = {m: {f"{metric}_{part}": [] for metric in keys for part in ("lo", "mid", "hi")}
+           for m in MODELS}
+    for m in MODELS:
+        out[m].update({f"o_{metric}": [] for metric in keys})
+        out[m].update({"dsens": [], "df1": [], "dauc": [], "dbrier": []})
+    n_valid = 0
     for b in range(n_boot):
         ix = boot[b]
         yb = y[ix]
         tb = tone[ix]
-        mlo_m, mhi_m = tb == 12, tb == 56
+        mlo_m, mmid_m, mhi_m = tb == 12, tb == 34, tb == 56
         # guard: a resample can in principle miss a class in a tiny stratum
-        if yb[mlo_m].sum() == 0 or yb[mhi_m].sum() == 0 or yb[mlo_m].sum() == mlo_m.sum() \
-                or yb[mhi_m].sum() == mhi_m.sum() or mlo_m.sum() == 0 or mhi_m.sum() == 0:
+        if yb[mlo_m].sum() == 0 or yb[mhi_m].sum() == 0 \
+                or yb[mlo_m].sum() == mlo_m.sum() or yb[mhi_m].sum() == mhi_m.sum() \
+                or mlo_m.sum() == 0 or mhi_m.sum() == 0:
             continue
+        if yb[mmid_m].sum() == 0 or yb[mmid_m].sum() == mmid_m.sum():
+            continue
+        n_valid += 1
         for m in MODELS:
             p = pred_map[m]["prob"][ix]
             d = pred_map[m]["pred"][ix]
             mlo = metrics(yb[mlo_m], p[mlo_m], d[mlo_m])
+            mmid = metrics(yb[mmid_m], p[mmid_m], d[mmid_m])
             mhi = metrics(yb[mhi_m], p[mhi_m], d[mhi_m])
             mo = metrics(yb, p, d)
             r = out[m]
             r["o_sens"].append(mo["sens"]); r["o_spec"].append(mo["spec"])
             r["o_f1"].append(mo["f1"]); r["o_auc"].append(mo["auc"])
             r["o_brier"].append(mo["brier"])
-            r["sens_lo"].append(mlo["sens"]); r["sens_hi"].append(mhi["sens"])
-            r["spec_lo"].append(mlo["spec"]); r["spec_hi"].append(mhi["spec"])
-            r["f1_lo"].append(mlo["f1"]); r["f1_hi"].append(mhi["f1"])
-            r["auc_lo"].append(mlo["auc"]); r["auc_hi"].append(mhi["auc"])
-            r["brier_lo"].append(mlo["brier"]); r["brier_hi"].append(mhi["brier"])
+            for metric in keys:
+                r[f"{metric}_lo"].append(mlo[metric])
+                r[f"{metric}_mid"].append(mmid[metric])
+                r[f"{metric}_hi"].append(mhi[metric])
             r["dsens"].append(mhi["sens"] - mlo["sens"])
             r["df1"].append(mhi["f1"] - mlo["f1"])
             r["dauc"].append(mhi["auc"] - mlo["auc"])
             r["dbrier"].append(mhi["brier"] - mlo["brier"])
     res = {}
     for m in MODELS:
-        r = out[m]
-        res[m] = {k: np.asarray(v, dtype=float) for k, v in r.items()}
+        res[m] = {k: np.asarray(v, dtype=float) for k, v in out[m].items()}
+        res[m]["_n_valid"] = n_valid
     return res
 
 
@@ -249,6 +313,88 @@ def ci(arr: np.ndarray, lo=2.5, hi=97.5) -> tuple[float, float]:
     if a.size == 0:
         return (float("nan"), float("nan"))
     return (float(np.percentile(a, lo)), float(np.percentile(a, hi)))
+
+
+def validate_sidecar(path: Path) -> dict:
+    """Assert that the written stats_results.json is complete enough to be the
+    single source of truth for every downstream consumer.
+
+    Checks, for each model and each scope: all five metrics present with a finite
+    point estimate and a finite, ordered 95% CI; all group test p-values present
+    in raw form, with Holm-adjusted companions and the family label; gap blocks
+    with estimates, CIs and p-values; paired and runtime blocks non-empty; and a
+    provenance header carrying n_boot, seed and schema_version.
+    """
+    obj = json.loads(path.read_text(encoding="utf-8"))
+    problems: list[str] = []
+
+    for key in ("schema_version", "provenance", "metrics", "gap", "group_tests",
+                "holm", "paired", "runtime"):
+        if key not in obj:
+            problems.append(f"missing top-level key {key!r}")
+    prov = obj.get("provenance", {})
+    for key in ("n_boot", "seed", "multiple_comparison", "bootstrap"):
+        if key not in prov:
+            problems.append(f"provenance missing {key!r}")
+    if obj.get("schema_version") != SCHEMA_VERSION:
+        problems.append(f"schema_version {obj.get('schema_version')!r} != {SCHEMA_VERSION!r}")
+
+    for m in MODELS:
+        mm = obj["metrics"].get(m, {})
+        for scope in SCOPES:
+            cell = mm.get(scope)
+            if not cell:
+                problems.append(f"{m}/{scope}: metrics block missing")
+                continue
+            for metric in METRIC_KEYS:
+                rec = cell.get(metric)
+                if not rec:
+                    problems.append(f"{m}/{scope}: metric {metric} missing")
+                    continue
+                pt = rec.get("point")
+                lo, hi = rec.get("ci95", [None, None])
+                if pt is None or not np.isfinite(pt):
+                    problems.append(f"{m}/{scope}/{metric}: non-finite point estimate")
+                if lo is None or hi is None or not (np.isfinite(lo) and np.isfinite(hi)):
+                    problems.append(f"{m}/{scope}/{metric}: non-finite CI")
+                elif lo > hi:
+                    problems.append(f"{m}/{scope}/{metric}: CI reversed {lo} > {hi}")
+                elif not (lo - 1e-9 <= pt <= hi + 1e-9):
+                    problems.append(f"{m}/{scope}/{metric}: point outside its own CI")
+        g = obj["gap"].get(m, {})
+        for key in ("dsens", "dsens_ci95", "dsens_p_raw", "dsens_p_holm",
+                    "df1", "df1_ci95", "df1_p_raw", "dauc", "dauc_ci95", "dauc_p_raw",
+                    "dbrier", "dbrier_ci95", "dbrier_p_raw"):
+            if key not in g:
+                problems.append(f"gap[{m}] missing {key!r}")
+        gt = obj["group_tests"].get(m, {})
+        for key in ("sens_3grp", "spec_3grp"):
+            rec = gt.get(key)
+            if not rec:
+                problems.append(f"group_tests[{m}] missing {key!r}")
+            elif "p" not in rec or "p_holm" not in rec or "p_family" not in rec:
+                problems.append(f"group_tests[{m}][{key}] lacks raw p / p_holm / p_family")
+        for key in ("paired", "runtime"):
+            if not obj.get(key):
+                problems.append(f"{key} block is empty")
+    for fam in ("family1_dsens_vvi_vs_iii", "family2a_sens_3group",
+                "family2b_spec_3group"):
+        rec = obj["holm"].get(fam)
+        if not rec:
+            problems.append(f"holm family {fam!r} missing")
+        elif rec.get("m") != len(MODELS):
+            problems.append(f"holm family {fam!r} covers {rec.get('m')} tests, expected 6")
+        else:
+            for p_raw, p_adj in zip(rec["p_raw"].values(), rec["p_holm"].values()):
+                if p_adj < p_raw - 1e-12:
+                    problems.append(f"holm {fam}: adjusted {p_adj} < raw {p_raw}")
+                if p_adj > 1.0 + 1e-12:
+                    problems.append(f"holm {fam}: adjusted {p_adj} > 1")
+
+    if problems:
+        raise RuntimeError("stats_results.json failed validation:\n  "
+                           + "\n  ".join(problems))
+    return obj
 
 
 def boot_pvalue(boot_diff: np.ndarray, obs: float) -> float:
@@ -401,7 +547,7 @@ def main() -> int:
             point[m][gname] = metrics(y[mask], pred_map[m]["prob"][mask],
                                       pred_map[m]["pred"][mask])
 
-    print("\n-- point estimates (tau = fold-specific Q80 benign) --")
+    print("\n-- point estimates (tau = fold-specific empirical 80% specificity) --")
     hdr = f"{'Model':<6}{'Scope':<12}{'N':>5}{'Sens':>7}{'Spec':>7}{'F1':>7}{'AUC':>7}{'Brier':>7}"
     print(hdr)
     for m in MODELS:
@@ -410,12 +556,57 @@ def main() -> int:
             print(f"{m:<6}{gname:<12}{r['n']:>5}{r['sens']:>7.3f}{r['spec']:>7.3f}"
                   f"{r['f1']:>7.3f}{r['auc']:>7.3f}{r['brier']:>7.3f}")
 
+    # --- DeLong / rank-AUC cross-check against sklearn ----------------------
+    # The DeLong code is unchanged; this asserts it still reproduces sklearn's
+    # roc_auc_score to 6 decimals on every scope.
+    from sklearn.metrics import roc_auc_score
+
+    max_rank_diff = 0.0
+    max_delong_diff = 0.0
+    for m in MODELS:
+        for gname, gval in GROUPS:
+            mask = np.ones(len(meta), dtype=bool) if gval is None else (tone == gval)
+            sk = float(roc_auc_score(y[mask], pred_map[m]["prob"][mask]))
+            max_rank_diff = max(max_rank_diff, abs(sk - point[m][gname]["auc"]))
+            delong_auc, _ = delong_cov(
+                np.atleast_2d(pred_map[m]["prob"][mask]), y[mask])
+            max_delong_diff = max(max_delong_diff, abs(sk - float(delong_auc[0])))
+    if max_rank_diff > 5e-7 or max_delong_diff > 5e-7:
+        raise RuntimeError(
+            f"AUC cross-check failed: rank diff {max_rank_diff:.2e}, "
+            f"DeLong diff {max_delong_diff:.2e} (need < 5e-7)"
+        )
+    print(f"\n-- AUC cross-check vs sklearn: max |diff| rank-AUC {max_rank_diff:.2e}, "
+          f"DeLong {max_delong_diff:.2e} (both < 5e-7, i.e. 6 decimals) --")
+
     # -------------------------------------------------------------- bootstrap
     print(f"\n-- stratified bootstrap ({N_BOOT} replicates, 6 strata) --")
     t0 = time.perf_counter()
     boot = bootstrap_gap(y, pred_map, strata_key, tone,
                          rng=np.random.default_rng(SEED))
-    print(f"   done in {time.perf_counter()-t0:.1f}s")
+    n_valid_boot = int(boot[MODELS[0]]["_n_valid"])
+    print(f"   done in {time.perf_counter()-t0:.1f}s; "
+          f"{n_valid_boot}/{N_BOOT} usable replicates")
+
+    # bootstrap 95% CIs for all five metrics in all four scopes
+    scope_ci = {}
+    for m in MODELS:
+        scope_ci[m] = {}
+        for gname in SCOPES:
+            part = SCOPE_BOOT_SUFFIX[gname]
+            scope_ci[m][gname] = {
+                metric: ci(boot[m][f"o_{metric}" if part == "o" else f"{metric}_{part}"])
+                for metric in METRIC_KEYS
+            }
+
+    print("\n-- bootstrap 95% CIs by scope (Sens / Spec / F1 / AUC / Brier) --")
+    for m in MODELS:
+        for gname in SCOPES:
+            cells = "  ".join(
+                f"{metric}:{scope_ci[m][gname][metric][0]:.3f}-{scope_ci[m][gname][metric][1]:.3f}"
+                for metric in METRIC_KEYS
+            )
+            print(f"  {m:<4} {gname:<11} {cells}")
 
     gap = {}
     for m in MODELS:
@@ -493,6 +684,46 @@ def main() -> int:
         print(f"{m:<6}{gt['sens_3grp']['p']:>13.4f}{gt['spec_3grp']['p']:>13.4f}"
               f"{gt['sens_fisher_lo_hi']['p']:>15.4f}{gt['spec_fisher_lo_hi']['p']:>15.4f}"
               f"{gt['delong_indep']['FST I-II vs FST V-VI']['p']:>14.4f}")
+
+    # ------------------------------------------------- Holm-Bonferroni families
+    # Two pre-specified families only. Raw p-values are always kept alongside.
+    holm = {
+        "family1_dsens_vvi_vs_iii": holm_bonferroni(
+            {m: gap[m]["dsens_p"] for m in MODELS},
+            family="family1_dsens_vvi_vs_iii",
+            description=("Primary: stratified-bootstrap p for the FST V-VI minus "
+                         "FST I-II sensitivity gap, one test per model (m=6)"),
+        ),
+        "family2a_sens_3group": holm_bonferroni(
+            {m: group_tests[m]["sens_3grp"]["p"] for m in MODELS},
+            family="family2a_sens_3group",
+            description=("Secondary: 3-group sensitivity chi-square p, one test per "
+                         "model (m=6)"),
+        ),
+        "family2b_spec_3group": holm_bonferroni(
+            {m: group_tests[m]["spec_3grp"]["p"] for m in MODELS},
+            family="family2b_spec_3group",
+            description=("Secondary: 3-group specificity chi-square p, one test per "
+                         "model (m=6)"),
+        ),
+    }
+    # fold the adjusted values into the gap / group-test records
+    for m in MODELS:
+        gap[m]["dsens_p_holm"] = holm["family1_dsens_vvi_vs_iii"]["p_holm"][m]
+        gap[m]["dsens_p_family"] = "family1_dsens_vvi_vs_iii"
+        group_tests[m]["sens_3grp"]["p_holm"] = holm["family2a_sens_3group"]["p_holm"][m]
+        group_tests[m]["spec_3grp"]["p_holm"] = holm["family2b_spec_3group"]["p_holm"][m]
+        group_tests[m]["sens_3grp"]["p_family"] = "family2a_sens_3group"
+        group_tests[m]["spec_3grp"]["p_family"] = "family2b_spec_3group"
+
+    print("\n-- Holm-Bonferroni adjustment (raw p retained) --")
+    print(f"{'Family':<28}{'Model':<6}{'rank':>5}{'x':>4}{'p raw':>11}{'p Holm':>11}")
+    for fam_key in ("family1_dsens_vvi_vs_iii", "family2a_sens_3group",
+                    "family2b_spec_3group"):
+        for member in holm[fam_key]["members"]:
+            print(f"{fam_key:<28}{member['test']:<6}{member['rank']:>5}"
+                  f"{member['multiplier']:>4}{member['p_raw']:>11.5f}"
+                  f"{member['p_holm']:>11.5f}")
 
     # ------------------------------------------------------- paired comparisons
     print("\n-- paired model comparisons (M4a vs M1, M4b vs M1) --")
@@ -687,22 +918,22 @@ def main() -> int:
               f"rho(time,MP)={rho:.3f} | KW p per-MP={kw_mp.pvalue:.3e}")
 
     # ------------------------------------------------------------------ tables
-    # Table 1: long format, four scopes plus a gap row block
+    # Table 1: long format, four scopes plus a gap row block.
+    # Every scope now carries bootstrap 95% CIs for all five metrics; the gap
+    # block additionally reports the raw bootstrap p and its Holm-adjusted
+    # counterpart from the pre-specified primary family.
     t1_rows = []
     for m in MODELS:
         for gname, _ in GROUPS:
             r = point[m][gname]
-            if gname == "FST I-II":
-                sc = ci(boot[m]["sens_lo"]); fc = ci(boot[m]["f1_lo"])
-                pc = ci(boot[m]["spec_lo"]); ac = ci(boot[m]["auc_lo"]); bc = ci(boot[m]["brier_lo"])
-            elif gname == "FST V-VI":
-                sc = ci(boot[m]["sens_hi"]); fc = ci(boot[m]["f1_hi"])
-                pc = ci(boot[m]["spec_hi"]); ac = ci(boot[m]["auc_hi"]); bc = ci(boot[m]["brier_hi"])
-            elif gname == "Overall":
-                sc = ci(boot[m]["o_sens"]); fc = ci(boot[m]["o_f1"])
-                pc = ci(boot[m]["o_spec"]); ac = ci(boot[m]["o_auc"]); bc = ci(boot[m]["o_brier"])
-            else:
-                sc = fc = pc = ac = bc = (float("nan"), float("nan"))
+            c = scope_ci[m][gname]
+
+            def _ci(cell) -> str:
+                lo, hi = cell
+                if not (np.isfinite(lo) and np.isfinite(hi)):
+                    return "n/a"
+                return f"{lo:.3f}-{hi:.3f}"
+
             fmt = lambda x: "n/a" if not np.isfinite(x) else f"{x:.3f}"  # noqa: E731
             t1_rows.append({
                 "Model": m,
@@ -710,18 +941,20 @@ def main() -> int:
                 "N": r["n"],
                 "Malignant": r["n_mal"],
                 "Sensitivity": fmt(r["sens"]),
-                "Sensitivity 95% CI": f"{fmt(sc[0])}-{fmt(sc[1])}" if np.isfinite(sc[0]) else "n/a",
+                "Sensitivity 95% CI": _ci(c["sens"]),
                 "Specificity": fmt(r["spec"]),
-                "Specificity 95% CI": f"{fmt(pc[0])}-{fmt(pc[1])}" if np.isfinite(pc[0]) else "n/a",
+                "Specificity 95% CI": _ci(c["spec"]),
                 "F1-score": fmt(r["f1"]),
-                "F1 95% CI": f"{fmt(fc[0])}-{fmt(fc[1])}" if np.isfinite(fc[0]) else "n/a",
+                "F1 95% CI": _ci(c["f1"]),
                 "ROC-AUC": fmt(r["auc"]),
-                "AUC 95% CI": f"{fmt(ac[0])}-{fmt(ac[1])}" if np.isfinite(ac[0]) else "n/a",
+                "AUC 95% CI": _ci(c["auc"]),
                 "Brier": fmt(r["brier"]),
-                "Brier 95% CI": f"{fmt(bc[0])}-{fmt(bc[1])}" if np.isfinite(bc[0]) else "n/a",
+                "Brier 95% CI": _ci(c["brier"]),
+                "Bootstrap p (raw)": "",
+                "Holm-adjusted p": "",
+                "Test family": "",
             })
         g = gap[m]
-        fmt = lambda x: f"{x:.3f}"  # noqa: E731
         t1_rows.append({
             "Model": m,
             "Scope": "Gap V-VI minus I-II",
@@ -737,11 +970,14 @@ def main() -> int:
             "AUC 95% CI": f"{g['dauc_ci'][0]:+.3f} to {g['dauc_ci'][1]:+.3f}",
             "Brier": f"{g['dbrier']:+.3f}",
             "Brier 95% CI": f"{g['dbrier_ci'][0]:+.3f} to {g['dbrier_ci'][1]:+.3f}",
+            "Bootstrap p (raw)": f"{g['dsens_p']:.4f}",
+            "Holm-adjusted p": f"{g['dsens_p_holm']:.4f}",
+            "Test family": "F1: dSens V-VI vs I-II (primary)",
         })
     t1 = pd.DataFrame(t1_rows)
     t1.to_csv(TABLES / "Table1_Main_Performance_Fairness.csv", index=False, encoding="utf-8")
 
-    # Table 2: skin tone group tests
+    # Table 2: skin tone group tests, raw and Holm-adjusted p side by side
     t2_rows = []
     for m in MODELS:
         gt = group_tests[m]
@@ -749,8 +985,12 @@ def main() -> int:
         t2_rows.append({
             "Model": m,
             "3-group sensitivity test": gt["sens_3grp"]["method"],
-            "3-group sensitivity p": f"{gt['sens_3grp']['p']:.4f}",
-            "3-group specificity p": f"{gt['spec_3grp']['p']:.4f}",
+            "3-group sensitivity p (raw)": f"{gt['sens_3grp']['p']:.4f}",
+            "3-group sensitivity p (Holm)": f"{gt['sens_3grp']['p_holm']:.4f}",
+            "3-group specificity p (raw)": f"{gt['spec_3grp']['p']:.4f}",
+            "3-group specificity p (Holm)": f"{gt['spec_3grp']['p_holm']:.4f}",
+            "Holm family (sensitivity)": gt["sens_3grp"]["p_family"],
+            "Holm family (specificity)": gt["spec_3grp"]["p_family"],
             "Fisher sensitivity V-VI vs I-II p": f"{gt['sens_fisher_lo_hi']['p']:.4f}",
             "Fisher specificity V-VI vs I-II p": f"{gt['spec_fisher_lo_hi']['p']:.4f}",
             "Fisher sensitivity I-II vs III-IV p": f"{gt['sens_fisher_pairs']['FST I-II vs FST III-IV']:.4f}",
@@ -760,7 +1000,9 @@ def main() -> int:
             "Independent DeLong AUC III-IV vs V-VI p": f"{gt['delong_indep']['FST III-IV vs FST V-VI']['p']:.4f}",
             "Delta Sens (V-VI - I-II)": f"{g['dsens']:+.3f}",
             "Delta Sens 95% CI": f"{g['dsens_ci'][0]:+.3f} to {g['dsens_ci'][1]:+.3f}",
-            "Delta Sens bootstrap p": f"{g['dsens_p']:.4f}",
+            "Delta Sens bootstrap p (raw)": f"{g['dsens_p']:.4f}",
+            "Delta Sens p (Holm)": f"{g['dsens_p_holm']:.4f}",
+            "Delta Sens Holm family": g["dsens_p_family"],
             "Delta F1 (V-VI - I-II)": f"{g['df1']:+.3f}",
             "Delta F1 95% CI": f"{g['df1_ci'][0]:+.3f} to {g['df1_ci'][1]:+.3f}",
             "Delta F1 bootstrap p": f"{g['df1_p']:.4f}",
@@ -810,18 +1052,147 @@ def main() -> int:
     t4.to_csv(TABLES / "Table4_Runtime_Complexity_Tests.csv", index=False, encoding="utf-8")
 
     # ------------------------------------------------------------- sidecar json
+    # Single source of truth for every downstream consumer (05_robustness,
+    # 06_plot_figures). For each model and scope it carries the point estimates,
+    # the bootstrap 95% CIs of all five metrics, every group-test p-value in raw
+    # and Holm-adjusted form, the gap estimates with CIs and p-values, the paired
+    # comparisons and the runtime tests. The legacy "point" / "gap" / "runtime"
+    # layouts are preserved so existing readers keep working.
+    metrics_block = {}
+    for m in MODELS:
+        metrics_block[m] = {}
+        for gname in SCOPES:
+            r = point[m][gname]
+            c = scope_ci[m][gname]
+            metrics_block[m][gname] = {
+                "n": r["n"], "n_malignant": r["n_mal"], "n_benign": r["n_ben"],
+                "tp": r["tp"], "fn": r["fn"], "fp": r["fp"], "tn": r["tn"],
+            }
+            for metric in METRIC_KEYS:
+                metrics_block[m][gname][metric] = {
+                    "point": float(r[metric]),
+                    "ci95": [float(c[metric][0]), float(c[metric][1])],
+                    "ci_method": "stratified bootstrap percentile, 6 strata",
+                    "n_boot": N_BOOT,
+                    "seed": SEED,
+                }
+
+    gap_block = {}
+    for m in MODELS:
+        g = gap[m]
+        gap_block[m] = {
+            "contrast": "FST V-VI minus FST I-II",
+            "dsens": float(g["dsens"]),
+            "dsens_ci95": [float(g["dsens_ci"][0]), float(g["dsens_ci"][1])],
+            "dsens_p_raw": float(g["dsens_p"]),
+            "dsens_p_holm": float(g["dsens_p_holm"]),
+            "dsens_holm_family": g["dsens_p_family"],
+            "df1": float(g["df1"]),
+            "df1_ci95": [float(g["df1_ci"][0]), float(g["df1_ci"][1])],
+            "df1_p_raw": float(g["df1_p"]),
+            "dauc": float(g["dauc"]),
+            "dauc_ci95": [float(g["dauc_ci"][0]), float(g["dauc_ci"][1])],
+            "dauc_p_raw": float(g["dauc_p"]),
+            "dbrier": float(g["dbrier"]),
+            "dbrier_ci95": [float(g["dbrier_ci"][0]), float(g["dbrier_ci"][1])],
+            "dbrier_p_raw": float(g["dbrier_p"]),
+            # back-compatible aliases used by 06_plot_figures
+            "dsens_ci": [float(g["dsens_ci"][0]), float(g["dsens_ci"][1])],
+            "dsens_p": float(g["dsens_p"]),
+            "df1_ci": [float(g["df1_ci"][0]), float(g["df1_ci"][1])],
+            "df1_p": float(g["df1_p"]),
+            "dauc_ci": [float(g["dauc_ci"][0]), float(g["dauc_ci"][1])],
+            "dauc_p": float(g["dauc_p"]),
+            "dbrier_ci": [float(g["dbrier_ci"][0]), float(g["dbrier_ci"][1])],
+            "dbrier_p": float(g["dbrier_p"]),
+        }
+
+    def _clean(obj):
+        """Recursively convert numpy scalars / tuples into JSON-native types."""
+        if isinstance(obj, dict):
+            return {str(k): _clean(v) for k, v in obj.items()}
+        if isinstance(obj, (list, tuple)):
+            return [_clean(v) for v in obj]
+        if isinstance(obj, (np.floating, np.integer)):
+            return obj.item()
+        if isinstance(obj, np.ndarray):
+            return [_clean(v) for v in obj.tolist()]
+        return obj
+
     sidecar = {
-        "point": point,
-        "gap": {m: {k: (list(v) if isinstance(v, tuple) else v) for k, v in gap[m].items()}
-                for m in MODELS},
-        "group_tests": group_tests,
-        "paired": paired,
-        "runtime": runtime_tests,
+        "schema_version": SCHEMA_VERSION,
+        "provenance": {
+            "n_boot": N_BOOT,
+            "seed": SEED,
+            "n_images": int(len(meta)),
+            "n_malignant": int(y.sum()),
+            "n_benign": int(len(y) - y.sum()),
+            "strata": {str(k): int(v) for k, v in
+                       pd.Series([f"{t}_{yy}" for t, yy in zip(tone, y)]
+                                 ).value_counts().items()},
+            "bootstrap": {
+                "n_boot": N_BOOT,
+                "seed": SEED,
+                "strata": "skin_tone x malignant (6 levels)",
+                "ci": "percentile 2.5 / 97.5",
+                "usable_replicates": n_valid_boot,
+                "p_value_rule": "shifted-null bootstrap, two-sided",
+            },
+            "threshold_rule": {
+                "name": "empirical inner ROC operating point",
+                "target_specificity": 0.80,
+                "calibrated_inside": "inner OOF benign scores of each outer fold",
+                "tau_source": "outputs/predictions/fold_params.json",
+            },
+            "multiple_comparison": {
+                "method": "Holm-Bonferroni step-down, monotone, capped at 1.0",
+                "families": {
+                    k: {"description": v["description"], "m": v["m"]}
+                    for k, v in holm.items()
+                },
+                "note": "raw p-values are never replaced; adjusted values are additional",
+            },
+            "metric_definitions": {
+                "sens": "TP / (TP + FN)",
+                "spec": "TN / (TN + FP), realised at the fold-specific tau_k",
+                "f1": "harmonic mean of precision and sensitivity",
+                "auc": "rank-based (Mann-Whitney), tie-corrected",
+                "brier": "mean squared error of the predicted probability",
+            },
+        },
+        "models": {
+            m: {"description": str(fold_params[m].get("description", m)),
+                "feature_dim": int(fold_params[m]["feature_dim"])}
+            for m in MODELS
+        },
+        "metrics": metrics_block,
+        "gap": gap_block,
+        "group_tests": _clean({
+            m: {
+                "sens_3grp": group_tests[m]["sens_3grp"],
+                "spec_3grp": group_tests[m]["spec_3grp"],
+                "sens_fisher_vvi_vs_iii": group_tests[m]["sens_fisher_lo_hi"],
+                "spec_fisher_vvi_vs_iii": group_tests[m]["spec_fisher_lo_hi"],
+                "sens_fisher_pairs": group_tests[m]["sens_fisher_pairs"],
+                "spec_fisher_pairs": group_tests[m]["spec_fisher_pairs"],
+                "delong_independent": group_tests[m]["delong_indep"],
+            }
+            for m in MODELS
+        }),
+        "holm": _clean(holm),
+        "paired": _clean(paired),
+        "runtime": _clean(runtime_tests),
+        "runtime_table": t4.to_dict(orient="records"),
+        # ---- back-compatible blocks (existing readers) ----
+        "point": _clean(point),
         "n_boot": N_BOOT,
         "seed": SEED,
     }
     with open(TABLES / "stats_results.json", "w", encoding="utf-8") as f:
-        json.dump(sidecar, f, indent=2, default=float)
+        json.dump(_clean(sidecar), f, indent=2, default=float, ensure_ascii=False)
+
+    # fail loudly rather than ship a half-empty sidecar
+    validate_sidecar(TABLES / "stats_results.json")
 
     print("\n" + "=" * 78)
     print("TABLES WRITTEN")

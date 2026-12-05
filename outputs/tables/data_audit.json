@@ -61,6 +61,7 @@
   "n_readable": 656,
   "n_unreadable": 0,
   "unreadable_detail": [],
+  "n_alpha_nonopaque": 0,
   "extra_files_in_image_dir": [
     "ddi_metadata.csv"
   ],
@@ -107,49 +108,97 @@
       ]
     ]
   },
+  "colour_mode_by_group": {
+    "RGB": {
+      "FST I-II": 158,
+      "FST III-IV": 182,
+      "FST V-VI": 88
+    },
+    "RGBA": {
+      "FST I-II": 50,
+      "FST III-IV": 59,
+      "FST V-VI": 119
+    }
+  },
+  "colour_mode_chi2": {
+    "chi2": 68.92652231026747,
+    "p": 1.0784396627727308e-15,
+    "dof": 2
+  },
   "malignant_disease_composition": {
     "FST I-II": {
       "n_malignant": 49,
       "n_unique_diseases": 12,
-      "top5": {
+      "disease_counts": {
         "squamous-cell-carcinoma-in-situ": 15,
         "basal-cell-carcinoma": 7,
         "basal-cell-carcinoma-nodular": 6,
         "melanoma-acral-lentiginous": 4,
-        "squamous-cell-carcinoma-keratoacanthoma": 3
+        "squamous-cell-carcinoma-keratoacanthoma": 3,
+        "kaposi-sarcoma": 3,
+        "squamous-cell-carcinoma": 3,
+        "mycosis-fungoides": 3,
+        "melanoma": 2,
+        "basal-cell-carcinoma-superficial": 1,
+        "metastatic-carcinoma": 1,
+        "nodular-melanoma-(nm)": 1
       }
     },
     "FST III-IV": {
       "n_malignant": 74,
       "n_unique_diseases": 13,
-      "top5": {
+      "disease_counts": {
         "basal-cell-carcinoma": 34,
         "squamous-cell-carcinoma-in-situ": 10,
         "squamous-cell-carcinoma": 9,
         "squamous-cell-carcinoma-keratoacanthoma": 4,
-        "melanoma": 4
+        "melanoma": 4,
+        "melanoma-in-situ": 3,
+        "mycosis-fungoides": 3,
+        "metastatic-carcinoma": 2,
+        "basal-cell-carcinoma-superficial": 1,
+        "leukemia-cutis": 1,
+        "kaposi-sarcoma": 1,
+        "blastic-plasmacytoid-dendritic-cell-neoplasm": 1,
+        "sebaceous-carcinoma": 1
       }
     },
     "FST V-VI": {
       "n_malignant": 48,
       "n_unique_diseases": 11,
-      "top5": {
+      "disease_counts": {
         "mycosis-fungoides": 26,
         "squamous-cell-carcinoma": 5,
         "melanoma-in-situ": 3,
         "squamous-cell-carcinoma-in-situ": 3,
-        "melanoma-acral-lentiginous": 3
+        "melanoma-acral-lentiginous": 3,
+        "kaposi-sarcoma": 2,
+        "metastatic-carcinoma": 2,
+        "melanoma": 1,
+        "atypical-spindle-cell-nevus-of-reed": 1,
+        "squamous-cell-carcinoma-keratoacanthoma": 1,
+        "subcutaneous-t-cell-lymphoma": 1
       }
     }
   },
-  "bcc_by_group": {
+  "bcc_by_group_exact": {
     "FST I-II": 7,
     "FST III-IV": 34,
     "FST V-VI": 0
   },
+  "bcc_by_group_aggregated": {
+    "FST I-II": 14,
+    "FST III-IV": 35,
+    "FST V-VI": 0
+  },
   "mycosis_fungoides_by_group": {
-    "FST I-II": 0,
-    "FST III-IV": 0,
+    "FST I-II": 3,
+    "FST III-IV": 3,
     "FST V-VI": 26
-  }
+  },
+  "bcc_variants_present": [
+    "basal-cell-carcinoma",
+    "basal-cell-carcinoma-nodular",
+    "basal-cell-carcinoma-superficial"
+  ]
 }

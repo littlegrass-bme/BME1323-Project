@@ -1,0 +1,123 @@
+section,disease,n,n_malignant,n_benign,assigned_malignant,clinical_class,expected,confidence,review_verdict,rationale
+label_review,squamous-cell-carcinoma-keratoacanthoma,8,8,0,True,malignant-epithelial,borderline,low,arguable,"keratoacanthoma, usually self-resolving but grouped with well-differentiated SCC"
+label_review,actinic-keratosis,4,0,4,False,premalignant,borderline,low,arguable,field-cancerisation precursor of SCC; benign assignment is defensible but inconsistent with SCC-in-situ being malignant
+label_review,atypical-spindle-cell-nevus-of-reed,1,1,0,True,borderline-melanocytic,borderline,low,arguable,"atypical Reed/Spitz naevus, uncertain malignant potential; counterpart label without 'atypical' is benign, so the split is internally coherent"
+label_review,melanocytic-nevi,119,0,119,False,benign-melanocytic,benign,high,consistent,common melanocytic naevi
+label_review,seborrheic-keratosis,58,0,58,False,benign-neoplastic,benign,high,consistent,seborrhoeic keratosis
+label_review,verruca-vulgaris,50,0,50,False,benign-infectious,benign,high,consistent,viral wart
+label_review,basal-cell-carcinoma,41,41,0,True,malignant-epithelial,malignant,high,consistent,"BCC, locally destructive keratinocyte carcinoma"
+label_review,epidermal-cyst,35,0,35,False,benign-cystic,benign,high,consistent,epidermoid cyst
+label_review,mycosis-fungoides,32,32,0,True,malignant-haematologic,malignant,high,consistent,cutaneous T-cell lymphoma
+label_review,squamous-cell-carcinoma-in-situ,28,28,0,True,malignant-epithelial,malignant,high,consistent,"Bowen disease, full-thickness epidermal atypia; in-situ rather than invasive, so arguable in a strict invasive-only dichotomy"
+label_review,dermatofibroma,22,0,22,False,benign-neoplastic,benign,moderate,consistent,"benign fibrous histiocytoma, differential is DFSP"
+label_review,acrochordon,19,0,19,False,benign-neoplastic,benign,high,consistent,skin tag
+label_review,squamous-cell-carcinoma,17,17,0,True,malignant-epithelial,malignant,high,consistent,invasive SCC
+label_review,dysplastic-nevus,16,0,16,False,benign-melanocytic,benign,moderate,consistent,"dysplastic naevus, precursor but conventionally benign"
+label_review,pyogenic-granuloma,14,0,14,False,benign-vascular,benign,high,consistent,lobular capillary haemangioma
+label_review,seborrheic-keratosis-irritated,14,0,14,False,benign-neoplastic,benign,high,consistent,irritated seborrhoeic keratosis
+label_review,neurofibroma,12,0,12,False,benign-neoplastic,benign,high,consistent,benign nerve sheath tumour
+label_review,angioma,11,0,11,False,benign-vascular,benign,high,consistent,benign vascular lesion
+label_review,eccrine-poroma,10,0,10,False,benign-neoplastic,benign,high,consistent,"benign adnexal tumour, malignant counterpart is porocarcinoma"
+label_review,melanoma,7,7,0,True,malignant-melanocytic,malignant,high,consistent,cutaneous melanoma
+label_review,melanoma-acral-lentiginous,7,7,0,True,malignant-melanocytic,malignant,high,consistent,acral lentiginous melanoma
+label_review,basal-cell-carcinoma-nodular,6,6,0,True,malignant-epithelial,malignant,high,consistent,nodular BCC subtype
+label_review,kaposi-sarcoma,6,6,0,True,malignant-mesenchymal,malignant,high,consistent,HHV8-driven vascular sarcoma
+label_review,melanoma-in-situ,6,6,0,True,malignant-melanocytic,malignant,high,consistent,melanoma in situ; non-invasive but malignant melanocytic
+label_review,blue-nevus,6,0,6,False,benign-melanocytic,benign,high,consistent,blue naevus
+label_review,lipoma,6,0,6,False,benign-neoplastic,benign,high,consistent,benign lipomatous tumour
+label_review,molluscum-contagiosum,6,0,6,False,benign-infectious,benign,high,consistent,poxvirus infection
+label_review,nevus-lipomatosus-superficialis,6,0,6,False,benign-neoplastic,benign,high,consistent,superficial lipomatous naevus
+label_review,metastatic-carcinoma,5,5,0,True,malignant-epithelial,malignant,high,consistent,metastatic carcinoma by definition
+label_review,inverted-follicular-keratosis,5,0,5,False,benign-neoplastic,benign,high,consistent,inverted follicular keratosis
+label_review,prurigo-nodularis,5,0,5,False,benign-inflammatory,benign,high,consistent,prurigo nodularis
+label_review,eczema-spongiotic-dermatitis,4,0,4,False,benign-inflammatory,benign,high,consistent,spongiotic dermatitis
+label_review,solar-lentigo,4,0,4,False,benign-melanocytic,benign,high,consistent,"lentigo solaris, differential is lentigo maligna"
+label_review,abrasions-ulcerations-and-physical-injuries,3,0,3,False,benign-reactive,benign,high,consistent,physical injury
+label_review,arteriovenous-hemangioma,3,0,3,False,benign-vascular,benign,high,consistent,benign vascular lesion
+label_review,benign-keratosis,3,0,3,False,benign-neoplastic,benign,high,consistent,benign keratosis
+label_review,hyperpigmentation,3,0,3,False,benign-pigmentary,benign,high,consistent,pigmentary disorder
+label_review,trichilemmoma,3,0,3,False,benign-neoplastic,benign,high,consistent,trichilemmoma
+label_review,basal-cell-carcinoma-superficial,2,2,0,True,malignant-epithelial,malignant,high,consistent,superficial BCC subtype
+label_review,acquired-digital-fibrokeratoma,2,0,2,False,benign-neoplastic,benign,high,consistent,acquired digital fibrokeratoma
+label_review,condyloma-accuminatum,2,0,2,False,benign-infectious,benign,high,consistent,HPV wart
+label_review,fibrous-papule,2,0,2,False,benign-neoplastic,benign,high,consistent,fibrous papule of the face
+label_review,foreign-body-granuloma,2,0,2,False,benign-inflammatory,benign,high,consistent,foreign body reaction
+label_review,graft-vs-host-disease,2,0,2,False,benign-inflammatory,benign,high,consistent,"transplant complication, not a neoplasm"
+label_review,onychomycosis,2,0,2,False,benign-infectious,benign,high,consistent,nail fungal infection
+label_review,scar,2,0,2,False,benign-reactive,benign,high,consistent,scar
+label_review,syringocystadenoma-papilliferum,2,0,2,False,benign-neoplastic,benign,high,consistent,benign adnexal tumour
+label_review,trichofolliculoma,2,0,2,False,benign-neoplastic,benign,high,consistent,trichofolliculoma
+label_review,xanthogranuloma,2,0,2,False,benign-neoplastic,benign,high,consistent,juvenile xanthogranuloma
+label_review,blastic-plasmacytoid-dendritic-cell-neoplasm,1,1,0,True,malignant-haematologic,malignant,high,consistent,"BPDCN, aggressive myeloid malignancy"
+label_review,leukemia-cutis,1,1,0,True,malignant-haematologic,malignant,high,consistent,cutaneous leukaemic infiltrate
+label_review,nodular-melanoma-(nm),1,1,0,True,malignant-melanocytic,malignant,high,consistent,nodular melanoma
+label_review,sebaceous-carcinoma,1,1,0,True,malignant-epithelial,malignant,high,consistent,sebaceous carcinoma
+label_review,subcutaneous-t-cell-lymphoma,1,1,0,True,malignant-haematologic,malignant,high,consistent,subcutaneous panniculitis-like T-cell lymphoma
+label_review,abscess,1,0,1,False,benign-inflammatory,benign,high,consistent,cutaneous abscess
+label_review,acne-cystic,1,0,1,False,benign-inflammatory,benign,high,consistent,cystic acne
+label_review,acral-melanotic-macule,1,0,1,False,benign-melanocytic,benign,moderate,consistent,"acral melanotic macule, main differential is early acral melanoma"
+label_review,angioleiomyoma,1,0,1,False,benign-vascular,benign,high,consistent,benign vascular smooth-muscle tumour
+label_review,cellular-neurothekeoma,1,0,1,False,benign-neoplastic,benign,high,consistent,benign nerve sheath tumour
+label_review,chondroid-syringoma,1,0,1,False,benign-neoplastic,benign,high,consistent,chondroid syringoma
+label_review,clear-cell-acanthoma,1,0,1,False,benign-neoplastic,benign,high,consistent,clear cell acanthoma
+label_review,coccidioidomycosis,1,0,1,False,benign-infectious,benign,high,consistent,fungal infection
+label_review,dermatomyositis,1,0,1,False,benign-inflammatory,benign,high,consistent,"autoimmune myopathy, not a neoplasm"
+label_review,epidermal-nevus,1,0,1,False,benign-melanocytic,benign,high,consistent,epidermal naevus
+label_review,focal-acral-hyperkeratosis,1,0,1,False,benign-neoplastic,benign,high,consistent,focal acral hyperkeratosis
+label_review,folliculitis,1,0,1,False,benign-inflammatory,benign,high,consistent,folliculitis
+label_review,glomangioma,1,0,1,False,benign-vascular,benign,high,consistent,benign glomus tumour
+label_review,hematoma,1,0,1,False,benign-reactive,benign,high,consistent,haematoma
+label_review,keloid,1,0,1,False,benign-reactive,benign,high,consistent,keloid
+label_review,lichenoid-keratosis,1,0,1,False,benign-neoplastic,benign,high,consistent,lichenoid keratosis
+label_review,lymphocytic-infiltrations,1,0,1,False,benign-inflammatory,benign,moderate,consistent,"benign lymphocytic infiltrate, differential is lymphoma"
+label_review,morphea,1,0,1,False,benign-inflammatory,benign,high,consistent,localised scleroderma
+label_review,neuroma,1,0,1,False,benign-neoplastic,benign,high,consistent,traumatic neuroma
+label_review,pigmented-spindle-cell-nevus-of-reed,1,0,1,False,benign-melanocytic,benign,moderate,consistent,ordinary Reed naevus
+label_review,reactive-lymphoid-hyperplasia,1,0,1,False,benign-inflammatory,benign,moderate,consistent,"pseudolymphoma, differential is cutaneous lymphoma"
+label_review,tinea-pedis,1,0,1,False,benign-infectious,benign,high,consistent,dermatophyte infection
+label_review,verruciform-xanthoma,1,0,1,False,benign-neoplastic,benign,high,consistent,verruciform xanthoma
+label_review,wart,1,0,1,False,benign-infectious,benign,high,consistent,viral wart
+malignant_composition,squamous-cell-carcinoma-in-situ,15,15,0,True,FST I-II,30.6% of group malignant,,,"FST I-II, n_malignant=49"
+malignant_composition,basal-cell-carcinoma,7,7,0,True,FST I-II,14.3% of group malignant,,,"FST I-II, n_malignant=49"
+malignant_composition,basal-cell-carcinoma-nodular,6,6,0,True,FST I-II,12.2% of group malignant,,,"FST I-II, n_malignant=49"
+malignant_composition,melanoma-acral-lentiginous,4,4,0,True,FST I-II,8.2% of group malignant,,,"FST I-II, n_malignant=49"
+malignant_composition,squamous-cell-carcinoma-keratoacanthoma,3,3,0,True,FST I-II,6.1% of group malignant,,,"FST I-II, n_malignant=49"
+malignant_composition,kaposi-sarcoma,3,3,0,True,FST I-II,6.1% of group malignant,,,"FST I-II, n_malignant=49"
+malignant_composition,squamous-cell-carcinoma,3,3,0,True,FST I-II,6.1% of group malignant,,,"FST I-II, n_malignant=49"
+malignant_composition,mycosis-fungoides,3,3,0,True,FST I-II,6.1% of group malignant,,,"FST I-II, n_malignant=49"
+malignant_composition,melanoma,2,2,0,True,FST I-II,4.1% of group malignant,,,"FST I-II, n_malignant=49"
+malignant_composition,basal-cell-carcinoma-superficial,1,1,0,True,FST I-II,2.0% of group malignant,,,"FST I-II, n_malignant=49"
+malignant_composition,metastatic-carcinoma,1,1,0,True,FST I-II,2.0% of group malignant,,,"FST I-II, n_malignant=49"
+malignant_composition,nodular-melanoma-(nm),1,1,0,True,FST I-II,2.0% of group malignant,,,"FST I-II, n_malignant=49"
+malignant_composition,basal-cell-carcinoma,34,34,0,True,FST III-IV,45.9% of group malignant,,,"FST III-IV, n_malignant=74"
+malignant_composition,squamous-cell-carcinoma-in-situ,10,10,0,True,FST III-IV,13.5% of group malignant,,,"FST III-IV, n_malignant=74"
+malignant_composition,squamous-cell-carcinoma,9,9,0,True,FST III-IV,12.2% of group malignant,,,"FST III-IV, n_malignant=74"
+malignant_composition,squamous-cell-carcinoma-keratoacanthoma,4,4,0,True,FST III-IV,5.4% of group malignant,,,"FST III-IV, n_malignant=74"
+malignant_composition,melanoma,4,4,0,True,FST III-IV,5.4% of group malignant,,,"FST III-IV, n_malignant=74"
+malignant_composition,melanoma-in-situ,3,3,0,True,FST III-IV,4.1% of group malignant,,,"FST III-IV, n_malignant=74"
+malignant_composition,mycosis-fungoides,3,3,0,True,FST III-IV,4.1% of group malignant,,,"FST III-IV, n_malignant=74"
+malignant_composition,metastatic-carcinoma,2,2,0,True,FST III-IV,2.7% of group malignant,,,"FST III-IV, n_malignant=74"
+malignant_composition,basal-cell-carcinoma-superficial,1,1,0,True,FST III-IV,1.4% of group malignant,,,"FST III-IV, n_malignant=74"
+malignant_composition,leukemia-cutis,1,1,0,True,FST III-IV,1.4% of group malignant,,,"FST III-IV, n_malignant=74"
+malignant_composition,kaposi-sarcoma,1,1,0,True,FST III-IV,1.4% of group malignant,,,"FST III-IV, n_malignant=74"
+malignant_composition,blastic-plasmacytoid-dendritic-cell-neoplasm,1,1,0,True,FST III-IV,1.4% of group malignant,,,"FST III-IV, n_malignant=74"
+malignant_composition,sebaceous-carcinoma,1,1,0,True,FST III-IV,1.4% of group malignant,,,"FST III-IV, n_malignant=74"
+malignant_composition,mycosis-fungoides,26,26,0,True,FST V-VI,54.2% of group malignant,,,"FST V-VI, n_malignant=48"
+malignant_composition,squamous-cell-carcinoma,5,5,0,True,FST V-VI,10.4% of group malignant,,,"FST V-VI, n_malignant=48"
+malignant_composition,melanoma-in-situ,3,3,0,True,FST V-VI,6.2% of group malignant,,,"FST V-VI, n_malignant=48"
+malignant_composition,squamous-cell-carcinoma-in-situ,3,3,0,True,FST V-VI,6.2% of group malignant,,,"FST V-VI, n_malignant=48"
+malignant_composition,melanoma-acral-lentiginous,3,3,0,True,FST V-VI,6.2% of group malignant,,,"FST V-VI, n_malignant=48"
+malignant_composition,kaposi-sarcoma,2,2,0,True,FST V-VI,4.2% of group malignant,,,"FST V-VI, n_malignant=48"
+malignant_composition,metastatic-carcinoma,2,2,0,True,FST V-VI,4.2% of group malignant,,,"FST V-VI, n_malignant=48"
+malignant_composition,melanoma,1,1,0,True,FST V-VI,2.1% of group malignant,,,"FST V-VI, n_malignant=48"
+malignant_composition,atypical-spindle-cell-nevus-of-reed,1,1,0,True,FST V-VI,2.1% of group malignant,,,"FST V-VI, n_malignant=48"
+malignant_composition,squamous-cell-carcinoma-keratoacanthoma,1,1,0,True,FST V-VI,2.1% of group malignant,,,"FST V-VI, n_malignant=48"
+malignant_composition,subcutaneous-t-cell-lymphoma,1,1,0,True,FST V-VI,2.1% of group malignant,,,"FST V-VI, n_malignant=48"
+bcc_variant,basal-cell-carcinoma,41,41,0,True,BCC subtype,FST I-II=7; FST III-IV=34; FST V-VI=0,,,aggregate with the other BCC subtypes for group comparisons
+bcc_variant,basal-cell-carcinoma-nodular,6,6,0,True,BCC subtype,FST I-II=6; FST III-IV=0; FST V-VI=0,,,aggregate with the other BCC subtypes for group comparisons
+bcc_variant,basal-cell-carcinoma-superficial,2,2,0,True,BCC subtype,FST I-II=1; FST III-IV=1; FST V-VI=0,,,aggregate with the other BCC subtypes for group comparisons
+group_count,BCC exact base label,41,41,0,True,,FST I-II=7; FST III-IV=34; FST V-VI=0,,,
+group_count,BCC aggregated,49,49,0,True,,FST I-II=14; FST III-IV=35; FST V-VI=0,,,
+group_count,mycosis-fungoides,32,32,0,True,,FST I-II=3; FST III-IV=3; FST V-VI=26,,,
+verdict,contradictory labels,0,,,,,,,none,no label carries both malignant values
+verdict,clear clinical errors,0,,,,,,,none,no high-confidence clinical misassignment detected

@@ -1,0 +1,699 @@
+{
+  "generated_utc": "2026-12-05T17:58:04Z",
+  "script": "src/10_disease_label_audit.py",
+  "metadata": "D:\\大三上\\医学统计与数据分析\\project\\ddi_data\\ddi_metadata.csv",
+  "read_only": true,
+  "n_rows": 656,
+  "n_malignant": 171,
+  "n_benign": 485,
+  "n_distinct_labels": 78,
+  "contradictory_labels": [],
+  "n_contradictory_labels": 0,
+  "review_counts": {
+    "consistent": 75,
+    "clear_error": 0,
+    "arguable": 3
+  },
+  "clear_errors": [],
+  "arguable": [
+    {
+      "disease": "squamous-cell-carcinoma-keratoacanthoma",
+      "n": 8,
+      "n_malignant": 8,
+      "n_benign": 0,
+      "assigned_malignant": true,
+      "clinical_class": "malignant-epithelial",
+      "expected": "borderline",
+      "confidence": "low",
+      "review_verdict": "arguable"
+    },
+    {
+      "disease": "atypical-spindle-cell-nevus-of-reed",
+      "n": 1,
+      "n_malignant": 1,
+      "n_benign": 0,
+      "assigned_malignant": true,
+      "clinical_class": "borderline-melanocytic",
+      "expected": "borderline",
+      "confidence": "low",
+      "review_verdict": "arguable"
+    },
+    {
+      "disease": "actinic-keratosis",
+      "n": 4,
+      "n_malignant": 0,
+      "n_benign": 4,
+      "assigned_malignant": false,
+      "clinical_class": "premalignant",
+      "expected": "borderline",
+      "confidence": "low",
+      "review_verdict": "arguable"
+    }
+  ],
+  "oncological_term_but_benign": [],
+  "benign_term_but_malignant": [
+    "atypical-spindle-cell-nevus-of-reed"
+  ],
+  "clinical_reference": {
+    "basal-cell-carcinoma": {
+      "clinical_class": "malignant-epithelial",
+      "expected": "malignant",
+      "confidence": "high",
+      "rationale": "BCC, locally destructive keratinocyte carcinoma"
+    },
+    "basal-cell-carcinoma-nodular": {
+      "clinical_class": "malignant-epithelial",
+      "expected": "malignant",
+      "confidence": "high",
+      "rationale": "nodular BCC subtype"
+    },
+    "basal-cell-carcinoma-superficial": {
+      "clinical_class": "malignant-epithelial",
+      "expected": "malignant",
+      "confidence": "high",
+      "rationale": "superficial BCC subtype"
+    },
+    "squamous-cell-carcinoma": {
+      "clinical_class": "malignant-epithelial",
+      "expected": "malignant",
+      "confidence": "high",
+      "rationale": "invasive SCC"
+    },
+    "squamous-cell-carcinoma-in-situ": {
+      "clinical_class": "malignant-epithelial",
+      "expected": "malignant",
+      "confidence": "high",
+      "rationale": "Bowen disease, full-thickness epidermal atypia; in-situ rather than invasive, so arguable in a strict invasive-only dichotomy"
+    },
+    "squamous-cell-carcinoma-keratoacanthoma": {
+      "clinical_class": "malignant-epithelial",
+      "expected": "borderline",
+      "confidence": "low",
+      "rationale": "keratoacanthoma, usually self-resolving but grouped with well-differentiated SCC"
+    },
+    "sebaceous-carcinoma": {
+      "clinical_class": "malignant-epithelial",
+      "expected": "malignant",
+      "confidence": "high",
+      "rationale": "sebaceous carcinoma"
+    },
+    "metastatic-carcinoma": {
+      "clinical_class": "malignant-epithelial",
+      "expected": "malignant",
+      "confidence": "high",
+      "rationale": "metastatic carcinoma by definition"
+    },
+    "melanoma": {
+      "clinical_class": "malignant-melanocytic",
+      "expected": "malignant",
+      "confidence": "high",
+      "rationale": "cutaneous melanoma"
+    },
+    "melanoma-acral-lentiginous": {
+      "clinical_class": "malignant-melanocytic",
+      "expected": "malignant",
+      "confidence": "high",
+      "rationale": "acral lentiginous melanoma"
+    },
+    "melanoma-in-situ": {
+      "clinical_class": "malignant-melanocytic",
+      "expected": "malignant",
+      "confidence": "high",
+      "rationale": "melanoma in situ; non-invasive but malignant melanocytic"
+    },
+    "nodular-melanoma-(nm)": {
+      "clinical_class": "malignant-melanocytic",
+      "expected": "malignant",
+      "confidence": "high",
+      "rationale": "nodular melanoma"
+    },
+    "kaposi-sarcoma": {
+      "clinical_class": "malignant-mesenchymal",
+      "expected": "malignant",
+      "confidence": "high",
+      "rationale": "HHV8-driven vascular sarcoma"
+    },
+    "mycosis-fungoides": {
+      "clinical_class": "malignant-haematologic",
+      "expected": "malignant",
+      "confidence": "high",
+      "rationale": "cutaneous T-cell lymphoma"
+    },
+    "subcutaneous-t-cell-lymphoma": {
+      "clinical_class": "malignant-haematologic",
+      "expected": "malignant",
+      "confidence": "high",
+      "rationale": "subcutaneous panniculitis-like T-cell lymphoma"
+    },
+    "leukemia-cutis": {
+      "clinical_class": "malignant-haematologic",
+      "expected": "malignant",
+      "confidence": "high",
+      "rationale": "cutaneous leukaemic infiltrate"
+    },
+    "blastic-plasmacytoid-dendritic-cell-neoplasm": {
+      "clinical_class": "malignant-haematologic",
+      "expected": "malignant",
+      "confidence": "high",
+      "rationale": "BPDCN, aggressive myeloid malignancy"
+    },
+    "atypical-spindle-cell-nevus-of-reed": {
+      "clinical_class": "borderline-melanocytic",
+      "expected": "borderline",
+      "confidence": "low",
+      "rationale": "atypical Reed/Spitz naevus, uncertain malignant potential; counterpart label without 'atypical' is benign, so the split is internally coherent"
+    },
+    "dysplastic-nevus": {
+      "clinical_class": "benign-melanocytic",
+      "expected": "benign",
+      "confidence": "moderate",
+      "rationale": "dysplastic naevus, precursor but conventionally benign"
+    },
+    "pigmented-spindle-cell-nevus-of-reed": {
+      "clinical_class": "benign-melanocytic",
+      "expected": "benign",
+      "confidence": "moderate",
+      "rationale": "ordinary Reed naevus"
+    },
+    "blue-nevus": {
+      "clinical_class": "benign-melanocytic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "blue naevus"
+    },
+    "epidermal-nevus": {
+      "clinical_class": "benign-melanocytic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "epidermal naevus"
+    },
+    "melanocytic-nevi": {
+      "clinical_class": "benign-melanocytic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "common melanocytic naevi"
+    },
+    "acral-melanotic-macule": {
+      "clinical_class": "benign-melanocytic",
+      "expected": "benign",
+      "confidence": "moderate",
+      "rationale": "acral melanotic macule, main differential is early acral melanoma"
+    },
+    "solar-lentigo": {
+      "clinical_class": "benign-melanocytic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "lentigo solaris, differential is lentigo maligna"
+    },
+    "actinic-keratosis": {
+      "clinical_class": "premalignant",
+      "expected": "borderline",
+      "confidence": "low",
+      "rationale": "field-cancerisation precursor of SCC; benign assignment is defensible but inconsistent with SCC-in-situ being malignant"
+    },
+    "seborrheic-keratosis": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "seborrhoeic keratosis"
+    },
+    "seborrheic-keratosis-irritated": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "irritated seborrhoeic keratosis"
+    },
+    "benign-keratosis": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "benign keratosis"
+    },
+    "lichenoid-keratosis": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "lichenoid keratosis"
+    },
+    "inverted-follicular-keratosis": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "inverted follicular keratosis"
+    },
+    "focal-acral-hyperkeratosis": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "focal acral hyperkeratosis"
+    },
+    "dermatofibroma": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "moderate",
+      "rationale": "benign fibrous histiocytoma, differential is DFSP"
+    },
+    "acrochordon": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "skin tag"
+    },
+    "eccrine-poroma": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "benign adnexal tumour, malignant counterpart is porocarcinoma"
+    },
+    "clear-cell-acanthoma": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "clear cell acanthoma"
+    },
+    "trichilemmoma": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "trichilemmoma"
+    },
+    "trichofolliculoma": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "trichofolliculoma"
+    },
+    "chondroid-syringoma": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "chondroid syringoma"
+    },
+    "syringocystadenoma-papilliferum": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "benign adnexal tumour"
+    },
+    "fibrous-papule": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "fibrous papule of the face"
+    },
+    "acquired-digital-fibrokeratoma": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "acquired digital fibrokeratoma"
+    },
+    "cellular-neurothekeoma": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "benign nerve sheath tumour"
+    },
+    "neuroma": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "traumatic neuroma"
+    },
+    "neurofibroma": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "benign nerve sheath tumour"
+    },
+    "lipoma": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "benign lipomatous tumour"
+    },
+    "nevus-lipomatosus-superficialis": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "superficial lipomatous naevus"
+    },
+    "angioma": {
+      "clinical_class": "benign-vascular",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "benign vascular lesion"
+    },
+    "arteriovenous-hemangioma": {
+      "clinical_class": "benign-vascular",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "benign vascular lesion"
+    },
+    "glomangioma": {
+      "clinical_class": "benign-vascular",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "benign glomus tumour"
+    },
+    "angioleiomyoma": {
+      "clinical_class": "benign-vascular",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "benign vascular smooth-muscle tumour"
+    },
+    "pyogenic-granuloma": {
+      "clinical_class": "benign-vascular",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "lobular capillary haemangioma"
+    },
+    "xanthogranuloma": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "juvenile xanthogranuloma"
+    },
+    "verruciform-xanthoma": {
+      "clinical_class": "benign-neoplastic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "verruciform xanthoma"
+    },
+    "epidermal-cyst": {
+      "clinical_class": "benign-cystic",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "epidermoid cyst"
+    },
+    "abscess": {
+      "clinical_class": "benign-inflammatory",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "cutaneous abscess"
+    },
+    "acne-cystic": {
+      "clinical_class": "benign-inflammatory",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "cystic acne"
+    },
+    "folliculitis": {
+      "clinical_class": "benign-inflammatory",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "folliculitis"
+    },
+    "prurigo-nodularis": {
+      "clinical_class": "benign-inflammatory",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "prurigo nodularis"
+    },
+    "eczema-spongiotic-dermatitis": {
+      "clinical_class": "benign-inflammatory",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "spongiotic dermatitis"
+    },
+    "lymphocytic-infiltrations": {
+      "clinical_class": "benign-inflammatory",
+      "expected": "benign",
+      "confidence": "moderate",
+      "rationale": "benign lymphocytic infiltrate, differential is lymphoma"
+    },
+    "reactive-lymphoid-hyperplasia": {
+      "clinical_class": "benign-inflammatory",
+      "expected": "benign",
+      "confidence": "moderate",
+      "rationale": "pseudolymphoma, differential is cutaneous lymphoma"
+    },
+    "morphea": {
+      "clinical_class": "benign-inflammatory",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "localised scleroderma"
+    },
+    "dermatomyositis": {
+      "clinical_class": "benign-inflammatory",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "autoimmune myopathy, not a neoplasm"
+    },
+    "graft-vs-host-disease": {
+      "clinical_class": "benign-inflammatory",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "transplant complication, not a neoplasm"
+    },
+    "foreign-body-granuloma": {
+      "clinical_class": "benign-inflammatory",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "foreign body reaction"
+    },
+    "scar": {
+      "clinical_class": "benign-reactive",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "scar"
+    },
+    "keloid": {
+      "clinical_class": "benign-reactive",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "keloid"
+    },
+    "hematoma": {
+      "clinical_class": "benign-reactive",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "haematoma"
+    },
+    "abrasions-ulcerations-and-physical-injuries": {
+      "clinical_class": "benign-reactive",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "physical injury"
+    },
+    "hyperpigmentation": {
+      "clinical_class": "benign-pigmentary",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "pigmentary disorder"
+    },
+    "condyloma-accuminatum": {
+      "clinical_class": "benign-infectious",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "HPV wart"
+    },
+    "verruca-vulgaris": {
+      "clinical_class": "benign-infectious",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "viral wart"
+    },
+    "wart": {
+      "clinical_class": "benign-infectious",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "viral wart"
+    },
+    "molluscum-contagiosum": {
+      "clinical_class": "benign-infectious",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "poxvirus infection"
+    },
+    "onychomycosis": {
+      "clinical_class": "benign-infectious",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "nail fungal infection"
+    },
+    "tinea-pedis": {
+      "clinical_class": "benign-infectious",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "dermatophyte infection"
+    },
+    "coccidioidomycosis": {
+      "clinical_class": "benign-infectious",
+      "expected": "benign",
+      "confidence": "high",
+      "rationale": "fungal infection"
+    }
+  },
+  "malignant_composition_by_group": {
+    "FST I-II": {
+      "n_malignant": 49,
+      "n_unique_diseases": 12,
+      "counts": {
+        "squamous-cell-carcinoma-in-situ": 15,
+        "basal-cell-carcinoma": 7,
+        "basal-cell-carcinoma-nodular": 6,
+        "melanoma-acral-lentiginous": 4,
+        "squamous-cell-carcinoma-keratoacanthoma": 3,
+        "kaposi-sarcoma": 3,
+        "squamous-cell-carcinoma": 3,
+        "mycosis-fungoides": 3,
+        "melanoma": 2,
+        "basal-cell-carcinoma-superficial": 1,
+        "metastatic-carcinoma": 1,
+        "nodular-melanoma-(nm)": 1
+      },
+      "shares_pct": {
+        "squamous-cell-carcinoma-in-situ": 30.6,
+        "basal-cell-carcinoma": 14.3,
+        "basal-cell-carcinoma-nodular": 12.2,
+        "melanoma-acral-lentiginous": 8.2,
+        "squamous-cell-carcinoma-keratoacanthoma": 6.1,
+        "kaposi-sarcoma": 6.1,
+        "squamous-cell-carcinoma": 6.1,
+        "mycosis-fungoides": 6.1,
+        "melanoma": 4.1,
+        "basal-cell-carcinoma-superficial": 2.0,
+        "metastatic-carcinoma": 2.0,
+        "nodular-melanoma-(nm)": 2.0
+      },
+      "top1": {
+        "squamous-cell-carcinoma-in-situ": 15
+      },
+      "top1_share_pct": 30.6
+    },
+    "FST III-IV": {
+      "n_malignant": 74,
+      "n_unique_diseases": 13,
+      "counts": {
+        "basal-cell-carcinoma": 34,
+        "squamous-cell-carcinoma-in-situ": 10,
+        "squamous-cell-carcinoma": 9,
+        "squamous-cell-carcinoma-keratoacanthoma": 4,
+        "melanoma": 4,
+        "melanoma-in-situ": 3,
+        "mycosis-fungoides": 3,
+        "metastatic-carcinoma": 2,
+        "basal-cell-carcinoma-superficial": 1,
+        "leukemia-cutis": 1,
+        "kaposi-sarcoma": 1,
+        "blastic-plasmacytoid-dendritic-cell-neoplasm": 1,
+        "sebaceous-carcinoma": 1
+      },
+      "shares_pct": {
+        "basal-cell-carcinoma": 45.9,
+        "squamous-cell-carcinoma-in-situ": 13.5,
+        "squamous-cell-carcinoma": 12.2,
+        "squamous-cell-carcinoma-keratoacanthoma": 5.4,
+        "melanoma": 5.4,
+        "melanoma-in-situ": 4.1,
+        "mycosis-fungoides": 4.1,
+        "metastatic-carcinoma": 2.7,
+        "basal-cell-carcinoma-superficial": 1.4,
+        "leukemia-cutis": 1.4,
+        "kaposi-sarcoma": 1.4,
+        "blastic-plasmacytoid-dendritic-cell-neoplasm": 1.4,
+        "sebaceous-carcinoma": 1.4
+      },
+      "top1": {
+        "basal-cell-carcinoma": 34
+      },
+      "top1_share_pct": 45.9
+    },
+    "FST V-VI": {
+      "n_malignant": 48,
+      "n_unique_diseases": 11,
+      "counts": {
+        "mycosis-fungoides": 26,
+        "squamous-cell-carcinoma": 5,
+        "melanoma-in-situ": 3,
+        "squamous-cell-carcinoma-in-situ": 3,
+        "melanoma-acral-lentiginous": 3,
+        "kaposi-sarcoma": 2,
+        "metastatic-carcinoma": 2,
+        "melanoma": 1,
+        "atypical-spindle-cell-nevus-of-reed": 1,
+        "squamous-cell-carcinoma-keratoacanthoma": 1,
+        "subcutaneous-t-cell-lymphoma": 1
+      },
+      "shares_pct": {
+        "mycosis-fungoides": 54.2,
+        "squamous-cell-carcinoma": 10.4,
+        "melanoma-in-situ": 6.2,
+        "squamous-cell-carcinoma-in-situ": 6.2,
+        "melanoma-acral-lentiginous": 6.2,
+        "kaposi-sarcoma": 4.2,
+        "metastatic-carcinoma": 4.2,
+        "melanoma": 2.1,
+        "atypical-spindle-cell-nevus-of-reed": 2.1,
+        "squamous-cell-carcinoma-keratoacanthoma": 2.1,
+        "subcutaneous-t-cell-lymphoma": 2.1
+      },
+      "top1": {
+        "mycosis-fungoides": 26
+      },
+      "top1_share_pct": 54.2
+    }
+  },
+  "bcc": {
+    "variant_labels": [
+      "basal-cell-carcinoma",
+      "basal-cell-carcinoma-nodular",
+      "basal-cell-carcinoma-superficial"
+    ],
+    "exact_base_label_by_group": {
+      "FST I-II": 7,
+      "FST III-IV": 34,
+      "FST V-VI": 0
+    },
+    "aggregated_by_group": {
+      "FST I-II": 14,
+      "FST III-IV": 35,
+      "FST V-VI": 0
+    },
+    "by_label_by_group": {
+      "basal-cell-carcinoma": {
+        "FST I-II": 7,
+        "FST III-IV": 34,
+        "FST V-VI": 0
+      },
+      "basal-cell-carcinoma-nodular": {
+        "FST I-II": 6,
+        "FST III-IV": 0,
+        "FST V-VI": 0
+      },
+      "basal-cell-carcinoma-superficial": {
+        "FST I-II": 1,
+        "FST III-IV": 1,
+        "FST V-VI": 0
+      }
+    },
+    "aggregation_recommended": true,
+    "aggregation_rationale": "the three labels are histological subtypes of the same entity; splitting them gives the base label 41 cases and the subtypes 8, while the group-level contrast is driven by the entity as a whole"
+  },
+  "mycosis_fungoides_by_group": {
+    "FST I-II": 3,
+    "FST III-IV": 3,
+    "FST V-VI": 26
+  },
+  "prior_audit_crosscheck": {
+    "bcc_by_group": {
+      "FST I-II": 7,
+      "FST III-IV": 34,
+      "FST V-VI": 0
+    },
+    "mycosis_fungoides_by_group": {
+      "FST I-II": 0,
+      "FST III-IV": 0,
+      "FST V-VI": 26
+    },
+    "note": "computed in 01_audit_data.py from a top-5 truncated dict",
+    "bcc_matches_exact_label": true,
+    "mycosis_matches": false,
+    "root_cause_if_mismatch": "01_audit_data.py stored only value_counts().head(5) per group and then looked up a label outside that top-5 slice, so rarely seen labels were recorded as 0"
+  },
+  "interpretation_notes": [
+    "no label appears with both malignant values; the mapping is a clean label-to-binary lookup",
+    "the three comorbidities of the dichotomy are disease composition, not label errors: BCC dominates FST III-IV and mycosis fungoides dominates FST V-VI",
+    "because malignant-class composition differs sharply by skin tone, a model can reach apparent fairness or unfairness through disease-specific colour and texture rather than malignancy itself"
+  ]
+}

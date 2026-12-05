@@ -25,6 +25,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy import stats as sps
 from PIL import Image
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -118,6 +119,7 @@ def main() -> int:
     # --- 3. image readability ------------------------------------------------
     print("\n-- Image readability --")
     widths, heights, bad = [], [], []
+    modes, alpha_nonopaque = [], []
     for _, r in md.iterrows():
         p = IMG_DIR / r["DDI_file"]
         if not p.exists():
@@ -127,19 +129,32 @@ def main() -> int:
             with Image.open(p) as im:
                 im.verify()
             with Image.open(p) as im2:
+                im2.load()
                 w, h = im2.size
                 mode = im2.mode
+                # an RGBA image whose alpha is fully opaque is content-equivalent
+                # to RGB, so record whether alpha actually varies
+                if mode == "RGBA":
+                    import numpy as _np
+                    a = _np.asarray(im2.getchannel("A"))
+                    alpha_nonopaque.append(bool((a < 255).any()))
+                else:
+                    alpha_nonopaque.append(False)
         except Exception as exc:  # noqa: BLE001
             bad.append({"DDI_ID": int(r["DDI_ID"]), "file": r["DDI_file"], "error": str(exc)})
             continue
         widths.append(w)
         heights.append(h)
+        modes.append(mode)
     n_ok = len(widths)
     print(f"  readable images  : {n_ok} / {len(md)}")
     print(f"  unreadable       : {len(bad)}")
     audit["n_readable"] = n_ok
     audit["n_unreadable"] = len(bad)
     audit["unreadable_detail"] = bad[:20]
+    audit["n_alpha_nonopaque"] = int(sum(alpha_nonopaque))
+    print(f"  colour modes     : {dict(Counter(modes))}")
+    print(f"  RGBA with non-opaque alpha : {sum(alpha_nonopaque)}")
 
     extra = sorted(
         {p.name for p in IMG_DIR.iterdir() if p.is_file()} - set(md["DDI_file"])
@@ -186,6 +201,40 @@ def main() -> int:
             f"height {np.median(hg):.0f} [{np.percentile(hg,25):.0f}, {np.percentile(hg,75):.0f}]"
         )
 
+    # colour mode by group: RGB vs RGBA storage is strongly tied to skin tone and
+    # to resolution, so it is a confound to report, not a defect to fix
+    print("\n-- Colour mode by skin tone group --")
+    mode_arr = np.array(modes)
+    ct = np.zeros((3, len(set(modes))), dtype=int)
+    mode_levels = sorted(set(modes))
+    for gi, tone in enumerate((12, 34, 56)):
+        mask = (md["skin_tone"] == tone).values
+        for mi, lv in enumerate(mode_levels):
+            ct[gi, mi] = int((mode_arr[mask] == lv).sum())
+    chi2_mode = sps.chi2_contingency(ct) if ct.shape[1] > 1 else None
+    for gi, tone in enumerate((12, 34, 56)):
+        share = 100.0 * ct[gi, mode_levels.index("RGB")] / ct[gi].sum()
+        print(f"  {GROUP_LABELS[tone]:<11} " +
+              "  ".join(f"{lv}={ct[gi, mi]}" for mi, lv in enumerate(mode_levels)) +
+              f"  (RGB {share:.1f}%)")
+    if chi2_mode is not None:
+        print(f"  chi-square mode vs group: chi2={chi2_mode[0]:.2f}, df={chi2_mode[2]}, "
+              f"p={chi2_mode[1]:.3e}")
+    audit["colour_mode_by_group"] = {
+        lv: {GROUP_LABELS[t]: int(ct[gi, mi]) for gi, t in enumerate((12, 34, 56))}
+        for mi, lv in enumerate(mode_levels)
+    }
+    audit["colour_mode_chi2"] = (
+        {"chi2": float(chi2_mode[0]), "p": float(chi2_mode[1]), "dof": int(chi2_mode[2])}
+        if chi2_mode is not None else None
+    )
+    # resolution by mode: RGBA files are systematically smaller
+    for lv in mode_levels:
+        sel = mode_arr == lv
+        if sel.sum() == 0:
+            continue
+        print(f"  {lv}: median {np.median(mp[sel]):.3f} MP (n={int(sel.sum())})")
+
     # --- 5. disease composition of the malignant subset ---------------------
     print("\n-- Disease composition within malignant subset --")
     mal = md[md["malignant"]]
@@ -196,19 +245,43 @@ def main() -> int:
         comp[GROUP_LABELS[tone]] = {
             "n_malignant": int(len(sub)),
             "n_unique_diseases": int(counts.size),
-            "top5": {k: int(v) for k, v in counts.head(5).items()},
+            # keep the FULL count dict: truncating to head(5) silently reported 0
+            # for any label that fell outside the top five (see the mycosis
+            # fungoides correction in the pilot summary)
+            "disease_counts": {k: int(v) for k, v in counts.items()},
         }
         print(f"  {GROUP_LABELS[tone]:<11} n={len(sub):>2}  unique={counts.size}")
         for k, v in counts.head(4).items():
             print(f"      {k:<34} {v:>3}  ({100.0*v/len(sub):4.1f}%)")
     audit["malignant_disease_composition"] = comp
 
-    bcc = {g: comp[g]["top5"].get("basal-cell-carcinoma", 0) for g in comp}
-    mf = {g: comp[g]["top5"].get("mycosis-fungoides", 0) for g in comp}
-    audit["bcc_by_group"] = bcc
+    def count_by_group(label_exact=None, prefix=None) -> dict:
+        """Exact-label or prefix-aggregated counts per skin-tone group."""
+        out = {}
+        for g in comp:
+            if label_exact is not None:
+                out[g] = comp[g]["disease_counts"].get(label_exact, 0)
+            else:
+                out[g] = sum(v for k, v in comp[g]["disease_counts"].items()
+                             if k.startswith(prefix))
+        return out
+
+    # Basal cell carcinoma appears as three variants in the metadata; report both
+    # the exact base label and the aggregated family so the comparison is honest.
+    bcc_exact = count_by_group(label_exact="basal-cell-carcinoma")
+    bcc_family = count_by_group(prefix="basal-cell-carcinoma")
+    mf = count_by_group(label_exact="mycosis-fungoides")
+    audit["bcc_by_group_exact"] = bcc_exact
+    audit["bcc_by_group_aggregated"] = bcc_family
     audit["mycosis_fungoides_by_group"] = mf
-    print(f"\n  BCC by group            : {bcc}")
-    print(f"  Mycosis fungoides group : {mf}")
+    audit["bcc_variants_present"] = sorted(
+        {k for g in comp for k in comp[g]["disease_counts"]
+         if k.startswith("basal-cell-carcinoma")}
+    )
+    print(f"\n  BCC exact label by group      : {bcc_exact}")
+    print(f"  BCC aggregated variants       : {bcc_family}")
+    print(f"  BCC variants present          : {audit['bcc_variants_present']}")
+    print(f"  Mycosis fungoides by group    : {mf}")
 
     # --- 6. write ------------------------------------------------------------
     pd.DataFrame(rows).to_csv(OUT_DIR / "TableS1_Data_Audit.csv", index=False, encoding="utf-8")

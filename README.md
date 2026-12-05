@@ -60,9 +60,9 @@ Run from the project root, in order. Each script is idempotent.
 ```powershell
 python src/01_audit_data.py
 python src/02_extract_features.py     # ~2 min, caches to cache/
-python src/03_run_cv.py               # ~90 s
-python src/04_stats_analysis.py
-python src/05_robustness.py
+python src/03_run_cv.py               # ~65 s
+python src/04_stats_analysis.py       # ~70 s
+python src/05_robustness.py           # ~5 s
 python src/06_plot_figures.py
 python src/07_check_figures.py        # layout audit, exits non-zero on defects
 python src/08_final_selfcheck.py      # delivery gate
@@ -72,11 +72,22 @@ python src/08_final_selfcheck.py      # delivery gate
 
 - Stratification key `skin_tone x malignant` (6 strata), `seed = 42` everywhere.
 - Outer `StratifiedKFold(5)`, inner `StratifiedKFold(4)` inside each outer training fold.
+  The inner splits are generated explicitly from the 6-level joint key and reused for both
+  the hyper-parameter search and the threshold calibration, so the two passes see identical
+  folds; passing the splitter object would make sklearn re-derive them from malignancy alone.
 - Hyper-parameters chosen by minimum inner CV log loss; standardisation fitted per fold.
-- Decision threshold `tau_k` = 80th percentile of inner out-of-fold benign scores, frozen
-  before the outer test fold is predicted. No test-fold label ever touches the threshold.
+- Decision threshold `tau_k` = empirical ROC operating point on the inner out-of-fold benign
+  scores: the observed score value whose realised specificity sits closest to the 80% target
+  without falling below it, with ties at the cut counted as positive. Only realisable cut
+  points are eligible, so no interpolated quantile is used. Frozen before the outer test fold
+  is predicted; no test-fold label ever touches the threshold.
 - No `class_weight='balanced'` and no resampling, so probabilities stay on the natural
   26.1% prevalence scale and Brier/calibration remain interpretable.
+- Holm-Bonferroni correction is applied to two pre-specified test families (the six models'
+  dSens bootstrap p-values, and the six models' 3-group sensitivity and specificity
+  chi-square p-values). Raw p-values are always reported next to the adjusted ones.
+- `outputs/tables/stats_results.json` is the single source of truth for metric values and
+  CIs; 05 and 06 read it rather than recomputing.
 
 ## Notes
 

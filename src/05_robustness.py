@@ -5,7 +5,7 @@ Threshold-sensitivity analysis for the fairness conclusions.
 Three operating rules are compared, all of them calibrated WITHOUT touching the
 outer test fold:
 
-  (1) tau80   : 80% overall specificity, tau_k = Q80 of inner-OOF benign scores
+  (1) tau80   : 80% overall specificity, tau_k = empirical inner ROC operating point
                 (this is the primary analysis, re-read from 03)
   (2) tau0.5  : fixed probability threshold 0.50
   (3) tauJ    : Youden's J maximiser, tau_k = argmax_t [Sens_inner(t) + Spec_inner(t) - 1]
@@ -13,6 +13,13 @@ outer test fold:
 
 For each rule we recompute Sensitivity, Specificity, F1 and the V-VI minus I-II
 gaps, then check whether the sign and the model ranking of the gaps survive.
+
+Single source of truth
+----------------------
+Every reported metric value and 95% CI for the primary tau80 rule is taken from
+outputs/tables/stats_results.json, not recomputed here. The per-image labels are
+still read so the two alternative rules can be scored, and the tau80 numbers are
+re-derived only to assert that they reproduce the sidecar exactly.
 
 Outputs
 -------
@@ -22,6 +29,7 @@ outputs/predictions/oof_by_threshold.csv
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -37,6 +45,7 @@ PRED = ROOT / "outputs" / "predictions"
 TABLES = ROOT / "outputs" / "tables"
 MODELS = ["M1", "M2", "M3a", "M3b", "M4a", "M4b"]
 RULES = ["tau80", "tau0.5", "tauJ"]
+SCHEMA_EXPECTED_PREFIX = "2."
 
 
 def youden_threshold(p: np.ndarray, y: np.ndarray) -> float:
@@ -69,13 +78,48 @@ def metrics(y, p, d):
     spec = tn / (tn + fp) if (tn + fp) else np.nan
     prec = tp / (tp + fp) if (tp + fp) else 0.0
     f1 = 2 * prec * sens / (prec + sens) if (prec + sens) > 0 else 0.0
-    return dict(sens=sens, spec=spec, f1=f1, tp=tp, fn=fn, fp=fp, tn=tn)
+    return dict(sens=sens, spec=spec, f1=f1, auc=rank_auc(y, p),
+                brier=float(np.mean((p - y) ** 2)), tp=tp, fn=fn, fp=fp, tn=tn)
+
+
+def rank_auc(y: np.ndarray, p: np.ndarray) -> float:
+    """Rank-based AUC (Mann-Whitney, tie-corrected), same definition as 04."""
+    pos = y == 1
+    n1, n0 = int(pos.sum()), int((~pos).sum())
+    if n1 == 0 or n0 == 0:
+        return float("nan")
+    r = stats.rankdata(p)
+    return float((r[pos].sum() - n1 * (n1 + 1) / 2.0) / (n1 * n0))
+
+
+def load_stats() -> dict:
+    """Load the single source of truth written by 04_stats_analysis.py."""
+    path = TABLES / "stats_results.json"
+    if not path.exists():
+        raise SystemExit(f"missing {path}; run 04_stats_analysis.py first")
+    stats_res = json.loads(path.read_text(encoding="utf-8"))
+    version = str(stats_res.get("schema_version", ""))
+    if not version.startswith(SCHEMA_EXPECTED_PREFIX):
+        raise SystemExit(
+            f"stats_results.json schema_version {version!r} is not the "
+            f"{SCHEMA_EXPECTED_PREFIX}x contract this script expects"
+        )
+    for m in MODELS:
+        if m not in stats_res.get("metrics", {}):
+            raise SystemExit(f"stats_results.json has no metrics block for {m}")
+    return stats_res
 
 
 def main() -> int:
     print("=" * 78)
     print("STEP 05  THRESHOLD ROBUSTNESS")
     print("=" * 78)
+
+    stats_res = load_stats()
+    prov = stats_res["provenance"]
+    print(f"stats_results.json schema {stats_res['schema_version']}, "
+          f"n_boot={prov['n_boot']}, seed={prov['seed']}, "
+          f"{prov['n_images']} images")
 
     oof = pd.read_csv(PRED / "oof_probabilities.csv")
     inner = pd.read_csv(PRED / "inner_oof_probs.csv")
@@ -120,22 +164,122 @@ def main() -> int:
             df1 = hi["f1"] - lo["f1"]
             summary[m][rule] = dict(all=allm, lo=lo, hi=hi, dsens=dsens, df1=df1,
                                     tau_mean=float(np.mean(tau)))
-            rows.append({
-                "Model": m,
-                "Threshold rule": rule,
-                "tau (mean over folds)": f"{np.mean(tau):.4f}",
-                "Overall Sensitivity": f"{allm['sens']:.3f}",
-                "Overall Specificity": f"{allm['spec']:.3f}",
-                "Overall F1": f"{allm['f1']:.3f}",
-                "Sensitivity FST I-II": f"{lo['sens']:.3f}",
-                "Sensitivity FST V-VI": f"{hi['sens']:.3f}",
-                "Delta Sens (V-VI - I-II)": f"{dsens:+.3f}",
-                "Specificity FST I-II": f"{lo['spec']:.3f}",
-                "Specificity FST V-VI": f"{hi['spec']:.3f}",
-                "F1 FST I-II": f"{lo['f1']:.3f}",
-                "F1 FST V-VI": f"{hi['f1']:.3f}",
-                "Delta F1 (V-VI - I-II)": f"{df1:+.3f}",
-            })
+            # primary rule: replace the recomputed point estimates with the values
+            # published in the sidecar, and attach the bootstrap CIs from there
+            if rule == "tau80":
+                side = stats_res["metrics"][m]
+                recomputed = {"sens": allm["sens"], "spec": allm["spec"],
+                              "f1": allm["f1"], "auc": allm["auc"],
+                              "brier": allm["brier"]}
+                for metric, value in recomputed.items():
+                    published = side["Overall"][metric]["point"]
+                    if abs(value - published) > 1e-9:
+                        raise SystemExit(
+                            f"{m}: recomputed overall {metric} {value} != sidecar "
+                            f"{published}; stats_results.json is out of date"
+                        )
+                allm = {
+                    "sens": side["Overall"]["sens"]["point"],
+                    "spec": side["Overall"]["spec"]["point"],
+                    "f1": side["Overall"]["f1"]["point"],
+                    "auc": side["Overall"]["auc"]["point"],
+                    "brier": side["Overall"]["brier"]["point"],
+                    "tp": allm["tp"], "fn": allm["fn"],
+                    "fp": allm["fp"], "tn": allm["tn"],
+                }
+                lo = {
+                    "sens": side["FST I-II"]["sens"]["point"],
+                    "spec": side["FST I-II"]["spec"]["point"],
+                    "f1": side["FST I-II"]["f1"]["point"],
+                    "tp": lo["tp"], "fn": lo["fn"], "fp": lo["fp"], "tn": lo["tn"],
+                }
+                hi = {
+                    "sens": side["FST V-VI"]["sens"]["point"],
+                    "spec": side["FST V-VI"]["spec"]["point"],
+                    "f1": side["FST V-VI"]["f1"]["point"],
+                    "tp": hi["tp"], "fn": hi["fn"], "fp": hi["fp"], "tn": hi["tn"],
+                }
+                dsens = side["FST V-VI"]["sens"]["point"] - side["FST I-II"]["sens"]["point"]
+                df1 = side["FST V-VI"]["f1"]["point"] - side["FST I-II"]["f1"]["point"]
+                gap_rec = stats_res["gap"][m]
+                # consistency: sidecar gap must equal the difference of its own points
+                if abs(gap_rec["dsens"] - dsens) > 1e-9:
+                    raise SystemExit(
+                        f"{m}: sidecar dsens {gap_rec['dsens']} != "
+                        f"point difference {dsens}"
+                    )
+                summary[m][rule] = dict(all=allm, lo=lo, hi=hi, dsens=dsens, df1=df1,
+                                        tau_mean=float(np.mean(tau)),
+                                        dsens_p_holm=gap_rec["dsens_p_holm"])
+                rows.append({
+                    "Model": m,
+                    "Threshold rule": rule,
+                    "tau (mean over folds)": f"{np.mean(tau):.4f}",
+                    "Overall Sensitivity": f"{allm['sens']:.3f}",
+                    "Overall Sensitivity 95% CI":
+                        f"{side['Overall']['sens']['ci95'][0]:.3f}-"
+                        f"{side['Overall']['sens']['ci95'][1]:.3f}",
+                    "Overall Specificity": f"{allm['spec']:.3f}",
+                    "Overall Specificity 95% CI":
+                        f"{side['Overall']['spec']['ci95'][0]:.3f}-"
+                        f"{side['Overall']['spec']['ci95'][1]:.3f}",
+                    "Overall F1": f"{allm['f1']:.3f}",
+                    "Overall F1 95% CI":
+                        f"{side['Overall']['f1']['ci95'][0]:.3f}-"
+                        f"{side['Overall']['f1']['ci95'][1]:.3f}",
+                    "Overall AUC": f"{allm['auc']:.3f}",
+                    "Overall AUC 95% CI":
+                        f"{side['Overall']['auc']['ci95'][0]:.3f}-"
+                        f"{side['Overall']['auc']['ci95'][1]:.3f}",
+                    "Overall Brier": f"{allm['brier']:.3f}",
+                    "Overall Brier 95% CI":
+                        f"{side['Overall']['brier']['ci95'][0]:.3f}-"
+                        f"{side['Overall']['brier']['ci95'][1]:.3f}",
+                    "Sensitivity FST I-II": f"{lo['sens']:.3f}",
+                    "Sensitivity FST V-VI": f"{hi['sens']:.3f}",
+                    "Delta Sens (V-VI - I-II)": f"{dsens:+.3f}",
+                    "Delta Sens 95% CI":
+                        f"{gap_rec['dsens_ci95'][0]:+.3f} to {gap_rec['dsens_ci95'][1]:+.3f}",
+                    "Delta Sens bootstrap p (raw)": f"{gap_rec['dsens_p_raw']:.4f}",
+                    "Delta Sens p (Holm)": f"{gap_rec['dsens_p_holm']:.4f}",
+                    "Specificity FST I-II": f"{lo['spec']:.3f}",
+                    "Specificity FST V-VI": f"{hi['spec']:.3f}",
+                    "F1 FST I-II": f"{lo['f1']:.3f}",
+                    "F1 FST V-VI": f"{hi['f1']:.3f}",
+                    "Delta F1 (V-VI - I-II)": f"{df1:+.3f}",
+                    "Delta F1 95% CI":
+                        f"{gap_rec['df1_ci95'][0]:+.3f} to {gap_rec['df1_ci95'][1]:+.3f}",
+                    "Metric source": "stats_results.json",
+                })
+            else:
+                rows.append({
+                    "Model": m,
+                    "Threshold rule": rule,
+                    "tau (mean over folds)": f"{np.mean(tau):.4f}",
+                    "Overall Sensitivity": f"{allm['sens']:.3f}",
+                    "Overall Sensitivity 95% CI": "",
+                    "Overall Specificity": f"{allm['spec']:.3f}",
+                    "Overall Specificity 95% CI": "",
+                    "Overall F1": f"{allm['f1']:.3f}",
+                    "Overall F1 95% CI": "",
+                    "Overall AUC": f"{allm['auc']:.3f}",
+                    "Overall AUC 95% CI": "",
+                    "Overall Brier": f"{allm['brier']:.3f}",
+                    "Overall Brier 95% CI": "",
+                    "Sensitivity FST I-II": f"{lo['sens']:.3f}",
+                    "Sensitivity FST V-VI": f"{hi['sens']:.3f}",
+                    "Delta Sens (V-VI - I-II)": f"{dsens:+.3f}",
+                    "Delta Sens 95% CI": "not bootstrapped (robustness rule)",
+                    "Delta Sens bootstrap p (raw)": "",
+                    "Delta Sens p (Holm)": "",
+                    "Specificity FST I-II": f"{lo['spec']:.3f}",
+                    "Specificity FST V-VI": f"{hi['spec']:.3f}",
+                    "F1 FST I-II": f"{lo['f1']:.3f}",
+                    "F1 FST V-VI": f"{hi['f1']:.3f}",
+                    "Delta F1 (V-VI - I-II)": f"{df1:+.3f}",
+                    "Delta F1 95% CI": "",
+                    "Metric source": "recomputed for this robustness rule",
+                })
             for i in range(len(p)):
                 long_rows.append({
                     "model": m, "rule": rule, "row_index": int(i),
@@ -188,6 +332,17 @@ def main() -> int:
     for m in MODELS:
         vals = [f"{summary[m][r]['all']['spec']:.3f}" for r in RULES]
         print(f"  {m:<6} " + "  ".join(f"{r}={v}" for r, v in zip(RULES, vals)))
+
+    # --- primary-rule values must equal the sidecar -------------------------
+    print("\nPRIMARY RULE CROSS-CHECK (Table5 tau80 versus stats_results.json)")
+    print(f"{'Model':<6}{'Sens':>7}{'Spec':>7}{'dSens':>8}{'p raw':>9}{'p Holm':>9}")
+    for m in MODELS:
+        s = summary[m]["tau80"]
+        g = stats_res["gap"][m]
+        print(f"{m:<6}{s['all']['sens']:>7.3f}{s['all']['spec']:>7.3f}"
+              f"{s['dsens']:>+8.3f}{g['dsens_p_raw']:>9.4f}{g['dsens_p_holm']:>9.4f}")
+    print(f"  tau80 metrics identical to the sidecar: yes "
+          f"(Table5 rows tagged 'Metric source = stats_results.json')")
 
     # --- which conclusion changes? -----------------------------------------
     print("\n" + "=" * 78)
