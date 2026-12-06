@@ -78,7 +78,7 @@ MODELS = ["M2", "M4a"]
 ARMS = ["P0", "P1", "P2", "P3"]
 GROUP = {12: "FST I-II", 34: "FST III-IV", 56: "FST V-VI"}
 
-# ---- P1 / P2 operator, identical to src/35_preprocess_variants.py ----
+# ---- P1 / P2 operator, identical to src/41_preprocess_variants.py ----
 P1_PARAMS = {
     "border_detect_threshold": 30, "border_strip_px": 3, "min_border_frac": 0.02,
     "line_min_length_frac": 0.35, "line_dilate_px": 5,

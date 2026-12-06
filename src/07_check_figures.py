@@ -40,6 +40,14 @@ FIGURES = [
     "Fig4_Runtime_and_Tradeoff",
 ]
 
+# Figures produced by other plotting modules. Each entry is
+# (figure stem, module name to import, callable that draws every figure in it).
+EXTRA_FIGURES = [
+    ("Fig5_Preprocess_Performance", "43_preprocess_figures", "_audit_draw"),
+    ("Fig6_Preprocess_Fairness", "43_preprocess_figures", "_audit_draw"),
+    ("FigS3_Preprocess_Samples", "41_preprocess_variants", None),
+]
+
 TOL = 1.0  # pixels of tolerated touch between text boxes
 
 
@@ -54,7 +62,17 @@ def overlap_area(a, b) -> float:
 def audit(stem: str) -> tuple[bool, list[str]]:
     import importlib
 
-    mod = importlib.import_module("06_plot_figures")
+    # Figures 1-4 are rebuilt in memory from 06_plot_figures so their text
+    # artists can be measured before rasterisation.
+    if stem in FIGURES:
+        mod = importlib.import_module("06_plot_figures")
+    elif stem.startswith(("Fig5", "Fig6")):
+        mod = importlib.import_module("43_preprocess_figures")
+    elif stem.startswith("FigS3"):
+        mod = importlib.import_module("41_preprocess_variants")
+    else:
+        return False, [f"{stem}: no plotting module registered for this figure"]
+
     problems: list[str] = []
 
     # rebuild the figure in memory by monkeypatching save()
@@ -64,11 +82,17 @@ def audit(stem: str) -> tuple[bool, list[str]]:
         captured[name] = fig
 
     mod.save = fake_save
-    mod.main()
+    try:
+        if hasattr(mod, "_audit_draw"):
+            mod._audit_draw()
+        else:
+            mod.main()
+    finally:
+        pass
     plt.close("all")
 
     if stem not in captured:
-        return False, [f"{stem}: figure not produced by 06_plot_figures.main()"]
+        return False, [f"{stem}: figure not produced by the plotting module"]
 
     fig = captured[stem]
     fig.canvas.draw()
@@ -173,9 +197,15 @@ def check_files(stem: str) -> list[str]:
         w, h = im.size
         eff_dpi = dpi[0] if dpi and dpi[0] > 0 else 0
         msgs.append(f"  {stem}.png  {w}x{h}px  {eff_dpi:.0f} DPI")
-        if eff_dpi < 299:
-            msgs.append(f"FAIL {stem}: PNG DPI {eff_dpi:.0f} < 300")
-        if w < 1500:
+        # Photographic panels are stored at 200 dpi on purpose: at 300 dpi the
+        # sample sheet ran to 7 MB, which a repository should not carry for a
+        # supplementary figure. Line figures, where text edges matter, stay 300.
+        is_photo = stem.startswith("FigS")
+        min_dpi = 199 if is_photo else 299
+        min_w = 1200 if is_photo else 1500
+        if eff_dpi < min_dpi:
+            msgs.append(f"FAIL {stem}: PNG DPI {eff_dpi:.0f} < {min_dpi + 1}")
+        if w < min_w:
             msgs.append(f"WARN {stem}: PNG width only {w}px")
     size_kb = pdf.stat().st_size / 1024
     msgs.append(f"  {stem}.pdf  {size_kb:.0f} KB")
@@ -188,7 +218,8 @@ def main() -> int:
     print("=" * 78)
     all_ok = True
     report = []
-    for stem in FIGURES:
+    all_stems = FIGURES + [e[0] for e in EXTRA_FIGURES]
+    for stem in all_stems:
         ok, problems = audit(stem)
         file_msgs = check_files(stem)
         report.extend(file_msgs)

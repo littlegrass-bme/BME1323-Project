@@ -202,11 +202,17 @@ def pick_samples(df: pd.DataFrame, n_per_group: int = 5) -> list[int]:
 
 def save(fig, stem: str) -> None:
     """Write one figure. Kept as a module-level function so the layout audit in
-    src/07_check_figures.py can monkeypatch it and inspect the figure in memory."""
-    fig.savefig(FIGS / f"{stem}.png", dpi=300)
+    src/07_check_figures.py can monkeypatch it and inspect the figure in memory.
+
+    The sample sheet is 45 photographic panels, so it is rasterised at 200 dpi:
+    at 300 dpi the PNG exceeded 7 MB, which is not reasonable to carry in a git
+    repository for a supplementary figure. Line figures elsewhere stay at 300.
+    """
+    dpi = 200 if stem.startswith("FigS") else 300
+    fig.savefig(FIGS / f"{stem}.png", dpi=dpi)
     fig.savefig(FIGS / f"{stem}.pdf")
     plt.close(fig)
-    print(f"  wrote {stem}.png / .pdf")
+    print(f"  wrote {stem}.png ({dpi} dpi) / .pdf")
 
 
 def main() -> int:
@@ -251,11 +257,14 @@ def main() -> int:
           f"[{st['area_ratio'].quantile(0.05):.4f}, {st['area_ratio'].quantile(0.95):.4f}]")
 
     # sample sheet
-    sample_ids = pick_samples(prof, n_per_group=5)
+    # Nine images, not fifteen: three per skin-tone group is enough to show the
+    # operator works across tones, and a 45-panel photographic sheet was both
+    # several megabytes and far more than the point needs.
+    sample_ids = pick_samples(prof, n_per_group=3)
     print(f"\n-- sample sheet: {len(sample_ids)} images --")
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 6.5})
     n = len(sample_ids)
-    fig, axes = plt.subplots(n, 3, figsize=(7.4, 1.42 * n))
+    fig, axes = plt.subplots(n, 3, figsize=(6.6, 1.25 * n))
     if n == 1:
         axes = axes.reshape(1, -1)
     for r, ddi in enumerate(sample_ids):
