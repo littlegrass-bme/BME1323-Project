@@ -1,0 +1,13 @@
+Model,Comparison,Gap (V-VI minus I-II),Delta Gap,Delta Gap 95% CI,p_raw,CI excludes zero,p_holm,Significant Holm
+M2,P1 vs P0,-0.0361 vs -0.2097,0.1736,+0.0014 to +0.3472,0.046,True,0.276,False
+M2,P2 vs P0,-0.1014 vs -0.2097,0.1083,-0.0667 to +0.2848,0.2385,False,0.7155,False
+M2,P3 vs P0,-0.0583 vs -0.2097,0.1514,-0.0028 to +0.3181,0.0655,False,0.31,False
+M2,P2 vs P1,-0.1014 vs -0.0361,-0.0653,-0.1514 to +0.0000,0.062,False,0.31,False
+M2,P3 vs P1,-0.0583 vs -0.0361,-0.0222,-0.1111 to +0.0667,0.6375,False,1.0,False
+M2,P2 vs P3,-0.1014 vs -0.0583,-0.0431,-0.1723 to +0.0681,0.5185,False,1.0,False
+M4a,P1 vs P0,-0.0153 vs +0.0458,-0.0611,-0.2125 to +0.0903,0.453,False,1.0,False
+M4a,P2 vs P0,+0.0306 vs +0.0458,-0.0153,-0.1861 to +0.1389,0.8865,False,1.0,False
+M4a,P3 vs P0,+0.0083 vs +0.0458,-0.0375,-0.1861 to +0.0989,0.6495,False,1.0,False
+M4a,P2 vs P1,+0.0306 vs -0.0153,0.0458,-0.0403 to +0.1347,0.2115,False,1.0,False
+M4a,P3 vs P1,+0.0083 vs -0.0153,0.0236,-0.0625 to +0.1111,0.5185,False,1.0,False
+M4a,P2 vs P3,+0.0306 vs +0.0083,0.0222,-0.0861 to +0.1334,0.6905,False,1.0,False

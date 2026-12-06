@@ -1,0 +1,203 @@
+{
+  "n_bootstrap": 2000,
+  "holm_families": [
+    {
+      "model": "M2",
+      "metric": "auc",
+      "family": "6 pairwise arm contrasts for M2 on auc",
+      "n_tests": 6
+    },
+    {
+      "model": "M2",
+      "metric": "sens",
+      "family": "6 pairwise arm contrasts for M2 on sens",
+      "n_tests": 6
+    },
+    {
+      "model": "M2",
+      "metric": "spec",
+      "family": "6 pairwise arm contrasts for M2 on spec",
+      "n_tests": 6
+    },
+    {
+      "model": "M2",
+      "metric": "brier",
+      "family": "6 pairwise arm contrasts for M2 on brier",
+      "n_tests": 6
+    },
+    {
+      "model": "M4a",
+      "metric": "auc",
+      "family": "6 pairwise arm contrasts for M4a on auc",
+      "n_tests": 6
+    },
+    {
+      "model": "M4a",
+      "metric": "sens",
+      "family": "6 pairwise arm contrasts for M4a on sens",
+      "n_tests": 6
+    },
+    {
+      "model": "M4a",
+      "metric": "spec",
+      "family": "6 pairwise arm contrasts for M4a on spec",
+      "n_tests": 6
+    },
+    {
+      "model": "M4a",
+      "metric": "brier",
+      "family": "6 pairwise arm contrasts for M4a on brier",
+      "n_tests": 6
+    }
+  ],
+  "holm_family_rule": "for each model and each metric separately, the 6 pairwise arm contrasts form one family; gap differences use one family per model",
+  "contrasts": [
+    "P1 vs P0",
+    "P2 vs P0",
+    "P3 vs P0",
+    "P2 vs P1",
+    "P3 vs P1",
+    "P2 vs P3"
+  ],
+  "gap_differences": [
+    {
+      "Model": "M2",
+      "Comparison": "P1 vs P0",
+      "Gap (V-VI minus I-II)": "-0.0361 vs -0.2097",
+      "Delta Gap": 0.1736,
+      "Delta Gap 95% CI": "+0.0014 to +0.3472",
+      "p_raw": 0.046,
+      "CI excludes zero": true,
+      "p_holm": 0.276,
+      "Significant Holm": false
+    },
+    {
+      "Model": "M2",
+      "Comparison": "P2 vs P0",
+      "Gap (V-VI minus I-II)": "-0.1014 vs -0.2097",
+      "Delta Gap": 0.1083,
+      "Delta Gap 95% CI": "-0.0667 to +0.2848",
+      "p_raw": 0.2385,
+      "CI excludes zero": false,
+      "p_holm": 0.7155,
+      "Significant Holm": false
+    },
+    {
+      "Model": "M2",
+      "Comparison": "P3 vs P0",
+      "Gap (V-VI minus I-II)": "-0.0583 vs -0.2097",
+      "Delta Gap": 0.1514,
+      "Delta Gap 95% CI": "-0.0028 to +0.3181",
+      "p_raw": 0.0655,
+      "CI excludes zero": false,
+      "p_holm": 0.31,
+      "Significant Holm": false
+    },
+    {
+      "Model": "M2",
+      "Comparison": "P2 vs P1",
+      "Gap (V-VI minus I-II)": "-0.1014 vs -0.0361",
+      "Delta Gap": -0.0653,
+      "Delta Gap 95% CI": "-0.1514 to +0.0000",
+      "p_raw": 0.062,
+      "CI excludes zero": false,
+      "p_holm": 0.31,
+      "Significant Holm": false
+    },
+    {
+      "Model": "M2",
+      "Comparison": "P3 vs P1",
+      "Gap (V-VI minus I-II)": "-0.0583 vs -0.0361",
+      "Delta Gap": -0.0222,
+      "Delta Gap 95% CI": "-0.1111 to +0.0667",
+      "p_raw": 0.6375,
+      "CI excludes zero": false,
+      "p_holm": 1.0,
+      "Significant Holm": false
+    },
+    {
+      "Model": "M2",
+      "Comparison": "P2 vs P3",
+      "Gap (V-VI minus I-II)": "-0.1014 vs -0.0583",
+      "Delta Gap": -0.0431,
+      "Delta Gap 95% CI": "-0.1723 to +0.0681",
+      "p_raw": 0.5185,
+      "CI excludes zero": false,
+      "p_holm": 1.0,
+      "Significant Holm": false
+    },
+    {
+      "Model": "M4a",
+      "Comparison": "P1 vs P0",
+      "Gap (V-VI minus I-II)": "-0.0153 vs +0.0458",
+      "Delta Gap": -0.0611,
+      "Delta Gap 95% CI": "-0.2125 to +0.0903",
+      "p_raw": 0.453,
+      "CI excludes zero": false,
+      "p_holm": 1.0,
+      "Significant Holm": false
+    },
+    {
+      "Model": "M4a",
+      "Comparison": "P2 vs P0",
+      "Gap (V-VI minus I-II)": "+0.0306 vs +0.0458",
+      "Delta Gap": -0.0153,
+      "Delta Gap 95% CI": "-0.1861 to +0.1389",
+      "p_raw": 0.8865,
+      "CI excludes zero": false,
+      "p_holm": 1.0,
+      "Significant Holm": false
+    },
+    {
+      "Model": "M4a",
+      "Comparison": "P3 vs P0",
+      "Gap (V-VI minus I-II)": "+0.0083 vs +0.0458",
+      "Delta Gap": -0.0375,
+      "Delta Gap 95% CI": "-0.1861 to +0.0989",
+      "p_raw": 0.6495,
+      "CI excludes zero": false,
+      "p_holm": 1.0,
+      "Significant Holm": false
+    },
+    {
+      "Model": "M4a",
+      "Comparison": "P2 vs P1",
+      "Gap (V-VI minus I-II)": "+0.0306 vs -0.0153",
+      "Delta Gap": 0.0458,
+      "Delta Gap 95% CI": "-0.0403 to +0.1347",
+      "p_raw": 0.2115,
+      "CI excludes zero": false,
+      "p_holm": 1.0,
+      "Significant Holm": false
+    },
+    {
+      "Model": "M4a",
+      "Comparison": "P3 vs P1",
+      "Gap (V-VI minus I-II)": "+0.0083 vs -0.0153",
+      "Delta Gap": 0.0236,
+      "Delta Gap 95% CI": "-0.0625 to +0.1111",
+      "p_raw": 0.5185,
+      "CI excludes zero": false,
+      "p_holm": 1.0,
+      "Significant Holm": false
+    },
+    {
+      "Model": "M4a",
+      "Comparison": "P2 vs P3",
+      "Gap (V-VI minus I-II)": "+0.0306 vs +0.0083",
+      "Delta Gap": 0.0222,
+      "Delta Gap 95% CI": "-0.0861 to +0.1334",
+      "p_raw": 0.6905,
+      "CI excludes zero": false,
+      "p_holm": 1.0,
+      "Significant Holm": false
+    }
+  ],
+  "small_sample": {
+    "n_fst56_malignant": 48,
+    "one_case_pct_points": 2.08,
+    "two_cases_pct_points": 4.17,
+    "statement": "With 48 malignant cases in FST V-VI, a single reclassified case moves that group's sensitivity by 2.1 percentage points, and two cases by 4.2."
+  },
+  "recommendation": "P0 is the current baseline: no arm improves AUC or Brier, and for M4a the artefact-removal and augmentation arms are significantly worse."
+}

@@ -438,6 +438,15 @@ def main() -> int:
             results[(model, arm)] = {"prob": prob, "pred": pred,
                                      "m": mets(y, prob, pred),
                                      "cut_mean": float(np.mean(cuts))}
+            # Persist the out-of-fold probabilities so downstream inference
+            # (src/44: Holm, incremental contrasts, paired gap bootstrap) can be
+            # recomputed without retraining anything. These are intermediate, so
+            # they sit in the git-ignored cache.
+            pd.DataFrame({
+                "DDI_ID": meta["DDI_ID"].astype(int),
+                "skin_tone": tone, "malignant": y,
+                "prob": prob, "pred": pred, "cut": cuts,
+            }).to_csv(CACHE / f"_prep_probs_{model}_{arm}.csv", index=False)
             r = results[(model, arm)]["m"]
             print(f"  {arm}: AUC {r['auc']:.3f}  sens {r['sens']:.3f}  "
                   f"spec {r['spec']:.3f}  Brier {r['brier']:.3f}  F1 {r['f1']:.3f}")
