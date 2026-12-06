@@ -96,7 +96,7 @@ STEP 08 DELIVERY SELF-CHECK
   PASS  image_content_audit.json exists and parses as a non-empty JSON object (16 keys)
   PASS  disease_label_audit.json exists and parses as a non-empty JSON object (21 keys)
   PASS  git_blob_hook_audit.json exists and parses as a non-empty JSON object (24 keys)
-  PASS  pilot_summary.md exists (19332 bytes)
+  PASS  pilot_summary.md exists (20757 bytes)
 
 [D] Statistics single source of truth (schema v2)
   PASS  stats_results.json declares schema_version 2.0.0 (got '2.0.0')
@@ -941,7 +941,7 @@ STEP 08 DELIVERY SELF-CHECK
   PASS  M4b dSens CI [-0.272, +0.137] appears in the report
   PASS  M4a vs M1 paired DeLong p = 5.81e-06 is < 0.001
   PASS  M4b vs M1 paired DeLong p = 2.98e-04 is < 0.001
-  PASS  report is substantially Chinese (4788 CJK chars, 56.0% of the text)
+  PASS  report is substantially Chinese (5053 CJK chars, 53.9% of the text)
   PASS  report discusses the resolution / megapixel confound
   PASS  report states the latency-resolution correlation
   PASS  report reports the coefficient of variation for tau stability
