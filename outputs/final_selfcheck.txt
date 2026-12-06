@@ -1,71 +1,72 @@
+STEP 08 DELIVERY SELF-CHECK
 
 [A] OOF integrity
-  PASS  oof_probabilities.csv has 3936 rows (expected 3936)
-  PASS  M1: 656 OOF rows (got 656)
+  PASS  oof_probabilities.csv has 3906 rows (expected 3906)
+  PASS  M1: 651 OOF rows (got 651)
   PASS  M1: no NaN probabilities
-  PASS  M1: probabilities within [0, 1] (min 0.0082, max 0.7629)
+  PASS  M1: probabilities within [0, 1] (min 0.0006, max 0.7167)
   PASS  M1: each image predicted exactly once
   PASS  M1: all 5 outer folds present
   PASS  M1: no duplicate image inside a fold
-  PASS  M1: realised specificity 0.788 within 0.75-0.85
+  PASS  M1: realised specificity 0.823 within 0.75-0.85
   PASS  M1: fold_params.json records all 5 folds
-  PASS  M2: 656 OOF rows (got 656)
+  PASS  M2: 651 OOF rows (got 651)
   PASS  M2: no NaN probabilities
-  PASS  M2: probabilities within [0, 1] (min 0.0004, max 0.7960)
+  PASS  M2: probabilities within [0, 1] (min 0.0004, max 0.6860)
   PASS  M2: each image predicted exactly once
   PASS  M2: all 5 outer folds present
   PASS  M2: no duplicate image inside a fold
-  PASS  M2: realised specificity 0.812 within 0.75-0.85
+  PASS  M2: realised specificity 0.839 within 0.75-0.85
   PASS  M2: fold_params.json records all 5 folds
-  PASS  M3a: 656 OOF rows (got 656)
+  PASS  M3a: 651 OOF rows (got 651)
   PASS  M3a: no NaN probabilities
-  PASS  M3a: probabilities within [0, 1] (min 0.0684, max 0.6083)
+  PASS  M3a: probabilities within [0, 1] (min 0.0744, max 0.6213)
   PASS  M3a: each image predicted exactly once
   PASS  M3a: all 5 outer folds present
   PASS  M3a: no duplicate image inside a fold
-  PASS  M3a: realised specificity 0.804 within 0.75-0.85
+  PASS  M3a: realised specificity 0.796 within 0.75-0.85
   PASS  M3a: fold_params.json records all 5 folds
-  PASS  M3b: 656 OOF rows (got 656)
+  PASS  M3b: 651 OOF rows (got 651)
   PASS  M3b: no NaN probabilities
-  PASS  M3b: probabilities within [0, 1] (min 0.1297, max 0.7094)
+  PASS  M3b: probabilities within [0, 1] (min 0.0924, max 0.6677)
   PASS  M3b: each image predicted exactly once
   PASS  M3b: all 5 outer folds present
   PASS  M3b: no duplicate image inside a fold
-  PASS  M3b: realised specificity 0.796 within 0.75-0.85
+  PASS  M3b: realised specificity 0.771 within 0.75-0.85
   PASS  M3b: fold_params.json records all 5 folds
-  PASS  M4a: 656 OOF rows (got 656)
+  PASS  M4a: 651 OOF rows (got 651)
   PASS  M4a: no NaN probabilities
-  PASS  M4a: probabilities within [0, 1] (min 0.0265, max 0.8443)
+  PASS  M4a: probabilities within [0, 1] (min 0.0274, max 0.8463)
   PASS  M4a: each image predicted exactly once
   PASS  M4a: all 5 outer folds present
   PASS  M4a: no duplicate image inside a fold
   PASS  M4a: realised specificity 0.800 within 0.75-0.85
   PASS  M4a: fold_params.json records all 5 folds
-  PASS  M4b: 656 OOF rows (got 656)
+  PASS  M4b: 651 OOF rows (got 651)
   PASS  M4b: no NaN probabilities
-  PASS  M4b: probabilities within [0, 1] (min 0.0088, max 0.9598)
+  PASS  M4b: probabilities within [0, 1] (min 0.0094, max 0.8903)
   PASS  M4b: each image predicted exactly once
   PASS  M4b: all 5 outer folds present
   PASS  M4b: no duplicate image inside a fold
-  PASS  M4b: realised specificity 0.831 within 0.75-0.85
+  PASS  M4b: realised specificity 0.812 within 0.75-0.85
   PASS  M4b: fold_params.json records all 5 folds
   PASS  inner_oof_probs.csv covers 6 models x 5 folds (got 30)
   PASS  inner OOF probabilities contain no NaN
 
-[B] Threshold stability
+[B] Threshold stability (outer)
   PASS  TableS2 has 6 model rows (got 6)
-  PASS  M1: tau mean 0.305133 in (0, 1)
-  PASS  M1: tau CV 0.0352 below 0.10
-  PASS  M2: tau mean 0.314499 in (0, 1)
-  PASS  M2: tau CV 0.015 below 0.10
-  PASS  M3a: tau mean 0.317922 in (0, 1)
-  PASS  M3a: tau CV 0.0448 below 0.10
-  PASS  M3b: tau mean 0.282501 in (0, 1)
-  PASS  M3b: tau CV 0.0238 below 0.10
-  PASS  M4a: tau mean 0.296098 in (0, 1)
-  PASS  M4a: tau CV 0.034 below 0.10
-  PASS  M4b: tau mean 0.310044 in (0, 1)
-  PASS  M4b: tau CV 0.0226 below 0.10
+  PASS  M1: tau mean 0.299737 in (0, 1)
+  PASS  M1: tau CV 0.0795 below 0.10
+  PASS  M2: tau mean 0.295723 in (0, 1)
+  PASS  M2: tau CV 0.0744 below 0.10
+  PASS  M3a: tau mean 0.307745 in (0, 1)
+  PASS  M3a: tau CV 0.0753 below 0.10
+  PASS  M3b: tau mean 0.278709 in (0, 1)
+  PASS  M3b: tau CV 0.0382 below 0.10
+  PASS  M4a: tau mean 0.292844 in (0, 1)
+  PASS  M4a: tau CV 0.023 below 0.10
+  PASS  M4b: tau mean 0.300517 in (0, 1)
+  PASS  M4b: tau CV 0.0206 below 0.10
 
 [C] Table and figure inventory
   PASS  Table1_Main_Performance_Fairness.csv exists and is non-trivial
@@ -78,63 +79,898 @@
   PASS  Table4_Runtime_Complexity_Tests.md exists and is non-trivial
   PASS  Table5_Robustness_Thresholds.csv exists and is non-trivial
   PASS  Table5_Robustness_Thresholds.md exists and is non-trivial
+  PASS  TableS1_Data_Audit.csv exists and is non-trivial
+  PASS  TableS1_Data_Audit.md exists and is non-trivial
+  PASS  TableS2_Fold_Thresholds.csv exists and is non-trivial
+  PASS  TableS2_Fold_Thresholds.md exists and is non-trivial
+  PASS  TableS3_Image_Content_Audit.csv exists and is non-trivial
+  PASS  TableS3_Image_Content_Audit.md exists and is non-trivial
+  PASS  TableS4_Disease_Label_Audit.csv exists and is non-trivial
+  PASS  TableS4_Disease_Label_Audit.md exists and is non-trivial
+  PASS  TableS5_Duplicate_Adjudication.csv exists and is non-trivial
+  PASS  TableS5_Duplicate_Adjudication.md exists and is non-trivial
+  PASS  TableS3_Image_Content_Audit.csv is non-trivial (10810 bytes > 2000)
+  PASS  TableS3_Image_Content_Audit.csv has 91 data rows (>= 5)
+  PASS  TableS4_Disease_Label_Audit.csv is non-trivial (14803 bytes > 2000)
+  PASS  TableS4_Disease_Label_Audit.csv has 122 data rows (>= 5)
+  PASS  image_content_audit.json exists and parses as a non-empty JSON object (16 keys)
+  PASS  disease_label_audit.json exists and parses as a non-empty JSON object (21 keys)
+  PASS  git_blob_hook_audit.json exists and parses as a non-empty JSON object (24 keys)
+  PASS  pilot_summary.md exists (19332 bytes)
+
+[D] Statistics single source of truth (schema v2)
+  PASS  stats_results.json declares schema_version 2.0.0 (got '2.0.0')
+  PASS  stats_results.json covers all 6 models (got ['M1', 'M2', 'M3a', 'M3b', 'M4a', 'M4b'])
+  PASS  M1: scope 'Overall' present in metrics
+  PASS  M1: scope 'Overall' present in point
+  PASS  M1 / Overall / sens: finite point and ci95
+  PASS  M1 / Overall / sens: ci95 ordered [0.1988, 0.3253]
+  PASS  M1 / Overall / sens: ci95 [0.1988, 0.3253] brackets point 0.2590
+  PASS  M1 / Overall / sens: point[] matches metrics[].point
+  PASS  M1 / Overall / spec: finite point and ci95
+  PASS  M1 / Overall / spec: ci95 ordered [0.7876, 0.8536]
+  PASS  M1 / Overall / spec: ci95 [0.7876, 0.8536] brackets point 0.8227
+  PASS  M1 / Overall / spec: point[] matches metrics[].point
+  PASS  M1 / Overall / f1: finite point and ci95
+  PASS  M1 / Overall / f1: ci95 ordered [0.2305, 0.3530]
+  PASS  M1 / Overall / f1: ci95 [0.2305, 0.3530] brackets point 0.2915
+  PASS  M1 / Overall / f1: point[] matches metrics[].point
+  PASS  M1 / Overall / auc: finite point and ci95
+  PASS  M1 / Overall / auc: ci95 ordered [0.5505, 0.6468]
+  PASS  M1 / Overall / auc: ci95 [0.5505, 0.6468] brackets point 0.5987
+  PASS  M1 / Overall / auc: point[] matches metrics[].point
+  PASS  M1 / Overall / brier: finite point and ci95
+  PASS  M1 / Overall / brier: ci95 ordered [0.1806, 0.1912]
+  PASS  M1 / Overall / brier: ci95 [0.1806, 0.1912] brackets point 0.1861
+  PASS  M1 / Overall / brier: point[] matches metrics[].point
+  PASS  M1: scope 'FST I-II' present in metrics
+  PASS  M1: scope 'FST I-II' present in point
+  PASS  M1 / FST I-II / sens: finite point and ci95
+  PASS  M1 / FST I-II / sens: ci95 ordered [0.2667, 0.5333]
+  PASS  M1 / FST I-II / sens: ci95 [0.2667, 0.5333] brackets point 0.4000
+  PASS  M1 / FST I-II / sens: point[] matches metrics[].point
+  PASS  M1 / FST I-II / spec: finite point and ci95
+  PASS  M1 / FST I-II / spec: ci95 ordered [0.7170, 0.8428]
+  PASS  M1 / FST I-II / spec: ci95 [0.7170, 0.8428] brackets point 0.7799
+  PASS  M1 / FST I-II / spec: point[] matches metrics[].point
+  PASS  M1 / FST I-II / f1: finite point and ci95
+  PASS  M1 / FST I-II / f1: ci95 ordered [0.2529, 0.4828]
+  PASS  M1 / FST I-II / f1: ci95 [0.2529, 0.4828] brackets point 0.3673
+  PASS  M1 / FST I-II / f1: point[] matches metrics[].point
+  PASS  M1 / FST I-II / auc: finite point and ci95
+  PASS  M1 / FST I-II / auc: ci95 ordered [0.5322, 0.7129]
+  PASS  M1 / FST I-II / auc: ci95 [0.5322, 0.7129] brackets point 0.6229
+  PASS  M1 / FST I-II / auc: point[] matches metrics[].point
+  PASS  M1 / FST I-II / brier: finite point and ci95
+  PASS  M1 / FST I-II / brier: ci95 ordered [0.1585, 0.1802]
+  PASS  M1 / FST I-II / brier: ci95 [0.1585, 0.1802] brackets point 0.1693
+  PASS  M1 / FST I-II / brier: point[] matches metrics[].point
+  PASS  M1: scope 'FST III-IV' present in metrics
+  PASS  M1: scope 'FST III-IV' present in point
+  PASS  M1 / FST III-IV / sens: finite point and ci95
+  PASS  M1 / FST III-IV / sens: ci95 ordered [0.1370, 0.3288]
+  PASS  M1 / FST III-IV / sens: ci95 [0.1370, 0.3288] brackets point 0.2329
+  PASS  M1 / FST III-IV / sens: point[] matches metrics[].point
+  PASS  M1 / FST III-IV / spec: finite point and ci95
+  PASS  M1 / FST III-IV / spec: ci95 ordered [0.8084, 0.9102]
+  PASS  M1 / FST III-IV / spec: ci95 [0.8084, 0.9102] brackets point 0.8623
+  PASS  M1 / FST III-IV / spec: point[] matches metrics[].point
+  PASS  M1 / FST III-IV / f1: finite point and ci95
+  PASS  M1 / FST III-IV / f1: ci95 ordered [0.1947, 0.4000]
+  PASS  M1 / FST III-IV / f1: ci95 [0.1947, 0.4000] brackets point 0.3009
+  PASS  M1 / FST III-IV / f1: point[] matches metrics[].point
+  PASS  M1 / FST III-IV / auc: finite point and ci95
+  PASS  M1 / FST III-IV / auc: ci95 ordered [0.5823, 0.7289]
+  PASS  M1 / FST III-IV / auc: ci95 [0.5823, 0.7289] brackets point 0.6575
+  PASS  M1 / FST III-IV / auc: point[] matches metrics[].point
+  PASS  M1 / FST III-IV / brier: finite point and ci95
+  PASS  M1 / FST III-IV / brier: ci95 ordered [0.1974, 0.2129]
+  PASS  M1 / FST III-IV / brier: ci95 [0.1974, 0.2129] brackets point 0.2049
+  PASS  M1 / FST III-IV / brier: point[] matches metrics[].point
+  PASS  M1: scope 'FST V-VI' present in metrics
+  PASS  M1: scope 'FST V-VI' present in point
+  PASS  M1 / FST V-VI / sens: finite point and ci95
+  PASS  M1 / FST V-VI / sens: ci95 ordered [0.0828, 0.2708]
+  PASS  M1 / FST V-VI / sens: ci95 [0.0828, 0.2708] brackets point 0.1667
+  PASS  M1 / FST V-VI / sens: point[] matches metrics[].point
+  PASS  M1 / FST V-VI / spec: finite point and ci95
+  PASS  M1 / FST V-VI / spec: ci95 ordered [0.7610, 0.8805]
+  PASS  M1 / FST V-VI / spec: ci95 [0.7610, 0.8805] brackets point 0.8239
+  PASS  M1 / FST V-VI / spec: point[] matches metrics[].point
+  PASS  M1 / FST V-VI / f1: finite point and ci95
+  PASS  M1 / FST V-VI / f1: ci95 ordered [0.0907, 0.3011]
+  PASS  M1 / FST V-VI / f1: ci95 [0.0907, 0.3011] brackets point 0.1905
+  PASS  M1 / FST V-VI / f1: point[] matches metrics[].point
+  PASS  M1 / FST V-VI / auc: finite point and ci95
+  PASS  M1 / FST V-VI / auc: ci95 ordered [0.4222, 0.6055]
+  PASS  M1 / FST V-VI / auc: ci95 [0.4222, 0.6055] brackets point 0.5142
+  PASS  M1 / FST V-VI / auc: point[] matches metrics[].point
+  PASS  M1 / FST V-VI / brier: finite point and ci95
+  PASS  M1 / FST V-VI / brier: ci95 ordered [0.1720, 0.1887]
+  PASS  M1 / FST V-VI / brier: ci95 [0.1720, 0.1887] brackets point 0.1808
+  PASS  M1 / FST V-VI / brier: point[] matches metrics[].point
+  PASS  M2: scope 'Overall' present in metrics
+  PASS  M2: scope 'Overall' present in point
+  PASS  M2 / Overall / sens: finite point and ci95
+  PASS  M2 / Overall / sens: ci95 ordered [0.1928, 0.3253]
+  PASS  M2 / Overall / sens: ci95 [0.1928, 0.3253] brackets point 0.2590
+  PASS  M2 / Overall / sens: point[] matches metrics[].point
+  PASS  M2 / Overall / spec: finite point and ci95
+  PASS  M2 / Overall / spec: ci95 ordered [0.8082, 0.8702]
+  PASS  M2 / Overall / spec: ci95 [0.8082, 0.8702] brackets point 0.8392
+  PASS  M2 / Overall / spec: point[] matches metrics[].point
+  PASS  M2 / Overall / f1: finite point and ci95
+  PASS  M2 / Overall / f1: ci95 ordered [0.2296, 0.3637]
+  PASS  M2 / Overall / f1: ci95 [0.2296, 0.3637] brackets point 0.2997
+  PASS  M2 / Overall / f1: point[] matches metrics[].point
+  PASS  M2 / Overall / auc: finite point and ci95
+  PASS  M2 / Overall / auc: ci95 ordered [0.5378, 0.6342]
+  PASS  M2 / Overall / auc: ci95 [0.5378, 0.6342] brackets point 0.5852
+  PASS  M2 / Overall / auc: point[] matches metrics[].point
+  PASS  M2 / Overall / brier: finite point and ci95
+  PASS  M2 / Overall / brier: ci95 ordered [0.1815, 0.1911]
+  PASS  M2 / Overall / brier: ci95 [0.1815, 0.1911] brackets point 0.1862
+  PASS  M2 / Overall / brier: point[] matches metrics[].point
+  PASS  M2: scope 'FST I-II' present in metrics
+  PASS  M2: scope 'FST I-II' present in point
+  PASS  M2 / FST I-II / sens: finite point and ci95
+  PASS  M2 / FST I-II / sens: ci95 ordered [0.2222, 0.4889]
+  PASS  M2 / FST I-II / sens: ci95 [0.2222, 0.4889] brackets point 0.3556
+  PASS  M2 / FST I-II / sens: point[] matches metrics[].point
+  PASS  M2 / FST I-II / spec: finite point and ci95
+  PASS  M2 / FST I-II / spec: ci95 ordered [0.7484, 0.8742]
+  PASS  M2 / FST I-II / spec: ci95 [0.7484, 0.8742] brackets point 0.8113
+  PASS  M2 / FST I-II / spec: point[] matches metrics[].point
+  PASS  M2 / FST I-II / f1: finite point and ci95
+  PASS  M2 / FST I-II / f1: ci95 ordered [0.2326, 0.4616]
+  PASS  M2 / FST I-II / f1: ci95 [0.2326, 0.4616] brackets point 0.3516
+  PASS  M2 / FST I-II / f1: point[] matches metrics[].point
+  PASS  M2 / FST I-II / auc: finite point and ci95
+  PASS  M2 / FST I-II / auc: ci95 ordered [0.5199, 0.7097]
+  PASS  M2 / FST I-II / auc: ci95 [0.5199, 0.7097] brackets point 0.6131
+  PASS  M2 / FST I-II / auc: point[] matches metrics[].point
+  PASS  M2 / FST I-II / brier: finite point and ci95
+  PASS  M2 / FST I-II / brier: ci95 ordered [0.1593, 0.1747]
+  PASS  M2 / FST I-II / brier: ci95 [0.1593, 0.1747] brackets point 0.1671
+  PASS  M2 / FST I-II / brier: point[] matches metrics[].point
+  PASS  M2: scope 'FST III-IV' present in metrics
+  PASS  M2: scope 'FST III-IV' present in point
+  PASS  M2 / FST III-IV / sens: finite point and ci95
+  PASS  M2 / FST III-IV / sens: ci95 ordered [0.1781, 0.3699]
+  PASS  M2 / FST III-IV / sens: ci95 [0.1781, 0.3699] brackets point 0.2740
+  PASS  M2 / FST III-IV / sens: point[] matches metrics[].point
+  PASS  M2 / FST III-IV / spec: finite point and ci95
+  PASS  M2 / FST III-IV / spec: ci95 ordered [0.8263, 0.9341]
+  PASS  M2 / FST III-IV / spec: ci95 [0.8263, 0.9341] brackets point 0.8802
+  PASS  M2 / FST III-IV / spec: point[] matches metrics[].point
+  PASS  M2 / FST III-IV / f1: finite point and ci95
+  PASS  M2 / FST III-IV / f1: ci95 ordered [0.2430, 0.4628]
+  PASS  M2 / FST III-IV / f1: ci95 [0.2430, 0.4628] brackets point 0.3540
+  PASS  M2 / FST III-IV / f1: point[] matches metrics[].point
+  PASS  M2 / FST III-IV / auc: finite point and ci95
+  PASS  M2 / FST III-IV / auc: ci95 ordered [0.5724, 0.7182]
+  PASS  M2 / FST III-IV / auc: ci95 [0.5724, 0.7182] brackets point 0.6476
+  PASS  M2 / FST III-IV / auc: point[] matches metrics[].point
+  PASS  M2 / FST III-IV / brier: finite point and ci95
+  PASS  M2 / FST III-IV / brier: ci95 ordered [0.1973, 0.2144]
+  PASS  M2 / FST III-IV / brier: ci95 [0.1973, 0.2144] brackets point 0.2056
+  PASS  M2 / FST III-IV / brier: point[] matches metrics[].point
+  PASS  M2: scope 'FST V-VI' present in metrics
+  PASS  M2: scope 'FST V-VI' present in point
+  PASS  M2 / FST V-VI / sens: finite point and ci95
+  PASS  M2 / FST V-VI / sens: ci95 ordered [0.0625, 0.2708]
+  PASS  M2 / FST V-VI / sens: ci95 [0.0625, 0.2708] brackets point 0.1458
+  PASS  M2 / FST V-VI / sens: point[] matches metrics[].point
+  PASS  M2 / FST V-VI / spec: finite point and ci95
+  PASS  M2 / FST V-VI / spec: ci95 ordered [0.7608, 0.8805]
+  PASS  M2 / FST V-VI / spec: ci95 [0.7608, 0.8805] brackets point 0.8239
+  PASS  M2 / FST V-VI / spec: point[] matches metrics[].point
+  PASS  M2 / FST V-VI / f1: finite point and ci95
+  PASS  M2 / FST V-VI / f1: ci95 ordered [0.0714, 0.2935]
+  PASS  M2 / FST V-VI / f1: ci95 [0.0714, 0.2935] brackets point 0.1687
+  PASS  M2 / FST V-VI / f1: point[] matches metrics[].point
+  PASS  M2 / FST V-VI / auc: finite point and ci95
+  PASS  M2 / FST V-VI / auc: ci95 ordered [0.3988, 0.5835]
+  PASS  M2 / FST V-VI / auc: ci95 [0.3988, 0.5835] brackets point 0.4904
+  PASS  M2 / FST V-VI / auc: point[] matches metrics[].point
+  PASS  M2 / FST V-VI / brier: finite point and ci95
+  PASS  M2 / FST V-VI / brier: ci95 ordered [0.1743, 0.1900]
+  PASS  M2 / FST V-VI / brier: ci95 [0.1743, 0.1900] brackets point 0.1825
+  PASS  M2 / FST V-VI / brier: point[] matches metrics[].point
+  PASS  M3a: scope 'Overall' present in metrics
+  PASS  M3a: scope 'Overall' present in point
+  PASS  M3a / Overall / sens: finite point and ci95
+  PASS  M3a / Overall / sens: ci95 ordered [0.2470, 0.3797]
+  PASS  M3a / Overall / sens: ci95 [0.2470, 0.3797] brackets point 0.3133
+  PASS  M3a / Overall / sens: point[] matches metrics[].point
+  PASS  M3a / Overall / spec: finite point and ci95
+  PASS  M3a / Overall / spec: ci95 ordered [0.7608, 0.8289]
+  PASS  M3a / Overall / spec: ci95 [0.7608, 0.8289] brackets point 0.7959
+  PASS  M3a / Overall / spec: point[] matches metrics[].point
+  PASS  M3a / Overall / f1: finite point and ci95
+  PASS  M3a / Overall / f1: ci95 ordered [0.2679, 0.3877]
+  PASS  M3a / Overall / f1: ci95 [0.2679, 0.3877] brackets point 0.3281
+  PASS  M3a / Overall / f1: point[] matches metrics[].point
+  PASS  M3a / Overall / auc: finite point and ci95
+  PASS  M3a / Overall / auc: ci95 ordered [0.5588, 0.6517]
+  PASS  M3a / Overall / auc: ci95 [0.5588, 0.6517] brackets point 0.6048
+  PASS  M3a / Overall / auc: point[] matches metrics[].point
+  PASS  M3a / Overall / brier: finite point and ci95
+  PASS  M3a / Overall / brier: ci95 ordered [0.1801, 0.1905]
+  PASS  M3a / Overall / brier: ci95 [0.1801, 0.1905] brackets point 0.1853
+  PASS  M3a / Overall / brier: point[] matches metrics[].point
+  PASS  M3a: scope 'FST I-II' present in metrics
+  PASS  M3a: scope 'FST I-II' present in point
+  PASS  M3a / FST I-II / sens: finite point and ci95
+  PASS  M3a / FST I-II / sens: ci95 ordered [0.3111, 0.6000]
+  PASS  M3a / FST I-II / sens: ci95 [0.3111, 0.6000] brackets point 0.4444
+  PASS  M3a / FST I-II / sens: point[] matches metrics[].point
+  PASS  M3a / FST I-II / spec: finite point and ci95
+  PASS  M3a / FST I-II / spec: ci95 ordered [0.6981, 0.8239]
+  PASS  M3a / FST I-II / spec: ci95 [0.6981, 0.8239] brackets point 0.7610
+  PASS  M3a / FST I-II / spec: point[] matches metrics[].point
+  PASS  M3a / FST I-II / f1: finite point and ci95
+  PASS  M3a / FST I-II / f1: ci95 ordered [0.2857, 0.5000]
+  PASS  M3a / FST I-II / f1: ci95 [0.2857, 0.5000] brackets point 0.3883
+  PASS  M3a / FST I-II / f1: point[] matches metrics[].point
+  PASS  M3a / FST I-II / auc: finite point and ci95
+  PASS  M3a / FST I-II / auc: ci95 ordered [0.5449, 0.7323]
+  PASS  M3a / FST I-II / auc: ci95 [0.5449, 0.7323] brackets point 0.6361
+  PASS  M3a / FST I-II / auc: point[] matches metrics[].point
+  PASS  M3a / FST I-II / brier: finite point and ci95
+  PASS  M3a / FST I-II / brier: ci95 ordered [0.1547, 0.1747]
+  PASS  M3a / FST I-II / brier: ci95 [0.1547, 0.1747] brackets point 0.1655
+  PASS  M3a / FST I-II / brier: point[] matches metrics[].point
+  PASS  M3a: scope 'FST III-IV' present in metrics
+  PASS  M3a: scope 'FST III-IV' present in point
+  PASS  M3a / FST III-IV / sens: finite point and ci95
+  PASS  M3a / FST III-IV / sens: ci95 ordered [0.2188, 0.4247]
+  PASS  M3a / FST III-IV / sens: ci95 [0.2188, 0.4247] brackets point 0.3151
+  PASS  M3a / FST III-IV / sens: point[] matches metrics[].point
+  PASS  M3a / FST III-IV / spec: finite point and ci95
+  PASS  M3a / FST III-IV / spec: ci95 ordered [0.7545, 0.8743]
+  PASS  M3a / FST III-IV / spec: ci95 [0.7545, 0.8743] brackets point 0.8144
+  PASS  M3a / FST III-IV / spec: point[] matches metrics[].point
+  PASS  M3a / FST III-IV / f1: finite point and ci95
+  PASS  M3a / FST III-IV / f1: ci95 ordered [0.2595, 0.4681]
+  PASS  M3a / FST III-IV / f1: ci95 [0.2595, 0.4681] brackets point 0.3622
+  PASS  M3a / FST III-IV / f1: point[] matches metrics[].point
+  PASS  M3a / FST III-IV / auc: finite point and ci95
+  PASS  M3a / FST III-IV / auc: ci95 ordered [0.5429, 0.6980]
+  PASS  M3a / FST III-IV / auc: ci95 [0.5429, 0.6980] brackets point 0.6203
+  PASS  M3a / FST III-IV / auc: point[] matches metrics[].point
+  PASS  M3a / FST III-IV / brier: finite point and ci95
+  PASS  M3a / FST III-IV / brier: ci95 ordered [0.1990, 0.2178]
+  PASS  M3a / FST III-IV / brier: ci95 [0.1990, 0.2178] brackets point 0.2085
+  PASS  M3a / FST III-IV / brier: point[] matches metrics[].point
+  PASS  M3a: scope 'FST V-VI' present in metrics
+  PASS  M3a: scope 'FST V-VI' present in point
+  PASS  M3a / FST V-VI / sens: finite point and ci95
+  PASS  M3a / FST V-VI / sens: ci95 ordered [0.0833, 0.3125]
+  PASS  M3a / FST V-VI / sens: ci95 [0.0833, 0.3125] brackets point 0.1875
+  PASS  M3a / FST V-VI / sens: point[] matches metrics[].point
+  PASS  M3a / FST V-VI / spec: finite point and ci95
+  PASS  M3a / FST V-VI / spec: ci95 ordered [0.7484, 0.8679]
+  PASS  M3a / FST V-VI / spec: ci95 [0.7484, 0.8679] brackets point 0.8113
+  PASS  M3a / FST V-VI / spec: point[] matches metrics[].point
+  PASS  M3a / FST V-VI / f1: finite point and ci95
+  PASS  M3a / FST V-VI / f1: ci95 ordered [0.0964, 0.3182]
+  PASS  M3a / FST V-VI / f1: ci95 [0.0964, 0.3182] brackets point 0.2069
+  PASS  M3a / FST V-VI / f1: point[] matches metrics[].point
+  PASS  M3a / FST V-VI / auc: finite point and ci95
+  PASS  M3a / FST V-VI / auc: ci95 ordered [0.4782, 0.6597]
+  PASS  M3a / FST V-VI / auc: ci95 [0.4782, 0.6597] brackets point 0.5645
+  PASS  M3a / FST V-VI / auc: point[] matches metrics[].point
+  PASS  M3a / FST V-VI / brier: finite point and ci95
+  PASS  M3a / FST V-VI / brier: ci95 ordered [0.1680, 0.1873]
+  PASS  M3a / FST V-VI / brier: ci95 [0.1680, 0.1873] brackets point 0.1780
+  PASS  M3a / FST V-VI / brier: point[] matches metrics[].point
+  PASS  M3b: scope 'Overall' present in metrics
+  PASS  M3b: scope 'Overall' present in point
+  PASS  M3b / Overall / sens: finite point and ci95
+  PASS  M3b / Overall / sens: ci95 ordered [0.2468, 0.3855]
+  PASS  M3b / Overall / sens: ci95 [0.2468, 0.3855] brackets point 0.3133
+  PASS  M3b / Overall / sens: point[] matches metrics[].point
+  PASS  M3b / Overall / spec: finite point and ci95
+  PASS  M3b / Overall / spec: ci95 ordered [0.7340, 0.8103]
+  PASS  M3b / Overall / spec: ci95 [0.7340, 0.8103] brackets point 0.7711
+  PASS  M3b / Overall / spec: point[] matches metrics[].point
+  PASS  M3b / Overall / f1: finite point and ci95
+  PASS  M3b / Overall / f1: ci95 ordered [0.2552, 0.3777]
+  PASS  M3b / Overall / f1: ci95 [0.2552, 0.3777] brackets point 0.3161
+  PASS  M3b / Overall / f1: point[] matches metrics[].point
+  PASS  M3b / Overall / auc: finite point and ci95
+  PASS  M3b / Overall / auc: ci95 ordered [0.5335, 0.6336]
+  PASS  M3b / Overall / auc: ci95 [0.5335, 0.6336] brackets point 0.5849
+  PASS  M3b / Overall / auc: point[] matches metrics[].point
+  PASS  M3b / Overall / brier: finite point and ci95
+  PASS  M3b / Overall / brier: ci95 ordered [0.1835, 0.1928]
+  PASS  M3b / Overall / brier: ci95 [0.1835, 0.1928] brackets point 0.1881
+  PASS  M3b / Overall / brier: point[] matches metrics[].point
+  PASS  M3b: scope 'FST I-II' present in metrics
+  PASS  M3b: scope 'FST I-II' present in point
+  PASS  M3b / FST I-II / sens: finite point and ci95
+  PASS  M3b / FST I-II / sens: ci95 ordered [0.1556, 0.4222]
+  PASS  M3b / FST I-II / sens: ci95 [0.1556, 0.4222] brackets point 0.2889
+  PASS  M3b / FST I-II / sens: point[] matches metrics[].point
+  PASS  M3b / FST I-II / spec: finite point and ci95
+  PASS  M3b / FST I-II / spec: ci95 ordered [0.7608, 0.8805]
+  PASS  M3b / FST I-II / spec: ci95 [0.7608, 0.8805] brackets point 0.8176
+  PASS  M3b / FST I-II / spec: point[] matches metrics[].point
+  PASS  M3b / FST I-II / f1: finite point and ci95
+  PASS  M3b / FST I-II / f1: ci95 ordered [0.1758, 0.4130]
+  PASS  M3b / FST I-II / f1: ci95 [0.1758, 0.4130] brackets point 0.2989
+  PASS  M3b / FST I-II / f1: point[] matches metrics[].point
+  PASS  M3b / FST I-II / auc: finite point and ci95
+  PASS  M3b / FST I-II / auc: ci95 ordered [0.4436, 0.6509]
+  PASS  M3b / FST I-II / auc: ci95 [0.4436, 0.6509] brackets point 0.5424
+  PASS  M3b / FST I-II / auc: point[] matches metrics[].point
+  PASS  M3b / FST I-II / brier: finite point and ci95
+  PASS  M3b / FST I-II / brier: ci95 ordered [0.1621, 0.1802]
+  PASS  M3b / FST I-II / brier: ci95 [0.1621, 0.1802] brackets point 0.1714
+  PASS  M3b / FST I-II / brier: point[] matches metrics[].point
+  PASS  M3b: scope 'FST III-IV' present in metrics
+  PASS  M3b: scope 'FST III-IV' present in point
+  PASS  M3b / FST III-IV / sens: finite point and ci95
+  PASS  M3b / FST III-IV / sens: ci95 ordered [0.2462, 0.4521]
+  PASS  M3b / FST III-IV / sens: ci95 [0.2462, 0.4521] brackets point 0.3425
+  PASS  M3b / FST III-IV / sens: point[] matches metrics[].point
+  PASS  M3b / FST III-IV / spec: finite point and ci95
+  PASS  M3b / FST III-IV / spec: ci95 ordered [0.7246, 0.8443]
+  PASS  M3b / FST III-IV / spec: ci95 [0.7246, 0.8443] brackets point 0.7844
+  PASS  M3b / FST III-IV / spec: point[] matches metrics[].point
+  PASS  M3b / FST III-IV / f1: finite point and ci95
+  PASS  M3b / FST III-IV / f1: ci95 ordered [0.2734, 0.4662]
+  PASS  M3b / FST III-IV / f1: ci95 [0.2734, 0.4662] brackets point 0.3731
+  PASS  M3b / FST III-IV / f1: point[] matches metrics[].point
+  PASS  M3b / FST III-IV / auc: finite point and ci95
+  PASS  M3b / FST III-IV / auc: ci95 ordered [0.5174, 0.6720]
+  PASS  M3b / FST III-IV / auc: ci95 [0.5174, 0.6720] brackets point 0.5991
+  PASS  M3b / FST III-IV / auc: point[] matches metrics[].point
+  PASS  M3b / FST III-IV / brier: finite point and ci95
+  PASS  M3b / FST III-IV / brier: ci95 ordered [0.2047, 0.2193]
+  PASS  M3b / FST III-IV / brier: ci95 [0.2047, 0.2193] brackets point 0.2116
+  PASS  M3b / FST III-IV / brier: point[] matches metrics[].point
+  PASS  M3b: scope 'FST V-VI' present in metrics
+  PASS  M3b: scope 'FST V-VI' present in point
+  PASS  M3b / FST V-VI / sens: finite point and ci95
+  PASS  M3b / FST V-VI / sens: ci95 ordered [0.1667, 0.4172]
+  PASS  M3b / FST V-VI / sens: ci95 [0.1667, 0.4172] brackets point 0.2917
+  PASS  M3b / FST V-VI / sens: point[] matches metrics[].point
+  PASS  M3b / FST V-VI / spec: finite point and ci95
+  PASS  M3b / FST V-VI / spec: ci95 ordered [0.6415, 0.7799]
+  PASS  M3b / FST V-VI / spec: ci95 [0.6415, 0.7799] brackets point 0.7107
+  PASS  M3b / FST V-VI / spec: point[] matches metrics[].point
+  PASS  M3b / FST V-VI / f1: finite point and ci95
+  PASS  M3b / FST V-VI / f1: ci95 ordered [0.1600, 0.3636]
+  PASS  M3b / FST V-VI / f1: ci95 [0.1600, 0.3636] brackets point 0.2593
+  PASS  M3b / FST V-VI / f1: point[] matches metrics[].point
+  PASS  M3b / FST V-VI / auc: finite point and ci95
+  PASS  M3b / FST V-VI / auc: ci95 ordered [0.5178, 0.6852]
+  PASS  M3b / FST V-VI / auc: ci95 [0.5178, 0.6852] brackets point 0.6044
+  PASS  M3b / FST V-VI / auc: point[] matches metrics[].point
+  PASS  M3b / FST V-VI / brier: finite point and ci95
+  PASS  M3b / FST V-VI / brier: ci95 ordered [0.1709, 0.1839]
+  PASS  M3b / FST V-VI / brier: ci95 [0.1709, 0.1839] brackets point 0.1773
+  PASS  M3b / FST V-VI / brier: point[] matches metrics[].point
+  PASS  M4a: scope 'Overall' present in metrics
+  PASS  M4a: scope 'Overall' present in point
+  PASS  M4a / Overall / sens: finite point and ci95
+  PASS  M4a / Overall / sens: ci95 ordered [0.4819, 0.6325]
+  PASS  M4a / Overall / sens: ci95 [0.4819, 0.6325] brackets point 0.5542
+  PASS  M4a / Overall / sens: point[] matches metrics[].point
+  PASS  M4a / Overall / spec: finite point and ci95
+  PASS  M4a / Overall / spec: ci95 ordered [0.7629, 0.8371]
+  PASS  M4a / Overall / spec: ci95 [0.7629, 0.8371] brackets point 0.8000
+  PASS  M4a / Overall / spec: point[] matches metrics[].point
+  PASS  M4a / Overall / f1: finite point and ci95
+  PASS  M4a / Overall / f1: ci95 ordered [0.4584, 0.5766]
+  PASS  M4a / Overall / f1: ci95 [0.4584, 0.5766] brackets point 0.5183
+  PASS  M4a / Overall / f1: point[] matches metrics[].point
+  PASS  M4a / Overall / auc: finite point and ci95
+  PASS  M4a / Overall / auc: ci95 ordered [0.6904, 0.7834]
+  PASS  M4a / Overall / auc: ci95 [0.6904, 0.7834] brackets point 0.7369
+  PASS  M4a / Overall / auc: point[] matches metrics[].point
+  PASS  M4a / Overall / brier: finite point and ci95
+  PASS  M4a / Overall / brier: ci95 ordered [0.1527, 0.1729]
+  PASS  M4a / Overall / brier: ci95 [0.1527, 0.1729] brackets point 0.1626
+  PASS  M4a / Overall / brier: point[] matches metrics[].point
+  PASS  M4a: scope 'FST I-II' present in metrics
+  PASS  M4a: scope 'FST I-II' present in point
+  PASS  M4a / FST I-II / sens: finite point and ci95
+  PASS  M4a / FST I-II / sens: ci95 ordered [0.4661, 0.7556]
+  PASS  M4a / FST I-II / sens: ci95 [0.4661, 0.7556] brackets point 0.6000
+  PASS  M4a / FST I-II / sens: point[] matches metrics[].point
+  PASS  M4a / FST I-II / spec: finite point and ci95
+  PASS  M4a / FST I-II / spec: ci95 ordered [0.6981, 0.8239]
+  PASS  M4a / FST I-II / spec: ci95 [0.6981, 0.8239] brackets point 0.7610
+  PASS  M4a / FST I-II / spec: point[] matches metrics[].point
+  PASS  M4a / FST I-II / f1: finite point and ci95
+  PASS  M4a / FST I-II / f1: ci95 ordered [0.3853, 0.5913]
+  PASS  M4a / FST I-II / f1: ci95 [0.3853, 0.5913] brackets point 0.4909
+  PASS  M4a / FST I-II / f1: point[] matches metrics[].point
+  PASS  M4a / FST I-II / auc: finite point and ci95
+  PASS  M4a / FST I-II / auc: ci95 ordered [0.6432, 0.8256]
+  PASS  M4a / FST I-II / auc: ci95 [0.6432, 0.8256] brackets point 0.7371
+  PASS  M4a / FST I-II / auc: point[] matches metrics[].point
+  PASS  M4a / FST I-II / brier: finite point and ci95
+  PASS  M4a / FST I-II / brier: ci95 ordered [0.1309, 0.1647]
+  PASS  M4a / FST I-II / brier: ci95 [0.1309, 0.1647] brackets point 0.1476
+  PASS  M4a / FST I-II / brier: point[] matches metrics[].point
+  PASS  M4a: scope 'FST III-IV' present in metrics
+  PASS  M4a: scope 'FST III-IV' present in point
+  PASS  M4a / FST III-IV / sens: finite point and ci95
+  PASS  M4a / FST III-IV / sens: ci95 ordered [0.3562, 0.5753]
+  PASS  M4a / FST III-IV / sens: ci95 [0.3562, 0.5753] brackets point 0.4658
+  PASS  M4a / FST III-IV / sens: point[] matches metrics[].point
+  PASS  M4a / FST III-IV / spec: finite point and ci95
+  PASS  M4a / FST III-IV / spec: ci95 ordered [0.8084, 0.9162]
+  PASS  M4a / FST III-IV / spec: ci95 [0.8084, 0.9162] brackets point 0.8623
+  PASS  M4a / FST III-IV / spec: point[] matches metrics[].point
+  PASS  M4a / FST III-IV / f1: finite point and ci95
+  PASS  M4a / FST III-IV / f1: ci95 ordered [0.4237, 0.6176]
+  PASS  M4a / FST III-IV / f1: ci95 [0.4237, 0.6176] brackets point 0.5231
+  PASS  M4a / FST III-IV / f1: point[] matches metrics[].point
+  PASS  M4a / FST III-IV / auc: finite point and ci95
+  PASS  M4a / FST III-IV / auc: ci95 ordered [0.6966, 0.8283]
+  PASS  M4a / FST III-IV / auc: ci95 [0.6966, 0.8283] brackets point 0.7649
+  PASS  M4a / FST III-IV / auc: point[] matches metrics[].point
+  PASS  M4a / FST III-IV / brier: finite point and ci95
+  PASS  M4a / FST III-IV / brier: ci95 ordered [0.1662, 0.1943]
+  PASS  M4a / FST III-IV / brier: ci95 [0.1662, 0.1943] brackets point 0.1805
+  PASS  M4a / FST III-IV / brier: point[] matches metrics[].point
+  PASS  M4a: scope 'FST V-VI' present in metrics
+  PASS  M4a: scope 'FST V-VI' present in point
+  PASS  M4a / FST V-VI / sens: finite point and ci95
+  PASS  M4a / FST V-VI / sens: ci95 ordered [0.5000, 0.7917]
+  PASS  M4a / FST V-VI / sens: ci95 [0.5000, 0.7917] brackets point 0.6458
+  PASS  M4a / FST V-VI / sens: point[] matches metrics[].point
+  PASS  M4a / FST V-VI / spec: finite point and ci95
+  PASS  M4a / FST V-VI / spec: ci95 ordered [0.7044, 0.8365]
+  PASS  M4a / FST V-VI / spec: ci95 [0.7044, 0.8365] brackets point 0.7736
+  PASS  M4a / FST V-VI / spec: point[] matches metrics[].point
+  PASS  M4a / FST V-VI / f1: finite point and ci95
+  PASS  M4a / FST V-VI / f1: ci95 ordered [0.4424, 0.6379]
+  PASS  M4a / FST V-VI / f1: ci95 [0.4424, 0.6379] brackets point 0.5391
+  PASS  M4a / FST V-VI / f1: point[] matches metrics[].point
+  PASS  M4a / FST V-VI / auc: finite point and ci95
+  PASS  M4a / FST V-VI / auc: ci95 ordered [0.6376, 0.8105]
+  PASS  M4a / FST V-VI / auc: ci95 [0.6376, 0.8105] brackets point 0.7242
+  PASS  M4a / FST V-VI / auc: point[] matches metrics[].point
+  PASS  M4a / FST V-VI / brier: finite point and ci95
+  PASS  M4a / FST V-VI / brier: ci95 ordered [0.1379, 0.1752]
+  PASS  M4a / FST V-VI / brier: ci95 [0.1379, 0.1752] brackets point 0.1567
+  PASS  M4a / FST V-VI / brier: point[] matches metrics[].point
+  PASS  M4b: scope 'Overall' present in metrics
+  PASS  M4b: scope 'Overall' present in point
+  PASS  M4b / Overall / sens: finite point and ci95
+  PASS  M4b / Overall / sens: ci95 ordered [0.4217, 0.5783]
+  PASS  M4b / Overall / sens: ci95 [0.4217, 0.5783] brackets point 0.5000
+  PASS  M4b / Overall / sens: point[] matches metrics[].point
+  PASS  M4b / Overall / spec: finite point and ci95
+  PASS  M4b / Overall / spec: ci95 ordered [0.7773, 0.8474]
+  PASS  M4b / Overall / spec: ci95 [0.7773, 0.8474] brackets point 0.8124
+  PASS  M4b / Overall / spec: point[] matches metrics[].point
+  PASS  M4b / Overall / f1: finite point and ci95
+  PASS  M4b / Overall / f1: ci95 ordered [0.4269, 0.5488]
+  PASS  M4b / Overall / f1: ci95 [0.4269, 0.5488] brackets point 0.4882
+  PASS  M4b / Overall / f1: point[] matches metrics[].point
+  PASS  M4b / Overall / auc: finite point and ci95
+  PASS  M4b / Overall / auc: ci95 ordered [0.6604, 0.7584]
+  PASS  M4b / Overall / auc: ci95 [0.6604, 0.7584] brackets point 0.7077
+  PASS  M4b / Overall / auc: point[] matches metrics[].point
+  PASS  M4b / Overall / brier: finite point and ci95
+  PASS  M4b / Overall / brier: ci95 ordered [0.1611, 0.1810]
+  PASS  M4b / Overall / brier: ci95 [0.1611, 0.1810] brackets point 0.1711
+  PASS  M4b / Overall / brier: point[] matches metrics[].point
+  PASS  M4b: scope 'FST I-II' present in metrics
+  PASS  M4b: scope 'FST I-II' present in point
+  PASS  M4b / FST I-II / sens: finite point and ci95
+  PASS  M4b / FST I-II / sens: ci95 ordered [0.4000, 0.6889]
+  PASS  M4b / FST I-II / sens: ci95 [0.4000, 0.6889] brackets point 0.5333
+  PASS  M4b / FST I-II / sens: point[] matches metrics[].point
+  PASS  M4b / FST I-II / spec: finite point and ci95
+  PASS  M4b / FST I-II / spec: ci95 ordered [0.7231, 0.8491]
+  PASS  M4b / FST I-II / spec: ci95 [0.7231, 0.8491] brackets point 0.7862
+  PASS  M4b / FST I-II / spec: point[] matches metrics[].point
+  PASS  M4b / FST I-II / f1: finite point and ci95
+  PASS  M4b / FST I-II / f1: ci95 ordered [0.3600, 0.5714]
+  PASS  M4b / FST I-II / f1: ci95 [0.3600, 0.5714] brackets point 0.4660
+  PASS  M4b / FST I-II / f1: point[] matches metrics[].point
+  PASS  M4b / FST I-II / auc: finite point and ci95
+  PASS  M4b / FST I-II / auc: ci95 ordered [0.6220, 0.7964]
+  PASS  M4b / FST I-II / auc: ci95 [0.6220, 0.7964] brackets point 0.7125
+  PASS  M4b / FST I-II / auc: point[] matches metrics[].point
+  PASS  M4b / FST I-II / brier: finite point and ci95
+  PASS  M4b / FST I-II / brier: ci95 ordered [0.1389, 0.1735]
+  PASS  M4b / FST I-II / brier: ci95 [0.1389, 0.1735] brackets point 0.1560
+  PASS  M4b / FST I-II / brier: point[] matches metrics[].point
+  PASS  M4b: scope 'FST III-IV' present in metrics
+  PASS  M4b: scope 'FST III-IV' present in point
+  PASS  M4b / FST III-IV / sens: finite point and ci95
+  PASS  M4b / FST III-IV / sens: ci95 ordered [0.3836, 0.6027]
+  PASS  M4b / FST III-IV / sens: ci95 [0.3836, 0.6027] brackets point 0.4932
+  PASS  M4b / FST III-IV / sens: point[] matches metrics[].point
+  PASS  M4b / FST III-IV / spec: finite point and ci95
+  PASS  M4b / FST III-IV / spec: ci95 ordered [0.8142, 0.9102]
+  PASS  M4b / FST III-IV / spec: ci95 [0.8142, 0.9102] brackets point 0.8623
+  PASS  M4b / FST III-IV / spec: point[] matches metrics[].point
+  PASS  M4b / FST III-IV / f1: finite point and ci95
+  PASS  M4b / FST III-IV / f1: ci95 ordered [0.4511, 0.6412]
+  PASS  M4b / FST III-IV / f1: ci95 [0.4511, 0.6412] brackets point 0.5455
+  PASS  M4b / FST III-IV / f1: point[] matches metrics[].point
+  PASS  M4b / FST III-IV / auc: finite point and ci95
+  PASS  M4b / FST III-IV / auc: ci95 ordered [0.6883, 0.8244]
+  PASS  M4b / FST III-IV / auc: ci95 [0.6883, 0.8244] brackets point 0.7570
+  PASS  M4b / FST III-IV / auc: point[] matches metrics[].point
+  PASS  M4b / FST III-IV / brier: finite point and ci95
+  PASS  M4b / FST III-IV / brier: ci95 ordered [0.1711, 0.2008]
+  PASS  M4b / FST III-IV / brier: ci95 [0.1711, 0.2008] brackets point 0.1858
+  PASS  M4b / FST III-IV / brier: point[] matches metrics[].point
+  PASS  M4b: scope 'FST V-VI' present in metrics
+  PASS  M4b: scope 'FST V-VI' present in point
+  PASS  M4b / FST V-VI / sens: finite point and ci95
+  PASS  M4b / FST V-VI / sens: ci95 ordered [0.3333, 0.6250]
+  PASS  M4b / FST V-VI / sens: ci95 [0.3333, 0.6250] brackets point 0.4792
+  PASS  M4b / FST V-VI / sens: point[] matches metrics[].point
+  PASS  M4b / FST V-VI / spec: finite point and ci95
+  PASS  M4b / FST V-VI / spec: ci95 ordered [0.7233, 0.8491]
+  PASS  M4b / FST V-VI / spec: ci95 [0.7233, 0.8491] brackets point 0.7862
+  PASS  M4b / FST V-VI / spec: point[] matches metrics[].point
+  PASS  M4b / FST V-VI / f1: finite point and ci95
+  PASS  M4b / FST V-VI / f1: ci95 ordered [0.3137, 0.5400]
+  PASS  M4b / FST V-VI / f1: ci95 [0.3137, 0.5400] brackets point 0.4381
+  PASS  M4b / FST V-VI / f1: point[] matches metrics[].point
+  PASS  M4b / FST V-VI / auc: finite point and ci95
+  PASS  M4b / FST V-VI / auc: ci95 ordered [0.5554, 0.7471]
+  PASS  M4b / FST V-VI / auc: ci95 [0.5554, 0.7471] brackets point 0.6597
+  PASS  M4b / FST V-VI / auc: point[] matches metrics[].point
+  PASS  M4b / FST V-VI / brier: finite point and ci95
+  PASS  M4b / FST V-VI / brier: ci95 ordered [0.1503, 0.1884]
+  PASS  M4b / FST V-VI / brier: ci95 [0.1503, 0.1884] brackets point 0.1690
+  PASS  M4b / FST V-VI / brier: point[] matches metrics[].point
+  PASS  120 metric cells checked (expected 120)
+  PASS  M1 / Overall: n_malignant + n_benign = n (651)
+  PASS  M1 / FST I-II: n_malignant + n_benign = n (204)
+  PASS  M1 / FST III-IV: n_malignant + n_benign = n (240)
+  PASS  M1 / FST V-VI: n_malignant + n_benign = n (207)
+  PASS  M2 / Overall: n_malignant + n_benign = n (651)
+  PASS  M2 / FST I-II: n_malignant + n_benign = n (204)
+  PASS  M2 / FST III-IV: n_malignant + n_benign = n (240)
+  PASS  M2 / FST V-VI: n_malignant + n_benign = n (207)
+  PASS  M3a / Overall: n_malignant + n_benign = n (651)
+  PASS  M3a / FST I-II: n_malignant + n_benign = n (204)
+  PASS  M3a / FST III-IV: n_malignant + n_benign = n (240)
+  PASS  M3a / FST V-VI: n_malignant + n_benign = n (207)
+  PASS  M3b / Overall: n_malignant + n_benign = n (651)
+  PASS  M3b / FST I-II: n_malignant + n_benign = n (204)
+  PASS  M3b / FST III-IV: n_malignant + n_benign = n (240)
+  PASS  M3b / FST V-VI: n_malignant + n_benign = n (207)
+  PASS  M4a / Overall: n_malignant + n_benign = n (651)
+  PASS  M4a / FST I-II: n_malignant + n_benign = n (204)
+  PASS  M4a / FST III-IV: n_malignant + n_benign = n (240)
+  PASS  M4a / FST V-VI: n_malignant + n_benign = n (207)
+  PASS  M4b / Overall: n_malignant + n_benign = n (651)
+  PASS  M4b / FST I-II: n_malignant + n_benign = n (204)
+  PASS  M4b / FST III-IV: n_malignant + n_benign = n (240)
+  PASS  M4b / FST V-VI: n_malignant + n_benign = n (207)
+  PASS  Overall n = 651 (expected 651)
+
+[E] Holm-Bonferroni integrity
+  PASS  3 Holm test families present (got 3)
+  PASS  family1_dsens_vvi_vs_iii: 6 members equals declared m=6
+  PASS  family1_dsens_vvi_vs_iii / M3a: numeric p_raw and p_holm
+  PASS  family1_dsens_vvi_vs_iii / M3a: p_holm 0.042 >= p_raw 0.007
+  PASS  family1_dsens_vvi_vs_iii / M3a: p_holm 0.042 <= 1.0
+  PASS  family1_dsens_vvi_vs_iii / M3a: p_raw 0.007 in [0, 1]
+  PASS  family1_dsens_vvi_vs_iii / M1: numeric p_raw and p_holm
+  PASS  family1_dsens_vvi_vs_iii / M1: p_holm 0.042 >= p_raw 0.008
+  PASS  family1_dsens_vvi_vs_iii / M1: p_holm 0.042 <= 1.0
+  PASS  family1_dsens_vvi_vs_iii / M1: p_raw 0.008 in [0, 1]
+  PASS  family1_dsens_vvi_vs_iii / M2: numeric p_raw and p_holm
+  PASS  family1_dsens_vvi_vs_iii / M2: p_holm 0.056 >= p_raw 0.014
+  PASS  family1_dsens_vvi_vs_iii / M2: p_holm 0.056 <= 1.0
+  PASS  family1_dsens_vvi_vs_iii / M2: p_raw 0.014 in [0, 1]
+  PASS  family1_dsens_vvi_vs_iii / M4b: numeric p_raw and p_holm
+  PASS  family1_dsens_vvi_vs_iii / M4b: p_holm 1 >= p_raw 0.603
+  PASS  family1_dsens_vvi_vs_iii / M4b: p_holm 1 <= 1.0
+  PASS  family1_dsens_vvi_vs_iii / M4b: p_raw 0.603 in [0, 1]
+  PASS  family1_dsens_vvi_vs_iii / M4a: numeric p_raw and p_holm
+  PASS  family1_dsens_vvi_vs_iii / M4a: p_holm 1 >= p_raw 0.641
+  PASS  family1_dsens_vvi_vs_iii / M4a: p_holm 1 <= 1.0
+  PASS  family1_dsens_vvi_vs_iii / M4a: p_raw 0.641 in [0, 1]
+  PASS  family1_dsens_vvi_vs_iii / M3b: numeric p_raw and p_holm
+  PASS  family1_dsens_vvi_vs_iii / M3b: p_holm 1 >= p_raw 0.95
+  PASS  family1_dsens_vvi_vs_iii / M3b: p_holm 1 <= 1.0
+  PASS  family1_dsens_vvi_vs_iii / M3b: p_raw 0.95 in [0, 1]
+  PASS  family1_dsens_vvi_vs_iii: p_holm dict keys match members
+  PASS  family1_dsens_vvi_vs_iii: p_raw dict keys match members
+  PASS  family1_dsens_vvi_vs_iii / M3a: flat p_holm matches member p_holm
+  PASS  family1_dsens_vvi_vs_iii / M1: flat p_holm matches member p_holm
+  PASS  family1_dsens_vvi_vs_iii / M2: flat p_holm matches member p_holm
+  PASS  family1_dsens_vvi_vs_iii / M4b: flat p_holm matches member p_holm
+  PASS  family1_dsens_vvi_vs_iii / M4a: flat p_holm matches member p_holm
+  PASS  family1_dsens_vvi_vs_iii / M3b: flat p_holm matches member p_holm
+  PASS  family1_dsens_vvi_vs_iii: recorded p_holm reproduces Holm step-down (max deviation 0.00e+00)
+  PASS  family2a_sens_3group: 6 members equals declared m=6
+  PASS  family2a_sens_3group / M3a: numeric p_raw and p_holm
+  PASS  family2a_sens_3group / M3a: p_holm 0.169797 >= p_raw 0.0282995
+  PASS  family2a_sens_3group / M3a: p_holm 0.169797 <= 1.0
+  PASS  family2a_sens_3group / M3a: p_raw 0.0282995 in [0, 1]
+  PASS  family2a_sens_3group / M1: numeric p_raw and p_holm
+  PASS  family2a_sens_3group / M1: p_holm 0.169797 >= p_raw 0.0294111
+  PASS  family2a_sens_3group / M1: p_holm 0.169797 <= 1.0
+  PASS  family2a_sens_3group / M1: p_raw 0.0294111 in [0, 1]
+  PASS  family2a_sens_3group / M2: numeric p_raw and p_holm
+  PASS  family2a_sens_3group / M2: p_holm 0.259084 >= p_raw 0.0647711
+  PASS  family2a_sens_3group / M2: p_holm 0.259084 <= 1.0
+  PASS  family2a_sens_3group / M2: p_raw 0.0647711 in [0, 1]
+  PASS  family2a_sens_3group / M4a: numeric p_raw and p_holm
+  PASS  family2a_sens_3group / M4a: p_holm 0.345139 >= p_raw 0.115046
+  PASS  family2a_sens_3group / M4a: p_holm 0.345139 <= 1.0
+  PASS  family2a_sens_3group / M4a: p_raw 0.115046 in [0, 1]
+  PASS  family2a_sens_3group / M3b: numeric p_raw and p_holm
+  PASS  family2a_sens_3group / M3b: p_holm 1 >= p_raw 0.771929
+  PASS  family2a_sens_3group / M3b: p_holm 1 <= 1.0
+  PASS  family2a_sens_3group / M3b: p_raw 0.771929 in [0, 1]
+  PASS  family2a_sens_3group / M4b: numeric p_raw and p_holm
+  PASS  family2a_sens_3group / M4b: p_holm 1 >= p_raw 0.861986
+  PASS  family2a_sens_3group / M4b: p_holm 1 <= 1.0
+  PASS  family2a_sens_3group / M4b: p_raw 0.861986 in [0, 1]
+  PASS  family2a_sens_3group: p_holm dict keys match members
+  PASS  family2a_sens_3group: p_raw dict keys match members
+  PASS  family2a_sens_3group / M3a: flat p_holm matches member p_holm
+  PASS  family2a_sens_3group / M1: flat p_holm matches member p_holm
+  PASS  family2a_sens_3group / M2: flat p_holm matches member p_holm
+  PASS  family2a_sens_3group / M4a: flat p_holm matches member p_holm
+  PASS  family2a_sens_3group / M3b: flat p_holm matches member p_holm
+  PASS  family2a_sens_3group / M4b: flat p_holm matches member p_holm
+  PASS  family2a_sens_3group: recorded p_holm reproduces Holm step-down (max deviation 0.00e+00)
+  PASS  family2b_spec_3group: 6 members equals declared m=6
+  PASS  family2b_spec_3group / M4a: numeric p_raw and p_holm
+  PASS  family2b_spec_3group / M4a: p_holm 0.263318 >= p_raw 0.0438863
+  PASS  family2b_spec_3group / M4a: p_holm 0.263318 <= 1.0
+  PASS  family2b_spec_3group / M4a: p_raw 0.0438863 in [0, 1]
+  PASS  family2b_spec_3group / M3b: numeric p_raw and p_holm
+  PASS  family2b_spec_3group / M3b: p_holm 0.335254 >= p_raw 0.0670508
+  PASS  family2b_spec_3group / M3b: p_holm 0.335254 <= 1.0
+  PASS  family2b_spec_3group / M3b: p_raw 0.0670508 in [0, 1]
+  PASS  family2b_spec_3group / M4b: numeric p_raw and p_holm
+  PASS  family2b_spec_3group / M4b: p_holm 0.499338 >= p_raw 0.124835
+  PASS  family2b_spec_3group / M4b: p_holm 0.499338 <= 1.0
+  PASS  family2b_spec_3group / M4b: p_raw 0.124835 in [0, 1]
+  PASS  family2b_spec_3group / M1: numeric p_raw and p_holm
+  PASS  family2b_spec_3group / M1: p_holm 0.499338 >= p_raw 0.150048
+  PASS  family2b_spec_3group / M1: p_holm 0.499338 <= 1.0
+  PASS  family2b_spec_3group / M1: p_raw 0.150048 in [0, 1]
+  PASS  family2b_spec_3group / M2: numeric p_raw and p_holm
+  PASS  family2b_spec_3group / M2: p_holm 0.499338 >= p_raw 0.194408
+  PASS  family2b_spec_3group / M2: p_holm 0.499338 <= 1.0
+  PASS  family2b_spec_3group / M2: p_raw 0.194408 in [0, 1]
+  PASS  family2b_spec_3group / M3a: numeric p_raw and p_holm
+  PASS  family2b_spec_3group / M3a: p_holm 0.499338 >= p_raw 0.411658
+  PASS  family2b_spec_3group / M3a: p_holm 0.499338 <= 1.0
+  PASS  family2b_spec_3group / M3a: p_raw 0.411658 in [0, 1]
+  PASS  family2b_spec_3group: p_holm dict keys match members
+  PASS  family2b_spec_3group: p_raw dict keys match members
+  PASS  family2b_spec_3group / M4a: flat p_holm matches member p_holm
+  PASS  family2b_spec_3group / M3b: flat p_holm matches member p_holm
+  PASS  family2b_spec_3group / M4b: flat p_holm matches member p_holm
+  PASS  family2b_spec_3group / M1: flat p_holm matches member p_holm
+  PASS  family2b_spec_3group / M2: flat p_holm matches member p_holm
+  PASS  family2b_spec_3group / M3a: flat p_holm matches member p_holm
+  PASS  family2b_spec_3group: recorded p_holm reproduces Holm step-down (max deviation 0.00e+00)
+
+[F] Threshold reachability
+  PASS  M1 fold 1: inner benign scores available
+  PASS  M1 fold 1: tau_k 0.257775 occurs among the 387 inner benign scores (1 match)
+  PASS  M1 fold 1: realised inner specificity 0.8010 within 0.01 of 0.80
+  PASS  M1 fold 1: recomputed specificity 0.8010 matches recorded 0.8010
+  PASS  M1 fold 2: inner benign scores available
+  PASS  M1 fold 2: tau_k 0.312231 occurs among the 388 inner benign scores (1 match)
+  PASS  M1 fold 2: realised inner specificity 0.8015 within 0.01 of 0.80
+  PASS  M1 fold 2: recomputed specificity 0.8015 matches recorded 0.8015
+  PASS  M1 fold 3: inner benign scores available
+  PASS  M1 fold 3: tau_k 0.315677 occurs among the 388 inner benign scores (1 match)
+  PASS  M1 fold 3: realised inner specificity 0.8015 within 0.01 of 0.80
+  PASS  M1 fold 3: recomputed specificity 0.8015 matches recorded 0.8015
+  PASS  M1 fold 4: inner benign scores available
+  PASS  M1 fold 4: tau_k 0.308401 occurs among the 389 inner benign scores (1 match)
+  PASS  M1 fold 4: realised inner specificity 0.8021 within 0.01 of 0.80
+  PASS  M1 fold 4: recomputed specificity 0.8021 matches recorded 0.8021
+  PASS  M1 fold 5: inner benign scores available
+  PASS  M1 fold 5: tau_k 0.304603 occurs among the 388 inner benign scores (1 match)
+  PASS  M1 fold 5: realised inner specificity 0.8015 within 0.01 of 0.80
+  PASS  M1 fold 5: recomputed specificity 0.8015 matches recorded 0.8015
+  PASS  M2 fold 1: inner benign scores available
+  PASS  M2 fold 1: tau_k 0.257945 occurs among the 387 inner benign scores (1 match)
+  PASS  M2 fold 1: realised inner specificity 0.8010 within 0.01 of 0.80
+  PASS  M2 fold 1: recomputed specificity 0.8010 matches recorded 0.8010
+  PASS  M2 fold 2: inner benign scores available
+  PASS  M2 fold 2: tau_k 0.307427 occurs among the 388 inner benign scores (1 match)
+  PASS  M2 fold 2: realised inner specificity 0.8015 within 0.01 of 0.80
+  PASS  M2 fold 2: recomputed specificity 0.8015 matches recorded 0.8015
+  PASS  M2 fold 3: inner benign scores available
+  PASS  M2 fold 3: tau_k 0.294795 occurs among the 388 inner benign scores (1 match)
+  PASS  M2 fold 3: realised inner specificity 0.8015 within 0.01 of 0.80
+  PASS  M2 fold 3: recomputed specificity 0.8015 matches recorded 0.8015
+  PASS  M2 fold 4: inner benign scores available
+  PASS  M2 fold 4: tau_k 0.307488 occurs among the 389 inner benign scores (1 match)
+  PASS  M2 fold 4: realised inner specificity 0.8021 within 0.01 of 0.80
+  PASS  M2 fold 4: recomputed specificity 0.8021 matches recorded 0.8021
+  PASS  M2 fold 5: inner benign scores available
+  PASS  M2 fold 5: tau_k 0.310959 occurs among the 388 inner benign scores (1 match)
+  PASS  M2 fold 5: realised inner specificity 0.8015 within 0.01 of 0.80
+  PASS  M2 fold 5: recomputed specificity 0.8015 matches recorded 0.8015
+  PASS  M3a fold 1: inner benign scores available
+  PASS  M3a fold 1: tau_k 0.301912 occurs among the 387 inner benign scores (1 match)
+  PASS  M3a fold 1: realised inner specificity 0.8010 within 0.01 of 0.80
+  PASS  M3a fold 1: recomputed specificity 0.8010 matches recorded 0.8010
+  PASS  M3a fold 2: inner benign scores available
+  PASS  M3a fold 2: tau_k 0.287636 occurs among the 388 inner benign scores (1 match)
+  PASS  M3a fold 2: realised inner specificity 0.8015 within 0.01 of 0.80
+  PASS  M3a fold 2: recomputed specificity 0.8015 matches recorded 0.8015
+  PASS  M3a fold 3: inner benign scores available
+  PASS  M3a fold 3: tau_k 0.346852 occurs among the 388 inner benign scores (1 match)
+  PASS  M3a fold 3: realised inner specificity 0.8015 within 0.01 of 0.80
+  PASS  M3a fold 3: recomputed specificity 0.8015 matches recorded 0.8015
+  PASS  M3a fold 4: inner benign scores available
+  PASS  M3a fold 4: tau_k 0.307999 occurs among the 389 inner benign scores (1 match)
+  PASS  M3a fold 4: realised inner specificity 0.8021 within 0.01 of 0.80
+  PASS  M3a fold 4: recomputed specificity 0.8021 matches recorded 0.8021
+  PASS  M3a fold 5: inner benign scores available
+  PASS  M3a fold 5: tau_k 0.294328 occurs among the 388 inner benign scores (1 match)
+  PASS  M3a fold 5: realised inner specificity 0.8015 within 0.01 of 0.80
+  PASS  M3a fold 5: recomputed specificity 0.8015 matches recorded 0.8015
+  PASS  M3b fold 1: inner benign scores available
+  PASS  M3b fold 1: tau_k 0.274135 occurs among the 387 inner benign scores (1 match)
+  PASS  M3b fold 1: realised inner specificity 0.8010 within 0.01 of 0.80
+  PASS  M3b fold 1: recomputed specificity 0.8010 matches recorded 0.8010
+  PASS  M3b fold 2: inner benign scores available
+  PASS  M3b fold 2: tau_k 0.278662 occurs among the 388 inner benign scores (1 match)
+  PASS  M3b fold 2: realised inner specificity 0.8015 within 0.01 of 0.80
+  PASS  M3b fold 2: recomputed specificity 0.8015 matches recorded 0.8015
+  PASS  M3b fold 3: inner benign scores available
+  PASS  M3b fold 3: tau_k 0.282171 occurs among the 388 inner benign scores (1 match)
+  PASS  M3b fold 3: realised inner specificity 0.8015 within 0.01 of 0.80
+  PASS  M3b fold 3: recomputed specificity 0.8015 matches recorded 0.8015
+  PASS  M3b fold 4: inner benign scores available
+  PASS  M3b fold 4: tau_k 0.264804 occurs among the 389 inner benign scores (1 match)
+  PASS  M3b fold 4: realised inner specificity 0.8021 within 0.01 of 0.80
+  PASS  M3b fold 4: recomputed specificity 0.8021 matches recorded 0.8021
+  PASS  M3b fold 5: inner benign scores available
+  PASS  M3b fold 5: tau_k 0.293771 occurs among the 388 inner benign scores (1 match)
+  PASS  M3b fold 5: realised inner specificity 0.8015 within 0.01 of 0.80
+  PASS  M3b fold 5: recomputed specificity 0.8015 matches recorded 0.8015
+  PASS  M4a fold 1: inner benign scores available
+  PASS  M4a fold 1: tau_k 0.295393 occurs among the 387 inner benign scores (1 match)
+  PASS  M4a fold 1: realised inner specificity 0.8010 within 0.01 of 0.80
+  PASS  M4a fold 1: recomputed specificity 0.8010 matches recorded 0.8010
+  PASS  M4a fold 2: inner benign scores available
+  PASS  M4a fold 2: tau_k 0.291146 occurs among the 388 inner benign scores (1 match)
+  PASS  M4a fold 2: realised inner specificity 0.8015 within 0.01 of 0.80
+  PASS  M4a fold 2: recomputed specificity 0.8015 matches recorded 0.8015
+  PASS  M4a fold 3: inner benign scores available
+  PASS  M4a fold 3: tau_k 0.287223 occurs among the 388 inner benign scores (1 match)
+  PASS  M4a fold 3: realised inner specificity 0.8015 within 0.01 of 0.80
+  PASS  M4a fold 3: recomputed specificity 0.8015 matches recorded 0.8015
+  PASS  M4a fold 4: inner benign scores available
+  PASS  M4a fold 4: tau_k 0.287195 occurs among the 389 inner benign scores (1 match)
+  PASS  M4a fold 4: realised inner specificity 0.8021 within 0.01 of 0.80
+  PASS  M4a fold 4: recomputed specificity 0.8021 matches recorded 0.8021
+  PASS  M4a fold 5: inner benign scores available
+  PASS  M4a fold 5: tau_k 0.303263 occurs among the 388 inner benign scores (1 match)
+  PASS  M4a fold 5: realised inner specificity 0.8015 within 0.01 of 0.80
+  PASS  M4a fold 5: recomputed specificity 0.8015 matches recorded 0.8015
+  PASS  M4b fold 1: inner benign scores available
+  PASS  M4b fold 1: tau_k 0.310870 occurs among the 387 inner benign scores (1 match)
+  PASS  M4b fold 1: realised inner specificity 0.8010 within 0.01 of 0.80
+  PASS  M4b fold 1: recomputed specificity 0.8010 matches recorded 0.8010
+  PASS  M4b fold 2: inner benign scores available
+  PASS  M4b fold 2: tau_k 0.295509 occurs among the 388 inner benign scores (1 match)
+  PASS  M4b fold 2: realised inner specificity 0.8015 within 0.01 of 0.80
+  PASS  M4b fold 2: recomputed specificity 0.8015 matches recorded 0.8015
+  PASS  M4b fold 3: inner benign scores available
+  PASS  M4b fold 3: tau_k 0.301518 occurs among the 388 inner benign scores (1 match)
+  PASS  M4b fold 3: realised inner specificity 0.8015 within 0.01 of 0.80
+  PASS  M4b fold 3: recomputed specificity 0.8015 matches recorded 0.8015
+  PASS  M4b fold 4: inner benign scores available
+  PASS  M4b fold 4: tau_k 0.297619 occurs among the 389 inner benign scores (1 match)
+  PASS  M4b fold 4: realised inner specificity 0.8021 within 0.01 of 0.80
+  PASS  M4b fold 4: recomputed specificity 0.8021 matches recorded 0.8021
+  PASS  M4b fold 5: inner benign scores available
+  PASS  M4b fold 5: tau_k 0.297067 occurs among the 388 inner benign scores (1 match)
+  PASS  M4b fold 5: realised inner specificity 0.8015 within 0.01 of 0.80
+  PASS  M4b fold 5: recomputed specificity 0.8015 matches recorded 0.8015
+  PASS  30 fold thresholds checked (got 30)
+  INFO  worst |inner specificity - 0.80| = 0.0021
+  INFO  worst |recomputed - recorded specificity| = 4.64e-05
+
+[G] Figure geometry and canvas crop
   PASS  Fig1_Fairness_Metrics_by_SkinTone.png exists
   PASS  Fig1_Fairness_Metrics_by_SkinTone.pdf exists
   PASS  Fig1_Fairness_Metrics_by_SkinTone.png is 300 DPI (need 300)
   PASS  Fig1_Fairness_Metrics_by_SkinTone.png width 2937px sufficient for print
   PASS  Fig1_Fairness_Metrics_by_SkinTone.png is a rendered plot, not blank
+  PASS  Fig1_Fairness_Metrics_by_SkinTone.png 80 KB is under 5 MB
+  PASS  Fig1_Fairness_Metrics_by_SkinTone.png 2-pixel canvas frame has 0 dark pixels (need 0)
   PASS  Fig1_Fairness_Metrics_by_SkinTone.pdf non-trivial
-  PASS  Fig1_Fairness_Metrics_by_SkinTone.png under 5 MB
   PASS  Fig2_ROC_and_Calibration_Curves.png exists
   PASS  Fig2_ROC_and_Calibration_Curves.pdf exists
   PASS  Fig2_ROC_and_Calibration_Curves.png is 300 DPI (need 300)
   PASS  Fig2_ROC_and_Calibration_Curves.png width 2848px sufficient for print
   PASS  Fig2_ROC_and_Calibration_Curves.png is a rendered plot, not blank
+  PASS  Fig2_ROC_and_Calibration_Curves.png 342 KB is under 5 MB
+  PASS  Fig2_ROC_and_Calibration_Curves.png 2-pixel canvas frame has 0 dark pixels (need 0)
   PASS  Fig2_ROC_and_Calibration_Curves.pdf non-trivial
-  PASS  Fig2_ROC_and_Calibration_Curves.png under 5 MB
   PASS  Fig3_Fairness_Gap_ForestPlot.png exists
   PASS  Fig3_Fairness_Gap_ForestPlot.pdf exists
   PASS  Fig3_Fairness_Gap_ForestPlot.png is 300 DPI (need 300)
-  PASS  Fig3_Fairness_Gap_ForestPlot.png width 2927px sufficient for print
+  PASS  Fig3_Fairness_Gap_ForestPlot.png width 2933px sufficient for print
   PASS  Fig3_Fairness_Gap_ForestPlot.png is a rendered plot, not blank
+  PASS  Fig3_Fairness_Gap_ForestPlot.png 109 KB is under 5 MB
+  PASS  Fig3_Fairness_Gap_ForestPlot.png 2-pixel canvas frame has 0 dark pixels (need 0)
   PASS  Fig3_Fairness_Gap_ForestPlot.pdf non-trivial
-  PASS  Fig3_Fairness_Gap_ForestPlot.png under 5 MB
   PASS  Fig4_Runtime_and_Tradeoff.png exists
   PASS  Fig4_Runtime_and_Tradeoff.pdf exists
   PASS  Fig4_Runtime_and_Tradeoff.png is 300 DPI (need 300)
   PASS  Fig4_Runtime_and_Tradeoff.png width 2937px sufficient for print
   PASS  Fig4_Runtime_and_Tradeoff.png is a rendered plot, not blank
+  PASS  Fig4_Runtime_and_Tradeoff.png 125 KB is under 5 MB
+  PASS  Fig4_Runtime_and_Tradeoff.png 2-pixel canvas frame has 0 dark pixels (need 0)
   PASS  Fig4_Runtime_and_Tradeoff.pdf non-trivial
-  PASS  Fig4_Runtime_and_Tradeoff.png under 5 MB
-  PASS  pilot_summary.md exists (16894 bytes)
 
-[D] Summary-report numbers match the statistics
-  PASS  M1 overall AUC 0.626 appears in the report
-  PASS  M2 overall AUC 0.629 appears in the report
-  PASS  M3a overall AUC 0.629 appears in the report
-  PASS  M3b overall AUC 0.594 appears in the report
-  PASS  M4a overall AUC 0.745 appears in the report
-  PASS  M4b overall AUC 0.738 appears in the report
-  PASS  M1 dSens -0.301 appears in the report
-  PASS  M1 dSens CI [-0.486, -0.115] appears in the report
-  PASS  M2 dSens -0.343 appears in the report
-  PASS  M2 dSens CI [-0.527, -0.178] appears in the report
-  PASS  M3a dSens -0.177 appears in the report
-  PASS  M3a dSens CI [-0.383, +0.008] appears in the report
-  PASS  M3b dSens -0.159 appears in the report
-  PASS  M3b dSens CI [-0.342, +0.007] appears in the report
-  PASS  M4a dSens -0.008 appears in the report
-  PASS  M4a dSens CI [-0.195, +0.200] appears in the report
-  PASS  M4b dSens -0.051 appears in the report
-  PASS  M4b dSens CI [-0.257, +0.155] appears in the report
-  PASS  M4a vs M1 paired DeLong p = 2.28e-05 is < 0.001
-  PASS  M4b vs M1 paired DeLong p = 8.60e-05 is < 0.001
-  PASS  exactly 2 of 6 models fail the 3-group sensitivity test (got 2)
-  PASS  report discusses the megapixel confound
+[H] Chinese report cross-check against the statistics
+  PASS  M1 overall AUC 0.599 appears in the report
+  PASS  M2 overall AUC 0.585 appears in the report
+  PASS  M3a overall AUC 0.605 appears in the report
+  PASS  M3b overall AUC 0.585 appears in the report
+  PASS  M4a overall AUC 0.737 appears in the report
+  PASS  M4b overall AUC 0.708 appears in the report
+  PASS  M1 dSens -0.233 appears in the report
+  PASS  M1 dSens CI [-0.408, -0.057] appears in the report
+  PASS  M2 dSens -0.210 appears in the report
+  PASS  M2 dSens CI [-0.383, -0.043] appears in the report
+  PASS  M3a dSens -0.257 appears in the report
+  PASS  M3a dSens CI [-0.449, -0.082] appears in the report
+  PASS  M3b dSens +0.003 appears in the report
+  PASS  M3b dSens CI [-0.174, +0.175] appears in the report
+  PASS  M4a dSens +0.046 appears in the report
+  PASS  M4a dSens CI [-0.150, +0.245] appears in the report
+  PASS  M4b dSens -0.054 appears in the report
+  PASS  M4b dSens CI [-0.272, +0.137] appears in the report
+  PASS  M4a vs M1 paired DeLong p = 5.81e-06 is < 0.001
+  PASS  M4b vs M1 paired DeLong p = 2.98e-04 is < 0.001
+  PASS  report is substantially Chinese (4788 CJK chars, 56.0% of the text)
+  PASS  report discusses the resolution / megapixel confound
   PASS  report states the latency-resolution correlation
+  PASS  report reports the coefficient of variation for tau stability
+  INFO  3-group sensitivity chi-square p [M1] = 0.029411
+  INFO  3-group sensitivity chi-square p [M2] = 0.064771
+  INFO  3-group sensitivity chi-square p [M3a] = 0.028299
+  INFO  3-group sensitivity chi-square p [M3b] = 0.771929
+  INFO  3-group sensitivity chi-square p [M4a] = 0.115046
+  INFO  3-group sensitivity chi-square p [M4b] = 0.861986
+  PASS  2 of 6 models have a 3-group sensitivity p < 0.05 (expected between 1 and 6)
+  PASS  significant set is ['M1', 'M3a'] (expected ['M1', 'M3a'])
 
-[E] Git staging hygiene
-  4 changed paths in working tree
-  PASS  no data/weight/cache paths in git status (offenders: [])
+[I] Git-ignore policy (verified with git check-ignore)
+  PASS  ddi_data/ is git-ignored (rule: ddi_data/)
+  PASS  DermaCon_data/ is git-ignored (rule: DermaCon_data/)
+  PASS  cache/ is git-ignored (rule: cache/)
+  PASS  cache/dermacon/ is git-ignored (rule: cache/)
+  PASS  outputs/predictions/probe.npy is git-ignored (rule: *.npy)
+  PASS  outputs/predictions/inner_oof_probs.csv is git-ignored (rule: /outputs/predictions/inner_oof_probs.csv)
+  PASS  outputs/predictions/oof_by_threshold.csv is git-ignored (rule: /outputs/predictions/oof_by_threshold.csv)
+  PASS  outputs/predictions/per_image_runtime.csv is git-ignored (rule: /outputs/predictions/per_image_runtime.csv)
+  PASS  outputs/predictions/fold_params.json is git-ignored (rule: /outputs/predictions/fold_params.json)
+  PASS  outputs/predictions/oof_probabilities.csv is NOT git-ignored (rule: !/outputs/predictions/oof_probabilities.csv)
+  PASS  outputs/figures/Fig1_Fairness_Metrics_by_SkinTone.png is NOT git-ignored (rule: !/outputs/figures/*.png)
+  PASS  outputs/figures/Fig2_ROC_and_Calibration_Curves.png is NOT git-ignored (rule: !/outputs/figures/*.png)
+  PASS  outputs/figures/Fig3_Fairness_Gap_ForestPlot.png is NOT git-ignored (rule: !/outputs/figures/*.png)
+  PASS  outputs/figures/Fig4_Runtime_and_Tradeoff.png is NOT git-ignored (rule: !/outputs/figures/*.png)
   PASS  pre-commit size gate script present
-  PASS  largest figure Fig2_ROC_and_Calibration_Curves.png = 342 KB < 5 MB
+  PASS  installable pre-commit hook script present
+  INFO  no regenerable prediction file is still tracked
+
+RESULT: PASS. All 946 delivery checks satisfied.

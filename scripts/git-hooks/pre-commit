@@ -1,0 +1,35 @@
+#!/bin/sh
+# Pre-commit hook for BME1323-Project.
+#
+# Install (from the repository root, done by whoever owns the release):
+#   cp scripts/git-hooks/pre-commit .git/hooks/pre-commit
+#   chmod +x .git/hooks/pre-commit        # Git Bash / WSL only
+#
+# The hook is executable-independent: it does not rely on the file mode, it
+# simply runs the PowerShell gate through an explicit interpreter call from the
+# repository root and propagates its exit code.
+#
+# Exit codes: 0 = commit allowed, 1 = commit blocked by the gate.
+
+set -u
+
+# Run from the repository root so the gate resolves .gitignore and staged paths.
+root=$(git rev-parse --show-toplevel 2>/dev/null) || {
+    echo "[hook] not inside a git repository, skipping size gate." >&2
+    exit 0
+}
+cd "$root" || exit 1
+
+gate="scripts/precommit_size_check.ps1"
+if [ ! -f "$gate" ]; then
+    echo "[hook] missing $gate, cannot enforce the 5 MB rule." >&2
+    exit 1
+fi
+
+powershell -NoProfile -ExecutionPolicy Bypass -File "$gate"
+status=$?
+if [ "$status" -ne 0 ]; then
+    echo "[hook] pre-commit gate failed (exit $status), commit blocked." >&2
+    exit 1
+fi
+exit 0

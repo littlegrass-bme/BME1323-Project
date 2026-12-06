@@ -6,14 +6,23 @@ PASS  Fig1_Fairness_Metrics_by_SkinTone
   Fig2_ROC_and_Calibration_Curves.pdf  24 KB
 PASS  Fig2_ROC_and_Calibration_Curves
       no clipping, no text overlap, no legend-on-data
-  Fig3_Fairness_Gap_ForestPlot.png  2932x885px  300 DPI
+  Fig3_Fairness_Gap_ForestPlot.png  2933x885px  300 DPI
   Fig3_Fairness_Gap_ForestPlot.pdf  20 KB
 PASS  Fig3_Fairness_Gap_ForestPlot
       no clipping, no text overlap, no legend-on-data
   Fig4_Runtime_and_Tradeoff.png  2937x1007px  300 DPI
   Fig4_Runtime_and_Tradeoff.pdf  22 KB
-FAIL  Fig4_Runtime_and_Tradeoff
-      OVERLAP annot 'M1' <-> annot 'M3b' area=7.8px^2
-      OVERLAP annot 'M2' <-> annot 'M3a' area=9.4px^2
-      OVERLAP annot 'M2' <-> annot 'M3b' area=66.7px^2
-      OVERLAP annot 'M3a' <-> annot 'M3b' area=90.0px^2
+PASS  Fig4_Runtime_and_Tradeoff
+      no clipping, no text overlap, no legend-on-data
+  Fig5_Preprocess_Performance.png  3360x938px  300 DPI
+  Fig5_Preprocess_Performance.pdf  16 KB
+PASS  Fig5_Preprocess_Performance
+      no clipping, no text overlap, no legend-on-data
+  Fig6_Preprocess_Fairness.png  2959x955px  300 DPI
+  Fig6_Preprocess_Fairness.pdf  19 KB
+PASS  Fig6_Preprocess_Fairness
+      no clipping, no text overlap, no legend-on-data
+  FigS3_Preprocess_Samples.png  1320x2250px  200 DPI
+  FigS3_Preprocess_Samples.pdf  554 KB
+PASS  FigS3_Preprocess_Samples
+      no clipping, no text overlap, no legend-on-data
