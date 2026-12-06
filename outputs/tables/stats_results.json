@@ -2632,492 +2632,492 @@
     "M1": {
       "shapiro": {
         "FST I-II": {
-          "W": 0.8668160614734597,
-          "p": 2.191623707333945e-12
+          "W": 0.866670388220286,
+          "p": 2.152987067266065e-12
         },
         "FST III-IV": {
-          "W": 0.8864842408126135,
-          "p": 1.9633683218273267e-12
+          "W": 0.8864535932799208,
+          "p": 1.9546762151139143e-12
         },
         "FST V-VI": {
-          "W": 0.9277206806752619,
-          "p": 1.4286711266402848e-08
+          "W": 0.9277588156308425,
+          "p": 1.4386449227102698e-08
         }
       },
       "levene": {
-        "W": 118.02444870016384,
-        "p": 1.9587768832777684e-44
+        "W": 117.9007216316063,
+        "p": 2.144751678471068e-44
       },
       "normal": false,
       "test_used": "Kruskal-Wallis / Mann-Whitney U",
       "overall": {
-        "stat": 137.7611879658375,
-        "p": 1.2176938790902208e-30
+        "stat": 137.52424252302444,
+        "p": 1.3708507442414793e-30
       },
       "pairwise": {
         "I-II vs III-IV": {
-          "stat": 17443.0,
-          "p": 1.768890612586811e-07
+          "stat": 17461.0,
+          "p": 1.9010841892429525e-07
         },
         "III-IV vs V-VI": {
-          "stat": 39583.0,
-          "p": 2.617902400366051e-27
+          "stat": 39569.0,
+          "p": 2.928633713337421e-27
         },
         "I-II vs V-VI": {
-          "stat": 30719.0,
-          "p": 1.504482755580849e-15
+          "stat": 30720.0,
+          "p": 1.494397566651342e-15
         }
       },
       "spearman_time_vs_megapixel": {
-        "rho": 0.9947576560664936,
+        "rho": 0.9947107467061213,
         "p": 0.0
       },
       "per_megapixel": {
-        "kw_stat": 42.068892414059974,
-        "kw_p": 7.32581728124412e-10,
-        "mwu_i_ii_vs_v_vi_p": 0.768441808376981,
+        "kw_stat": 46.264984859289825,
+        "kw_p": 8.988478524568952e-11,
+        "mwu_i_ii_vs_v_vi_p": 0.6861831404480339,
         "group_median": {
-          "FST I-II": 191.90869952790823,
-          "FST III-IV": 184.97184835213193,
-          "FST V-VI": 191.28459206812525
+          "FST I-II": 192.45842773168124,
+          "FST III-IV": 185.00856007228055,
+          "FST V-VI": 191.76679841894804
         }
       },
       "within_megapixel_quartile": {
         "p_by_quartile": {
-          "0": 0.619952173352103,
-          "1": 0.018952799795405973,
-          "2": 0.894553414630055
+          "0": 0.6285200240431726,
+          "1": 0.019729736295921365,
+          "2": 0.896810846532373
         },
         "n_quartiles_significant": 1,
         "n_quartiles_tested": 3
       },
       "group_median": {
-        "FST I-II": 74.0549500000023,
-        "FST III-IV": 128.76294999999848,
-        "FST V-VI": 41.253999999994576
+        "FST I-II": 74.0500500000023,
+        "FST III-IV": 128.75219999999854,
+        "FST V-VI": 41.303199999994874
       },
       "group_iqr": {
         "FST I-II": [
-          47.69492500000205,
-          110.28362499999788
+          47.76105000000197,
+          110.34782499999785
         ],
         "FST III-IV": [
-          56.12240000000457,
-          256.4002750000032
+          56.12015000000481,
+          256.4101500000032
         ],
         "FST V-VI": [
-          23.41484999999932,
-          69.68215000000133
+          23.525449999996617,
+          69.74120000000127
         ]
       }
     },
     "M2": {
       "shapiro": {
         "FST I-II": {
-          "W": 0.8662550325048871,
-          "p": 2.0466706343161384e-12
+          "W": 0.8664103595466339,
+          "p": 2.085773859299186e-12
         },
         "FST III-IV": {
-          "W": 0.8875573544720577,
-          "p": 2.294546445680041e-12
+          "W": 0.8875713789588164,
+          "p": 2.2992407555309337e-12
         },
         "FST V-VI": {
-          "W": 0.9264944350447487,
-          "p": 1.1436478266761856e-08
+          "W": 0.9266054068068456,
+          "p": 1.1668023947656583e-08
         }
       },
       "levene": {
-        "W": 117.88662206841528,
-        "p": 2.1670389387983454e-44
+        "W": 117.81292709766264,
+        "p": 2.2873656996849455e-44
       },
       "normal": false,
       "test_used": "Kruskal-Wallis / Mann-Whitney U",
       "overall": {
-        "stat": 138.65847986387917,
-        "p": 7.774879432536758e-31
+        "stat": 138.9347339706842,
+        "p": 6.771826863860167e-31
       },
       "pairwise": {
         "I-II vs III-IV": {
-          "stat": 17437.0,
-          "p": 1.7268349158427202e-07
+          "stat": 17427.0,
+          "p": 1.6588814077505898e-07
         },
         "III-IV vs V-VI": {
-          "stat": 39618.0,
-          "p": 1.9768570996813866e-27
+          "stat": 39637.0,
+          "p": 1.6968341790919364e-27
         },
         "I-II vs V-VI": {
-          "stat": 30781.0,
-          "p": 9.902002191961036e-16
+          "stat": 30782.0,
+          "p": 9.835210274807878e-16
         }
       },
       "spearman_time_vs_megapixel": {
-        "rho": 0.9952186161047205,
+        "rho": 0.9952244009400748,
         "p": 0.0
       },
       "per_megapixel": {
-        "kw_stat": 39.227511195941815,
-        "kw_p": 3.0328726478198134e-09,
-        "mwu_i_ii_vs_v_vi_p": 0.18268157169169064,
+        "kw_stat": 39.19247417796828,
+        "kw_p": 3.086472175668849e-09,
+        "mwu_i_ii_vs_v_vi_p": 0.23876869861044625,
         "group_median": {
-          "FST I-II": 205.66010371604244,
-          "FST III-IV": 198.47525825042595,
-          "FST V-VI": 204.06547400165226
+          "FST I-II": 205.85537625690426,
+          "FST III-IV": 198.79802557413757,
+          "FST V-VI": 204.4085647874568
         }
       },
       "within_megapixel_quartile": {
         "p_by_quartile": {
-          "0": 0.6281750854128193,
-          "1": 0.026112269934535984,
-          "2": 0.9136888433433064
+          "0": 0.6149388764511716,
+          "1": 0.028149319059016492,
+          "2": 0.9112942632040811
         },
         "n_quartiles_significant": 1,
         "n_quartiles_tested": 3
       },
       "group_median": {
-        "FST I-II": 79.56929999999795,
-        "FST III-IV": 138.1760500000031,
-        "FST V-VI": 43.817899999993415
+        "FST I-II": 79.583249999998,
+        "FST III-IV": 138.31550000000314,
+        "FST V-VI": 43.89419999999333
       },
       "group_iqr": {
         "FST I-II": [
-          51.50444999999782,
-          118.70699999999945
+          51.60694999999782,
+          118.88929999999942
         ],
         "FST III-IV": [
-          59.90270000000086,
-          275.03302499999927
+          60.00242500000774,
+          275.06549999999925
         ],
         "FST V-VI": [
-          24.97179999999899,
-          74.00290000000287
+          25.00899999999873,
+          74.03985000000279
         ]
       }
     },
     "M3a": {
       "shapiro": {
         "FST I-II": {
-          "W": 0.8667041311220307,
-          "p": 2.1618730323745334e-12
+          "W": 0.8646069661883294,
+          "p": 1.6758562274084625e-12
         },
         "FST III-IV": {
-          "W": 0.8873299309906708,
-          "p": 2.2198002560910297e-12
+          "W": 0.8885669550628461,
+          "p": 2.6594137066056503e-12
         },
         "FST V-VI": {
-          "W": 0.9265727524367791,
-          "p": 1.1599384855191398e-08
+          "W": 0.9380905953438854,
+          "p": 1.0345621987738006e-07
         }
       },
       "levene": {
-        "W": 118.69160785276829,
-        "p": 1.2016158277147422e-44
+        "W": 118.1477312102336,
+        "p": 1.7895565508883004e-44
       },
       "normal": false,
       "test_used": "Kruskal-Wallis / Mann-Whitney U",
       "overall": {
-        "stat": 138.6420023054011,
-        "p": 7.839199543565748e-31
+        "stat": 133.41465995502267,
+        "p": 1.0699776060354729e-29
       },
       "pairwise": {
         "I-II vs III-IV": {
-          "stat": 17431.0,
-          "p": 1.6857466904731415e-07
+          "stat": 17618.0,
+          "p": 3.538552270890378e-07
         },
         "III-IV vs V-VI": {
-          "stat": 39620.0,
-          "p": 1.9453444118108202e-27
+          "stat": 39398.0,
+          "p": 1.1427970735241818e-26
         },
         "I-II vs V-VI": {
-          "stat": 30772.0,
-          "p": 1.0523593117245735e-15
+          "stat": 30525.0,
+          "p": 5.47633478520553e-15
         }
       },
       "spearman_time_vs_megapixel": {
-        "rho": 0.9948625442654164,
+        "rho": 0.9907167963390514,
         "p": 0.0
       },
       "per_megapixel": {
-        "kw_stat": 157.25147802202173,
-        "kw_p": 7.133052359870462e-35,
-        "mwu_i_ii_vs_v_vi_p": 6.775282979299976e-08,
+        "kw_stat": 170.2065564679283,
+        "kw_p": 1.0967707789496367e-37,
+        "mwu_i_ii_vs_v_vi_p": 2.7201146901789647e-09,
         "group_median": {
-          "FST I-II": 223.53857467565183,
-          "FST III-IV": 208.42471497204008,
-          "FST V-VI": 231.5483312829042
+          "FST I-II": 231.04659128563304,
+          "FST III-IV": 209.98835856115036,
+          "FST V-VI": 248.9172147167433
         }
       },
       "within_megapixel_quartile": {
         "p_by_quartile": {
-          "0": 0.5369193440382108,
-          "1": 0.028861185115939294,
-          "2": 0.9353700074944862
+          "0": 0.841196213242291,
+          "1": 0.05922340935657622,
+          "2": 0.8792965177423311
         },
-        "n_quartiles_significant": 1,
+        "n_quartiles_significant": 0,
         "n_quartiles_tested": 3
       },
       "group_median": {
-        "FST I-II": 85.40954999999873,
-        "FST III-IV": 145.10495000000077,
-        "FST V-VI": 50.47029999999353
+        "FST I-II": 88.38015000000121,
+        "FST III-IV": 146.74070000001117,
+        "FST V-VI": 53.4077999999969
       },
       "group_iqr": {
         "FST I-II": [
-          57.078149999999496,
-          125.7280749999994
+          60.390074999998824,
+          127.82037499999888
         ],
         "FST III-IV": [
-          65.57647500000118,
-          280.8074249999992
+          68.48607500000293,
+          283.2383000000018
         ],
         "FST V-VI": [
-          30.816450000004103,
-          79.70135000000144
+          35.017000000004295,
+          84.12129999999962
         ]
       }
     },
     "M3b": {
       "shapiro": {
         "FST I-II": {
-          "W": 0.8663112755698108,
-          "p": 2.0607407414267738e-12
+          "W": 0.8664600641544077,
+          "p": 2.098450623185409e-12
         },
         "FST III-IV": {
-          "W": 0.8875592950698395,
-          "p": 2.2951954118217393e-12
+          "W": 0.8875211826226042,
+          "p": 2.2824849263061188e-12
         },
         "FST V-VI": {
-          "W": 0.9265458575496058,
-          "p": 1.1543169348706546e-08
+          "W": 0.9265042049220283,
+          "p": 1.1456669088805105e-08
         }
       },
       "levene": {
-        "W": 117.8456590383105,
-        "p": 2.2331161492955373e-44
+        "W": 117.82972125581725,
+        "p": 2.2593681115603753e-44
       },
       "normal": false,
       "test_used": "Kruskal-Wallis / Mann-Whitney U",
       "overall": {
-        "stat": 138.65680052084053,
-        "p": 7.781410518962224e-31
+        "stat": 138.50006903410122,
+        "p": 8.415736665539649e-31
       },
       "pairwise": {
         "I-II vs III-IV": {
-          "stat": 17434.0,
-          "p": 1.706171221324292e-07
+          "stat": 17430.0,
+          "p": 1.6789911990375945e-07
         },
         "III-IV vs V-VI": {
-          "stat": 39623.0,
-          "p": 1.899007138447849e-27
+          "stat": 39617.0,
+          "p": 1.9928027593552202e-27
         },
         "I-II vs V-VI": {
-          "stat": 30771.0,
-          "p": 1.0594987875768993e-15
+          "stat": 30757.0,
+          "p": 1.1646066937694515e-15
         }
       },
       "spearman_time_vs_megapixel": {
-        "rho": 0.9952344265381887,
+        "rho": 0.9952266626802133,
         "p": 0.0
       },
       "per_megapixel": {
-        "kw_stat": 39.53917445011416,
-        "kw_p": 2.5952389982346207e-09,
-        "mwu_i_ii_vs_v_vi_p": 0.2331873124030056,
+        "kw_stat": 41.3713312107468,
+        "kw_p": 1.038316063918716e-09,
+        "mwu_i_ii_vs_v_vi_p": 0.39855353441651886,
         "group_median": {
-          "FST I-II": 205.72288551129012,
-          "FST III-IV": 198.8142703176066,
-          "FST V-VI": 204.16398187722254
+          "FST I-II": 205.95156754689964,
+          "FST III-IV": 198.77527815747732,
+          "FST V-VI": 204.99742559984284
         }
       },
       "within_megapixel_quartile": {
         "p_by_quartile": {
-          "0": 0.6238108782001934,
-          "1": 0.02599214741779541,
-          "2": 0.9208213928352872
+          "0": 0.589500119979028,
+          "1": 0.023348174129310714,
+          "2": 0.9169815811271749
         },
         "n_quartiles_significant": 1,
         "n_quartiles_tested": 3
       },
       "group_median": {
-        "FST I-II": 79.5866499999982,
-        "FST III-IV": 138.21325000000328,
-        "FST V-VI": 43.84499999999303
+        "FST I-II": 79.61939999999856,
+        "FST III-IV": 138.19835000000236,
+        "FST V-VI": 43.90099999999464
       },
       "group_iqr": {
         "FST I-II": [
-          51.55854999999798,
-          118.73892499999883
+          51.6335749999981,
+          118.80674999999741
         ],
         "FST III-IV": [
-          59.93167500000052,
-          275.05582499999946
+          59.96192500000363,
+          275.19977500000346
         ],
         "FST V-VI": [
-          25.180799999998893,
-          74.03625000000247
+          25.19499999999919,
+          74.02420000000376
         ]
       }
     },
     "M4a": {
       "shapiro": {
         "FST I-II": {
-          "W": 0.9443359282528474,
-          "p": 4.43966419097459e-07
+          "W": 0.9442144330948412,
+          "p": 4.327263322610085e-07
         },
         "FST III-IV": {
-          "W": 0.9382117696879835,
-          "p": 1.6238545613023444e-08
+          "W": 0.9384655616086494,
+          "p": 1.7146600397408952e-08
         },
         "FST V-VI": {
-          "W": 0.9571878071629921,
-          "p": 7.031476777793525e-06
+          "W": 0.9582057697256616,
+          "p": 9.038398964120649e-06
         }
       },
       "levene": {
-        "W": 38.274127670153646,
-        "p": 1.9430851360451065e-16
+        "W": 38.829059378393595,
+        "p": 1.1833546621375908e-16
       },
       "normal": false,
       "test_used": "Kruskal-Wallis / Mann-Whitney U",
       "overall": {
-        "stat": 117.51501336151387,
-        "p": 3.0334656266599237e-26
+        "stat": 117.07391876812562,
+        "p": 3.7820002403314105e-26
       },
       "pairwise": {
         "I-II vs III-IV": {
-          "stat": 19875.0,
-          "p": 0.000632651378408941
+          "stat": 19959.0,
+          "p": 0.000794007583018568
         },
         "III-IV vs V-VI": {
-          "stat": 38711.0,
-          "p": 2.3181185873659677e-24
+          "stat": 38647.0,
+          "p": 3.753970720311035e-24
         },
         "I-II vs V-VI": {
-          "stat": 30534.0,
-          "p": 5.16065876298946e-15
+          "stat": 30598.0,
+          "p": 3.3779785974148002e-15
         }
       },
       "spearman_time_vs_megapixel": {
-        "rho": 0.9519425237897087,
+        "rho": 0.9516173551497968,
         "p": 0.0
       },
       "per_megapixel": {
-        "kw_stat": 160.51264366239775,
-        "kw_p": 1.3967616129568603e-35,
-        "mwu_i_ii_vs_v_vi_p": 4.0411441823335857e-14,
+        "kw_stat": 161.05643360382373,
+        "kw_p": 1.064240557115117e-35,
+        "mwu_i_ii_vs_v_vi_p": 6.072407251159902e-14,
         "group_median": {
-          "FST I-II": 49.18490815824229,
-          "FST III-IV": 30.315045251503943,
-          "FST V-VI": 65.44603524228575
+          "FST I-II": 49.206093940601626,
+          "FST III-IV": 30.29670840814844,
+          "FST V-VI": 64.792297922334
         }
       },
       "within_megapixel_quartile": {
         "p_by_quartile": {
-          "0": 0.3862069832425026,
-          "1": 0.24955330962348907,
-          "2": 0.016888903815658197
+          "0": 0.4318242436988259,
+          "1": 0.21513805208380007,
+          "2": 0.011565832562698657
         },
         "n_quartiles_significant": 1,
         "n_quartiles_tested": 3
       },
       "group_median": {
-        "FST I-II": 19.20339999999765,
-        "FST III-IV": 22.12734999999988,
-        "FST V-VI": 14.74450000001326
+        "FST I-II": 19.21984999999804,
+        "FST III-IV": 22.121250000000536,
+        "FST V-VI": 14.947000000001154
       },
       "group_iqr": {
         "FST I-II": [
-          15.333349999994805,
-          24.911749999990906
+          15.532675000001106,
+          25.015499999986535
         ],
         "FST III-IV": [
-          15.808624999998024,
-          31.27232500000976
+          15.81604999999531,
+          31.332850000000967
         ],
         "FST V-VI": [
-          11.190550000006017,
-          17.98419999999501
+          11.22319999999899,
+          18.04344999998797
         ]
       }
     },
     "M4b": {
       "shapiro": {
         "FST I-II": {
-          "W": 0.962277592492995,
-          "p": 2.9239773898069037e-05
+          "W": 0.9622723683073242,
+          "p": 2.920022434356894e-05
         },
         "FST III-IV": {
-          "W": 0.9293923244819182,
-          "p": 2.652112857815407e-09
+          "W": 0.9294035466811971,
+          "p": 2.657991906415693e-09
         },
         "FST V-VI": {
-          "W": 0.9535250682023061,
-          "p": 2.92026738577975e-06
+          "W": 0.9508766616655365,
+          "p": 1.5824391582053244e-06
         }
       },
       "levene": {
-        "W": 40.26382144485746,
-        "p": 3.294477446303894e-17
+        "W": 39.820925535040864,
+        "p": 4.8862627962052505e-17
       },
       "normal": false,
       "test_used": "Kruskal-Wallis / Mann-Whitney U",
       "overall": {
-        "stat": 112.44888601851153,
-        "p": 3.8197474795185036e-25
+        "stat": 111.11067076768904,
+        "p": 7.458034748767369e-25
       },
       "pairwise": {
         "I-II vs III-IV": {
-          "stat": 20080.0,
-          "p": 0.001094348826736341
+          "stat": 20030.0,
+          "p": 0.000959354922516252
         },
         "III-IV vs V-VI": {
-          "stat": 38261.0,
-          "p": 6.561726557759654e-23
+          "stat": 38203.0,
+          "p": 1.0016891124650769e-22
         },
         "I-II vs V-VI": {
-          "stat": 30572.0,
-          "p": 4.013952955054378e-15
+          "stat": 30457.0,
+          "p": 8.561234315458208e-15
         }
       },
       "spearman_time_vs_megapixel": {
-        "rho": 0.9621446246244343,
+        "rho": 0.961640495796064,
         "p": 0.0
       },
       "per_megapixel": {
-        "kw_stat": 165.21116243459755,
-        "kw_p": 1.3330667706961931e-36,
-        "mwu_i_ii_vs_v_vi_p": 8.302396362272059e-16,
+        "kw_stat": 165.65299226004026,
+        "kw_p": 1.0688328062135588e-36,
+        "mwu_i_ii_vs_v_vi_p": 5.154624183228498e-16,
         "group_median": {
-          "FST I-II": 55.603122280937235,
-          "FST III-IV": 32.78754079673538,
-          "FST V-VI": 74.65573326109622
+          "FST I-II": 55.94115126998018,
+          "FST III-IV": 32.830325867424975,
+          "FST V-VI": 74.98301108325369
         }
       },
       "within_megapixel_quartile": {
         "p_by_quartile": {
-          "0": 0.7276232972132362,
-          "1": 0.1208919717384602,
-          "2": 0.005419200846029225
+          "0": 0.7866371464455406,
+          "1": 0.08869738395044134,
+          "2": 0.005146936240050737
         },
         "n_quartiles_significant": 1,
         "n_quartiles_tested": 3
       },
       "group_median": {
-        "FST I-II": 21.438349999999495,
-        "FST III-IV": 23.807149999991672,
-        "FST V-VI": 17.09810000000367
+        "FST I-II": 21.434550000000385,
+        "FST III-IV": 23.863449999992348,
+        "FST V-VI": 17.24950000001435
       },
       "group_iqr": {
         "FST I-II": [
-          17.333525000006844,
-          26.32682499999661
+          17.30677500000688,
+          26.413349999997227
         ],
         "FST III-IV": [
-          18.373250000001562,
-          33.54362499999341
+          18.382775000001406,
+          33.73369999998977
         ],
         "FST V-VI": [
-          13.155799999999829,
-          20.381850000002366
+          13.191600000003412,
+          20.44045000000061
         ]
       }
     }
@@ -3127,18 +3127,18 @@
       "Model": "M1",
       "Feature dim": 24,
       "Theoretical complexity": "O(N d) per fit, O(d) per image",
-      "Mean fold training time (s)": 0.0018,
-      "Overall median [IQR] (ms)": "68.999 [36.539-129.370]",
-      "FST I-II median [IQR] (ms)": "74.055 [47.695-110.284]",
-      "FST III-IV median [IQR] (ms)": "128.763 [56.122-256.400]",
-      "FST V-VI median [IQR] (ms)": "41.254 [23.415-69.682]",
-      "Shapiro p (min over groups)": "1.963e-12",
-      "Levene p": "1.959e-44",
+      "Mean fold training time (s)": 0.0024,
+      "Overall median [IQR] (ms)": "69.012 [36.582-129.315]",
+      "FST I-II median [IQR] (ms)": "74.050 [47.761-110.348]",
+      "FST III-IV median [IQR] (ms)": "128.752 [56.120-256.410]",
+      "FST V-VI median [IQR] (ms)": "41.303 [23.525-69.741]",
+      "Shapiro p (min over groups)": "1.955e-12",
+      "Levene p": "2.145e-44",
       "Omnibus test": "Kruskal-Wallis / Mann-Whitney U",
-      "3-group p": "1.218e-30",
-      "MWU I-II vs V-VI p": "1.504e-15",
-      "KW p (per megapixel)": "7.326e-10",
-      "MWU I-II vs V-VI p (per megapixel)": "7.684e-01",
+      "3-group p": "1.371e-30",
+      "MWU I-II vs V-VI p": "1.494e-15",
+      "KW p (per megapixel)": "8.988e-11",
+      "MWU I-II vs V-VI p (per megapixel)": "6.862e-01",
       "Within-MP-quartile KW significant": "1/3",
       "Spearman rho (time vs megapixels)": "0.995",
       "Spearman p": "0.000e+00"
@@ -3147,18 +3147,18 @@
       "Model": "M2",
       "Feature dim": 36,
       "Theoretical complexity": "O(N d) per fit, O(d) per image",
-      "Mean fold training time (s)": 0.0017,
-      "Overall median [IQR] (ms)": "73.937 [39.074-138.748]",
-      "FST I-II median [IQR] (ms)": "79.569 [51.504-118.707]",
-      "FST III-IV median [IQR] (ms)": "138.176 [59.903-275.033]",
-      "FST V-VI median [IQR] (ms)": "43.818 [24.972-74.003]",
-      "Shapiro p (min over groups)": "2.047e-12",
-      "Levene p": "2.167e-44",
+      "Mean fold training time (s)": 0.0027,
+      "Overall median [IQR] (ms)": "73.976 [39.122-138.787]",
+      "FST I-II median [IQR] (ms)": "79.583 [51.607-118.889]",
+      "FST III-IV median [IQR] (ms)": "138.316 [60.002-275.065]",
+      "FST V-VI median [IQR] (ms)": "43.894 [25.009-74.040]",
+      "Shapiro p (min over groups)": "2.086e-12",
+      "Levene p": "2.287e-44",
       "Omnibus test": "Kruskal-Wallis / Mann-Whitney U",
-      "3-group p": "7.775e-31",
-      "MWU I-II vs V-VI p": "9.902e-16",
-      "KW p (per megapixel)": "3.033e-09",
-      "MWU I-II vs V-VI p (per megapixel)": "1.827e-01",
+      "3-group p": "6.772e-31",
+      "MWU I-II vs V-VI p": "9.835e-16",
+      "KW p (per megapixel)": "3.086e-09",
+      "MWU I-II vs V-VI p (per megapixel)": "2.388e-01",
       "Within-MP-quartile KW significant": "1/3",
       "Spearman rho (time vs megapixels)": "0.995",
       "Spearman p": "0.000e+00"
@@ -3167,38 +3167,38 @@
       "Model": "M3a",
       "Feature dim": 36,
       "Theoretical complexity": "O(T N log N d) per fit, O(T depth) per image",
-      "Mean fold training time (s)": 0.3092,
-      "Overall median [IQR] (ms)": "79.682 [44.935-144.890]",
-      "FST I-II median [IQR] (ms)": "85.410 [57.078-125.728]",
-      "FST III-IV median [IQR] (ms)": "145.105 [65.576-280.807]",
-      "FST V-VI median [IQR] (ms)": "50.470 [30.816-79.701]",
-      "Shapiro p (min over groups)": "2.162e-12",
-      "Levene p": "1.202e-44",
+      "Mean fold training time (s)": 0.4721,
+      "Overall median [IQR] (ms)": "82.081 [48.830-147.420]",
+      "FST I-II median [IQR] (ms)": "88.380 [60.390-127.820]",
+      "FST III-IV median [IQR] (ms)": "146.741 [68.486-283.238]",
+      "FST V-VI median [IQR] (ms)": "53.408 [35.017-84.121]",
+      "Shapiro p (min over groups)": "1.676e-12",
+      "Levene p": "1.790e-44",
       "Omnibus test": "Kruskal-Wallis / Mann-Whitney U",
-      "3-group p": "7.839e-31",
-      "MWU I-II vs V-VI p": "1.052e-15",
-      "KW p (per megapixel)": "7.133e-35",
-      "MWU I-II vs V-VI p (per megapixel)": "6.775e-08",
-      "Within-MP-quartile KW significant": "1/3",
-      "Spearman rho (time vs megapixels)": "0.995",
+      "3-group p": "1.070e-29",
+      "MWU I-II vs V-VI p": "5.476e-15",
+      "KW p (per megapixel)": "1.097e-37",
+      "MWU I-II vs V-VI p (per megapixel)": "2.720e-09",
+      "Within-MP-quartile KW significant": "0/3",
+      "Spearman rho (time vs megapixels)": "0.991",
       "Spearman p": "0.000e+00"
     },
     {
       "Model": "M3b",
       "Feature dim": 36,
       "Theoretical complexity": "O(N^2 d) to O(N^3) per fit, O(N_SV d) per image",
-      "Mean fold training time (s)": 0.0259,
-      "Overall median [IQR] (ms)": "74.029 [39.216-138.783]",
-      "FST I-II median [IQR] (ms)": "79.587 [51.559-118.739]",
-      "FST III-IV median [IQR] (ms)": "138.213 [59.932-275.056]",
-      "FST V-VI median [IQR] (ms)": "43.845 [25.181-74.036]",
-      "Shapiro p (min over groups)": "2.061e-12",
-      "Levene p": "2.233e-44",
+      "Mean fold training time (s)": 0.0413,
+      "Overall median [IQR] (ms)": "73.960 [39.381-138.922]",
+      "FST I-II median [IQR] (ms)": "79.619 [51.634-118.807]",
+      "FST III-IV median [IQR] (ms)": "138.198 [59.962-275.200]",
+      "FST V-VI median [IQR] (ms)": "43.901 [25.195-74.024]",
+      "Shapiro p (min over groups)": "2.098e-12",
+      "Levene p": "2.259e-44",
       "Omnibus test": "Kruskal-Wallis / Mann-Whitney U",
-      "3-group p": "7.781e-31",
-      "MWU I-II vs V-VI p": "1.059e-15",
-      "KW p (per megapixel)": "2.595e-09",
-      "MWU I-II vs V-VI p (per megapixel)": "2.332e-01",
+      "3-group p": "8.416e-31",
+      "MWU I-II vs V-VI p": "1.165e-15",
+      "KW p (per megapixel)": "1.038e-09",
+      "MWU I-II vs V-VI p (per megapixel)": "3.986e-01",
       "Within-MP-quartile KW significant": "1/3",
       "Spearman rho (time vs megapixels)": "0.995",
       "Spearman p": "0.000e+00"
@@ -3207,18 +3207,18 @@
       "Model": "M4a",
       "Feature dim": 2048,
       "Theoretical complexity": "O(N d) probe; backbone O(1) per image (constant heavy)",
-      "Mean fold training time (s)": 0.0186,
-      "Overall median [IQR] (ms)": "18.116 [13.623-25.013]",
-      "FST I-II median [IQR] (ms)": "19.203 [15.333-24.912]",
-      "FST III-IV median [IQR] (ms)": "22.127 [15.809-31.272]",
-      "FST V-VI median [IQR] (ms)": "14.745 [11.191-17.984]",
-      "Shapiro p (min over groups)": "1.624e-08",
-      "Levene p": "1.943e-16",
+      "Mean fold training time (s)": 0.0244,
+      "Overall median [IQR] (ms)": "18.161 [13.630-25.108]",
+      "FST I-II median [IQR] (ms)": "19.220 [15.533-25.015]",
+      "FST III-IV median [IQR] (ms)": "22.121 [15.816-31.333]",
+      "FST V-VI median [IQR] (ms)": "14.947 [11.223-18.043]",
+      "Shapiro p (min over groups)": "1.715e-08",
+      "Levene p": "1.183e-16",
       "Omnibus test": "Kruskal-Wallis / Mann-Whitney U",
-      "3-group p": "3.033e-26",
-      "MWU I-II vs V-VI p": "5.161e-15",
-      "KW p (per megapixel)": "1.397e-35",
-      "MWU I-II vs V-VI p (per megapixel)": "4.041e-14",
+      "3-group p": "3.782e-26",
+      "MWU I-II vs V-VI p": "3.378e-15",
+      "KW p (per megapixel)": "1.064e-35",
+      "MWU I-II vs V-VI p (per megapixel)": "6.072e-14",
       "Within-MP-quartile KW significant": "1/3",
       "Spearman rho (time vs megapixels)": "0.952",
       "Spearman p": "0.000e+00"
@@ -3227,18 +3227,18 @@
       "Model": "M4b",
       "Feature dim": 768,
       "Theoretical complexity": "O(N d) probe; backbone O(1) per image (constant heavy)",
-      "Mean fold training time (s)": 0.0089,
-      "Overall median [IQR] (ms)": "20.449 [15.849-26.563]",
-      "FST I-II median [IQR] (ms)": "21.438 [17.334-26.327]",
-      "FST III-IV median [IQR] (ms)": "23.807 [18.373-33.544]",
-      "FST V-VI median [IQR] (ms)": "17.098 [13.156-20.382]",
-      "Shapiro p (min over groups)": "2.652e-09",
-      "Levene p": "3.294e-17",
+      "Mean fold training time (s)": 0.0101,
+      "Overall median [IQR] (ms)": "20.537 [15.873-26.637]",
+      "FST I-II median [IQR] (ms)": "21.435 [17.307-26.413]",
+      "FST III-IV median [IQR] (ms)": "23.863 [18.383-33.734]",
+      "FST V-VI median [IQR] (ms)": "17.250 [13.192-20.440]",
+      "Shapiro p (min over groups)": "2.658e-09",
+      "Levene p": "4.886e-17",
       "Omnibus test": "Kruskal-Wallis / Mann-Whitney U",
-      "3-group p": "3.820e-25",
-      "MWU I-II vs V-VI p": "4.014e-15",
-      "KW p (per megapixel)": "1.333e-36",
-      "MWU I-II vs V-VI p (per megapixel)": "8.302e-16",
+      "3-group p": "7.458e-25",
+      "MWU I-II vs V-VI p": "8.561e-15",
+      "KW p (per megapixel)": "1.069e-36",
+      "MWU I-II vs V-VI p (per megapixel)": "5.155e-16",
       "Within-MP-quartile KW significant": "1/3",
       "Spearman rho (time vs megapixels)": "0.962",
       "Spearman p": "0.000e+00"

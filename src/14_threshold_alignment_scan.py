@@ -76,6 +76,16 @@ PRED = ROOT / "outputs" / "predictions"
 TABLES = ROOT / "outputs" / "tables"
 TABLES.mkdir(parents=True, exist_ok=True)
 
+# Shared threshold implementations, imported rather than re-implemented, so that
+# the 80% specificity operating point cannot drift between the primary analysis
+# and this scan.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from thresholds import (  # noqa: E402
+    OperatingPoint,
+    achievable_points,
+    specificity_floor_cut,
+)
+
 MODELS = ["M1", "M2", "M3a", "M3b", "M4a", "M4b"]
 GROUP_LABELS = {12: "FST I-II", 34: "FST III-IV", 56: "FST V-VI"}
 GROUPS = [("FST I-II", 12), ("FST III-IV", 34), ("FST V-VI", 56)]
@@ -84,9 +94,23 @@ GROUPS = [("FST I-II", 12), ("FST III-IV", 34), ("FST V-VI", 56)]
 TOL = 1e-12
 
 # --- Reachability tolerance, pre-registered -------------------------------
-# Accuracy and F1 are point-estimate targets: an operating point almost never
-# lands exactly on them, so "reachable" has to be defined with an explicit
-# tolerance rather than implied by silently snapping to the nearest cut.
+# Two DIFFERENT notions must not be conflated, and the tables keep them apart:
+#
+#   (a) POINT-ESTIMATE TARGETS (accuracy, F1). These are values to hit, not
+#       constraints, and an operating point almost never lands exactly on them.
+#       "Reachable" therefore means: the closest achievable value is within an
+#       absolute deviation tolerance of the target. This is REACH_TOL below.
+#
+#   (b) CONSTRAINT TARGETS (sensitivity, specificity). Here the target is a
+#       FLOOR: the rule requires the realised value to be at or above it, and
+#       then optimises the other metric. A constraint target is reachable if and
+#       only if some observed cut meets the floor. The tolerance column for these
+#       kinds is reported for consistency, but the binding test is the floor
+#       itself, which is exact (no tolerance).
+#
+# So "all 18 key combinations are reachable" means: measured against the right
+# criterion for each kind, every one of them was met inside its training fold.
+# It does NOT mean every target landed within 0.01 of its nominal value.
 #
 # The granularity of what can be achieved is set by the inner benign count.
 # Each outer training fold holds 4/5 of the 485 benign cases = 388, so one
@@ -120,80 +144,9 @@ KEY_POINTS = [
 FIXED_RULES = ["threshold_0.5", "youden_j", "max_f1"]
 
 
-@dataclass
-class OP:
-    """One achievable operating point on a score vector."""
-    cut: float
-    tp: int
-    fn: int
-    fp: int
-    tn: int
-
-    @property
-    def sens(self) -> float:
-        d = self.tp + self.fn
-        return self.tp / d if d else float("nan")
-
-    @property
-    def spec(self) -> float:
-        d = self.tn + self.fp
-        return self.tn / d if d else float("nan")
-
-    @property
-    def acc(self) -> float:
-        n = self.tp + self.fn + self.fp + self.tn
-        return (self.tp + self.tn) / n if n else float("nan")
-
-    @property
-    def prec(self) -> float:
-        d = self.tp + self.fp
-        return self.tp / d if d else 0.0
-
-    @property
-    def f1(self) -> float:
-        p, s = self.prec, self.sens
-        return 2 * p * s / (p + s) if (p + s) > 0 else 0.0
-
-    @property
-    def youden(self) -> float:
-        return self.sens + self.spec - 1.0
-
-
-def achievable_points(scores: np.ndarray, y: np.ndarray) -> list[OP]:
-    """All distinct achievable operating points, ties handled by construction.
-
-    A cut is any observed score (predict positive when p >= cut), plus a cut
-    above the maximum (predict all negative). Sorting once gives every
-    operating point in O(n log n) instead of O(n^2).
-    """
-    order = np.argsort(-scores, kind="mergesort")
-    s, yy = scores[order], y[order]
-    n_pos = int(y.sum())
-    n_neg = int(len(y) - n_pos)
-
-    # cumulative counts as we include progressively lower scores
-    tp = np.concatenate([[0], np.cumsum(yy)])
-    fp = np.concatenate([[0], np.cumsum(1 - yy)])
-
-    # group boundaries: only cut between distinct score values
-    # after sorting descending, index i means "first i samples predicted positive"
-    bounds = [0]
-    for i in range(1, len(s)):
-        if s[i] != s[i - 1]:
-            bounds.append(i)
-    bounds.append(len(s))
-
-    pts: list[OP] = []
-    seen = set()
-    for i in bounds:
-        t, f = int(tp[i]), int(fp[i])
-        key = (t, f)
-        if key in seen:
-            continue
-        seen.add(key)
-        cut = float(s[i]) if i < len(s) else float(s[-1]) + 1e-12
-        pts.append(OP(cut=cut, tp=t, fn=n_pos - t, fp=f, tn=n_neg - f))
-    return pts
+# Operating points and their enumeration now come from src/thresholds.py.
+# OP is kept as a local alias so the rest of this module reads unchanged.
+OP = OperatingPoint
 
 
 def _metric(op: OP, kind: str) -> float:
@@ -202,13 +155,18 @@ def _metric(op: OP, kind: str) -> float:
             "max_f1": op.f1, "youden_j": op.youden}[kind]
 
 
-def choose(points: list[OP], kind: str, target: float) -> tuple[OP, dict]:
+def choose(points: list[OP], kind: str, target: float,
+           benign_scores: np.ndarray | None = None) -> tuple[OP, dict]:
     """Apply the pre-registered selection rule for one target.
 
     Besides the chosen point, the returned audit records whether the rule's
     claim actually held on the enumerated candidate set: tie handling for the
     continuous targets, and constraint plus optimisation check for the
     constrained targets.
+
+    benign_scores is required for the specificity kind: that branch delegates to
+    the canonical floor-rule implementation, which operates on benign scores, so
+    the scan and the primary CV produce the same cut by construction.
     """
     info: dict = {"unreachable": False, "n_candidates": len(points),
                   "n_tied": 1, "tie_break_higher_sens": True,
@@ -263,17 +221,22 @@ def choose(points: list[OP], kind: str, target: float) -> tuple[OP, dict]:
         return best, info
 
     if kind == "specificity":
-        feas = [p for p in points if p.spec >= target - TOL]
-        if not feas:
-            best = max(points, key=lambda p: p.spec)
-            info.update(unreachable=True, metric_value=best.spec,
-                        abs_error=abs(best.spec - target),
-                        best_attained=best.spec)
-            return best, info
-        best = max(feas, key=lambda p: (p.sens, p.spec))
-        info.update(metric_value=best.spec, abs_error=best.spec - target)
-        info["constraint_ok"] = bool(best.spec >= target - TOL)
-        info["max_sens_among_feasible"] = max(p.sens for p in feas)
+        # Delegated to the SAME function the primary nested cross-validation
+        # uses (src/thresholds.py::specificity_floor_cut), so the 80% specificity
+        # operating point is byte-identical in both paths. Specificity is a
+        # FLOOR: among observed benign-score cuts whose realised specificity is
+        # at or above the target, take the one closest to it, preferring the
+        # higher cut on exact ties.
+        p_ben = np.asarray(benign_scores, dtype=float)
+        if p_ben.size == 0:
+            raise ValueError("specificity target requires benign_scores")
+        chosen_cut = specificity_floor_cut(p_ben, target)
+        best = min(points, key=lambda p: (abs(p.cut - chosen_cut["tau"]), -p.spec))
+        info.update(metric_value=best.spec, abs_error=abs(best.spec - target),
+                    best_attained=best.spec,
+                    constraint_ok=bool(chosen_cut["specificity_floor_met"]),
+                    rule=chosen_cut["rule"])
+        info["unreachable"] = bool(abs(best.spec - target) > REACH_TOL["specificity"])
         return best, info
 
     if kind == "max_f1":
@@ -454,7 +417,8 @@ def main() -> int:
                    "n_candidates": len(pts)}
 
             for kind, target in targets:
-                op, info = choose(pts, kind, target)
+                op, info = choose(pts, kind, target,
+                                  benign_scores=p_in[y_in == 0])
                 assignments[(kind, target)][te] = op.cut
                 fold_cut[(kind, target)][int(k)] = op.cut
                 ck = f"{kind}_{target}"

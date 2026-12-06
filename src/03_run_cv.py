@@ -86,6 +86,12 @@ if hasattr(sys.stdout, "reconfigure"):
 warnings.filterwarnings("ignore", category=ConvergenceWarning)
 warnings.filterwarnings("ignore", category=UserWarning)
 
+# Threshold calibration lives in one shared module so that the primary analysis
+# and the multi-metric alignment scan cannot diverge at the 80% specificity
+# operating point (see src/thresholds.py).
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from thresholds import specificity_floor_cut  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "cache"
 DATA = ROOT / "ddi_data"
@@ -460,36 +466,7 @@ def specificity_threshold(p_benign: np.ndarray, target: float = SPEC_TARGET) -> 
     p_benign = np.asarray(p_benign, dtype=float)
     if p_benign.size == 0:
         raise ValueError("no benign scores to calibrate the threshold on")
-    n_ben = p_benign.size
-    tol = 1e-12
-
-    candidates = np.unique(p_benign)[::-1]  # descending: spec increases left->right
-    specs = np.array([np.mean(p_benign < t) for t in candidates])
-    # tie count: benign cases scoring exactly at the cut, classified positive
-    ties = np.array([np.count_nonzero(p_benign == t) for t in candidates])
-
-    ok = np.flatnonzero(specs >= target - tol)  # attainable, not below target
-    if ok.size:
-        idx = int(ok[-1])       # tightest point at or above the target
-        attained = True
-    else:
-        idx = int(np.argmax(specs))  # nothing reaches the target: closest below
-        attained = False
-
-    above = specs[specs >= target - tol]
-    below = specs[specs <= target + tol]
-    return {
-        "tau": float(candidates[idx]),
-        "realised_specificity": float(specs[idx]),
-        "tied_benign_at_cut": int(ties[idx]),
-        "target": float(target),
-        "target_attainable": bool(abs(specs[idx] - target) <= tol),
-        "specificity_floor_met": bool(attained),
-        "nearest_attainable_above": float(above.min()) if above.size else float("nan"),
-        "nearest_attainable_below": float(below.max()) if below.size else float("nan"),
-        "n_benign": int(n_ben),
-        "n_candidates": int(candidates.size),
-    }
+    return specificity_floor_cut(p_benign, target)
 
 
 def splits_digest(splits) -> str:
