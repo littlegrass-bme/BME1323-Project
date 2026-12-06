@@ -1,0 +1,4 @@
+﻿subset,images,lesions,patients,malignant_images,benign_images
+raw release,2298,1891,1373,1089,479
+"after dedup, tumours only (main analysis)",1546,1236,966,1069,477
+age-fairness cohort,1522,1215,953,1062,460

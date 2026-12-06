@@ -1,0 +1,60 @@
+{
+  "rules": {
+    "D1": "byte-identical files: keep one; if diagnoses disagree, drop the whole group",
+    "D2": "near-duplicate within one lesion: kept (multi-view by design)",
+    "D3": "near-duplicate across two lesions of one patient: kept unless diagnoses disagree",
+    "D4": "near-duplicate across patients: removed (none found)"
+  },
+  "counts": {
+    "exact_duplicate_groups": 15,
+    "exact_groups_label_conflict": 12,
+    "images_excluded_label_conflict": 24,
+    "images_excluded_redundant_copy": 3,
+    "images_flagged_by_d3": 26,
+    "images_excluded_only_by_d3": 2,
+    "images_excluded_total": 29,
+    "near_dup_same_lesion_kept": 1,
+    "near_dup_cross_lesion": 16,
+    "near_dup_cross_patient": 0,
+    "reconciliation": "24 label-conflict rows + 3 redundant copies + 2 rows unique to the D3 screen = 29 rows removed from 2298, leaving 2269. The D1 and D3 sets overlap on 24 rows, which are counted once."
+  },
+  "final": [
+    {
+      "subset": "raw release",
+      "images": 2298,
+      "lesions": 1891,
+      "patients": 1373,
+      "malignant_images": 1089,
+      "benign_images": 479
+    },
+    {
+      "subset": "after dedup, tumours only (main analysis)",
+      "images": 1546,
+      "lesions": 1236,
+      "patients": 966,
+      "malignant_images": 1069,
+      "benign_images": 477
+    },
+    {
+      "subset": "age-fairness cohort",
+      "images": 1522,
+      "lesions": 1215,
+      "patients": 953,
+      "malignant_images": 1062,
+      "benign_images": 460
+    }
+  ],
+  "age_composition": {
+    "benign": {
+      "50-64": 105,
+      "<50": 180,
+      ">=65": 113
+    },
+    "malignant": {
+      "50-64": 311,
+      "<50": 104,
+      ">=65": 402
+    }
+  },
+  "note": "Nothing is deleted from disk; exclusions live in the analysis table only. The label-conflict exclusions are the honest choice: identical pixels with two diagnoses mean at least one row is wrong and there is no evidence for picking a winner."
+}

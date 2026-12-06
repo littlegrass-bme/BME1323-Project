@@ -1,0 +1,349 @@
+{
+  "n_files": 2298,
+  "n_meta_rows": 2298,
+  "meta_without_file": [],
+  "n_meta_without_file": 0,
+  "file_without_meta": [],
+  "n_file_without_meta": 0,
+  "decode_failures": [],
+  "n_decode_failures": 0,
+  "formats": {
+    "PNG": 2298
+  },
+  "modes": {
+    "RGBA": 1440,
+    "RGB": 858
+  },
+  "n_exif_rotated": 0,
+  "n_blank_suspect": 0,
+  "n_black_letterbox": 0,
+  "exact_duplicate_groups": 15,
+  "exact_duplicate_extra_files": 15,
+  "exact_groups_detail": [
+    [
+      "PAT_419_2767_323.png",
+      "PAT_419_833_148.png"
+    ],
+    [
+      "PAT_311_666_191.png",
+      "PAT_311_667_416.png"
+    ],
+    [
+      "PAT_570_1084_939.png",
+      "PAT_570_1085_429.png"
+    ],
+    [
+      "PAT_701_1321_156.png",
+      "PAT_701_4056_457.png"
+    ],
+    [
+      "PAT_759_1433_914.png",
+      "PAT_759_1538_566.png"
+    ],
+    [
+      "PAT_202_307_424.png",
+      "PAT_202_308_721.png"
+    ],
+    [
+      "PAT_56_86_479.png",
+      "PAT_56_88_274.png"
+    ],
+    [
+      "PAT_691_1311_890.png",
+      "PAT_691_3994_791.png"
+    ],
+    [
+      "PAT_528_3072_615.png",
+      "PAT_528_993_589.png"
+    ],
+    [
+      "PAT_570_1084_637.png",
+      "PAT_570_1085_344.png"
+    ],
+    [
+      "PAT_302_650_477.png",
+      "PAT_302_651_529.png"
+    ],
+    [
+      "PAT_38_1002_668.png",
+      "PAT_38_1003_226.png"
+    ],
+    [
+      "PAT_38_1002_34.png",
+      "PAT_38_1003_68.png"
+    ],
+    [
+      "PAT_691_1311_2.png",
+      "PAT_691_3994_671.png"
+    ],
+    [
+      "PAT_834_1572_430.png",
+      "PAT_834_1574_276.png"
+    ]
+  ],
+  "near_dup_confirmed_pairs": 17,
+  "near_dup_same_lesion": 1,
+  "near_dup_cross_lesion": 16,
+  "near_dup_cross_patient": 0,
+  "clusters": 17,
+  "images_in_clusters": 34,
+  "clusters_with_diagnosis_conflict": [
+    {
+      "images": [
+        "PAT_202_307_424.png",
+        "PAT_202_308_721.png"
+      ],
+      "diagnoses": [
+        "ACK",
+        "BCC"
+      ],
+      "patients": [
+        "PAT_202"
+      ]
+    },
+    {
+      "images": [
+        "PAT_302_650_477.png",
+        "PAT_302_651_529.png"
+      ],
+      "diagnoses": [
+        "BCC",
+        "SCC"
+      ],
+      "patients": [
+        "PAT_302"
+      ]
+    },
+    {
+      "images": [
+        "PAT_311_666_191.png",
+        "PAT_311_667_416.png"
+      ],
+      "diagnoses": [
+        "BCC",
+        "SCC"
+      ],
+      "patients": [
+        "PAT_311"
+      ]
+    },
+    {
+      "images": [
+        "PAT_380_1540_959.png",
+        "PAT_380_773_362.png"
+      ],
+      "diagnoses": [
+        "BCC",
+        "SCC"
+      ],
+      "patients": [
+        "PAT_380"
+      ]
+    },
+    {
+      "images": [
+        "PAT_38_1002_34.png",
+        "PAT_38_1003_68.png"
+      ],
+      "diagnoses": [
+        "ACK",
+        "BCC"
+      ],
+      "patients": [
+        "PAT_38"
+      ]
+    },
+    {
+      "images": [
+        "PAT_38_1002_668.png",
+        "PAT_38_1003_226.png"
+      ],
+      "diagnoses": [
+        "ACK",
+        "BCC"
+      ],
+      "patients": [
+        "PAT_38"
+      ]
+    },
+    {
+      "images": [
+        "PAT_419_2767_323.png",
+        "PAT_419_833_148.png"
+      ],
+      "diagnoses": [
+        "ACK",
+        "SCC"
+      ],
+      "patients": [
+        "PAT_419"
+      ]
+    },
+    {
+      "images": [
+        "PAT_56_86_479.png",
+        "PAT_56_88_274.png"
+      ],
+      "diagnoses": [
+        "BCC",
+        "SCC"
+      ],
+      "patients": [
+        "PAT_56"
+      ]
+    },
+    {
+      "images": [
+        "PAT_570_1084_637.png",
+        "PAT_570_1085_344.png"
+      ],
+      "diagnoses": [
+        "BCC",
+        "SCC"
+      ],
+      "patients": [
+        "PAT_570"
+      ]
+    },
+    {
+      "images": [
+        "PAT_570_1084_939.png",
+        "PAT_570_1085_429.png"
+      ],
+      "diagnoses": [
+        "BCC",
+        "SCC"
+      ],
+      "patients": [
+        "PAT_570"
+      ]
+    },
+    {
+      "images": [
+        "PAT_691_1311_2.png",
+        "PAT_691_3994_671.png"
+      ],
+      "diagnoses": [
+        "ACK",
+        "BCC"
+      ],
+      "patients": [
+        "PAT_691"
+      ]
+    },
+    {
+      "images": [
+        "PAT_691_1311_890.png",
+        "PAT_691_3994_791.png"
+      ],
+      "diagnoses": [
+        "ACK",
+        "BCC"
+      ],
+      "patients": [
+        "PAT_691"
+      ]
+    },
+    {
+      "images": [
+        "PAT_759_1433_914.png",
+        "PAT_759_1538_566.png"
+      ],
+      "diagnoses": [
+        "BCC",
+        "NEV"
+      ],
+      "patients": [
+        "PAT_759"
+      ]
+    }
+  ],
+  "clusters_with_age_conflict": [
+    {
+      "images": [
+        "PAT_380_1540_959.png",
+        "PAT_380_773_362.png"
+      ],
+      "ages": [
+        59,
+        60
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "level": "image",
+      "total": 2298,
+      "usable": 2298,
+      "malignant": 1089,
+      "benign": 479,
+      "premalignant_ACK": 730
+    },
+    {
+      "level": "lesion",
+      "total": 1891,
+      "usable": 1891,
+      "malignant": 833,
+      "benign": 414,
+      "premalignant_ACK": 644
+    },
+    {
+      "level": "patient",
+      "total": 1373,
+      "usable": 1373,
+      "malignant": 643,
+      "benign": 354,
+      "premalignant_ACK": 525
+    }
+  ],
+  "image_properties": [
+    {
+      "property": "width",
+      "min": 147.0,
+      "median": 779.5,
+      "max": 3474.0
+    },
+    {
+      "property": "height",
+      "min": 147.0,
+      "median": 779.5,
+      "max": 3476.0
+    },
+    {
+      "property": "megapixels",
+      "min": 0.022,
+      "median": 0.6074999999999999,
+      "max": 12.076
+    },
+    {
+      "property": "aspect",
+      "min": 0.888,
+      "median": 1.0,
+      "max": 1.157
+    },
+    {
+      "property": "border_fraction",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.8878
+    },
+    {
+      "property": "dark_fraction",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.13919005102040816
+    },
+    {
+      "property": "overexposed_fraction",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.1136001275510204
+    },
+    {
+      "property": "px_std",
+      "min": 0.03367900475859642,
+      "median": 0.13496966660022736,
+      "max": 0.27984800934791565
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+﻿cohort,definition,images,lesions,patients,malignant_images,benign_images
+overall_classification,"all tumour images after dedup; used for model training, threshold calibration and the overall metrics",1546,1236,966,1069,477
+age_fairness,patients whose recorded ages stay inside one age group; used for the per-age-group comparison,1522,1215,953,1062,460

@@ -1,0 +1,7 @@
+﻿class,n,handling
+exact duplicate groups,15,keep one file per group
+"near-duplicate pairs, same lesion",1,kept: multiple shots of one lesion are by design
+"near-duplicate pairs, cross lesion",16,"flagged for review, not auto-dropped"
+"near-duplicate pairs, cross patient",0,flagged as leakage and label-conflict suspects
+clusters with diagnosis conflict,13,"reported, adjudication deferred to the reviewer"
+clusters with age conflict,1,reported

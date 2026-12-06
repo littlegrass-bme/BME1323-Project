@@ -1,0 +1,33 @@
+﻿rule,group_size,images,patients,lesion_keys,diagnoses,kept,dropped_as_redundant,label_conflict,action,r_min,mad
+D1 exact duplicate,2,PAT_419_2767_323.png;PAT_419_833_148.png,PAT_419,PAT_419|2767;PAT_419|833,ACK;SCC,,,True,"exclude whole group from main analysis (same pixels, conflicting diagnoses)",,
+D1 exact duplicate,2,PAT_311_666_191.png;PAT_311_667_416.png,PAT_311,PAT_311|666;PAT_311|667,BCC;SCC,,,True,"exclude whole group from main analysis (same pixels, conflicting diagnoses)",,
+D1 exact duplicate,2,PAT_570_1084_939.png;PAT_570_1085_429.png,PAT_570,PAT_570|1084;PAT_570|1085,BCC;SCC,,,True,"exclude whole group from main analysis (same pixels, conflicting diagnoses)",,
+D1 exact duplicate,2,PAT_701_1321_156.png;PAT_701_4056_457.png,PAT_701,PAT_701|1321;PAT_701|4056,SEK,PAT_701_1321_156.png,PAT_701_4056_457.png,False,keep one copy only,,
+D1 exact duplicate,2,PAT_759_1433_914.png;PAT_759_1538_566.png,PAT_759,PAT_759|1433;PAT_759|1538,BCC;NEV,,,True,"exclude whole group from main analysis (same pixels, conflicting diagnoses)",,
+D1 exact duplicate,2,PAT_202_307_424.png;PAT_202_308_721.png,PAT_202,PAT_202|307;PAT_202|308,ACK;BCC,,,True,"exclude whole group from main analysis (same pixels, conflicting diagnoses)",,
+D1 exact duplicate,2,PAT_56_86_479.png;PAT_56_88_274.png,PAT_56,PAT_56|86;PAT_56|88,BCC;SCC,,,True,"exclude whole group from main analysis (same pixels, conflicting diagnoses)",,
+D1 exact duplicate,2,PAT_691_1311_890.png;PAT_691_3994_791.png,PAT_691,PAT_691|1311;PAT_691|3994,ACK;BCC,,,True,"exclude whole group from main analysis (same pixels, conflicting diagnoses)",,
+D1 exact duplicate,2,PAT_528_3072_615.png;PAT_528_993_589.png,PAT_528,PAT_528|3072;PAT_528|993,ACK,PAT_528_3072_615.png,PAT_528_993_589.png,False,keep one copy only,,
+D1 exact duplicate,2,PAT_570_1084_637.png;PAT_570_1085_344.png,PAT_570,PAT_570|1084;PAT_570|1085,BCC;SCC,,,True,"exclude whole group from main analysis (same pixels, conflicting diagnoses)",,
+D1 exact duplicate,2,PAT_302_650_477.png;PAT_302_651_529.png,PAT_302,PAT_302|650;PAT_302|651,BCC;SCC,,,True,"exclude whole group from main analysis (same pixels, conflicting diagnoses)",,
+D1 exact duplicate,2,PAT_38_1002_668.png;PAT_38_1003_226.png,PAT_38,PAT_38|1002;PAT_38|1003,ACK;BCC,,,True,"exclude whole group from main analysis (same pixels, conflicting diagnoses)",,
+D1 exact duplicate,2,PAT_38_1002_34.png;PAT_38_1003_68.png,PAT_38,PAT_38|1002;PAT_38|1003,ACK;BCC,,,True,"exclude whole group from main analysis (same pixels, conflicting diagnoses)",,
+D1 exact duplicate,2,PAT_691_1311_2.png;PAT_691_3994_671.png,PAT_691,PAT_691|1311;PAT_691|3994,ACK;BCC,,,True,"exclude whole group from main analysis (same pixels, conflicting diagnoses)",,
+D1 exact duplicate,2,PAT_834_1572_430.png;PAT_834_1574_276.png,PAT_834,PAT_834|1572;PAT_834|1574,SCC,PAT_834_1572_430.png,PAT_834_1574_276.png,False,keep one copy only,,
+D3 near-duplicate across two lesions of one patient,2,PAT_202_307_424.png;PAT_202_308_721.png,PAT_202,PAT_202|307;PAT_202|308,BCC;ACK,,,True,"exclude both from main analysis (near-identical pixels, different diagnoses)",1.0,0.0
+D3 near-duplicate across two lesions of one patient,2,PAT_302_650_477.png;PAT_302_651_529.png,PAT_302,PAT_302|650;PAT_302|651,SCC;BCC,,,True,"exclude both from main analysis (near-identical pixels, different diagnoses)",1.0,0.0
+D3 near-duplicate across two lesions of one patient,2,PAT_311_666_191.png;PAT_311_667_416.png,PAT_311,PAT_311|666;PAT_311|667,SCC;BCC,,,True,"exclude both from main analysis (near-identical pixels, different diagnoses)",1.0,0.0
+D3 near-duplicate across two lesions of one patient,2,PAT_380_1540_959.png;PAT_380_773_362.png,PAT_380,PAT_380|1540;PAT_380|773,SCC;BCC,,,True,"exclude both from main analysis (near-identical pixels, different diagnoses)",1.0,0.0
+D3 near-duplicate across two lesions of one patient,2,PAT_38_1002_34.png;PAT_38_1003_68.png,PAT_38,PAT_38|1002;PAT_38|1003,BCC;ACK,,,True,"exclude both from main analysis (near-identical pixels, different diagnoses)",1.0,0.0
+D3 near-duplicate across two lesions of one patient,2,PAT_38_1002_668.png;PAT_38_1003_226.png,PAT_38,PAT_38|1002;PAT_38|1003,BCC;ACK,,,True,"exclude both from main analysis (near-identical pixels, different diagnoses)",1.0,0.0
+D3 near-duplicate across two lesions of one patient,2,PAT_419_2767_323.png;PAT_419_833_148.png,PAT_419,PAT_419|2767;PAT_419|833,ACK;SCC,,,True,"exclude both from main analysis (near-identical pixels, different diagnoses)",1.0,0.0
+D3 near-duplicate across two lesions of one patient,2,PAT_528_3072_615.png;PAT_528_993_589.png,PAT_528,PAT_528|3072;PAT_528|993,ACK;ACK,,,False,"kept, flagged as two lesions of one patient",1.0,0.0
+D3 near-duplicate across two lesions of one patient,2,PAT_56_86_479.png;PAT_56_88_274.png,PAT_56,PAT_56|86;PAT_56|88,SCC;BCC,,,True,"exclude both from main analysis (near-identical pixels, different diagnoses)",1.0,0.0
+D3 near-duplicate across two lesions of one patient,2,PAT_570_1084_637.png;PAT_570_1085_344.png,PAT_570,PAT_570|1084;PAT_570|1085,SCC;BCC,,,True,"exclude both from main analysis (near-identical pixels, different diagnoses)",1.0,0.0
+D3 near-duplicate across two lesions of one patient,2,PAT_570_1084_939.png;PAT_570_1085_429.png,PAT_570,PAT_570|1084;PAT_570|1085,SCC;BCC,,,True,"exclude both from main analysis (near-identical pixels, different diagnoses)",1.0,0.0
+D3 near-duplicate across two lesions of one patient,2,PAT_691_1311_2.png;PAT_691_3994_671.png,PAT_691,PAT_691|1311;PAT_691|3994,BCC;ACK,,,True,"exclude both from main analysis (near-identical pixels, different diagnoses)",1.0,0.0
+D3 near-duplicate across two lesions of one patient,2,PAT_691_1311_890.png;PAT_691_3994_791.png,PAT_691,PAT_691|1311;PAT_691|3994,BCC;ACK,,,True,"exclude both from main analysis (near-identical pixels, different diagnoses)",1.0,0.0
+D3 near-duplicate across two lesions of one patient,2,PAT_701_1321_156.png;PAT_701_4056_457.png,PAT_701,PAT_701|1321;PAT_701|4056,SEK;SEK,,,False,"kept, flagged as two lesions of one patient",1.0,0.0
+D3 near-duplicate across two lesions of one patient,2,PAT_759_1433_914.png;PAT_759_1538_566.png,PAT_759,PAT_759|1433;PAT_759|1538,NEV;BCC,,,True,"exclude both from main analysis (near-identical pixels, different diagnoses)",1.0,0.0
+D3 near-duplicate across two lesions of one patient,2,PAT_834_1572_430.png;PAT_834_1574_276.png,PAT_834,PAT_834|1572;PAT_834|1574,SCC;SCC,,,False,"kept, flagged as two lesions of one patient",1.0,0.0
+D2 near-duplicate within one lesion,2,PAT_1094_381_446.png;PAT_1094_381_85.png,PAT_1094,PAT_1094|381,ACK,,,False,kept: multiple shots of one lesion by design,0.9639,11.13

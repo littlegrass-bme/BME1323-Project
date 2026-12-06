@@ -1,0 +1,4 @@
+﻿age_group,lesions,malignant_lesions,benign_lesions,patients,malignant_patients,benign_patients,images,sens_ci_width_at_0.80,spec_ci_width_at_0.80
+<50,284,104,180,243,92,154,339,15.3,11.6
+50-64,416,311,105,326,244,91,528,8.9,15.2
+>=65,515,402,113,384,299,98,655,7.8,14.7

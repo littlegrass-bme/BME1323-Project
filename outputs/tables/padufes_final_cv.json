@@ -1,0 +1,166 @@
+{
+  "seed": 42,
+  "outer_folds": 5,
+  "inner_folds": 4,
+  "lesion_key": "patient_id + lesion_id",
+  "grouping_key": "patient_id",
+  "supersedes": "step 34 fold assignment (built before image audit)",
+  "cohorts": [
+    {
+      "cohort": "overall_classification",
+      "definition": "all tumour images after dedup; used for model training, threshold calibration and the overall metrics",
+      "images": 1546,
+      "lesions": 1236,
+      "patients": 966,
+      "malignant_images": 1069,
+      "benign_images": 477
+    },
+    {
+      "cohort": "age_fairness",
+      "definition": "patients whose recorded ages stay inside one age group; used for the per-age-group comparison",
+      "images": 1522,
+      "lesions": 1215,
+      "patients": 953,
+      "malignant_images": 1062,
+      "benign_images": 460
+    }
+  ],
+  "fold_composition": [
+    {
+      "outer_fold": "fold0",
+      "images": 305,
+      "lesions": 247,
+      "patients": 193,
+      "malignant_lesions": 163,
+      "benign_lesions": 84,
+      "malignant_pct": 66.0
+    },
+    {
+      "outer_fold": "fold1",
+      "images": 318,
+      "lesions": 253,
+      "patients": 195,
+      "malignant_lesions": 172,
+      "benign_lesions": 81,
+      "malignant_pct": 68.0
+    },
+    {
+      "outer_fold": "fold2",
+      "images": 311,
+      "lesions": 254,
+      "patients": 195,
+      "malignant_lesions": 168,
+      "benign_lesions": 86,
+      "malignant_pct": 66.1
+    },
+    {
+      "outer_fold": "fold3",
+      "images": 314,
+      "lesions": 239,
+      "patients": 191,
+      "malignant_lesions": 154,
+      "benign_lesions": 85,
+      "malignant_pct": 64.4
+    },
+    {
+      "outer_fold": "fold4",
+      "images": 298,
+      "lesions": 243,
+      "patients": 192,
+      "malignant_lesions": 166,
+      "benign_lesions": 77,
+      "malignant_pct": 68.3
+    }
+  ],
+  "age_groups": [
+    {
+      "age_group": "<50",
+      "lesions": 284,
+      "malignant_lesions": 104,
+      "benign_lesions": 180,
+      "patients": 243,
+      "malignant_patients": 92,
+      "benign_patients": 154,
+      "images": 339,
+      "sens_ci_width_at_0.80": 15.3,
+      "spec_ci_width_at_0.80": 11.6
+    },
+    {
+      "age_group": "50-64",
+      "lesions": 416,
+      "malignant_lesions": 311,
+      "benign_lesions": 105,
+      "patients": 326,
+      "malignant_patients": 244,
+      "benign_patients": 91,
+      "images": 528,
+      "sens_ci_width_at_0.80": 8.9,
+      "spec_ci_width_at_0.80": 15.2
+    },
+    {
+      "age_group": ">=65",
+      "lesions": 515,
+      "malignant_lesions": 402,
+      "benign_lesions": 113,
+      "patients": 384,
+      "malignant_patients": 299,
+      "benign_patients": 98,
+      "images": 655,
+      "sens_ci_width_at_0.80": 7.8,
+      "spec_ci_width_at_0.80": 14.7
+    }
+  ],
+  "checks": [
+    {
+      "check": "outer_fold: patient in more than one fold",
+      "n": 0,
+      "pass": true
+    },
+    {
+      "check": "inner_fold: patient in more than one fold",
+      "n": 0,
+      "pass": true
+    },
+    {
+      "check": "lesion appears twice in the lesion table",
+      "n": 0,
+      "pass": true
+    },
+    {
+      "check": "outer fold with one class only (none)",
+      "n": 0,
+      "pass": true
+    },
+    {
+      "check": "<50: outer fold missing a class (none)",
+      "n": 0,
+      "pass": true
+    },
+    {
+      "check": "50-64: outer fold missing a class (none)",
+      "n": 0,
+      "pass": true
+    },
+    {
+      "check": ">=65: outer fold missing a class (none)",
+      "n": 0,
+      "pass": true
+    }
+  ],
+  "all_checks_pass": true,
+  "fixed_rules": {
+    "threshold": "target 80% specificity, calibrated on inner out-of-fold predictions of the outer training part, applied unchanged to the outer test part and to every age group",
+    "aggregation": "arithmetic mean of per-image probabilities within one (patient_id, lesion_id); same rule at calibration and evaluation",
+    "ci": "patient-level clustered bootstrap",
+    "primary_metrics": [
+      "sensitivity",
+      "specificity"
+    ],
+    "secondary_metrics": [
+      "accuracy",
+      "F1",
+      "AUC",
+      "Brier score"
+    ]
+  }
+}

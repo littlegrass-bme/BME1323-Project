@@ -1,0 +1,30 @@
+{
+  "P1": {
+    "border_detect_threshold": 30,
+    "border_strip_px": 3,
+    "min_border_frac": 0.02,
+    "line_min_length_frac": 0.35,
+    "line_dilate_px": 5,
+    "min_leak_margin": 1.2,
+    "crop_padding_frac": 0.55,
+    "crop_max_area_frac": 0.92,
+    "crop_min_area_frac": 0.18,
+    "min_crop_side_px": 96
+  },
+  "P2": {
+    "clip_percentile": [
+      1.0,
+      99.0
+    ],
+    "max_scale": 1.35
+  },
+  "colour_policy": "colour is not normalised; P2 acts on the L channel of CIELAB only, with a capped amplification, so that skin tone information is not rewritten",
+  "lesion_localisation": "proxy: bounding box of the region whose local contrast departs most from a blurred version; NOT a validated segmentation",
+  "application_counts": {
+    "border_inpainted": 1,
+    "lines_inpainted": 63,
+    "cropped": 219,
+    "n_images": 651
+  },
+  "median_area_ratio": 1.0
+}

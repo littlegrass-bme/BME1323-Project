@@ -1,0 +1,182 @@
+{
+  "n_images": 651,
+  "measures": {
+    "dark_border_frac": {
+      "median": 0.0015,
+      "p05": 0.0,
+      "p25": 0.0,
+      "p75": 0.041,
+      "p95": 0.26365,
+      "n_zero": 300,
+      "n_missing": 0
+    },
+    "vivid_frac": {
+      "median": 0.0,
+      "p05": 0.0,
+      "p25": 0.0,
+      "p75": 0.0,
+      "p95": 0.0,
+      "n_zero": 625,
+      "n_missing": 0
+    },
+    "n_long_lines": {
+      "median": 0.0,
+      "p05": 0.0,
+      "p25": 0.0,
+      "p75": 2.0,
+      "p95": 9.5,
+      "n_zero": 384,
+      "n_missing": 0
+    },
+    "edge_density": {
+      "median": 0.01911,
+      "p05": 0.001695,
+      "p25": 0.010305,
+      "p75": 0.044899999999999995,
+      "p95": 0.1403,
+      "n_zero": 6,
+      "n_missing": 0
+    },
+    "lesion_area_frac": {
+      "median": 0.0243,
+      "p05": 0.0024,
+      "p25": 0.0105,
+      "p75": 0.0545,
+      "p95": 0.1416,
+      "n_zero": 0,
+      "n_missing": 0
+    },
+    "lesion_centre_offset": {
+      "median": 0.5263,
+      "p05": 0.14745,
+      "p25": 0.33599999999999997,
+      "p75": 0.78325,
+      "p95": 1.11015,
+      "n_zero": 0,
+      "n_missing": 0
+    },
+    "centre_border_contrast_ratio": {
+      "median": 0.8348,
+      "p05": 0.3903,
+      "p25": 0.6292,
+      "p75": 1.0911499999999998,
+      "p95": 1.49165,
+      "n_zero": 0,
+      "n_missing": 0
+    },
+    "megapixels": {
+      "median": 0.3562,
+      "p05": 0.07525,
+      "p25": 0.20175,
+      "p75": 0.6670499999999999,
+      "p95": 1.435,
+      "n_zero": 0,
+      "n_missing": 0
+    }
+  },
+  "triggers": {
+    "has dark border (>2% of edge dark)": {
+      "n": 211,
+      "frac": 0.3241
+    },
+    "has vivid colour patch (>0.2% px)": {
+      "n": 11,
+      "frac": 0.0169
+    },
+    "has long straight lines (>=2)": {
+      "n": 191,
+      "frac": 0.2934
+    },
+    "high edge density (top decile)": {
+      "n": 65,
+      "frac": 0.0998
+    },
+    "lesion proxy off-centre (>=0.3)": {
+      "n": 516,
+      "frac": 0.7926
+    },
+    "lesion proxy small (<2% area)": {
+      "n": 278,
+      "frac": 0.427
+    },
+    "lesion proxy large (>40% area)": {
+      "n": 3,
+      "frac": 0.0046
+    }
+  },
+  "group_tests": {
+    "dark_border_frac": {
+      "H": 20.626483414524717,
+      "p": 3.319067127354358e-05,
+      "median_by_group": {
+        "FST I-II": 0.0,
+        "FST III-IV": 0.00455,
+        "FST V-VI": 0.0061
+      }
+    },
+    "vivid_frac": {
+      "H": 0.022941512212599127,
+      "p": 0.9885947821859145,
+      "median_by_group": {
+        "FST I-II": 0.0,
+        "FST III-IV": 0.0,
+        "FST V-VI": 0.0
+      }
+    },
+    "n_long_lines": {
+      "H": 14.378086456932916,
+      "p": 0.0007548109567589064,
+      "median_by_group": {
+        "FST I-II": 0.0,
+        "FST III-IV": 0.0,
+        "FST V-VI": 0.0
+      }
+    },
+    "edge_density": {
+      "H": 35.70634106385869,
+      "p": 1.763869917625935e-08,
+      "median_by_group": {
+        "FST I-II": 0.014960000000000001,
+        "FST III-IV": 0.01831,
+        "FST V-VI": 0.02975
+      }
+    },
+    "lesion_area_frac": {
+      "H": 59.782189525407205,
+      "p": 1.0434279996107114e-13,
+      "median_by_group": {
+        "FST I-II": 0.01985,
+        "FST III-IV": 0.0196,
+        "FST V-VI": 0.0479
+      }
+    },
+    "lesion_centre_offset": {
+      "H": 2.1453659004818157,
+      "p": 0.34208947605667495,
+      "median_by_group": {
+        "FST I-II": 0.55385,
+        "FST III-IV": 0.49729999999999996,
+        "FST V-VI": 0.5487
+      }
+    },
+    "megapixels": {
+      "H": 147.58736814356126,
+      "p": 8.949735663291799e-33,
+      "median_by_group": {
+        "FST I-II": 0.3712,
+        "FST III-IV": 0.70975,
+        "FST V-VI": 0.2273
+      }
+    },
+    "centre_border_contrast_ratio": {
+      "H": 4.117032494525429,
+      "p": 0.12764322043731535,
+      "median_by_group": {
+        "FST I-II": 0.8128,
+        "FST III-IV": 0.8756,
+        "FST V-VI": 0.8227
+      }
+    }
+  },
+  "n_group_linked": 5
+}
