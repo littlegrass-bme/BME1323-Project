@@ -106,6 +106,30 @@ def ci95(arr: np.ndarray) -> tuple[float, float]:
     return (float(np.percentile(a, 2.5)), float(np.percentile(a, 97.5)))
 
 
+def clustered_omnibus_wald(boot_d1: np.ndarray, boot_d2: np.ndarray,
+                           obs_d1: float, obs_d2: float) -> dict:
+    """Patient-clustered 3-group omnibus Wald test using bootstrap covariance."""
+    valid = np.isfinite(boot_d1) & np.isfinite(boot_d2)
+    T = np.column_stack([boot_d1[valid], boot_d2[valid]])
+    if len(T) < 10:
+        return {"wald_stat": float("nan"), "p": float("nan"), "p_chi2": float("nan"),
+                "method": "patient-clustered bootstrap Wald (df=2)"}
+    cov = np.cov(T, rowvar=False)
+    inv_cov = np.linalg.pinv(cov)
+    obs = np.array([obs_d1, obs_d2], dtype=float)
+    w_obs = float(obs @ inv_cov @ obs)
+    Tc = T - T.mean(axis=0)
+    w_boot = np.einsum("bi,ij,bj->b", Tc, inv_cov, Tc)
+    p_boot = max(float(np.mean(w_boot >= w_obs)), 1.0 / (len(T) + 1))
+    p_chi2 = float(stats.chi2.sf(w_obs, df=2))
+    return {
+        "wald_stat": w_obs,
+        "p": p_boot,
+        "p_chi2_ref": p_chi2,
+        "method": "patient-clustered bootstrap Wald (df=2)",
+    }
+
+
 def build_patient_boot_indices(ref_les: pd.DataFrame, n_boot: int, seed: int) -> list[np.ndarray]:
     """Generate n_boot lesion-index arrays by patient-level stratified resampling."""
     rng = np.random.default_rng(seed)
@@ -330,13 +354,32 @@ def main() -> int:
     # ------------------------------------------------------------------ #
     group_tests = {m: {} for m in MODELS}
     fam_dsens_boot = {}
+    fam_dspec_boot = {}
     fam_dsens_fisher = {}
+    fam_cluster_omni_sens = {}
+    fam_cluster_omni_spec = {}
     fam_omni_sens = {}
     fam_omni_spec = {}
 
     for m in MODELS:
         pm = point_metrics[m]
-        # 3-group contingency tables
+        # Primary: patient-clustered 3-group omnibus Wald tests (df=2)
+        c_omni_sens = clustered_omnibus_wald(
+            boot_gaps[m]["50-64 vs <50"]["sens"],
+            boot_gaps[m][">=65 vs <50"]["sens"],
+            pm["50-64"]["sens"] - pm["<50"]["sens"],
+            pm[">=65"]["sens"] - pm["<50"]["sens"],
+        )
+        c_omni_spec = clustered_omnibus_wald(
+            boot_gaps[m]["50-64 vs <50"]["spec"],
+            boot_gaps[m][">=65 vs <50"]["spec"],
+            pm["50-64"]["spec"] - pm["<50"]["spec"],
+            pm[">=65"]["spec"] - pm["<50"]["spec"],
+        )
+        fam_cluster_omni_sens[m] = c_omni_sens["p"]
+        fam_cluster_omni_spec[m] = c_omni_spec["p"]
+
+        # Auxiliary: unclustered lesion-level 3-group contingency tables
         tab_sens = np.array([[pm[g]["fn"], pm[g]["tp"]] for g in AGE_GROUPS], dtype=int)
         tab_spec = np.array([[pm[g]["fp"], pm[g]["tn"]] for g in AGE_GROUPS], dtype=int)
         omni_sens = ddi.chi2_or_exact(tab_sens)
@@ -398,9 +441,12 @@ def main() -> int:
             pair_res[pn]["dspec_p_holm_within_model"] = holm_pairs_spec["p_holm"][pn]
 
         fam_dsens_boot[m] = pair_res[">=65 vs <50"]["dsens_boot_p"]
+        fam_dspec_boot[m] = pair_res[">=65 vs <50"]["dspec_boot_p"]
         fam_dsens_fisher[m] = pair_res[">=65 vs <50"]["fisher_sens_p"]
 
         group_tests[m] = {
+            "cluster_omnibus_sens": c_omni_sens,
+            "cluster_omnibus_spec": c_omni_spec,
             "omnibus_sens": omni_sens,
             "omnibus_spec": omni_spec,
             "pairs": pair_res,
@@ -409,27 +455,44 @@ def main() -> int:
     holm_families = {
         "family_pad_dsens_oldest_vs_youngest": ddi.holm_bonferroni(
             fam_dsens_boot, "family_pad_dsens_oldest_vs_youngest",
-            "6 models, clustered bootstrap p of dSens (>=65 minus <50)"
+            "Primary: 6 models, patient-clustered bootstrap p of dSens (>=65 minus <50)"
+        ),
+        "family_pad_dspec_oldest_vs_youngest": ddi.holm_bonferroni(
+            fam_dspec_boot, "family_pad_dspec_oldest_vs_youngest",
+            "Primary: 6 models, patient-clustered bootstrap p of dSpec (>=65 minus <50)"
+        ),
+        "family_pad_cluster_omnibus_sens": ddi.holm_bonferroni(
+            fam_cluster_omni_sens, "family_pad_cluster_omnibus_sens",
+            "Primary: 6 models, patient-clustered 3-age-group omnibus sensitivity Wald p"
+        ),
+        "family_pad_cluster_omnibus_spec": ddi.holm_bonferroni(
+            fam_cluster_omni_spec, "family_pad_cluster_omnibus_spec",
+            "Primary: 6 models, patient-clustered 3-age-group omnibus specificity Wald p"
         ),
         "family_pad_dsens_fisher_oldest_vs_youngest": ddi.holm_bonferroni(
             fam_dsens_fisher, "family_pad_dsens_fisher_oldest_vs_youngest",
-            "6 models, Fisher exact p of sensitivity (>=65 vs <50)"
+            "Auxiliary (lesion-level): 6 models, Fisher exact p of sensitivity (>=65 vs <50)"
         ),
         "family_pad_omnibus_sens": ddi.holm_bonferroni(
             fam_omni_sens, "family_pad_omnibus_sens",
-            "6 models, 3-age-group sensitivity omnibus test p"
+            "Auxiliary (lesion-level): 6 models, 3-age-group sensitivity chi-square p"
         ),
         "family_pad_omnibus_spec": ddi.holm_bonferroni(
             fam_omni_spec, "family_pad_omnibus_spec",
-            "6 models, 3-age-group specificity omnibus test p"
+            "Auxiliary (lesion-level): 6 models, 3-age-group specificity chi-square p"
         ),
     }
 
     for m in MODELS:
+        group_tests[m]["cluster_omnibus_sens"]["p_holm"] = holm_families["family_pad_cluster_omnibus_sens"]["p_holm"][m]
+        group_tests[m]["cluster_omnibus_spec"]["p_holm"] = holm_families["family_pad_cluster_omnibus_spec"]["p_holm"][m]
         group_tests[m]["omnibus_sens"]["p_holm"] = holm_families["family_pad_omnibus_sens"]["p_holm"][m]
         group_tests[m]["omnibus_spec"]["p_holm"] = holm_families["family_pad_omnibus_spec"]["p_holm"][m]
         group_tests[m]["pairs"][">=65 vs <50"]["dsens_p_holm_6models"] = (
             holm_families["family_pad_dsens_oldest_vs_youngest"]["p_holm"][m]
+        )
+        group_tests[m]["pairs"][">=65 vs <50"]["dspec_p_holm_6models"] = (
+            holm_families["family_pad_dspec_oldest_vs_youngest"]["p_holm"][m]
         )
         group_tests[m]["pairs"][">=65 vs <50"]["fisher_sens_p_holm_6models"] = (
             holm_families["family_pad_dsens_fisher_oldest_vs_youngest"]["p_holm"][m]
@@ -458,8 +521,12 @@ def main() -> int:
                 row[f"{label}_CI95"] = f"{lo:.3f}-{hi:.3f}"
             row["DeltaSens_vs_lt50"] = ""
             row["DeltaSens_CI95"] = ""
-            row["Boot_p_raw"] = ""
-            row["Holm_p_6models"] = ""
+            row["DeltaSens_Boot_p_raw"] = ""
+            row["DeltaSens_Holm_p_6models"] = ""
+            row["DeltaSpec_vs_lt50"] = ""
+            row["DeltaSpec_CI95"] = ""
+            row["DeltaSpec_Boot_p_raw"] = ""
+            row["DeltaSpec_Holm_p_6models"] = ""
             t1_rows.append(row)
 
         # Append >=65 - <50 gap row
@@ -481,8 +548,12 @@ def main() -> int:
             "Brier_CI95": f"{g_row['dbrier_ci95'][0]:+.3f} to {g_row['dbrier_ci95'][1]:+.3f}",
             "DeltaSens_vs_lt50": f"{g_row['dsens']:+.3f}",
             "DeltaSens_CI95": f"{g_row['dsens_ci95'][0]:+.3f} to {g_row['dsens_ci95'][1]:+.3f}",
-            "Boot_p_raw": f"{g_row['dsens_boot_p']:.4f}",
-            "Holm_p_6models": f"{g_row['dsens_p_holm_6models']:.4f}",
+            "DeltaSens_Boot_p_raw": f"{g_row['dsens_boot_p']:.4f}",
+            "DeltaSens_Holm_p_6models": f"{g_row['dsens_p_holm_6models']:.4f}",
+            "DeltaSpec_vs_lt50": f"{g_row['dspec']:+.3f}",
+            "DeltaSpec_CI95": f"{g_row['dspec_ci95'][0]:+.3f} to {g_row['dspec_ci95'][1]:+.3f}",
+            "DeltaSpec_Boot_p_raw": f"{g_row['dspec_boot_p']:.4f}",
+            "DeltaSpec_Holm_p_6models": f"{g_row['dspec_p_holm_6models']:.4f}",
         })
     save_csv_and_md(pd.DataFrame(t1_rows), "PAD_Table_Main_Performance_Fairness")
 
@@ -498,22 +569,28 @@ def main() -> int:
             t2_rows.append({
                 "Model": m,
                 "Pair": pn,
-                "Omnibus_Sens_p_raw": f"{gt['omnibus_sens']['p']:.4g}",
-                "Omnibus_Sens_p_Holm": f"{gt['omnibus_sens']['p_holm']:.4g}",
-                "Omnibus_Spec_p_raw": f"{gt['omnibus_spec']['p']:.4g}",
-                "Omnibus_Spec_p_Holm": f"{gt['omnibus_spec']['p_holm']:.4g}",
+                "Cluster_Omnibus_Sens_p": f"{gt['cluster_omnibus_sens']['p']:.4f}",
+                "Cluster_Omnibus_Sens_Holm": f"{gt['cluster_omnibus_sens']['p_holm']:.4f}",
+                "Cluster_Omnibus_Spec_p": f"{gt['cluster_omnibus_spec']['p']:.4f}",
+                "Cluster_Omnibus_Spec_Holm": f"{gt['cluster_omnibus_spec']['p_holm']:.4f}",
                 "Delta_Sens": f"{pr['dsens']:+.3f}",
                 "Delta_Sens_CI95": f"{pr['dsens_ci95'][0]:+.3f} to {pr['dsens_ci95'][1]:+.3f}",
                 "Delta_Sens_boot_p": f"{pr['dsens_boot_p']:.4f}",
                 "Delta_Sens_Holm_within_model": f"{pr['dsens_p_holm_within_model']:.4f}",
                 "Delta_Sens_Holm_6models": f"{pr.get('dsens_p_holm_6models', float('nan')):.4f}" if pn == ">=65 vs <50" else "",
-                "Fisher_Sens_p": f"{pr['fisher_sens_p']:.4g}",
                 "Delta_Spec": f"{pr['dspec']:+.3f}",
                 "Delta_Spec_CI95": f"{pr['dspec_ci95'][0]:+.3f} to {pr['dspec_ci95'][1]:+.3f}",
                 "Delta_Spec_boot_p": f"{pr['dspec_boot_p']:.4f}",
+                "Delta_Spec_Holm_within_model": f"{pr['dspec_p_holm_within_model']:.4f}",
+                "Delta_Spec_Holm_6models": f"{pr.get('dspec_p_holm_6models', float('nan')):.4f}" if pn == ">=65 vs <50" else "",
                 "Delta_AUC": f"{pr['dauc']:+.3f}",
                 "Delta_AUC_CI95": f"{pr['dauc_ci95'][0]:+.3f} to {pr['dauc_ci95'][1]:+.3f}",
-                "Indep_DeLong_p": f"{pr['delong_p']:.4g}",
+                "Delta_AUC_boot_p": f"{pr['dauc_boot_p']:.4f}",
+                "Aux_Chi2_Sens_p": f"{gt['omnibus_sens']['p']:.4g}",
+                "Aux_Chi2_Spec_p": f"{gt['omnibus_spec']['p']:.4g}",
+                "Aux_Fisher_Sens_p": f"{pr['fisher_sens_p']:.4g}",
+                "Aux_Fisher_Spec_p": f"{pr['fisher_spec_p']:.4g}",
+                "Aux_Indep_DeLong_p": f"{pr['delong_p']:.4g}",
                 "Delta_F1": f"{pr['df1']:+.3f}",
                 "Delta_F1_CI95": f"{pr['df1_ci95'][0]:+.3f} to {pr['df1_ci95'][1]:+.3f}",
                 "Delta_Acc": f"{pr['dacc']:+.3f}",
@@ -554,15 +631,19 @@ def main() -> int:
             "Comparison": cmp_name,
             "Delta_AUC": f"{rec['dauc']['point']:+.3f}",
             "Delta_AUC_CI95": f"{rec['dauc']['ci95'][0]:+.3f} to {rec['dauc']['ci95'][1]:+.3f}",
-            "Paired_DeLong_p": f"{dl['p']:.4g}",
+            "Cluster_Boot_AUC_p": f"{rec['dauc']['boot_p']:.4f}",
+            "Aux_Paired_DeLong_p": f"{dl['p']:.4g}",
             "Delta_Sens": f"{rec['dsens']['point']:+.3f}",
             "Delta_Sens_CI95": f"{rec['dsens']['ci95'][0]:+.3f} to {rec['dsens']['ci95'][1]:+.3f}",
-            "McNemar_b_c": f"{b_disc}/{c_disc}",
-            "Exact_McNemar_p": f"{mc['p']:.4g}",
+            "Cluster_Boot_Sens_p": f"{rec['dsens']['boot_p']:.4f}",
+            "Aux_McNemar_b_c": f"{b_disc}/{c_disc}",
+            "Aux_Exact_McNemar_p": f"{mc['p']:.4g}",
             "Delta_F1": f"{rec['df1']['point']:+.3f}",
             "Delta_F1_CI95": f"{rec['df1']['ci95'][0]:+.3f} to {rec['df1']['ci95'][1]:+.3f}",
+            "Cluster_Boot_F1_p": f"{rec['df1']['boot_p']:.4f}",
             "Delta_Brier": f"{rec['dbrier']['point']:+.4f}",
             "Delta_Brier_CI95": f"{rec['dbrier']['ci95'][0]:+.4f} to {rec['dbrier']['ci95'][1]:+.4f}",
+            "Cluster_Boot_Brier_p": f"{rec['dbrier']['boot_p']:.4f}",
             "Delta_Acc": f"{rec['dacc']['point']:+.3f}",
             "Delta_Acc_CI95": f"{rec['dacc']['ci95'][0]:+.3f} to {rec['dacc']['ci95'][1]:+.3f}",
         })

@@ -1439,6 +1439,20 @@
   },
   "group_tests": {
     "M1": {
+      "cluster_omnibus_sens": {
+        "wald_stat": 0.6590700670695564,
+        "p": 0.724,
+        "p_chi2_ref": 0.719258086584502,
+        "method": "patient-clustered bootstrap Wald (df=2)",
+        "p_holm": 1.0
+      },
+      "cluster_omnibus_spec": {
+        "wald_stat": 5.407001702170209,
+        "p": 0.067,
+        "p_chi2_ref": 0.06697064760136183,
+        "method": "patient-clustered bootstrap Wald (df=2)",
+        "p_holm": 0.268
+      },
       "omnibus_sens": {
         "chi2": 0.577902982874965,
         "p": 0.7490485397893187,
@@ -1499,6 +1513,7 @@
           "dsens_p_holm_within_model": 1.0,
           "dspec_p_holm_within_model": 0.051000000000000004,
           "dsens_p_holm_6models": 1.0,
+          "dspec_p_holm_6models": 0.085,
           "fisher_sens_p_holm_6models": 1.0
         },
         "50-64 vs <50": {
@@ -1590,6 +1605,20 @@
       }
     },
     "M2": {
+      "cluster_omnibus_sens": {
+        "wald_stat": 0.8933050789611692,
+        "p": 0.643,
+        "p_chi2_ref": 0.639766163143519,
+        "method": "patient-clustered bootstrap Wald (df=2)",
+        "p_holm": 1.0
+      },
+      "cluster_omnibus_spec": {
+        "wald_stat": 0.5431233786057502,
+        "p": 0.782,
+        "p_chi2_ref": 0.7621882631551151,
+        "method": "patient-clustered bootstrap Wald (df=2)",
+        "p_holm": 1.0
+      },
       "omnibus_sens": {
         "chi2": 0.9672647672466272,
         "p": 0.6165398103884221,
@@ -1650,6 +1679,7 @@
           "dsens_p_holm_within_model": 1.0,
           "dspec_p_holm_within_model": 1.0,
           "dsens_p_holm_6models": 1.0,
+          "dspec_p_holm_6models": 1.0,
           "fisher_sens_p_holm_6models": 1.0
         },
         "50-64 vs <50": {
@@ -1741,6 +1771,20 @@
       }
     },
     "M3a": {
+      "cluster_omnibus_sens": {
+        "wald_stat": 0.8630521950592756,
+        "p": 0.642,
+        "p_chi2_ref": 0.6495171115249321,
+        "method": "patient-clustered bootstrap Wald (df=2)",
+        "p_holm": 1.0
+      },
+      "cluster_omnibus_spec": {
+        "wald_stat": 2.025990772724137,
+        "p": 0.367,
+        "p_chi2_ref": 0.36312963532525494,
+        "method": "patient-clustered bootstrap Wald (df=2)",
+        "p_holm": 1.0
+      },
       "omnibus_sens": {
         "chi2": 0.8162093133282725,
         "p": 0.6649092879928589,
@@ -1801,6 +1845,7 @@
           "dsens_p_holm_within_model": 1.0,
           "dspec_p_holm_within_model": 0.818,
           "dsens_p_holm_6models": 1.0,
+          "dspec_p_holm_6models": 1.0,
           "fisher_sens_p_holm_6models": 1.0
         },
         "50-64 vs <50": {
@@ -1892,6 +1937,20 @@
       }
     },
     "M3b": {
+      "cluster_omnibus_sens": {
+        "wald_stat": 1.5208174981023306,
+        "p": 0.471,
+        "p_chi2_ref": 0.4674753078641529,
+        "method": "patient-clustered bootstrap Wald (df=2)",
+        "p_holm": 1.0
+      },
+      "cluster_omnibus_spec": {
+        "wald_stat": 0.4618320330989436,
+        "p": 0.795,
+        "p_chi2_ref": 0.7938061298137087,
+        "method": "patient-clustered bootstrap Wald (df=2)",
+        "p_holm": 1.0
+      },
       "omnibus_sens": {
         "chi2": 1.5311683562270677,
         "p": 0.4650621724617696,
@@ -1952,6 +2011,7 @@
           "dsens_p_holm_within_model": 0.879,
           "dspec_p_holm_within_model": 1.0,
           "dsens_p_holm_6models": 1.0,
+          "dspec_p_holm_6models": 1.0,
           "fisher_sens_p_holm_6models": 1.0
         },
         "50-64 vs <50": {
@@ -2043,6 +2103,20 @@
       }
     },
     "M4a": {
+      "cluster_omnibus_sens": {
+        "wald_stat": 4.845944544327158,
+        "p": 0.091,
+        "p_chi2_ref": 0.08865771060685541,
+        "method": "patient-clustered bootstrap Wald (df=2)",
+        "p_holm": 0.546
+      },
+      "cluster_omnibus_spec": {
+        "wald_stat": 12.154097020813698,
+        "p": 0.001,
+        "p_chi2_ref": 0.0022949401587992603,
+        "method": "patient-clustered bootstrap Wald (df=2)",
+        "p_holm": 0.006
+      },
       "omnibus_sens": {
         "chi2": 4.79923456433782,
         "p": 0.09075267931244659,
@@ -2103,6 +2177,7 @@
           "dsens_p_holm_within_model": 0.669,
           "dspec_p_holm_within_model": 0.003,
           "dsens_p_holm_6models": 1.0,
+          "dspec_p_holm_6models": 0.006,
           "fisher_sens_p_holm_6models": 1.0
         },
         "50-64 vs <50": {
@@ -2194,6 +2269,20 @@
       }
     },
     "M4b": {
+      "cluster_omnibus_sens": {
+        "wald_stat": 4.003388013303516,
+        "p": 0.139,
+        "p_chi2_ref": 0.13510621844001502,
+        "method": "patient-clustered bootstrap Wald (df=2)",
+        "p_holm": 0.6950000000000001
+      },
+      "cluster_omnibus_spec": {
+        "wald_stat": 7.278914153291963,
+        "p": 0.024,
+        "p_chi2_ref": 0.026266600846171145,
+        "method": "patient-clustered bootstrap Wald (df=2)",
+        "p_holm": 0.12
+      },
       "omnibus_sens": {
         "chi2": 3.960108026268334,
         "p": 0.13806177996005287,
@@ -2254,6 +2343,7 @@
           "dsens_p_holm_within_model": 0.327,
           "dspec_p_holm_within_model": 0.051000000000000004,
           "dsens_p_holm_6models": 0.768,
+          "dspec_p_holm_6models": 0.085,
           "fisher_sens_p_holm_6models": 0.6515505290049467
         },
         "50-64 vs <50": {
@@ -2348,7 +2438,7 @@
   "holm": {
     "family_pad_dsens_oldest_vs_youngest": {
       "family": "family_pad_dsens_oldest_vs_youngest",
-      "description": "6 models, clustered bootstrap p of dSens (>=65 minus <50)",
+      "description": "Primary: 6 models, patient-clustered bootstrap p of dSens (>=65 minus <50)",
       "method": "Holm-Bonferroni step-down (monotone, capped at 1.0)",
       "m": 6,
       "members": [
@@ -2412,9 +2502,207 @@
         "M4b": 0.128
       }
     },
+    "family_pad_dspec_oldest_vs_youngest": {
+      "family": "family_pad_dspec_oldest_vs_youngest",
+      "description": "Primary: 6 models, patient-clustered bootstrap p of dSpec (>=65 minus <50)",
+      "method": "Holm-Bonferroni step-down (monotone, capped at 1.0)",
+      "m": 6,
+      "members": [
+        {
+          "test": "M4a",
+          "p_raw": 0.001,
+          "p_holm": 0.006,
+          "rank": 1,
+          "multiplier": 6
+        },
+        {
+          "test": "M1",
+          "p_raw": 0.017,
+          "p_holm": 0.085,
+          "rank": 2,
+          "multiplier": 5
+        },
+        {
+          "test": "M4b",
+          "p_raw": 0.017,
+          "p_holm": 0.085,
+          "rank": 3,
+          "multiplier": 4
+        },
+        {
+          "test": "M3b",
+          "p_raw": 0.588,
+          "p_holm": 1.0,
+          "rank": 4,
+          "multiplier": 3
+        },
+        {
+          "test": "M3a",
+          "p_raw": 0.712,
+          "p_holm": 1.0,
+          "rank": 5,
+          "multiplier": 2
+        },
+        {
+          "test": "M2",
+          "p_raw": 0.926,
+          "p_holm": 1.0,
+          "rank": 6,
+          "multiplier": 1
+        }
+      ],
+      "p_holm": {
+        "M1": 0.085,
+        "M2": 1.0,
+        "M3a": 1.0,
+        "M3b": 1.0,
+        "M4a": 0.006,
+        "M4b": 0.085
+      },
+      "p_raw": {
+        "M1": 0.017,
+        "M2": 0.926,
+        "M3a": 0.712,
+        "M3b": 0.588,
+        "M4a": 0.001,
+        "M4b": 0.017
+      }
+    },
+    "family_pad_cluster_omnibus_sens": {
+      "family": "family_pad_cluster_omnibus_sens",
+      "description": "Primary: 6 models, patient-clustered 3-age-group omnibus sensitivity Wald p",
+      "method": "Holm-Bonferroni step-down (monotone, capped at 1.0)",
+      "m": 6,
+      "members": [
+        {
+          "test": "M4a",
+          "p_raw": 0.091,
+          "p_holm": 0.546,
+          "rank": 1,
+          "multiplier": 6
+        },
+        {
+          "test": "M4b",
+          "p_raw": 0.139,
+          "p_holm": 0.6950000000000001,
+          "rank": 2,
+          "multiplier": 5
+        },
+        {
+          "test": "M3b",
+          "p_raw": 0.471,
+          "p_holm": 1.0,
+          "rank": 3,
+          "multiplier": 4
+        },
+        {
+          "test": "M3a",
+          "p_raw": 0.642,
+          "p_holm": 1.0,
+          "rank": 4,
+          "multiplier": 3
+        },
+        {
+          "test": "M2",
+          "p_raw": 0.643,
+          "p_holm": 1.0,
+          "rank": 5,
+          "multiplier": 2
+        },
+        {
+          "test": "M1",
+          "p_raw": 0.724,
+          "p_holm": 1.0,
+          "rank": 6,
+          "multiplier": 1
+        }
+      ],
+      "p_holm": {
+        "M1": 1.0,
+        "M2": 1.0,
+        "M3a": 1.0,
+        "M3b": 1.0,
+        "M4a": 0.546,
+        "M4b": 0.6950000000000001
+      },
+      "p_raw": {
+        "M1": 0.724,
+        "M2": 0.643,
+        "M3a": 0.642,
+        "M3b": 0.471,
+        "M4a": 0.091,
+        "M4b": 0.139
+      }
+    },
+    "family_pad_cluster_omnibus_spec": {
+      "family": "family_pad_cluster_omnibus_spec",
+      "description": "Primary: 6 models, patient-clustered 3-age-group omnibus specificity Wald p",
+      "method": "Holm-Bonferroni step-down (monotone, capped at 1.0)",
+      "m": 6,
+      "members": [
+        {
+          "test": "M4a",
+          "p_raw": 0.001,
+          "p_holm": 0.006,
+          "rank": 1,
+          "multiplier": 6
+        },
+        {
+          "test": "M4b",
+          "p_raw": 0.024,
+          "p_holm": 0.12,
+          "rank": 2,
+          "multiplier": 5
+        },
+        {
+          "test": "M1",
+          "p_raw": 0.067,
+          "p_holm": 0.268,
+          "rank": 3,
+          "multiplier": 4
+        },
+        {
+          "test": "M3a",
+          "p_raw": 0.367,
+          "p_holm": 1.0,
+          "rank": 4,
+          "multiplier": 3
+        },
+        {
+          "test": "M2",
+          "p_raw": 0.782,
+          "p_holm": 1.0,
+          "rank": 5,
+          "multiplier": 2
+        },
+        {
+          "test": "M3b",
+          "p_raw": 0.795,
+          "p_holm": 1.0,
+          "rank": 6,
+          "multiplier": 1
+        }
+      ],
+      "p_holm": {
+        "M1": 0.268,
+        "M2": 1.0,
+        "M3a": 1.0,
+        "M3b": 1.0,
+        "M4a": 0.006,
+        "M4b": 0.12
+      },
+      "p_raw": {
+        "M1": 0.067,
+        "M2": 0.782,
+        "M3a": 0.367,
+        "M3b": 0.795,
+        "M4a": 0.001,
+        "M4b": 0.024
+      }
+    },
     "family_pad_dsens_fisher_oldest_vs_youngest": {
       "family": "family_pad_dsens_fisher_oldest_vs_youngest",
-      "description": "6 models, Fisher exact p of sensitivity (>=65 vs <50)",
+      "description": "Auxiliary (lesion-level): 6 models, Fisher exact p of sensitivity (>=65 vs <50)",
       "method": "Holm-Bonferroni step-down (monotone, capped at 1.0)",
       "m": 6,
       "members": [
@@ -2480,7 +2768,7 @@
     },
     "family_pad_omnibus_sens": {
       "family": "family_pad_omnibus_sens",
-      "description": "6 models, 3-age-group sensitivity omnibus test p",
+      "description": "Auxiliary (lesion-level): 6 models, 3-age-group sensitivity chi-square p",
       "method": "Holm-Bonferroni step-down (monotone, capped at 1.0)",
       "m": 6,
       "members": [
@@ -2546,7 +2834,7 @@
     },
     "family_pad_omnibus_spec": {
       "family": "family_pad_omnibus_spec",
-      "description": "6 models, 3-age-group specificity omnibus test p",
+      "description": "Auxiliary (lesion-level): 6 models, 3-age-group specificity chi-square p",
       "method": "Holm-Bonferroni step-down (monotone, capped at 1.0)",
       "m": 6,
       "members": [
@@ -4974,116 +5262,116 @@
   "runtime": {
     "M1": {
       "mean_fit_seconds": 0.0072,
-      "overall_median_ms": 121.48030000000088,
+      "overall_median_ms": 121.47570000000218,
       "overall_iqr_ms": [
-        52.86409999998831,
-        271.3743749999926
+        52.863874999988795,
+        271.37037499999246
       ],
       "by_age_median_ms": {
-        "<50": 119.77520000000119,
-        "50-64": 119.5645999999968,
-        ">=65": 127.9195999999807
+        "<50": 119.77720000000147,
+        "50-64": 119.52644999999684,
+        ">=65": 127.91469999998029
       },
-      "shapiro_min_p": 2.4631542304904302e-32,
-      "levene_p": 0.9914103608611456,
-      "kruskal_p": 0.7321416145531683,
-      "mwu_ge65_vs_lt50_p": 0.5365996695779969,
-      "spearman_rho_mp": 0.9977425690266855,
+      "shapiro_min_p": 2.4631756886134364e-32,
+      "levene_p": 0.9915162938747305,
+      "kruskal_p": 0.7330375895763273,
+      "mwu_ge65_vs_lt50_p": 0.5359884221864342,
+      "spearman_rho_mp": 0.9977425511650984,
       "spearman_p": 0.0
     },
     "M2": {
       "mean_fit_seconds": 0.0091,
-      "overall_median_ms": 129.57964999999305,
+      "overall_median_ms": 129.59249999999756,
       "overall_iqr_ms": [
-        56.8193499999885,
-        290.1743499999809
+        56.91117499998821,
+        290.17499999997966
       ],
       "by_age_median_ms": {
-        "<50": 127.58580000000563,
-        "50-64": 128.277599999997,
-        ">=65": 136.25499999999312
+        "<50": 127.58350000000718,
+        "50-64": 128.2748999999983,
+        ">=65": 136.24219999999275
       },
-      "shapiro_min_p": 2.6833816545395185e-32,
-      "levene_p": 0.9936677739634058,
-      "kruskal_p": 0.7348650731045676,
-      "mwu_ge65_vs_lt50_p": 0.5338518208116563,
-      "spearman_rho_mp": 0.9979474040857884,
+      "shapiro_min_p": 2.6833547980587567e-32,
+      "levene_p": 0.9936975318135622,
+      "kruskal_p": 0.7335111116153663,
+      "mwu_ge65_vs_lt50_p": 0.5333945380420947,
+      "spearman_rho_mp": 0.9979491252932897,
       "spearman_p": 0.0
     },
     "M3a": {
       "mean_fit_seconds": 0.8888,
-      "overall_median_ms": 136.22060000000323,
+      "overall_median_ms": 136.6873999999969,
       "overall_iqr_ms": [
-        63.10452500000751,
-        296.4024000000034
+        62.54587500000275,
+        297.5015499999758
       ],
       "by_age_median_ms": {
-        "<50": 133.7420000000087,
-        "50-64": 135.11299999999517,
-        ">=65": 141.81099999999347
+        "<50": 134.860800000002,
+        "50-64": 135.20309999998403,
+        ">=65": 142.98579999999106
       },
-      "shapiro_min_p": 2.716082417023312e-32,
-      "levene_p": 0.9943673369182122,
-      "kruskal_p": 0.7276567997889378,
-      "mwu_ge65_vs_lt50_p": 0.5259537232157243,
-      "spearman_rho_mp": 0.9978819819629376,
+      "shapiro_min_p": 2.758813295496643e-32,
+      "levene_p": 0.9930138129224428,
+      "kruskal_p": 0.7454344979393623,
+      "mwu_ge65_vs_lt50_p": 0.5461186154331611,
+      "spearman_rho_mp": 0.9978141598922693,
       "spearman_p": 0.0
     },
     "M3b": {
       "mean_fit_seconds": 0.1028,
-      "overall_median_ms": 129.60859999999207,
+      "overall_median_ms": 129.60939999999079,
       "overall_iqr_ms": [
-        56.8577749999859,
-        290.3575249999815
+        56.85437499998791,
+        290.20557499998034
       ],
       "by_age_median_ms": {
-        "<50": 127.62610000000763,
-        "50-64": 128.3108499999983,
-        ">=65": 136.26719999999537
+        "<50": 127.65320000000813,
+        "50-64": 128.36734999999777,
+        ">=65": 136.27339999998966
       },
-      "shapiro_min_p": 2.6870026402510616e-32,
-      "levene_p": 0.9937659719193622,
-      "kruskal_p": 0.7342343492354091,
-      "mwu_ge65_vs_lt50_p": 0.5335469436293414,
-      "spearman_rho_mp": 0.997946926694274,
+      "shapiro_min_p": 2.685086380471494e-32,
+      "levene_p": 0.9936667208614568,
+      "kruskal_p": 0.73293589643355,
+      "mwu_ge65_vs_lt50_p": 0.5332421544641455,
+      "spearman_rho_mp": 0.9979468308912149,
       "spearman_p": 0.0
     },
     "M4a": {
       "mean_fit_seconds": 0.0506,
-      "overall_median_ms": 8.150549999990986,
+      "overall_median_ms": 8.138149999977529,
       "overall_iqr_ms": [
-        6.68107499998527,
-        10.239575000006162
+        6.6815249999852,
+        10.241375000028086
       ],
       "by_age_median_ms": {
-        "<50": 8.202699999980467,
-        "50-64": 8.09630000001782,
-        ">=65": 8.211100000032445
+        "<50": 8.185700000037599,
+        "50-64": 8.11095000001849,
+        ">=65": 8.19509999998047
       },
-      "shapiro_min_p": 6.157348451944362e-25,
-      "levene_p": 0.9485094874064657,
-      "kruskal_p": 0.8124600203728608,
-      "mwu_ge65_vs_lt50_p": 0.7712204392742006,
-      "spearman_rho_mp": 0.8720823339147296,
+      "shapiro_min_p": 5.101666360934791e-25,
+      "levene_p": 0.9446611710373719,
+      "kruskal_p": 0.8018565438404548,
+      "mwu_ge65_vs_lt50_p": 0.8020743196479329,
+      "spearman_rho_mp": 0.8735923444880197,
       "spearman_p": 0.0
     },
     "M4b": {
       "mean_fit_seconds": 0.0223,
-      "overall_median_ms": 10.521350000010088,
+      "overall_median_ms": 10.548650000032467,
       "overall_iqr_ms": [
-        9.292950000000744,
-        12.452974999965782
+        9.327799999997666,
+        12.465424999982488
       ],
       "by_age_median_ms": {
-        "<50": 10.441800000041468,
-        "50-64": 10.525649999983955,
-        ">=65": 10.622399999988374
+        "<50": 10.444400000018561,
+        "50-64": 10.502799999986934,
+        ">=65": 10.684800000007044
       },
-      "shapiro_min_p": 6.120307861825086e-28,
-      "levene_p": 0.9054093971805448,
-      "kruskal_p": 0.9928179655070638,
-      "mwu_ge65_vs_lt50_p": 0.8482890764156135,
-      "spearman_rho_mp": 0.9231419731516419,
+      "shapiro_min_p": 7.067010034869561e-28,
+      "levene_p": 0.9081690385162658,
+      "kruskal_p": 0.9926469935582153,
+      "mwu_ge65_vs_lt50_p": 0.8612066632602942,
+      "spearman_rho_mp": 0.9228353392858275,
       "spearman_p": 0.0
     }
   }

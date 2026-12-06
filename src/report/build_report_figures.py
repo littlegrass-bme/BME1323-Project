@@ -175,9 +175,9 @@ def fig01_project_roadmap(pad_done: bool):
     pad_ec = GREEN if pad_done else ORANGE
     pad_nodes = [
         (0.18, "数据集筛选与锁定", "DermaCon 淘汰\nPAD 1236 病变锁定", "#EBF5FB", BLUE),
-        (0.385, "GPU 特征与嵌套 CV", "1546 图 -> 1236 病变\n" + ("已完成" if pad_done else "进行中"), pad_fc, pad_ec),
-        (0.59, "患者聚类统计检验", "3 年龄组 + Holm 校正\n" + ("已完成" if pad_done else "待运行"), pad_fc, pad_ec),
-        (0.795, "多工作点稳健性", "Spec/Sens/Acc/Youden\n" + ("已完成" if pad_done else "待运行"), pad_fc, pad_ec),
+        (0.385, "GPU 特征与嵌套 CV", "1546 图 -> 1236 病变\n" + ("已完成 (已冻结)" if pad_done else "进行中"), pad_fc, pad_ec),
+        (0.59, "患者聚类统计检验", "3 年龄组 + Holm 校正\n" + ("已完成 (已冻结)" if pad_done else "待运行"), pad_fc, pad_ec),
+        (0.795, "多工作点稳健性", "Spec/Sens/Acc/Youden\n" + ("已完成 (已冻结)" if pad_done else "待运行"), pad_fc, pad_ec),
     ]
     for i, (x, t1, t2, fc, ec) in enumerate(pad_nodes):
         add_box(ax, x, 0.34, 0.17, 0.21, t1, fc=fc, ec=ec, bold=True, subtext=t2, fontsize=9.2)
@@ -682,7 +682,7 @@ def fig11_pad_gap_forest_roc():
     pad = json.loads((PAD_TAB / "pad_stats_results.json").read_text(encoding="utf-8"))
     oof = pd.read_csv(PAD_PRED / "pad_oof_lesion_probs.csv")
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.8, 4.7), gridspec_kw={"wspace": 0.34, "width_ratios": [1.0, 1.2]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 4.8), gridspec_kw={"wspace": 0.30, "width_ratios": [1.0, 1.32]})
 
     # Left: Overall ROC curves (1236 lesions)
     for m in MODELS:
@@ -711,31 +711,38 @@ def fig11_pad_gap_forest_roc():
         # Delta Spec (slightly down)
         pt_p, (lo_p, hi_p) = pr["dspec"], pr["dspec_ci95"]
         p_bp = pr["dspec_boot_p"]
+        p_hp = pr["dspec_p_holm_6models"]
         all_pts.extend([lo_s, hi_s, lo_p, hi_p])
+
+        if p_hp < 0.05:
+            col_p, fw_p, tag_p = RED, "bold", " *"
+        elif p_bp < 0.05:
+            col_p, fw_p, tag_p = ORANGE, "normal", " (未过Holm)"
+        else:
+            col_p, fw_p, tag_p = GRAY, "normal", ""
 
         ax2.errorbar(pt_s, yp + 0.15, xerr=[[pt_s - lo_s], [hi_s - pt_s]], fmt="o",
                      color=BLUE, ecolor=BLUE, elinewidth=2.0, capsize=3.5, markersize=6,
                      label="ΔSens (敏感度差)" if yp == y_pos[0] else None)
         ax2.errorbar(pt_p, yp - 0.15, xerr=[[pt_p - lo_p], [hi_p - pt_p]], fmt="s",
-                     color=RED, ecolor=RED, elinewidth=2.0, capsize=3.5, markersize=5.8,
-                     label="ΔSpec (特异度差)" if yp == y_pos[0] else None)
-        ax2.text(0.22, yp + 0.15,
-                 f"Sens {pt_s:+.3f} [{lo_s:+.3f}, {hi_s:+.3f}] Holm={p_hs:.3f}",
-                 va="center", ha="left", fontsize=7.8, color=BLUE)
-        ax2.text(0.22, yp - 0.15,
-                 f"Spec {pt_p:+.3f} [{lo_p:+.3f}, {hi_p:+.3f}] p={p_bp:.3f}",
-                 va="center", ha="left", fontsize=7.8, color=RED if p_bp < 0.05 else GRAY,
-                 fontweight="bold" if p_bp < 0.05 else "normal")
+                     color=col_p, ecolor=col_p, elinewidth=2.0, capsize=3.5, markersize=5.8,
+                     label="ΔSpec (特异度差: 红=过Holm, 橙=仅原始<0.05)" if yp == y_pos[0] else None)
+        ax2.text(0.20, yp + 0.15,
+                 f"Sens {pt_s:+.3f} [{lo_s:+.3f}, {hi_s:+.3f}] p={pr['dsens_boot_p']:.3f}/Holm={p_hs:.3f}",
+                 va="center", ha="left", fontsize=7.6, color=BLUE)
+        ax2.text(0.20, yp - 0.15,
+                 f"Spec {pt_p:+.3f} [{lo_p:+.3f}, {hi_p:+.3f}] p={p_bp:.3f}/Holm={p_hp:.3f}{tag_p}",
+                 va="center", ha="left", fontsize=7.6, color=col_p, fontweight=fw_p)
 
     ax2.set_yticks(y_pos)
     ax2.set_yticklabels([MODEL_SHORT[m] for m in MODELS], fontsize=9.2)
     xmin = min(-0.32, min(all_pts) - 0.04)
-    ax2.set_xlim(xmin, 0.96)
+    ax2.set_xlim(xmin, 1.18)
     ax2.set_ylim(-0.6, len(MODELS) - 0.3)
     ax2.set_xlabel("老年与青年组指标差值 (>=65 岁 − <50 岁)")
-    ax2.set_title("PAD 年龄组敏感度与特异度落差森林图", pad=28)
+    ax2.set_title("PAD 年龄组敏感度与特异度落差森林图（含 Holm 校正）", pad=28)
     clean_ax(ax2, grid_axis="x")
-    ax2.legend(loc="lower center", bbox_to_anchor=(0.48, 1.005), ncol=2, fontsize=8.4, frameon=True)
+    ax2.legend(loc="lower center", bbox_to_anchor=(0.48, 1.005), ncol=2, fontsize=8.0, frameon=True)
 
     save_fig(fig, "fig11_pad_gap_forest_roc.png")
 
