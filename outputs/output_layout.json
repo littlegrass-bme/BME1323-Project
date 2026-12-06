@@ -1,0 +1,660 @@
+{
+  "policy": {
+    "ddi": "main pilot: six models, nested CV, fairness, threshold alignment, preprocessing experiment",
+    "pad": "supplementary datasets: DermaCon and PAD-UFES-20 audits, age grouping, split design",
+    "rule": "each workstream writes only inside its own subtree once migration completes; until then the mapping below records ownership so a migration can be done deliberately",
+    "no_deletion": "this script moves nothing and deletes nothing"
+  },
+  "counts": {
+    "ddi": 68,
+    "pad": 60,
+    "unclassified": 0
+  },
+  "files": {
+    "ddi": [
+      {
+        "kind": "table",
+        "current": "outputs/tables/data_audit.json",
+        "target": "outputs/ddi/tables/data_audit.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/disease_label_audit.json",
+        "target": "outputs/ddi/tables/disease_label_audit.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/duplicate_adjudication.json",
+        "target": "outputs/ddi/tables/duplicate_adjudication.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/git_blob_hook_audit.json",
+        "target": "outputs/ddi/tables/git_blob_hook_audit.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/image_content_audit.json",
+        "target": "outputs/ddi/tables/image_content_audit.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/inclusion_manifest.json",
+        "target": "outputs/ddi/tables/inclusion_manifest.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/key_point_inference.json",
+        "target": "outputs/ddi/tables/key_point_inference.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/preprocess_experiment.json",
+        "target": "outputs/ddi/tables/preprocess_experiment.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/preprocess_image_profile.csv",
+        "target": "outputs/ddi/tables/preprocess_image_profile.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/preprocess_profile_summary.json",
+        "target": "outputs/ddi/tables/preprocess_profile_summary.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/preprocess_variant_application.csv",
+        "target": "outputs/ddi/tables/preprocess_variant_application.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/preprocess_variant_params.json",
+        "target": "outputs/ddi/tables/preprocess_variant_params.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/stats_results.json",
+        "target": "outputs/ddi/tables/stats_results.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/Table10_Preprocess_Paired_Tests.csv",
+        "target": "outputs/ddi/tables/Table10_Preprocess_Paired_Tests.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/Table10_Preprocess_Paired_Tests.md",
+        "target": "outputs/ddi/tables/Table10_Preprocess_Paired_Tests.md"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/Table1_Main_Performance_Fairness.csv",
+        "target": "outputs/ddi/tables/Table1_Main_Performance_Fairness.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/Table1_Main_Performance_Fairness.md",
+        "target": "outputs/ddi/tables/Table1_Main_Performance_Fairness.md"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/Table2_SkinTone_Group_Tests.csv",
+        "target": "outputs/ddi/tables/Table2_SkinTone_Group_Tests.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/Table2_SkinTone_Group_Tests.md",
+        "target": "outputs/ddi/tables/Table2_SkinTone_Group_Tests.md"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/Table3_Model_Paired_Tests.csv",
+        "target": "outputs/ddi/tables/Table3_Model_Paired_Tests.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/Table3_Model_Paired_Tests.md",
+        "target": "outputs/ddi/tables/Table3_Model_Paired_Tests.md"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/Table4_Runtime_Complexity_Tests.csv",
+        "target": "outputs/ddi/tables/Table4_Runtime_Complexity_Tests.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/Table4_Runtime_Complexity_Tests.md",
+        "target": "outputs/ddi/tables/Table4_Runtime_Complexity_Tests.md"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/Table5_Robustness_Thresholds.csv",
+        "target": "outputs/ddi/tables/Table5_Robustness_Thresholds.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/Table5_Robustness_Thresholds.md",
+        "target": "outputs/ddi/tables/Table5_Robustness_Thresholds.md"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/Table6_Threshold_Alignment_Scan.csv",
+        "target": "outputs/ddi/tables/Table6_Threshold_Alignment_Scan.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/Table7_Key_Operating_Points.csv",
+        "target": "outputs/ddi/tables/Table7_Key_Operating_Points.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/Table8_Key_Point_Inference.csv",
+        "target": "outputs/ddi/tables/Table8_Key_Point_Inference.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/Table9_Preprocess_Comparison.csv",
+        "target": "outputs/ddi/tables/Table9_Preprocess_Comparison.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/Table9_Preprocess_Comparison.md",
+        "target": "outputs/ddi/tables/Table9_Preprocess_Comparison.md"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/TableS1_Data_Audit.csv",
+        "target": "outputs/ddi/tables/TableS1_Data_Audit.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/TableS1_Data_Audit.md",
+        "target": "outputs/ddi/tables/TableS1_Data_Audit.md"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/TableS2_Fold_Thresholds.csv",
+        "target": "outputs/ddi/tables/TableS2_Fold_Thresholds.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/TableS2_Fold_Thresholds.md",
+        "target": "outputs/ddi/tables/TableS2_Fold_Thresholds.md"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/TableS3_Image_Content_Audit.csv",
+        "target": "outputs/ddi/tables/TableS3_Image_Content_Audit.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/TableS3_Image_Content_Audit.md",
+        "target": "outputs/ddi/tables/TableS3_Image_Content_Audit.md"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/TableS4_Disease_Label_Audit.csv",
+        "target": "outputs/ddi/tables/TableS4_Disease_Label_Audit.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/TableS4_Disease_Label_Audit.md",
+        "target": "outputs/ddi/tables/TableS4_Disease_Label_Audit.md"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/TableS5_Duplicate_Adjudication.csv",
+        "target": "outputs/ddi/tables/TableS5_Duplicate_Adjudication.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/TableS5_Duplicate_Adjudication.md",
+        "target": "outputs/ddi/tables/TableS5_Duplicate_Adjudication.md"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/TableS6_Duplicate_Negative_Control.csv",
+        "target": "outputs/ddi/tables/TableS6_Duplicate_Negative_Control.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/TableS6_Duplicate_Negative_Control.md",
+        "target": "outputs/ddi/tables/TableS6_Duplicate_Negative_Control.md"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/TableS7_Inclusion_Manifest_Summary.csv",
+        "target": "outputs/ddi/tables/TableS7_Inclusion_Manifest_Summary.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/TableS7_Inclusion_Manifest_Summary.md",
+        "target": "outputs/ddi/tables/TableS7_Inclusion_Manifest_Summary.md"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/threshold_scan.json",
+        "target": "outputs/ddi/tables/threshold_scan.json"
+      },
+      {
+        "kind": "figure",
+        "current": "outputs/figures/Fig1_Fairness_Metrics_by_SkinTone.pdf",
+        "target": "outputs/ddi/figures/Fig1_Fairness_Metrics_by_SkinTone.pdf"
+      },
+      {
+        "kind": "figure",
+        "current": "outputs/figures/Fig1_Fairness_Metrics_by_SkinTone.png",
+        "target": "outputs/ddi/figures/Fig1_Fairness_Metrics_by_SkinTone.png"
+      },
+      {
+        "kind": "figure",
+        "current": "outputs/figures/Fig2_ROC_and_Calibration_Curves.pdf",
+        "target": "outputs/ddi/figures/Fig2_ROC_and_Calibration_Curves.pdf"
+      },
+      {
+        "kind": "figure",
+        "current": "outputs/figures/Fig2_ROC_and_Calibration_Curves.png",
+        "target": "outputs/ddi/figures/Fig2_ROC_and_Calibration_Curves.png"
+      },
+      {
+        "kind": "figure",
+        "current": "outputs/figures/Fig3_Fairness_Gap_ForestPlot.pdf",
+        "target": "outputs/ddi/figures/Fig3_Fairness_Gap_ForestPlot.pdf"
+      },
+      {
+        "kind": "figure",
+        "current": "outputs/figures/Fig3_Fairness_Gap_ForestPlot.png",
+        "target": "outputs/ddi/figures/Fig3_Fairness_Gap_ForestPlot.png"
+      },
+      {
+        "kind": "figure",
+        "current": "outputs/figures/Fig4_Runtime_and_Tradeoff.pdf",
+        "target": "outputs/ddi/figures/Fig4_Runtime_and_Tradeoff.pdf"
+      },
+      {
+        "kind": "figure",
+        "current": "outputs/figures/Fig4_Runtime_and_Tradeoff.png",
+        "target": "outputs/ddi/figures/Fig4_Runtime_and_Tradeoff.png"
+      },
+      {
+        "kind": "figure",
+        "current": "outputs/figures/Fig5_Preprocess_Performance.pdf",
+        "target": "outputs/ddi/figures/Fig5_Preprocess_Performance.pdf"
+      },
+      {
+        "kind": "figure",
+        "current": "outputs/figures/Fig5_Preprocess_Performance.png",
+        "target": "outputs/ddi/figures/Fig5_Preprocess_Performance.png"
+      },
+      {
+        "kind": "figure",
+        "current": "outputs/figures/Fig6_Preprocess_Fairness.pdf",
+        "target": "outputs/ddi/figures/Fig6_Preprocess_Fairness.pdf"
+      },
+      {
+        "kind": "figure",
+        "current": "outputs/figures/Fig6_Preprocess_Fairness.png",
+        "target": "outputs/ddi/figures/Fig6_Preprocess_Fairness.png"
+      },
+      {
+        "kind": "figure",
+        "current": "outputs/figures/FigS1_Duplicate_Pairs.pdf",
+        "target": "outputs/ddi/figures/FigS1_Duplicate_Pairs.pdf"
+      },
+      {
+        "kind": "figure",
+        "current": "outputs/figures/FigS1_Duplicate_Pairs.png",
+        "target": "outputs/ddi/figures/FigS1_Duplicate_Pairs.png"
+      },
+      {
+        "kind": "figure",
+        "current": "outputs/figures/FigS3_Preprocess_Samples.pdf",
+        "target": "outputs/ddi/figures/FigS3_Preprocess_Samples.pdf"
+      },
+      {
+        "kind": "figure",
+        "current": "outputs/figures/FigS3_Preprocess_Samples.png",
+        "target": "outputs/ddi/figures/FigS3_Preprocess_Samples.png"
+      },
+      {
+        "kind": "prediction",
+        "current": "outputs/predictions/fold_params.json",
+        "target": "outputs/ddi/predictions/fold_params.json"
+      },
+      {
+        "kind": "prediction",
+        "current": "outputs/predictions/inclusion_manifest.csv",
+        "target": "outputs/ddi/predictions/inclusion_manifest.csv"
+      },
+      {
+        "kind": "prediction",
+        "current": "outputs/predictions/inner_oof_probs.csv",
+        "target": "outputs/ddi/predictions/inner_oof_probs.csv"
+      },
+      {
+        "kind": "prediction",
+        "current": "outputs/predictions/oof_by_threshold.csv",
+        "target": "outputs/ddi/predictions/oof_by_threshold.csv"
+      },
+      {
+        "kind": "prediction",
+        "current": "outputs/predictions/oof_probabilities.csv",
+        "target": "outputs/ddi/predictions/oof_probabilities.csv"
+      },
+      {
+        "kind": "prediction",
+        "current": "outputs/predictions/per_image_runtime.csv",
+        "target": "outputs/ddi/predictions/per_image_runtime.csv"
+      },
+      {
+        "kind": "prediction",
+        "current": "outputs/predictions/threshold_assignments.csv",
+        "target": "outputs/ddi/predictions/threshold_assignments.csv"
+      }
+    ],
+    "pad": [
+      {
+        "kind": "table",
+        "current": "outputs/tables/dermacon_age_grouping.json",
+        "target": "outputs/pad/tables/dermacon_age_grouping.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/dermacon_analysis_summary.json",
+        "target": "outputs/pad/tables/dermacon_analysis_summary.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/dermacon_audit.json",
+        "target": "outputs/pad/tables/dermacon_audit.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/dermacon_duplicates.json",
+        "target": "outputs/pad/tables/dermacon_duplicates.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/dermacon_fallback_split.json",
+        "target": "outputs/pad/tables/dermacon_fallback_split.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/dermacon_fallback_task.json",
+        "target": "outputs/pad/tables/dermacon_fallback_task.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/dermacon_inclusion_flow.json",
+        "target": "outputs/pad/tables/dermacon_inclusion_flow.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/dermacon_label_harmonisation.json",
+        "target": "outputs/pad/tables/dermacon_label_harmonisation.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/dermacon_label_mapping.json",
+        "target": "outputs/pad/tables/dermacon_label_mapping.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/dermacon_split.json",
+        "target": "outputs/pad/tables/dermacon_split.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/dermacon_summary_tables.json",
+        "target": "outputs/pad/tables/dermacon_summary_tables.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/DermaCon_Table0_Provenance.csv",
+        "target": "outputs/pad/tables/DermaCon_Table0_Provenance.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/DermaCon_Table10_Split_Verification.csv",
+        "target": "outputs/pad/tables/DermaCon_Table10_Split_Verification.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/DermaCon_Table11_Fallback_Flow.csv",
+        "target": "outputs/pad/tables/DermaCon_Table11_Fallback_Flow.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/DermaCon_Table12_Fallback_AgeGroups.csv",
+        "target": "outputs/pad/tables/DermaCon_Table12_Fallback_AgeGroups.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/DermaCon_Table13_Fallback_Split.csv",
+        "target": "outputs/pad/tables/DermaCon_Table13_Fallback_Split.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/DermaCon_Table14_Label_Harmonisation.csv",
+        "target": "outputs/pad/tables/DermaCon_Table14_Label_Harmonisation.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/DermaCon_Table15_Benign_Comparison.csv",
+        "target": "outputs/pad/tables/DermaCon_Table15_Benign_Comparison.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/DermaCon_Table1_Inclusion_Flow.csv",
+        "target": "outputs/pad/tables/DermaCon_Table1_Inclusion_Flow.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/DermaCon_Table2_Label_Mapping.csv",
+        "target": "outputs/pad/tables/DermaCon_Table2_Label_Mapping.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/DermaCon_Table3_Age_Schemes.csv",
+        "target": "outputs/pad/tables/DermaCon_Table3_Age_Schemes.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/DermaCon_Table4_Split_Design.csv",
+        "target": "outputs/pad/tables/DermaCon_Table4_Split_Design.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/DermaCon_Table5_AgeBand_Before.csv",
+        "target": "outputs/pad/tables/DermaCon_Table5_AgeBand_Before.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/DermaCon_Table6_AgeBand_After.csv",
+        "target": "outputs/pad/tables/DermaCon_Table6_AgeBand_After.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/DermaCon_Table7_AgeBand_Tiers.csv",
+        "target": "outputs/pad/tables/DermaCon_Table7_AgeBand_Tiers.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/DermaCon_Table8_Malignant_Detail.csv",
+        "target": "outputs/pad/tables/DermaCon_Table8_Malignant_Detail.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/DermaCon_Table9_Preprocessing.csv",
+        "target": "outputs/pad/tables/DermaCon_Table9_Preprocessing.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/PAD_Table10_Scheme_Ranking.csv",
+        "target": "outputs/pad/tables/PAD_Table10_Scheme_Ranking.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/PAD_Table11_AgeConflict_Locked.csv",
+        "target": "outputs/pad/tables/PAD_Table11_AgeConflict_Locked.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/PAD_Table12_Analysis_Cohorts.csv",
+        "target": "outputs/pad/tables/PAD_Table12_Analysis_Cohorts.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/PAD_Table13_Nested_CV.csv",
+        "target": "outputs/pad/tables/PAD_Table13_Nested_CV.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/PAD_Table14_Image_Manifest.csv",
+        "target": "outputs/pad/tables/PAD_Table14_Image_Manifest.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/PAD_Table15_Duplicate_Audit.csv",
+        "target": "outputs/pad/tables/PAD_Table15_Duplicate_Audit.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/PAD_Table16_Image_Properties.csv",
+        "target": "outputs/pad/tables/PAD_Table16_Image_Properties.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/PAD_Table17_Duplicate_Adjudication.csv",
+        "target": "outputs/pad/tables/PAD_Table17_Duplicate_Adjudication.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/PAD_Table18_Final_Sample.csv",
+        "target": "outputs/pad/tables/PAD_Table18_Final_Sample.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/PAD_Table19_Final_Cohorts.csv",
+        "target": "outputs/pad/tables/PAD_Table19_Final_Cohorts.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/PAD_Table1_Provenance.csv",
+        "target": "outputs/pad/tables/PAD_Table1_Provenance.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/PAD_Table20_Fold_Composition.csv",
+        "target": "outputs/pad/tables/PAD_Table20_Fold_Composition.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/PAD_Table21_Final_Age_Groups.csv",
+        "target": "outputs/pad/tables/PAD_Table21_Final_Age_Groups.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/PAD_Table2_Diagnostic_Biopsy.csv",
+        "target": "outputs/pad/tables/PAD_Table2_Diagnostic_Biopsy.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/PAD_Table3_Age_Distribution.csv",
+        "target": "outputs/pad/tables/PAD_Table3_Age_Distribution.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/PAD_Table4_Inclusion_Flow.csv",
+        "target": "outputs/pad/tables/PAD_Table4_Inclusion_Flow.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/PAD_Table5_Age_Schemes.csv",
+        "target": "outputs/pad/tables/PAD_Table5_Age_Schemes.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/PAD_Table6_CI_Projection.csv",
+        "target": "outputs/pad/tables/PAD_Table6_CI_Projection.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/PAD_Table7_AgeConflict_Sensitivity.csv",
+        "target": "outputs/pad/tables/PAD_Table7_AgeConflict_Sensitivity.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/PAD_Table8_Split_Verification.csv",
+        "target": "outputs/pad/tables/PAD_Table8_Split_Verification.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/PAD_Table9_TestSet_Projection.csv",
+        "target": "outputs/pad/tables/PAD_Table9_TestSet_Projection.csv"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/padufes_audit.json",
+        "target": "outputs/pad/tables/padufes_audit.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/padufes_criteria.json",
+        "target": "outputs/pad/tables/padufes_criteria.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/padufes_dedup.json",
+        "target": "outputs/pad/tables/padufes_dedup.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/padufes_final_cv.json",
+        "target": "outputs/pad/tables/padufes_final_cv.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/padufes_images.json",
+        "target": "outputs/pad/tables/padufes_images.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/padufes_inclusion.json",
+        "target": "outputs/pad/tables/padufes_inclusion.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/padufes_nested_cv.json",
+        "target": "outputs/pad/tables/padufes_nested_cv.json"
+      },
+      {
+        "kind": "table",
+        "current": "outputs/tables/padufes_split.json",
+        "target": "outputs/pad/tables/padufes_split.json"
+      },
+      {
+        "kind": "figure",
+        "current": "outputs/figures/FigPAD1_Inclusion_Flow.pdf",
+        "target": "outputs/pad/figures/FigPAD1_Inclusion_Flow.pdf"
+      },
+      {
+        "kind": "figure",
+        "current": "outputs/figures/FigPAD1_Inclusion_Flow.png",
+        "target": "outputs/pad/figures/FigPAD1_Inclusion_Flow.png"
+      },
+      {
+        "kind": "figure",
+        "current": "outputs/figures/FigPAD2_Age_Distribution.pdf",
+        "target": "outputs/pad/figures/FigPAD2_Age_Distribution.pdf"
+      },
+      {
+        "kind": "figure",
+        "current": "outputs/figures/FigPAD2_Age_Distribution.png",
+        "target": "outputs/pad/figures/FigPAD2_Age_Distribution.png"
+      }
+    ],
+    "unclassified": []
+  }
+}
