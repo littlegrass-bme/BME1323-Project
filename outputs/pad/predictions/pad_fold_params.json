@@ -1,0 +1,679 @@
+{
+  "M1": {
+    "description": "RGB+HSV statistics (24-d) + L2 logistic regression",
+    "feature_dim": 24,
+    "folds": [
+      {
+        "outer_fold": "fold0",
+        "n_train_images": 1235,
+        "n_test_images": 311,
+        "n_train_lesions": 986,
+        "n_test_lesions": 250,
+        "best_params": {
+          "C": 1.0
+        },
+        "inner_lesion_log_loss": 0.441276,
+        "tau_spec80": 0.70903,
+        "inner_spec_at_spec80": 0.8012,
+        "inner_sens_at_spec80": 0.7339,
+        "tau_sens80": 0.650832,
+        "inner_spec_at_sens80": 0.75,
+        "tau_acc75": 0.253605,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.75579,
+        "fit_seconds": 0.008
+      },
+      {
+        "outer_fold": "fold1",
+        "n_train_images": 1222,
+        "n_test_images": 324,
+        "n_train_lesions": 982,
+        "n_test_lesions": 254,
+        "best_params": {
+          "C": 10.0
+        },
+        "inner_lesion_log_loss": 0.441566,
+        "tau_spec80": 0.708756,
+        "inner_spec_at_spec80": 0.8006,
+        "inner_sens_at_spec80": 0.745,
+        "tau_sens80": 0.652511,
+        "inner_spec_at_sens80": 0.7734,
+        "tau_acc75": 0.254064,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.606388,
+        "fit_seconds": 0.0086
+      },
+      {
+        "outer_fold": "fold2",
+        "n_train_images": 1252,
+        "n_test_images": 294,
+        "n_train_lesions": 990,
+        "n_test_lesions": 246,
+        "best_params": {
+          "C": 1.0
+        },
+        "inner_lesion_log_loss": 0.448057,
+        "tau_spec80": 0.729962,
+        "inner_spec_at_spec80": 0.8,
+        "inner_sens_at_spec80": 0.7248,
+        "tau_sens80": 0.641351,
+        "inner_spec_at_sens80": 0.7415,
+        "tau_acc75": 0.256656,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.672517,
+        "fit_seconds": 0.0045
+      },
+      {
+        "outer_fold": "fold3",
+        "n_train_images": 1234,
+        "n_test_images": 312,
+        "n_train_lesions": 992,
+        "n_test_lesions": 244,
+        "best_params": {
+          "C": 10.0
+        },
+        "inner_lesion_log_loss": 0.446061,
+        "tau_spec80": 0.715089,
+        "inner_spec_at_spec80": 0.8024,
+        "inner_sens_at_spec80": 0.736,
+        "tau_sens80": 0.62258,
+        "inner_spec_at_sens80": 0.7416,
+        "tau_acc75": 0.24646,
+        "inner_acc_at_acc75": 0.75,
+        "tau_youden": 0.75153,
+        "fit_seconds": 0.0088
+      },
+      {
+        "outer_fold": "fold4",
+        "n_train_images": 1241,
+        "n_test_images": 305,
+        "n_train_lesions": 994,
+        "n_test_lesions": 242,
+        "best_params": {
+          "C": 1.0
+        },
+        "inner_lesion_log_loss": 0.442504,
+        "tau_spec80": 0.699842,
+        "inner_spec_at_spec80": 0.8,
+        "inner_sens_at_spec80": 0.7405,
+        "tau_sens80": 0.637621,
+        "inner_spec_at_sens80": 0.7433,
+        "tau_acc75": 0.273988,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.625395,
+        "fit_seconds": 0.0063
+      }
+    ],
+    "tau_spec80_mean": 0.712536,
+    "tau_spec80_sd": 0.011157,
+    "tau_spec80_cv": 0.0157,
+    "inner_spec_mean": 0.8008,
+    "mean_fit_seconds": 0.0072,
+    "sd_fit_seconds": 0.0018
+  },
+  "M2": {
+    "description": "M1 + center-outer contrast (36-d) + L2 logistic regression",
+    "feature_dim": 36,
+    "folds": [
+      {
+        "outer_fold": "fold0",
+        "n_train_images": 1235,
+        "n_test_images": 311,
+        "n_train_lesions": 986,
+        "n_test_lesions": 250,
+        "best_params": {
+          "C": 10.0
+        },
+        "inner_lesion_log_loss": 0.36325,
+        "tau_spec80": 0.567816,
+        "inner_spec_at_spec80": 0.8012,
+        "inner_sens_at_spec80": 0.8838,
+        "tau_sens80": 0.720809,
+        "inner_spec_at_sens80": 0.8855,
+        "tau_acc75": 0.149386,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.655793,
+        "fit_seconds": 0.0108
+      },
+      {
+        "outer_fold": "fold1",
+        "n_train_images": 1222,
+        "n_test_images": 324,
+        "n_train_lesions": 982,
+        "n_test_lesions": 254,
+        "best_params": {
+          "C": 10.0
+        },
+        "inner_lesion_log_loss": 0.362122,
+        "tau_spec80": 0.587365,
+        "inner_spec_at_spec80": 0.8006,
+        "inner_sens_at_spec80": 0.8848,
+        "tau_sens80": 0.716419,
+        "inner_spec_at_sens80": 0.8943,
+        "tau_acc75": 0.157375,
+        "inner_acc_at_acc75": 0.7495,
+        "tau_youden": 0.716419,
+        "fit_seconds": 0.0089
+      },
+      {
+        "outer_fold": "fold2",
+        "n_train_images": 1252,
+        "n_test_images": 294,
+        "n_train_lesions": 990,
+        "n_test_lesions": 246,
+        "best_params": {
+          "C": 1.0
+        },
+        "inner_lesion_log_loss": 0.3644,
+        "tau_spec80": 0.588878,
+        "inner_spec_at_spec80": 0.8,
+        "inner_sens_at_spec80": 0.8857,
+        "tau_sens80": 0.723857,
+        "inner_spec_at_sens80": 0.8923,
+        "tau_acc75": 0.20009,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.63198,
+        "fit_seconds": 0.006
+      },
+      {
+        "outer_fold": "fold3",
+        "n_train_images": 1234,
+        "n_test_images": 312,
+        "n_train_lesions": 992,
+        "n_test_lesions": 244,
+        "best_params": {
+          "C": 10.0
+        },
+        "inner_lesion_log_loss": 0.3738,
+        "tau_spec80": 0.586248,
+        "inner_spec_at_spec80": 0.8024,
+        "inner_sens_at_spec80": 0.8673,
+        "tau_sens80": 0.727065,
+        "inner_spec_at_sens80": 0.8815,
+        "tau_acc75": 0.174632,
+        "inner_acc_at_acc75": 0.75,
+        "tau_youden": 0.711057,
+        "fit_seconds": 0.0121
+      },
+      {
+        "outer_fold": "fold4",
+        "n_train_images": 1241,
+        "n_test_images": 305,
+        "n_train_lesions": 994,
+        "n_test_lesions": 242,
+        "best_params": {
+          "C": 1.0
+        },
+        "inner_lesion_log_loss": 0.377413,
+        "tau_spec80": 0.59522,
+        "inner_spec_at_spec80": 0.8,
+        "inner_sens_at_spec80": 0.8649,
+        "tau_sens80": 0.715115,
+        "inner_spec_at_sens80": 0.8716,
+        "tau_acc75": 0.209638,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.664106,
+        "fit_seconds": 0.0077
+      }
+    ],
+    "tau_spec80_mean": 0.585105,
+    "tau_spec80_sd": 0.01027,
+    "tau_spec80_cv": 0.0176,
+    "inner_spec_mean": 0.8008,
+    "mean_fit_seconds": 0.0091,
+    "sd_fit_seconds": 0.0024
+  },
+  "M3a": {
+    "description": "M2 features + random forest",
+    "feature_dim": 36,
+    "folds": [
+      {
+        "outer_fold": "fold0",
+        "n_train_images": 1235,
+        "n_test_images": 311,
+        "n_train_lesions": 986,
+        "n_test_lesions": 250,
+        "best_params": {
+          "max_depth": 12,
+          "min_samples_leaf": 2
+        },
+        "inner_lesion_log_loss": 0.395442,
+        "tau_spec80": 0.623757,
+        "inner_spec_at_spec80": 0.8012,
+        "inner_sens_at_spec80": 0.8547,
+        "tau_sens80": 0.662805,
+        "inner_spec_at_sens80": 0.8343,
+        "tau_acc75": 0.280814,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.645603,
+        "fit_seconds": 0.8911
+      },
+      {
+        "outer_fold": "fold1",
+        "n_train_images": 1222,
+        "n_test_images": 324,
+        "n_train_lesions": 982,
+        "n_test_lesions": 254,
+        "best_params": {
+          "max_depth": 12,
+          "min_samples_leaf": 2
+        },
+        "inner_lesion_log_loss": 0.392345,
+        "tau_spec80": 0.617892,
+        "inner_spec_at_spec80": 0.8006,
+        "inner_sens_at_spec80": 0.8664,
+        "tau_sens80": 0.68547,
+        "inner_spec_at_sens80": 0.8489,
+        "tau_acc75": 0.297828,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.636162,
+        "fit_seconds": 0.9003
+      },
+      {
+        "outer_fold": "fold2",
+        "n_train_images": 1252,
+        "n_test_images": 294,
+        "n_train_lesions": 990,
+        "n_test_lesions": 246,
+        "best_params": {
+          "max_depth": 12,
+          "min_samples_leaf": 2
+        },
+        "inner_lesion_log_loss": 0.395003,
+        "tau_spec80": 0.641105,
+        "inner_spec_at_spec80": 0.8,
+        "inner_sens_at_spec80": 0.8526,
+        "tau_sens80": 0.675821,
+        "inner_spec_at_sens80": 0.8308,
+        "tau_acc75": 0.296756,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.636347,
+        "fit_seconds": 0.8984
+      },
+      {
+        "outer_fold": "fold3",
+        "n_train_images": 1234,
+        "n_test_images": 312,
+        "n_train_lesions": 992,
+        "n_test_lesions": 244,
+        "best_params": {
+          "max_depth": 12,
+          "min_samples_leaf": 2
+        },
+        "inner_lesion_log_loss": 0.385201,
+        "tau_spec80": 0.613219,
+        "inner_spec_at_spec80": 0.8024,
+        "inner_sens_at_spec80": 0.8643,
+        "tau_sens80": 0.678563,
+        "inner_spec_at_sens80": 0.8541,
+        "tau_acc75": 0.296535,
+        "inner_acc_at_acc75": 0.75,
+        "tau_youden": 0.633531,
+        "fit_seconds": 0.8777
+      },
+      {
+        "outer_fold": "fold4",
+        "n_train_images": 1241,
+        "n_test_images": 305,
+        "n_train_lesions": 994,
+        "n_test_lesions": 242,
+        "best_params": {
+          "max_depth": 12,
+          "min_samples_leaf": 2
+        },
+        "inner_lesion_log_loss": 0.385164,
+        "tau_spec80": 0.605972,
+        "inner_spec_at_spec80": 0.8,
+        "inner_sens_at_spec80": 0.8801,
+        "tau_sens80": 0.687778,
+        "inner_spec_at_sens80": 0.8806,
+        "tau_acc75": 0.288203,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.666095,
+        "fit_seconds": 0.8767
+      }
+    ],
+    "tau_spec80_mean": 0.620389,
+    "tau_spec80_sd": 0.013285,
+    "tau_spec80_cv": 0.0214,
+    "inner_spec_mean": 0.8008,
+    "mean_fit_seconds": 0.8888,
+    "sd_fit_seconds": 0.0112
+  },
+  "M3b": {
+    "description": "M2 features + RBF-SVM (Platt scaling)",
+    "feature_dim": 36,
+    "folds": [
+      {
+        "outer_fold": "fold0",
+        "n_train_images": 1235,
+        "n_test_images": 311,
+        "n_train_lesions": 986,
+        "n_test_lesions": 250,
+        "best_params": {
+          "C": 10.0
+        },
+        "inner_lesion_log_loss": 0.396779,
+        "tau_spec80": 0.662013,
+        "inner_spec_at_spec80": 0.8012,
+        "inner_sens_at_spec80": 0.818,
+        "tau_sens80": 0.685584,
+        "inner_spec_at_sens80": 0.8223,
+        "tau_acc75": 0.19238,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.747515,
+        "fit_seconds": 0.103
+      },
+      {
+        "outer_fold": "fold1",
+        "n_train_images": 1222,
+        "n_test_images": 324,
+        "n_train_lesions": 982,
+        "n_test_lesions": 254,
+        "best_params": {
+          "C": 10.0
+        },
+        "inner_lesion_log_loss": 0.393456,
+        "tau_spec80": 0.632,
+        "inner_spec_at_spec80": 0.8006,
+        "inner_sens_at_spec80": 0.8464,
+        "tau_sens80": 0.698503,
+        "inner_spec_at_sens80": 0.8489,
+        "tau_acc75": 0.20405,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.605784,
+        "fit_seconds": 0.1066
+      },
+      {
+        "outer_fold": "fold2",
+        "n_train_images": 1252,
+        "n_test_images": 294,
+        "n_train_lesions": 990,
+        "n_test_lesions": 246,
+        "best_params": {
+          "C": 10.0
+        },
+        "inner_lesion_log_loss": 0.391029,
+        "tau_spec80": 0.644605,
+        "inner_spec_at_spec80": 0.8,
+        "inner_sens_at_spec80": 0.8466,
+        "tau_sens80": 0.716078,
+        "inner_spec_at_sens80": 0.8615,
+        "tau_acc75": 0.212826,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.716078,
+        "fit_seconds": 0.1035
+      },
+      {
+        "outer_fold": "fold3",
+        "n_train_images": 1234,
+        "n_test_images": 312,
+        "n_train_lesions": 992,
+        "n_test_lesions": 244,
+        "best_params": {
+          "C": 10.0
+        },
+        "inner_lesion_log_loss": 0.396773,
+        "tau_spec80": 0.677699,
+        "inner_spec_at_spec80": 0.8024,
+        "inner_sens_at_spec80": 0.8386,
+        "tau_sens80": 0.71583,
+        "inner_spec_at_sens80": 0.8419,
+        "tau_acc75": 0.241297,
+        "inner_acc_at_acc75": 0.75,
+        "tau_youden": 0.685881,
+        "fit_seconds": 0.0956
+      },
+      {
+        "outer_fold": "fold4",
+        "n_train_images": 1241,
+        "n_test_images": 305,
+        "n_train_lesions": 994,
+        "n_test_lesions": 242,
+        "best_params": {
+          "C": 10.0
+        },
+        "inner_lesion_log_loss": 0.393634,
+        "tau_spec80": 0.625366,
+        "inner_spec_at_spec80": 0.8,
+        "inner_sens_at_spec80": 0.8437,
+        "tau_sens80": 0.700504,
+        "inner_spec_at_sens80": 0.8627,
+        "tau_acc75": 0.229338,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.709921,
+        "fit_seconds": 0.1053
+      }
+    ],
+    "tau_spec80_mean": 0.648337,
+    "tau_spec80_sd": 0.02155,
+    "tau_spec80_cv": 0.0332,
+    "inner_spec_mean": 0.8008,
+    "mean_fit_seconds": 0.1028,
+    "sd_fit_seconds": 0.0043
+  },
+  "M4a": {
+    "description": "frozen ResNet50 features (2048-d) + L2 logistic regression",
+    "feature_dim": 2048,
+    "folds": [
+      {
+        "outer_fold": "fold0",
+        "n_train_images": 1235,
+        "n_test_images": 311,
+        "n_train_lesions": 986,
+        "n_test_lesions": 250,
+        "best_params": {
+          "C": 0.01
+        },
+        "inner_lesion_log_loss": 0.354673,
+        "tau_spec80": 0.707608,
+        "inner_spec_at_spec80": 0.8012,
+        "inner_sens_at_spec80": 0.8731,
+        "tau_sens80": 0.787617,
+        "inner_spec_at_sens80": 0.8705,
+        "tau_acc75": 0.070992,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.742386,
+        "fit_seconds": 0.0472
+      },
+      {
+        "outer_fold": "fold1",
+        "n_train_images": 1222,
+        "n_test_images": 324,
+        "n_train_lesions": 982,
+        "n_test_lesions": 254,
+        "best_params": {
+          "C": 0.01
+        },
+        "inner_lesion_log_loss": 0.330439,
+        "tau_spec80": 0.637347,
+        "inner_spec_at_spec80": 0.8006,
+        "inner_sens_at_spec80": 0.894,
+        "tau_sens80": 0.795608,
+        "inner_spec_at_sens80": 0.8912,
+        "tau_acc75": 0.066313,
+        "inner_acc_at_acc75": 0.7495,
+        "tau_youden": 0.687034,
+        "fit_seconds": 0.047
+      },
+      {
+        "outer_fold": "fold2",
+        "n_train_images": 1252,
+        "n_test_images": 294,
+        "n_train_lesions": 990,
+        "n_test_lesions": 246,
+        "best_params": {
+          "C": 0.01
+        },
+        "inner_lesion_log_loss": 0.338073,
+        "tau_spec80": 0.650533,
+        "inner_spec_at_spec80": 0.8,
+        "inner_sens_at_spec80": 0.8827,
+        "tau_sens80": 0.790884,
+        "inner_spec_at_sens80": 0.8892,
+        "tau_acc75": 0.060872,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.738954,
+        "fit_seconds": 0.05
+      },
+      {
+        "outer_fold": "fold3",
+        "n_train_images": 1234,
+        "n_test_images": 312,
+        "n_train_lesions": 992,
+        "n_test_lesions": 244,
+        "best_params": {
+          "C": 0.01
+        },
+        "inner_lesion_log_loss": 0.355345,
+        "tau_spec80": 0.699564,
+        "inner_spec_at_spec80": 0.8024,
+        "inner_sens_at_spec80": 0.8824,
+        "tau_sens80": 0.794063,
+        "inner_spec_at_sens80": 0.8815,
+        "tau_acc75": 0.063528,
+        "inner_acc_at_acc75": 0.75,
+        "tau_youden": 0.738148,
+        "fit_seconds": 0.0474
+      },
+      {
+        "outer_fold": "fold4",
+        "n_train_images": 1241,
+        "n_test_images": 305,
+        "n_train_lesions": 994,
+        "n_test_lesions": 242,
+        "best_params": {
+          "C": 0.01
+        },
+        "inner_lesion_log_loss": 0.336577,
+        "tau_spec80": 0.686657,
+        "inner_spec_at_spec80": 0.8,
+        "inner_sens_at_spec80": 0.8786,
+        "tau_sens80": 0.810584,
+        "inner_spec_at_sens80": 0.8776,
+        "tau_acc75": 0.069308,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.741988,
+        "fit_seconds": 0.0614
+      }
+    ],
+    "tau_spec80_mean": 0.676342,
+    "tau_spec80_sd": 0.030862,
+    "tau_spec80_cv": 0.0456,
+    "inner_spec_mean": 0.8008,
+    "mean_fit_seconds": 0.0506,
+    "sd_fit_seconds": 0.0062
+  },
+  "M4b": {
+    "description": "frozen ViT-B/16 features (768-d) + L2 logistic regression",
+    "feature_dim": 768,
+    "folds": [
+      {
+        "outer_fold": "fold0",
+        "n_train_images": 1235,
+        "n_test_images": 311,
+        "n_train_lesions": 986,
+        "n_test_lesions": 250,
+        "best_params": {
+          "C": 0.01
+        },
+        "inner_lesion_log_loss": 0.257016,
+        "tau_spec80": 0.535924,
+        "inner_spec_at_spec80": 0.8012,
+        "inner_sens_at_spec80": 0.9419,
+        "tau_sens80": 0.836918,
+        "inner_spec_at_sens80": 0.9608,
+        "tau_acc75": 0.061898,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.669564,
+        "fit_seconds": 0.0244
+      },
+      {
+        "outer_fold": "fold1",
+        "n_train_images": 1222,
+        "n_test_images": 324,
+        "n_train_lesions": 982,
+        "n_test_lesions": 254,
+        "best_params": {
+          "C": 0.01
+        },
+        "inner_lesion_log_loss": 0.263286,
+        "tau_spec80": 0.489022,
+        "inner_spec_at_spec80": 0.8006,
+        "inner_sens_at_spec80": 0.957,
+        "tau_sens80": 0.795599,
+        "inner_spec_at_sens80": 0.9305,
+        "tau_acc75": 0.063888,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.68643,
+        "fit_seconds": 0.0221
+      },
+      {
+        "outer_fold": "fold2",
+        "n_train_images": 1252,
+        "n_test_images": 294,
+        "n_train_lesions": 990,
+        "n_test_lesions": 246,
+        "best_params": {
+          "C": 0.01
+        },
+        "inner_lesion_log_loss": 0.266271,
+        "tau_spec80": 0.500321,
+        "inner_spec_at_spec80": 0.8,
+        "inner_sens_at_spec80": 0.9504,
+        "tau_sens80": 0.815971,
+        "inner_spec_at_sens80": 0.9385,
+        "tau_acc75": 0.065916,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.688355,
+        "fit_seconds": 0.0231
+      },
+      {
+        "outer_fold": "fold3",
+        "n_train_images": 1234,
+        "n_test_images": 312,
+        "n_train_lesions": 992,
+        "n_test_lesions": 244,
+        "best_params": {
+          "C": 0.01
+        },
+        "inner_lesion_log_loss": 0.278655,
+        "tau_spec80": 0.538846,
+        "inner_spec_at_spec80": 0.8024,
+        "inner_sens_at_spec80": 0.9321,
+        "tau_sens80": 0.804339,
+        "inner_spec_at_sens80": 0.9179,
+        "tau_acc75": 0.071178,
+        "inner_acc_at_acc75": 0.75,
+        "tau_youden": 0.665745,
+        "fit_seconds": 0.0203
+      },
+      {
+        "outer_fold": "fold4",
+        "n_train_images": 1241,
+        "n_test_images": 305,
+        "n_train_lesions": 994,
+        "n_test_lesions": 242,
+        "best_params": {
+          "C": 0.01
+        },
+        "inner_lesion_log_loss": 0.26621,
+        "tau_spec80": 0.539502,
+        "inner_spec_at_spec80": 0.8,
+        "inner_sens_at_spec80": 0.9363,
+        "tau_sens80": 0.814143,
+        "inner_spec_at_sens80": 0.9373,
+        "tau_acc75": 0.071673,
+        "inner_acc_at_acc75": 0.7505,
+        "tau_youden": 0.66574,
+        "fit_seconds": 0.0215
+      }
+    ],
+    "tau_spec80_mean": 0.520723,
+    "tau_spec80_sd": 0.024152,
+    "tau_spec80_cv": 0.0464,
+    "inner_spec_mean": 0.8008,
+    "mean_fit_seconds": 0.0223,
+    "sd_fit_seconds": 0.0016
+  }
+}
