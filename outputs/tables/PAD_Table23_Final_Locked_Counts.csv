@@ -1,0 +1,10 @@
+﻿cohort,unit,total,malignant,benign
+raw release,images,2298,1089.0,479.0
+raw release,lesions,1891,833.0,414.0
+raw release,patients,1373,,
+locked analysis set,images,1546,1069.0,477.0
+locked analysis set,lesions,1236,823.0,413.0
+locked analysis set,patients,966,,
+age fairness cohort,images,1532,1065.0,467.0
+age fairness cohort,lesions,1224,820.0,404.0
+age fairness cohort,patients,961,,

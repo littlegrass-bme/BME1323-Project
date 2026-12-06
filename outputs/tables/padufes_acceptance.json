@@ -1,0 +1,234 @@
+{
+  "reconciliation": {
+    "adjudicated_exclusions_total": 29,
+    "of_which_ack": 7,
+    "of_which_tumour": 22,
+    "explanation_1": "29 counts every dropped image including 3 ACK; the tumour view sees 26 because ACK left earlier.",
+    "explanation_2": "13 patients left the age cohort: 5 cross-group conflicts plus 8 wrongly excluded by measuring the age spread over ACK rows as well. The 8 are restored.",
+    "explanation_3": "benign 460 images vs 406 lesions is a unit difference, not a contradiction. Every table now carries an explicit unit column."
+  },
+  "cross_group_conflicts": [
+    "PAT_1304",
+    "PAT_1648",
+    "PAT_265",
+    "PAT_439",
+    "PAT_482"
+  ],
+  "wrongly_excluded_restored": [
+    "PAT_1064",
+    "PAT_1071",
+    "PAT_1180",
+    "PAT_1184",
+    "PAT_1249",
+    "PAT_1439",
+    "PAT_356",
+    "PAT_655"
+  ],
+  "locked_counts": [
+    {
+      "cohort": "raw release",
+      "unit": "images",
+      "total": 2298,
+      "malignant": 1089.0,
+      "benign": 479.0
+    },
+    {
+      "cohort": "raw release",
+      "unit": "lesions",
+      "total": 1891,
+      "malignant": 833.0,
+      "benign": 414.0
+    },
+    {
+      "cohort": "raw release",
+      "unit": "patients",
+      "total": 1373,
+      "malignant": NaN,
+      "benign": NaN
+    },
+    {
+      "cohort": "locked analysis set",
+      "unit": "images",
+      "total": 1546,
+      "malignant": 1069.0,
+      "benign": 477.0
+    },
+    {
+      "cohort": "locked analysis set",
+      "unit": "lesions",
+      "total": 1236,
+      "malignant": 823.0,
+      "benign": 413.0
+    },
+    {
+      "cohort": "locked analysis set",
+      "unit": "patients",
+      "total": 966,
+      "malignant": NaN,
+      "benign": NaN
+    },
+    {
+      "cohort": "age fairness cohort",
+      "unit": "images",
+      "total": 1532,
+      "malignant": 1065.0,
+      "benign": 467.0
+    },
+    {
+      "cohort": "age fairness cohort",
+      "unit": "lesions",
+      "total": 1224,
+      "malignant": 820.0,
+      "benign": 404.0
+    },
+    {
+      "cohort": "age fairness cohort",
+      "unit": "patients",
+      "total": 961,
+      "malignant": NaN,
+      "benign": NaN
+    }
+  ],
+  "age_groups": [
+    {
+      "age_group": "<50",
+      "images": 339,
+      "lesions": 284,
+      "patients": 243,
+      "malignant_images": 137,
+      "benign_images": 202,
+      "malignant_lesions": 104,
+      "benign_lesions": 180,
+      "malignant_patients": 92,
+      "benign_patients": 154,
+      "sens_ci_width": 13.2,
+      "spec_ci_width": 10.9
+    },
+    {
+      "age_group": "50-64",
+      "images": 534,
+      "lesions": 422,
+      "patients": 331,
+      "malignant_images": 408,
+      "benign_images": 126,
+      "malignant_lesions": 313,
+      "benign_lesions": 109,
+      "malignant_patients": 245,
+      "benign_patients": 95,
+      "sens_ci_width": 7.8,
+      "spec_ci_width": 13.8
+    },
+    {
+      "age_group": ">=65",
+      "images": 659,
+      "lesions": 518,
+      "patients": 387,
+      "malignant_images": 520,
+      "benign_images": 139,
+      "malignant_lesions": 403,
+      "benign_lesions": 115,
+      "malignant_patients": 300,
+      "benign_patients": 100,
+      "sens_ci_width": 6.9,
+      "spec_ci_width": 13.3
+    }
+  ],
+  "assertions": [
+    {
+      "check": "excluded images total 29",
+      "pass": true,
+      "detail": "29"
+    },
+    {
+      "check": "tumour images reconcile",
+      "pass": true,
+      "detail": "1568-22=1546"
+    },
+    {
+      "check": "cross-group conflicts are 5",
+      "pass": true,
+      "detail": "['PAT_1304', 'PAT_1648', 'PAT_265', 'PAT_439', 'PAT_482']"
+    },
+    {
+      "check": "age cohort patients = all patients - 5",
+      "pass": true,
+      "detail": "966 - 5 = 961"
+    },
+    {
+      "check": "age group lesion sum equals age cohort lesions",
+      "pass": true,
+      "detail": "1224 vs 1224"
+    },
+    {
+      "check": "age group image sum equals age cohort images",
+      "pass": true,
+      "detail": "1532 vs 1532"
+    },
+    {
+      "check": "age group benign lesion sum equals age benign lesion count",
+      "pass": true,
+      "detail": "404 vs 404"
+    },
+    {
+      "check": "age group malignant lesion sum equals age malignant lesion count",
+      "pass": true,
+      "detail": "820"
+    },
+    {
+      "check": "no patient in two outer folds",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no patient in two inner folds",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "every outer fold has both classes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "every age group has both classes in every outer fold",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "lesion carries a single label",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "patient age is single-valued in the age cohort",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "patient age band matches its recorded band",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no ACK rows in the locked set",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "labels are only 0/1",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "all_assertions_pass": true,
+  "seed": 42,
+  "fixed_rules": {
+    "lesion_key": "patient_id + lesion_id",
+    "grouping_key": "patient_id",
+    "outer_folds": 5,
+    "inner_folds": 4,
+    "threshold": "80% specificity target, calibrated on inner OOF of the outer training part, applied unchanged to test and to every age group",
+    "aggregation": "arithmetic mean of per-image probabilities within a lesion",
+    "ci": "patient-level clustered bootstrap"
+  }
+}

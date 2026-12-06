@@ -1,0 +1,6 @@
+﻿item,images,note
+images dropped by duplicate adjudication (all classes),29,includes ACK images dropped by the same rule
+"of those, ACK images",7,"ACK already out of the tumour analysis, so invisible there"
+"of those, tumour images",22,the tumour-only exclusion count
+tumour images in the raw release,1568,"malignant + benign, before dedup"
+tumour images after dedup,1546,equals raw tumour images minus the tumour exclusions above

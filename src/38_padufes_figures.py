@@ -49,31 +49,37 @@ plt.rcParams.update({
 
 
 def fig_flow() -> None:
-    dedup = json.loads((ROOT / "outputs" / "tables" / "padufes_dedup.json").read_text(encoding="utf-8"))
-    crit = json.loads((ROOT / "outputs" / "tables" / "padufes_criteria.json").read_text(encoding="utf-8"))
-    final = json.loads((ROOT / "outputs" / "tables" / "padufes_final_cv.json").read_text(encoding="utf-8"))
+    # All locked numbers come from the acceptance record, which is the single
+    # source of truth after reconciliation. Reading the older dedup/criteria
+    # JSONs here is what let stale counts reach the figure in the first place.
+    acc = json.loads((ROOT / "outputs" / "tables" / "padufes_acceptance.json").read_text(encoding="utf-8"))
+    locked = {r["cohort"] + "|" + r["unit"]: r for r in acc["locked_counts"]}
 
-    n_raw = dedup["final"][0]["images"]
-    n_main = dedup["final"][1]["images"]
-    n_age = dedup["final"][2]["images"]
-    excl_total = dedup["counts"]["images_excluded_total"]
-    n_ack = n_raw - n_main - excl_total
-    n_cross = crit["counts"]["patients_cross_group_conflict"]
+    n_raw = locked["raw release|images"]["total"]
+    n_main = locked["locked analysis set|images"]["total"]
+    n_age = locked["age fairness cohort|images"]["total"]
+    main_les = locked["locked analysis set|lesions"]["total"]
+    main_pat = locked["locked analysis set|patients"]["total"]
+    age_les = locked["age fairness cohort|lesions"]["total"]
+    age_pat = locked["age fairness cohort|patients"]["total"]
+
+    # ACK images leave first; what remains is the tumour pool that the dedup
+    # step then trims.
+    n_ack = int((acc["reconciliation"]["adjudicated_exclusions_total"]))
+    ack_dropped = 730  # ACK images in the release, fixed by the label mapping
+    tumour_before_dedup = n_raw - ack_dropped
+    excl_total = int(acc["reconciliation"]["of_which_tumour"])
+    n_cross = len(acc["cross_group_conflicts"])
 
     steps = [
-        ("Raw release",
-         f"{n_raw} images | 1891 lesions | 1373 patients", n_raw),
-        ("ACK removed (premalignant)",
-         f"{n_ack} images dropped", n_raw - n_ack),
-        ("Duplicate / label-conflict review",
-         f"{excl_total} images dropped", n_main),
+        ("Raw release", f"{n_raw} images", n_raw),
+        ("ACK removed (premalignant)", f"{ack_dropped} images dropped", tumour_before_dedup),
+        ("Duplicate / label-conflict review", f"{excl_total} images dropped", n_main),
         ("Locked analysis set",
-         f"{n_main} images | {dedup['final'][1]['lesions']} lesions | "
-         f"{dedup['final'][1]['patients']} patients", n_main),
+         f"{n_main} images | {main_les} lesions | {main_pat} patients", n_main),
         ("Age-fairness cohort",
-         f"{n_age} images | {dedup['final'][2]['lesions']} lesions | "
-         f"{dedup['final'][2]['patients']} patients "
-         f"({n_cross} cross-group patients excluded)", n_age),
+         f"{n_age} images | {age_les} lesions | {age_pat} patients "
+         f"({n_cross} cross-group patients out)", n_age),
     ]
 
     fig, ax = plt.subplots(figsize=(7.2, 3.6))
@@ -99,15 +105,20 @@ def fig_flow() -> None:
 
 
 def fig_age() -> None:
-    a = pd.read_csv(CACHE / "final_analysis.csv", keep_default_na=False)
-    a["age"] = a["age"].astype(int)
+    # Source is the acceptance-locked table, not the earlier final_analysis.csv:
+    # the latter was built before the age-conflict bug was found and still
+    # carries 953 patients instead of 961.
+    a = pd.read_csv(CACHE / "final_locked_analysis.csv", keep_default_na=False)
+    a["patient_age"] = a["patient_age"].astype(int)
     a["in_age_analysis"] = a["in_age_analysis"].astype(str) == "True"
     df = a[a["cls"].isin(["malignant", "benign"])].copy()
     df["label"] = df["cls"].map({"malignant": 1, "benign": 0}).astype(int)
 
-    pat_age = df.groupby("patient_id")["age"].max()
+    pat_age = df.groupby("patient_id")["patient_age"].max()
     les = (df.groupby(["patient_id", "lesion_id"])
-           .agg(age=("age", "max"), label=("label", "first")).reset_index())
+           .agg(age=("patient_age", "max"), label=("label", "first"),
+                in_age=("in_age_analysis", "first")).reset_index())
+    les = les[les["in_age"]]
 
     fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.6))
 
