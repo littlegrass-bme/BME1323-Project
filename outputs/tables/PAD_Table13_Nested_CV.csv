@@ -1,0 +1,6 @@
+﻿outer_fold,images,lesions,patients,malignant_lesions,benign_lesions,malignant_pct
+fold0,300,248,194,163,85,65.7
+fold1,305,248,194,164,84,66.1
+fold2,336,259,195,175,84,67.6
+fold3,311,249,194,170,79,68.3
+fold4,316,243,192,161,82,66.3

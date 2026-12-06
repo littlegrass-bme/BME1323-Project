@@ -1,0 +1,3 @@
+﻿cohort,definition,patients,lesions,images
+overall_classification,all analysis-set patients; used for the overall model evaluation and for threshold calibration,969,1247,1568
+age_fairness,patients with a single age group; cross-group conflicted patients removed from the subgroup comparison only,964,1152,1554

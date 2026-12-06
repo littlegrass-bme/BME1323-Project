@@ -1,0 +1,258 @@
+{
+  "locked": {
+    "labels": {
+      "malignant": [
+        "BCC",
+        "MEL",
+        "SCC"
+      ],
+      "benign": [
+        "NEV",
+        "SEK"
+      ],
+      "excluded_main": [
+        "ACK"
+      ]
+    },
+    "age_cuts": [
+      50,
+      65
+    ],
+    "age_groups": [
+      "<50",
+      "50-64",
+      ">=65"
+    ],
+    "age_rule": "same-group conflict kept (rounded mean), cross-group conflict excluded from the age-subgroup analysis but kept in the overall classification experiment",
+    "lesion_key": "patient_id + lesion_id",
+    "note": "Cut points are locked and must not be revised after any model result is observed."
+  },
+  "counts": {
+    "patients_total": 969,
+    "patients_age_analysis": 964,
+    "patients_cross_group_conflict": 5,
+    "patients_multiple_ages": 46,
+    "patients_same_group_conflict": 41,
+    "lesions_total": 1247,
+    "images_total": 1568
+  },
+  "cross_group_patients": [
+    {
+      "patient_id": "PAT_1304",
+      "age_min": 55,
+      "age_max": 77
+    },
+    {
+      "patient_id": "PAT_1648",
+      "age_min": 31,
+      "age_max": 61
+    },
+    {
+      "patient_id": "PAT_265",
+      "age_min": 44,
+      "age_max": 67
+    },
+    {
+      "patient_id": "PAT_439",
+      "age_min": 36,
+      "age_max": 66
+    },
+    {
+      "patient_id": "PAT_482",
+      "age_min": 63,
+      "age_max": 69
+    }
+  ],
+  "rule_comparison": [
+    {
+      "rule": "R1_approved",
+      "age_group": "<50",
+      "lesions": 286,
+      "malignant_lesions": 106,
+      "benign_lesions": 180,
+      "patients": 244,
+      "malignant_patients": 93,
+      "benign_patients": 154,
+      "sens_ci_width_at_0.80": 15.1,
+      "spec_ci_width_at_0.80": 11.6,
+      "excluded_lesions_total": 12
+    },
+    {
+      "rule": "R1_approved",
+      "age_group": "50-64",
+      "lesions": 425,
+      "malignant_lesions": 316,
+      "benign_lesions": 109,
+      "patients": 332,
+      "malignant_patients": 246,
+      "benign_patients": 95,
+      "sens_ci_width_at_0.80": 8.8,
+      "spec_ci_width_at_0.80": 14.9,
+      "excluded_lesions_total": 12
+    },
+    {
+      "rule": "R1_approved",
+      "age_group": ">=65",
+      "lesions": 524,
+      "malignant_lesions": 408,
+      "benign_lesions": 116,
+      "patients": 388,
+      "malignant_patients": 302,
+      "benign_patients": 100,
+      "sens_ci_width_at_0.80": 7.8,
+      "spec_ci_width_at_0.80": 14.4,
+      "excluded_lesions_total": 12
+    },
+    {
+      "rule": "R2_max_age",
+      "age_group": "<50",
+      "lesions": 286,
+      "malignant_lesions": 106,
+      "benign_lesions": 180,
+      "patients": 244,
+      "malignant_patients": 93,
+      "benign_patients": 154,
+      "sens_ci_width_at_0.80": 15.1,
+      "spec_ci_width_at_0.80": 11.6,
+      "excluded_lesions_total": 0
+    },
+    {
+      "rule": "R2_max_age",
+      "age_group": "50-64",
+      "lesions": 427,
+      "malignant_lesions": 316,
+      "benign_lesions": 111,
+      "patients": 333,
+      "malignant_patients": 246,
+      "benign_patients": 96,
+      "sens_ci_width_at_0.80": 8.8,
+      "spec_ci_width_at_0.80": 14.7,
+      "excluded_lesions_total": 0
+    },
+    {
+      "rule": "R2_max_age",
+      "age_group": ">=65",
+      "lesions": 534,
+      "malignant_lesions": 411,
+      "benign_lesions": 123,
+      "patients": 392,
+      "malignant_patients": 304,
+      "benign_patients": 104,
+      "sens_ci_width_at_0.80": 7.7,
+      "spec_ci_width_at_0.80": 14.1,
+      "excluded_lesions_total": 0
+    },
+    {
+      "rule": "R3_drop_conflicted",
+      "age_group": "<50",
+      "lesions": 277,
+      "malignant_lesions": 101,
+      "benign_lesions": 176,
+      "patients": 240,
+      "malignant_patients": 91,
+      "benign_patients": 152,
+      "sens_ci_width_at_0.80": 15.4,
+      "spec_ci_width_at_0.80": 11.7,
+      "excluded_lesions_total": 122
+    },
+    {
+      "rule": "R3_drop_conflicted",
+      "age_group": "50-64",
+      "lesions": 379,
+      "malignant_lesions": 279,
+      "benign_lesions": 100,
+      "patients": 315,
+      "malignant_patients": 230,
+      "benign_patients": 88,
+      "sens_ci_width_at_0.80": 9.4,
+      "spec_ci_width_at_0.80": 15.5,
+      "excluded_lesions_total": 122
+    },
+    {
+      "rule": "R3_drop_conflicted",
+      "age_group": ">=65",
+      "lesions": 469,
+      "malignant_lesions": 362,
+      "benign_lesions": 107,
+      "patients": 368,
+      "malignant_patients": 283,
+      "benign_patients": 93,
+      "sens_ci_width_at_0.80": 8.2,
+      "spec_ci_width_at_0.80": 14.9,
+      "excluded_lesions_total": 122
+    },
+    {
+      "rule": "R4_min_age",
+      "age_group": "<50",
+      "lesions": 293,
+      "malignant_lesions": 108,
+      "benign_lesions": 185,
+      "patients": 247,
+      "malignant_patients": 94,
+      "benign_patients": 157,
+      "sens_ci_width_at_0.80": 15.1,
+      "spec_ci_width_at_0.80": 11.5,
+      "excluded_lesions_total": 0
+    },
+    {
+      "rule": "R4_min_age",
+      "age_group": "50-64",
+      "lesions": 430,
+      "malignant_lesions": 317,
+      "benign_lesions": 113,
+      "patients": 334,
+      "malignant_patients": 247,
+      "benign_patients": 97,
+      "sens_ci_width_at_0.80": 8.8,
+      "spec_ci_width_at_0.80": 14.7,
+      "excluded_lesions_total": 0
+    },
+    {
+      "rule": "R4_min_age",
+      "age_group": ">=65",
+      "lesions": 524,
+      "malignant_lesions": 408,
+      "benign_lesions": 116,
+      "patients": 388,
+      "malignant_patients": 302,
+      "benign_patients": 100,
+      "sens_ci_width_at_0.80": 7.8,
+      "spec_ci_width_at_0.80": 14.4,
+      "excluded_lesions_total": 0
+    }
+  ],
+  "approved_vs_maxage": [
+    {
+      "age_group": "<50",
+      "r1_lesions": 286,
+      "r2_lesions": 286,
+      "delta_lesions": 0,
+      "r1_malignant": 106,
+      "r2_malignant": 106,
+      "delta_malignant": 0
+    },
+    {
+      "age_group": "50-64",
+      "r1_lesions": 425,
+      "r2_lesions": 427,
+      "delta_lesions": 2,
+      "r1_malignant": 316,
+      "r2_malignant": 316,
+      "delta_malignant": 0
+    },
+    {
+      "age_group": ">=65",
+      "r1_lesions": 524,
+      "r2_lesions": 534,
+      "delta_lesions": 10,
+      "r1_malignant": 408,
+      "r2_malignant": 411,
+      "delta_malignant": 3
+    }
+  ],
+  "sensitivity_alternatives": [
+    "R2_max_age",
+    "R3_drop_conflicted",
+    "R4_min_age"
+  ]
+}

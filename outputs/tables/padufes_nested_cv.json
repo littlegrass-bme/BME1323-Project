@@ -1,0 +1,240 @@
+{
+  "outer_folds": 5,
+  "inner_folds": 4,
+  "seed": 42,
+  "grouping_key": "patient_id",
+  "lesion_key": "patient_id + lesion_id",
+  "stratification": "age band (max-age) x has_malignant x has_benign",
+  "n_patients": 969,
+  "n_lesions": 1247,
+  "n_images": 1568,
+  "age_groups_locked": [
+    "<50",
+    "50-64",
+    ">=65"
+  ],
+  "patients_excluded_from_age_analysis": 5,
+  "threshold_rule": "target 80% specificity, calibrated on inner OOF predictions of the outer training part, applied unchanged to the outer test part and to every age group",
+  "aggregation_rule": "arithmetic mean of per-image probabilities within (patient_id, lesion_id), same rule at calibration and evaluation",
+  "checks": [
+    {
+      "check": "outer_fold: patient in more than one fold",
+      "n": 0,
+      "pass": true
+    },
+    {
+      "check": "inner_fold: patient in more than one fold",
+      "n": 0,
+      "pass": true
+    },
+    {
+      "check": "lesion missing a fold assignment",
+      "n": 0,
+      "pass": true
+    },
+    {
+      "check": "outer fold with one class only (none)",
+      "n": 0,
+      "pass": true
+    }
+  ],
+  "all_checks_pass": true,
+  "fold_composition": [
+    {
+      "outer_fold": "fold0",
+      "images": 300,
+      "lesions": 248,
+      "patients": 194,
+      "malignant_lesions": 163,
+      "benign_lesions": 85,
+      "malignant_pct": 65.7
+    },
+    {
+      "outer_fold": "fold1",
+      "images": 305,
+      "lesions": 248,
+      "patients": 194,
+      "malignant_lesions": 164,
+      "benign_lesions": 84,
+      "malignant_pct": 66.1
+    },
+    {
+      "outer_fold": "fold2",
+      "images": 336,
+      "lesions": 259,
+      "patients": 195,
+      "malignant_lesions": 175,
+      "benign_lesions": 84,
+      "malignant_pct": 67.6
+    },
+    {
+      "outer_fold": "fold3",
+      "images": 311,
+      "lesions": 249,
+      "patients": 194,
+      "malignant_lesions": 170,
+      "benign_lesions": 79,
+      "malignant_pct": 68.3
+    },
+    {
+      "outer_fold": "fold4",
+      "images": 316,
+      "lesions": 243,
+      "patients": 192,
+      "malignant_lesions": 161,
+      "benign_lesions": 82,
+      "malignant_pct": 66.3
+    }
+  ],
+  "age_composition": [
+    {
+      "outer_fold": "fold0",
+      "age_group": "50-64",
+      "lesions": 81,
+      "malignant": 58,
+      "benign": 23
+    },
+    {
+      "outer_fold": "fold0",
+      "age_group": "<50",
+      "lesions": 58,
+      "malignant": 24,
+      "benign": 34
+    },
+    {
+      "outer_fold": "fold0",
+      "age_group": ">=65",
+      "lesions": 107,
+      "malignant": 81,
+      "benign": 26
+    },
+    {
+      "outer_fold": "fold0",
+      "age_group": "excluded",
+      "lesions": 2,
+      "malignant": 0,
+      "benign": 2
+    },
+    {
+      "outer_fold": "fold1",
+      "age_group": "50-64",
+      "lesions": 88,
+      "malignant": 65,
+      "benign": 23
+    },
+    {
+      "outer_fold": "fold1",
+      "age_group": "<50",
+      "lesions": 55,
+      "malignant": 19,
+      "benign": 36
+    },
+    {
+      "outer_fold": "fold1",
+      "age_group": ">=65",
+      "lesions": 103,
+      "malignant": 80,
+      "benign": 23
+    },
+    {
+      "outer_fold": "fold1",
+      "age_group": "excluded",
+      "lesions": 2,
+      "malignant": 0,
+      "benign": 2
+    },
+    {
+      "outer_fold": "fold2",
+      "age_group": "50-64",
+      "lesions": 92,
+      "malignant": 72,
+      "benign": 20
+    },
+    {
+      "outer_fold": "fold2",
+      "age_group": "<50",
+      "lesions": 57,
+      "malignant": 20,
+      "benign": 37
+    },
+    {
+      "outer_fold": "fold2",
+      "age_group": ">=65",
+      "lesions": 107,
+      "malignant": 81,
+      "benign": 26
+    },
+    {
+      "outer_fold": "fold2",
+      "age_group": "excluded",
+      "lesions": 3,
+      "malignant": 2,
+      "benign": 1
+    },
+    {
+      "outer_fold": "fold3",
+      "age_group": "50-64",
+      "lesions": 83,
+      "malignant": 64,
+      "benign": 19
+    },
+    {
+      "outer_fold": "fold3",
+      "age_group": "<50",
+      "lesions": 61,
+      "malignant": 22,
+      "benign": 39
+    },
+    {
+      "outer_fold": "fold3",
+      "age_group": ">=65",
+      "lesions": 103,
+      "malignant": 83,
+      "benign": 20
+    },
+    {
+      "outer_fold": "fold3",
+      "age_group": "excluded",
+      "lesions": 2,
+      "malignant": 1,
+      "benign": 1
+    },
+    {
+      "outer_fold": "fold4",
+      "age_group": "50-64",
+      "lesions": 81,
+      "malignant": 57,
+      "benign": 24
+    },
+    {
+      "outer_fold": "fold4",
+      "age_group": "<50",
+      "lesions": 55,
+      "malignant": 21,
+      "benign": 34
+    },
+    {
+      "outer_fold": "fold4",
+      "age_group": ">=65",
+      "lesions": 104,
+      "malignant": 83,
+      "benign": 21
+    },
+    {
+      "outer_fold": "fold4",
+      "age_group": "excluded",
+      "lesions": 3,
+      "malignant": 0,
+      "benign": 3
+    }
+  ],
+  "models": [
+    "M1",
+    "M2",
+    "M3a",
+    "M3b",
+    "M4a",
+    "M4b"
+  ],
+  "shared_folds": true
+}
