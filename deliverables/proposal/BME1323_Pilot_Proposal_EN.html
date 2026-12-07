@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>BME1323 Written Project Proposal: Evaluating and Mitigating Demographic Disparities in Skin-Lesion Classification</title><style>
+@page {
+  size: A4;
+  margin: 10.5mm 12.5mm 10.5mm 12.5mm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 9.0pt;
+  line-height: 1.42;
+  color: #1e293b;
+  margin: 0;
+  padding: 0;
+}
+.container {
+  max-width: 100%;
+}
+h1.doc-title {
+  font-size: 13.5pt;
+  line-height: 1.25;
+  color: #0f172a;
+  margin: 0 0 4px 0;
+  border-bottom: 2px solid #0072B2;
+  padding-bottom: 4px;
+}
+.meta-line {
+  font-size: 8.3pt;
+  color: #475569;
+  margin: 0 0 6px 0;
+}
+h2 {
+  font-size: 10.6pt;
+  color: #005a8d;
+  margin: 8px 0 4px 0;
+  border-left: 3.5px solid #0072B2;
+  padding-left: 6px;
+  break-after: avoid;
+}
+p {
+  margin: 0 0 5px 0;
+  text-align: justify;
+}
+ul, ol {
+  margin: 2px 0 5px 0;
+  padding-left: 16px;
+}
+li {
+  margin: 1.5px 0;
+}
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8.2pt;
+  background: #f1f5f9;
+  padding: 0.5px 3px;
+  border-radius: 3px;
+  color: #0f172a;
+}
+hr {
+  border: none;
+  border-top: 1px solid #cbd5e1;
+  margin: 6px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 5px 0 6px 0;
+  font-size: 7.9pt;
+  line-height: 1.28;
+  break-inside: avoid;
+}
+th, td {
+  border: 1px solid #cbd5e1;
+  padding: 3px 5px;
+  text-align: left;
+}
+th {
+  background: #eff6ff;
+  color: #0f172a;
+  font-weight: 600;
+}
+tr:nth-child(even) td {
+  background: #f8fafc;
+}
+figure.prop-fig {
+  margin: 5px 0 6px 0;
+  text-align: center;
+  break-inside: avoid;
+}
+figure.prop-fig img {
+  max-width: 98%;
+  max-height: 52mm;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: 0 auto 2px auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 3px;
+}
+figure.prop-fig figcaption {
+  font-size: 7.7pt;
+  line-height: 1.32;
+  color: #475569;
+  text-align: left;
+  padding: 0 2px;
+}
+.refs {
+  font-size: 7.7pt;
+  line-height: 1.32;
+  color: #475569;
+  margin-top: 5px;
+}
+</style></head><body><div class='container'><h1 class="doc-title">BME1323 Written Project Proposal: Evaluating and Mitigating Demographic Disparities in Skin-Lesion Classification</h1>
+<p class="meta-line"><strong>Author:</strong> Student Investigator (BME1323 Independent Project) | <strong>Target Submission:</strong> December 14, 2026 | <strong>Code:</strong> <code>BME1323-Project</code> (Private Repository)</p>
+<hr>
+<h2>1. Introduction</h2>
+<p>Artificial intelligence (AI) models for skin-cancer screening often achieve high overall accuracy, yet overall scores can hide systematic underdiagnosis or overdiagnosis in underrepresented groups. Darker skin reduces lesion-to-skin color contrast, while older skin carries benign aging lesions such as seborrheic keratoses (SEK) alongside steeper malignancy prevalence. Prior dermatology benchmarks (Daneshjou et al., 2022) showed that model errors vary across skin tones and often entangle clinical image appearance with disease-spectrum differences.</p>
+<p><strong>Primary Research Question.</strong> Does improving overall diagnostic discrimination (from simple color statistics to pretrained deep features) automatically ensure demographic fairness across skin tones and age groups? If disparities remain or worsen, can targeted training objectives or feature fusion reduce subgroup gaps without collecting extra training data or exploiting demographic shortcuts?</p>
+<p><strong>Aims and Significance.</strong> Rather than building a black-box classifier for maximum accuracy alone, this statistical study compares six interpretable-to-deep baselines under strict leak-free validation, dissects confounding by lesion spectrum and age prevalence, and evaluates fairness-aware mitigation under a pre-specified non-inferiority margin. Its significance lies in separating genuine algorithmic bias from dataset confounding and showing why naive demographic fusion can harm older patients.</p>
+<hr>
+<h2>2. Pilot Project: Skin-Tone Fairness on DDI</h2>
+<p><strong>Data and Analysis Unit.</strong> The pilot study uses the Diverse Dermatology Images (DDI) dataset. After removing 5 duplicate or conflicting records, we locked <strong>651 clinical images</strong> (166 malignant, 25.5%) across three Fitzpatrick Skin Type (FST) groups: light (<code>I–II</code>), medium (<code>III–IV</code>), and dark (<code>V–VI</code>, 48 malignant). Because DDI lacks patient identifiers, the analysis unit is the <strong>single image</strong>, which we record explicitly as a methodological limitation.</p>
+<p><strong>Models and Anti-Leakage Design.</strong> We compare six models spanning three tiers on uncropped raw images (<code>P0</code>): (1) statistical baselines using L2-regularized logistic regression on 24-dimensional RGB/HSV color statistics (<code>M1</code>) and 36-dimensional color plus center-surround contrast (<code>M2</code>); (2) nonlinear tabular models using Random Forest (<code>M3a</code>) and RBF-SVM (<code>M3b</code>) on the 36-dimensional features; and (3) frozen ImageNet deep embeddings from ResNet50 (<code>M4a</code>, 2,048-dim) and ViT-B/16 (<code>M4b</code>, 768-dim) paired with L2 logistic probes. All models run inside an identical <code>5 × 4</code> stratified nested cross-validation (<code>random_state=42</code>, stratified by skin tone and malignancy). Feature scaling, regularization hyperparameters, and the operating threshold targeting <strong>80% overall specificity</strong> (<code>specificity_floor_cut</code>) are calibrated strictly inside inner folds and frozen before test evaluation.</p>
+<p><strong>Statistical Inference and Robustness.</strong> Because class imbalance makes raw accuracy misleading, we evaluate sensitivity (true positive rate, missing-cancer risk), specificity (true negative rate, false-alarm risk), F1 score, ROC-AUC (threshold-free ranking ability), and Brier score (a joint measure of discrimination and probability calibration). Uncertainty is quantified via 1,000-replicate stratified bootstrap 95% confidence intervals (CIs). Model improvements are tested via paired DeLong (AUC) and McNemar tests; subgroup differences (<code>Delta_Sens = FST V–VI minus I–II</code>) are tested via paired bootstrap, with <strong>Holm-Bonferroni</strong> adjustment across the 6-model family. Note that a <em>p</em>-value is the probability of observing differences at least as extreme if the null hypothesis of equal performance held, not the probability that the null is true. Threshold robustness checks compare <code>τ = 0.50</code>, Youden's <code>J</code>, and an 80%-sensitivity anchor; supplementary checks test cropping and brightness preprocessing (<code>P1–P3</code>).</p>
+<table><thead><tr><th>Model (Tier)</th><th>Overall Sens (95% CI)</th><th>Overall Spec (95% CI)</th><th>ROC-AUC (95% CI)</th><th>Brier</th><th>Dark−Light ΔSens (95% CI)</th><th>Raw <em>p</em> / Holm <em>p</em></th></tr></thead><tbody><tr><td><code>M1</code> Color LR (Baseline)</td><td>0.259 (0.199–0.325)</td><td>0.823 (0.788–0.854)</td><td>0.599 (0.550–0.647)</td><td>0.186</td><td>−0.233 (−0.408 to −0.057)</td><td>0.008 / <strong>0.042</strong></td></tr><tr><td><code>M2</code> Color+Contrast LR</td><td>0.259 (0.193–0.325)</td><td>0.839 (0.808–0.870)</td><td>0.585 (0.538–0.634)</td><td>0.186</td><td>−0.210 (−0.383 to −0.043)</td><td>0.014 / 0.056</td></tr><tr><td><code>M3a</code> Random Forest</td><td>0.313 (0.247–0.380)</td><td>0.796 (0.761–0.829)</td><td>0.605 (0.559–0.652)</td><td>0.185</td><td>−0.257 (−0.449 to −0.082)</td><td>0.007 / <strong>0.042</strong></td></tr><tr><td><code>M3b</code> RBF-SVM</td><td>0.313 (0.247–0.386)</td><td>0.771 (0.734–0.810)</td><td>0.585 (0.533–0.634)</td><td>0.188</td><td>+0.003 (−0.174 to +0.175)</td><td>0.950 / 1.000</td></tr><tr><td><code>M4a</code> ResNet50 Probe</td><td><strong>0.554</strong> (0.482–0.633)</td><td>0.800 (0.763–0.837)</td><td><strong>0.737</strong> (0.690–0.783)</td><td><strong>0.163</strong></td><td>+0.046 (−0.150 to +0.245)</td><td>0.641 / 1.000</td></tr><tr><td><code>M4b</code> ViT-B/16 Probe</td><td>0.500 (0.422–0.578)</td><td>0.812 (0.777–0.847)</td><td>0.708 (0.660–0.758)</td><td>0.171</td><td>−0.054 (−0.272 to +0.137)</td><td>0.603 / 1.000</td></tr></tbody></table>
+<figure class="prop-fig"><img src="figures/prop_fig1_ddi_pilot_en.png" alt="DDI Pilot Results: Overall ROC and Dark-vs-Light Sensitivity Gap"><figcaption>Figure 1. Pilot results on DDI (n = 651). (A) Deep probes (<code>M4a</code>, <code>M4b</code>) substantially outperform color models in AUC (paired DeLong vs <code>M1</code> p &lt; 0.001). (B) At 80% target specificity, <code>M1</code> and <code>M3a</code> show Holm-significant sensitivity deficits on dark skin, <code>M2</code> is raw-significant only, and deep probes show wide CIs crossing zero due to limited dark malignant cases (n = 48); non-significance does not prove fairness.</figcaption></figure>
+<p><strong>Pilot Feasibility and Robustness Findings.</strong> Overall, <code>M4a</code> lifts AUC from 0.599 to 0.737 and doubles sensitivity from 0.259 to 0.554. Fairness is threshold-dependent: at 80% sensitivity, <code>M3a</code> reverses from −0.257 to +0.050 and <code>M3b</code> reaches +0.229. In supplementary preprocessing checks, cropping and brightness adjustments (<code>P1–P3</code>) lowered <code>M4a</code> AUC (0.698–0.711 vs 0.737) without Holm-significant gap reductions, validating raw <code>P0</code> as baseline.</p>
+<hr>
+<h2>3. Extended Project: Age Fairness on PAD-UFES-20, Confounding, and Mitigation</h2>
+<p>We extend the pipeline to smartphone images from <strong>PAD-UFES-20</strong> (excluding 730 precancerous <code>ACK</code> lesions and 22 conflicting records; <code>DermaCon-IN</code> was dropped after cleaning left only 23 malignant images). To prevent patient-level leakage, lesions are keyed by <code>patient_id + lesion_id</code> (<code>1,236</code> lesions / <code>966</code> patients overall; <code>1,224</code> lesions / <code>961</code> patients in age groups <code>&lt;50</code>, <code>50–64</code>, <code>≥65</code>). Image probabilities are averaged per lesion, and <strong>patient-clustered bootstrap</strong> and Wald tests serve as primary inference, with lesion-level tests as auxiliary checks.</p>
+<p><strong>Preliminary Evidence Already Completed.</strong> Initial runs on PAD-UFES-20 and targeted fairness interventions have been completed and provide direct evidence for our final report:</p>
+<ol><li><strong>Age Specificity Drop Persists Beyond Disease Spectrum.</strong> On PAD, <code>M4b</code> reaches AUC 0.954 (sensitivity 0.947), yet both <code>M4a</code> (ΔSpec = −0.155, Holm <em>p</em> = 0.006) and <code>M4b</code> (−0.120, raw <em>p</em> = 0.017, Holm <em>p</em> = 0.085) lose specificity in patients <code>≥65</code> years. Direct paired difference-in-differences (<code>ΔΔSpec</code>) confirms <code>M4a</code> has a significantly worse age gap than <code>M2</code> (−0.161, <em>p</em> = 0.002) despite nearly identical AUC (0.919 vs 0.912). Direct standardization across the two main benign diagnoses (nevus <code>NEV</code> and <code>SEK</code>) leaves <code>M4a</code>'s elderly deficit intact (−0.189; within <code>SEK</code>, <code>&lt;50</code> = 0.889 vs <code>≥65</code> = 0.743, <strong>Figure 2A</strong>).</li><li><strong>Demographic Fusion Exploits a Prevalence Shortcut.</strong> Because PAD malignancy prevalence rises sharply with age (36.6% to 77.8%), age alone (<code>D1</code>) achieves AUC 0.706 (vs 0.547 for skin tone on DDI). Concatenating age (<code>D2</code>) or age-image interactions (<code>D4</code>) nudges <code>M4a</code> AUC by +0.006 but worsens elderly specificity gaps from −0.155 to −0.252 and −0.266 (<em>p</em> ≤ 0.003; <code>M4b</code> −0.120 to −0.218 / −0.240, <em>p</em> = 0.001, <strong>Figure 2B</strong>). Cross-fitted automatic FST prediction on DDI (<code>D3</code>, 64.4% accuracy) yielded no significant benefit and will not be pursued further.</li><li><strong>Targeted Fairness Training and Feature Fusion.</strong> Without demographic inputs at test time, Group Distributionally Robust Optimization (<code>A2</code>, Sagawa et al., 2020) on <code>PAD M4b</code> preserves non-inferior AUC (0.946 vs 0.954; ΔAUC −0.008, 95% CI −0.012 to −0.004, above the pre-specified −0.020 margin), reduces signed <code>ΔSpec</code> from −0.120 to +0.006 (<code>ΔΔSpec = +0.126</code>, <em>p</em> = 0.001), and raises worst-group specificity from 0.730 to 0.798 (raw <em>p</em> = 0.026, 6-test Holm <em>p</em> = 0.156, exploratory; <strong>Figure 3A</strong>). Meanwhile, fusing normalized <code>M2</code> color-contrast features with <code>ResNet50</code> (<code>M2+M4a</code>) delivers a confirmatory overall AUC gain on PAD (0.919 to 0.942, +0.023, Holm <em>p</em> = 0.002) while narrowing <code>ΔSpec</code> to −0.058 (<code>p</code> = 0.012, <strong>Figure 3B</strong>).</li></ol>
+<figure class="prop-fig"><img src="figures/prop_fig2_spectrum_confounding_en.png" alt="Confounding Standardization and Demographic Shortcut Audit on PAD"><figcaption>Figure 2. Confounding and shortcut analysis on PAD (1,224 lesions, 961 patients). (A) Benign <code>NEV/SEK</code> direct standardization does not remove <code>M4a</code>'s elderly specificity deficit (−0.189). (B) Explicit age fusion (<code>D2</code>, <code>D4</code>) exploits the age-prevalence shortcut (<code>D1</code> AUC 0.706) and severely worsens <code>ΔSpec</code>.</figcaption></figure>
+<figure class="prop-fig"><img src="figures/prop_fig3_mitigation_tradeoff_en.png" alt="Fairness Training and Color-Contrast Fusion Trade-offs"><figcaption>Figure 3. Mitigation results without demographic inputs at test time. (A) On PAD, <code>M4b + Group DRO (A2)</code> maintains non-inferior AUC (0.946) while improving worst-group specificity (raw <em>p</em> = 0.026, Holm <em>p</em> = 0.156) and eliminating signed <code>ΔSpec</code> (<code>p</code> = 0.001). (B) Block-normalized <code>M2+M4a</code> fusion lifts PAD ResNet50 AUC (0.942, Holm <em>p</em> = 0.002) and narrows <code>ΔSpec</code> to −0.058 (<em>p</em> = 0.012).</figcaption></figure>
+<p><strong>Potential Risks and Mitigations.</strong></p>
+<ul><li><em>Multiplicity &amp; Signed vs Absolute Gaps</em>: A signed <code>ΔΔSpec</code> improvement (<code>p</code> = 0.001) can cross zero while three-group <code>MaxAbsGap</code> and <code>Worst_Spec</code> improvements miss Holm significance (<code>p</code> = 0.156–0.246). <em>Mitigation</em>: Report signed <code>ΔΔ</code>, absolute-gap reduction <code>Δ|Gap|</code>, and worst-group change side by side, clearly separating Holm-confirmed gains from exploratory signals.</li><li><em>Operating-Point Calibration Drift</em>: Fold-frozen 80%-specificity cuts yield test specificities mostly around 79%–83% (up to 77.0%–83.5%). <em>Mitigation</em>: Always report realized overall specificity and cross-check sensitivity-anchored points.</li><li><em>Verification Bias &amp; Limited Power</em>: Only 15.7% of PAD benign lesions were biopsied, DDI lacks patient IDs, and dark malignant cases are scarce (<code>n = 48</code>). <em>Mitigation</em>: Freeze incremental experiments now, treat disease-spectrum/biopsy differences as contextual explanations rather than causal claims, and state statistical power limits explicitly.</li></ul>
+<hr>
+<h2>4. Timeline</h2>
+<p>Because baseline DDI, PAD, and preliminary fairness-optimization experiments are already complete and frozen, remaining work focuses on rigorous synthesis, clear visual communication, and reproducible code packaging:</p>
+<table><thead><tr><th>Milestone Window</th><th>Deliverable / Activity</th><th>Key Output</th></tr></thead><tbody><tr><td><strong>Dec 7 – Dec 14, 2026</strong></td><td>Finalize narrative convergence, repository layout, and <strong>Written Project Proposal Report</strong> (10% weight)</td><td>≤4-page English PDF (<code>BME1323_Pilot_Proposal_EN.pdf</code>)</td></tr><tr><td><strong>Dec 15 – Dec 29, 2026</strong></td><td>Consolidate statistical tables (<code>ΔΔ</code>, Holm families, calibration notes) and design 8-minute <strong>English Slide Deck</strong></td><td>Presentation slides rehearsed for 8-min timing</td></tr><tr><td><strong>Dec 30, 2026 (14:59)</strong></td><td>Deliver <strong>Final Project Presentation</strong> (50% weight)</td><td>Classroom presentation + Q&amp;A defense</td></tr><tr><td><strong>Dec 31, 2026 – Jan 9, 2027</strong></td><td>Write 8-section <strong>Conference-Style Final Report</strong> (40% weight) and finalize reproducible code archive</td><td>Final English paper PDF + clean Git tag</td></tr></tbody></table>
+<hr>
+<p class="refs"><strong>Selected References.</strong> Daneshjou et al. (<em>Sci Adv</em>, 2022, DOI <code>10.1126/sciadv.abq6147</code>); Sagawa et al. (<em>ICLR</em>, 2020); Lin et al. (<em>Nat Commun</em>, 2023, DOI <code>10.1038/s41467-023-41974-4</code>); Yang et al. (<em>Nat Med</em>, 2024, DOI <code>10.1038/s41591-024-03113-4</code>); Pacheco &amp; Krohling (<em>Comput Biol Med</em>, 2020, DOI <code>10.1016/j.compbiomed.2019.103545</code>).</p></div></body></html>
