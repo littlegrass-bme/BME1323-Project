@@ -1,80 +1,107 @@
-<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Evaluating and Mitigating Demographic Disparities in Automated Skin-Lesion Classification</title><style>
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Evaluating and Mitigating Demographic Disparities in Automated Skin-Lesion Classification</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<style>
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #0072b2;
+  --accent-soft: #eff6ff;
+}
 @page {
   size: A4;
-  margin: 10.5mm 12.5mm 10.5mm 12.5mm;
+  margin: 12mm 14mm 12mm 14mm;
 }
 * { box-sizing: border-box; }
 body {
-  font-family: "Segoe UI", "Helvetica Neue", Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
-  font-size: 9.0pt;
-  line-height: 1.42;
-  color: #1e293b;
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.52;
+  color: var(--text);
+  background: var(--bg);
   margin: 0;
   padding: 0;
 }
+@media print {
+  body { background: #ffffff; }
+}
 .container {
-  max-width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  background: var(--card);
+}
+@media screen {
+  .container {
+    margin: 20px auto;
+    padding: 28px 34px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
 }
 h1.doc-title {
-  font-size: 13.5pt;
-  line-height: 1.25;
+  font-size: 14.5pt;
+  line-height: 1.32;
   color: #0f172a;
-  margin: 0 0 4px 0;
-  border-bottom: 2px solid #0072B2;
-  padding-bottom: 4px;
+  margin: 0 0 6px 0;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 6px;
 }
 .meta-line {
-  font-size: 8.3pt;
-  color: #475569;
-  margin: 0 0 6px 0;
+  font-size: 8.6pt;
+  color: var(--muted);
+  margin: 0 0 10px 0;
 }
 h2 {
-  font-size: 10.6pt;
-  color: #005a8d;
-  margin: 8px 0 4px 0;
-  border-left: 3.5px solid #0072B2;
-  padding-left: 6px;
+  font-size: 11.4pt;
+  color: #0f172a;
+  margin: 12px 0 6px 0;
+  border-left: 4px solid var(--accent);
+  padding-left: 8px;
   break-after: avoid;
 }
 p {
-  margin: 0 0 5px 0;
+  margin: 0 0 6.5px 0;
   text-align: justify;
 }
 ul, ol {
-  margin: 2px 0 5px 0;
-  padding-left: 16px;
+  margin: 4px 0 7px 0;
+  padding-left: 18px;
 }
 li {
-  margin: 1.5px 0;
-}
-code {
-  font-family: Consolas, "Courier New", monospace;
-  font-size: 8.2pt;
-  background: #f1f5f9;
-  padding: 0.5px 3px;
-  border-radius: 3px;
-  color: #0f172a;
+  margin: 3px 0;
 }
 hr {
   border: none;
-  border-top: 1px solid #cbd5e1;
-  margin: 6px 0;
+  border-top: 1px solid var(--border);
+  margin: 8px 0;
 }
+.math-block {
+  margin: 5px 0 7px 0;
+  text-align: center;
+  break-inside: avoid;
+}
+.katex { font-size: 0.98em; }
 table {
   width: 100%;
   border-collapse: collapse;
-  margin: 5px 0 6px 0;
-  font-size: 7.9pt;
-  line-height: 1.28;
+  margin: 7px 0 9px 0;
+  font-size: 8.3pt;
+  line-height: 1.35;
   break-inside: avoid;
 }
 th, td {
-  border: 1px solid #cbd5e1;
-  padding: 3px 5px;
+  border: 1px solid var(--border);
+  padding: 4.5px 7px;
   text-align: left;
 }
 th {
-  background: #eff6ff;
+  background: var(--accent-soft);
   color: #0f172a;
   font-weight: 600;
 }
@@ -82,64 +109,74 @@ tr:nth-child(even) td {
   background: #f8fafc;
 }
 figure.prop-fig {
-  margin: 5px 0 6px 0;
+  margin: 7px 0 9px 0;
+  padding: 7px 8px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
   text-align: center;
   break-inside: avoid;
 }
 figure.prop-fig img {
   max-width: 98%;
-  max-height: 52mm;
+  max-height: 54mm;
   width: auto;
   height: auto;
   display: block;
-  margin: 0 auto 2px auto;
-  border: 1px solid #e2e8f0;
+  margin: 0 auto 4px auto;
   border-radius: 3px;
 }
 figure.prop-fig figcaption {
-  font-size: 7.7pt;
-  line-height: 1.32;
-  color: #475569;
+  font-size: 8.0pt;
+  line-height: 1.38;
+  color: var(--muted);
   text-align: left;
-  padding: 0 2px;
+  padding: 0 3px;
 }
 .refs {
-  font-size: 7.7pt;
-  line-height: 1.32;
-  color: #475569;
-  margin-top: 5px;
+  font-size: 8.0pt;
+  line-height: 1.40;
+  color: var(--muted);
+  margin-top: 8px;
 }
 </style></head><body><div class='container'><h1 class="doc-title">Evaluating and Mitigating Demographic Disparities in Automated Skin-Lesion Classification</h1>
-<p class="meta-line"><strong>Author:</strong> Student Investigator | <strong>Course:</strong> BME1323 Medical Statistics and Data Analysis | <strong>Date:</strong> December 14, 2026</p>
+<p class="meta-line"><strong>Author:</strong> Independent Student Investigator | <strong>Course:</strong> BME1323 Medical Statistics and Data Analysis | <strong>Date:</strong> December 14, 2026</p>
 <hr>
 <h2>1. Introduction</h2>
-<p>Automated classifiers for skin-lesion malignancy screening often achieve high aggregate accuracy, yet aggregate metrics can mask uneven performance across patient subgroups. Variations in background skin tone alter lesion-to-skin color contrast, while patient age influences both malignancy prevalence and the frequency of benign aging mimickers such as seborrheic keratoses. Prior dermatology benchmarks (Daneshjou et al., 2022) also show that subgroup performance differences frequently co-occur with shifts in clinical image characteristics and disease composition.</p>
-<p><strong>Research Question.</strong> In automated skin-lesion malignancy classification, does improving overall diagnostic discrimination through richer visual representations simultaneously improve fairness across skin-tone and age groups? If subgroup disparities persist, how can we separate dataset confounding from model behavior and design targeted mitigations without collecting additional training data?</p>
-<p><strong>Objectives and Significance.</strong> This project pursues three statistical goals: (1) to compare interpretable color baselines, traditional nonlinear models, and pretrained deep visual probes under a shared, leak-free validation design; (2) to quantify how operating thresholds, disease spectrum, and prevalence gradients affect observed subgroup gaps; and (3) to test whether fairness-aware training or feature fusion reduces subgroup disparities while preserving overall diagnostic utility. Establishing this evaluation pipeline supports safer clinical screening across diverse patient populations.</p>
+<p>Automated classifiers for skin-lesion malignancy screening often achieve high aggregate accuracy, yet aggregate scores can mask uneven performance across patient subgroups. Variations in background skin tone alter lesion-to-skin color contrast, while patient age influences both malignancy prevalence and the frequency of benign aging mimickers such as seborrheic keratoses. Prior dermatology benchmarks (Daneshjou et al., 2022) further show that subgroup differences often co-occur with shifts in clinical image appearance and disease composition.</p>
+<p><strong>Research Question.</strong> In automated skin-lesion malignancy classification, does improving overall diagnostic discrimination through richer visual representations simultaneously improve fairness across skin-tone and age groups? When disparities persist, how can dataset confounding be separated from model behavior to guide targeted mitigation without collecting extra training data?</p>
+<p><strong>Objectives and Significance.</strong> This study pursues two core objectives:</p>
+<ul><li><strong>Diagnostic and Fairness Evaluation:</strong> Compare interpretable color baselines, traditional tabular models, and pretrained deep visual probes under a shared, leak-free validation design while quantifying the roles of operating thresholds, disease spectrum, and prevalence gradients.</li><li><strong>Demographic-Free Mitigation:</strong> Test whether worst-group optimization or feature fusion reduces subgroup disparities while preserving overall diagnostic utility, establishing a reproducible safety-audit workflow for clinical screening.</li></ul>
 <hr>
 <h2>2. Pilot Project: Feasibility and Skin-Tone Fairness on DDI</h2>
-<p>To validate our modeling and statistical inference pipeline before full-scale analysis, we conducted a pilot study on the Stanford Diverse Dermatology Images (DDI) dataset. A third candidate dataset (DermaCon-IN) was excluded after initial auditing left only 23 malignant images, which provided insufficient statistical power.</p>
-<p><strong>Pilot Dataset (DDI).</strong> DDI consists of outpatient clinical camera images with biopsy-confirmed binary malignancy labels (0 = benign, 1 = malignant). After removing 5 duplicate or skin-tone-conflicting records, we locked 651 images (166 malignant, 25.5%) across three Fitzpatrick Skin Type (FST) groups (<strong>Table 1</strong>). Because DDI does not provide patient identifiers, the single image serves as the analysis unit in the pilot study.</p>
-<table><thead><tr><th>Fitzpatrick Skin Type (FST)</th><th>Benign Images</th><th>Malignant Images</th><th>Total Images</th><th>Malignancy Rate</th></tr></thead><tbody><tr><td>Light (FST I–II)</td><td>159</td><td>45</td><td>204</td><td>22.1%</td></tr><tr><td>Medium (FST III–IV)</td><td>167</td><td>73</td><td>240</td><td>30.4%</td></tr><tr><td>Dark (FST V–VI)</td><td>159</td><td>48</td><td>207</td><td>23.2%</td></tr><tr><td><strong>DDI Total</strong></td><td><strong>485</strong></td><td><strong>166</strong></td><td><strong>651</strong></td><td><strong>25.5%</strong></td></tr></tbody></table>
-<p><strong>Model Progression and Leak-Free Validation.</strong> On uncropped raw images, we compare six models across three complexity tiers to separate feature representation from classifier nonlinearity: statistical baselines using L2-regularized Logistic Regression (LR) on 24-dimensional RGB and HSV color statistics (Model M1) and 36-dimensional color plus center-surround contrast features (Model M2); nonlinear tabular learners using Random Forest (RF, Model M3a) and Radial Basis Function Support Vector Machine (RBF-SVM, Model M3b) on the 36 features; and frozen ImageNet-pretrained deep embeddings from Residual Network (ResNet50, Model M4a) and Vision Transformer (ViT-B/16, Model M4b) paired with L2 logistic probes. All six models run inside an identical 5-fold outer by 4-fold inner stratified nested cross-validation (stratified by skin tone and malignancy, fixed seed 42). Feature scaling, regularization tuning, and operating thresholds are fitted strictly inside inner folds without class reweighting, preserving natural prevalence in predicted probabilities.</p>
-<p><strong>Evaluation Metrics, Operating Thresholds, and Statistical Design.</strong> Because class imbalance distorts raw accuracy, we define our diagnostic metrics and statistical tests prior to evaluation:</p>
-<ul><li><em>Diagnostic Metrics</em>: <strong>Sensitivity</strong> measures true malignant recall (missed-cancer risk), while <strong>Specificity</strong> measures true benign exclusion (false-alarm risk). <strong>ROC-AUC</strong> (Area Under the Receiver Operating Characteristic Curve) summarizes threshold-free ranking, and the <strong>Brier score</strong> measures mean squared probability error, jointly capturing both discrimination and probability calibration.</li><li><em>Operating Threshold Rationale</em>: In the pilot study, we anchor inner-fold thresholds to target <strong>80% overall specificity</strong> so models are compared under a controlled false-alarm budget that prevents overwhelming dermatology referral clinics. Anchoring solely on specificity controls one error type at a time; in the formal extended study, we will also examine threshold alignment methods that jointly balance false positives and false negatives, such as overall accuracy or Youden's index.</li><li><em>Statistical Tests and Multiplicity Control</em>: <strong>95% Confidence Intervals (CIs)</strong> are estimated via 1,000-replicate stratified bootstrap resampling. Pairwise ROC-AUC comparisons use the <strong>paired DeLong test</strong>, which evaluates correlated AUC differences via U-statistic covariance: Z = (AUC_A − AUC_B) / sqrt(Var_A + Var_B − 2·Cov). Binary error rates are compared via the <strong>exact McNemar test</strong> on discordant prediction pairs (b vs. c). Each <strong>p-value</strong> quantifies the probability of observing a difference at least as extreme as the measured result under the null hypothesis of equal performance. Because testing six models simultaneously inflates Type I error, we apply <strong>Holm-Bonferroni</strong> step-down adjustment across the six-model family to control the family-wise error rate while retaining higher power than standard Bonferroni.</li><li><em>Pilot Fairness Criterion</em>: In the pilot phase, we measured the signed dark-minus-light sensitivity gap (ΔSens = FST V–VI minus FST I–II) at 80% target specificity alongside worst-group sensitivity. Because evaluating sensitivity alone omits false-positive balance across groups, the formal extended study will add subgroup <strong>overall accuracy</strong> ((TP + TN) / N) and <strong>balanced accuracy</strong> to jointly capture both error types.</li></ul>
-<figure class="prop-fig"><img src="figures/prop_fig1_ddi_pilot_en.png" alt="DDI Pilot Results: Overall ROC and Dark-vs-Light Sensitivity Gap"><figcaption>Figure 1. Pilot evaluation on DDI (n = 651). (A) Overall ROC curves comparing color baselines (M1–M3b) against frozen deep probes (M4a, M4b). (B) Dark-minus-light sensitivity gap (ΔSens) with 95% bootstrap CIs at 80% target specificity; red denotes Holm-significant deficits (M1, M3a), orange denotes raw significance only (M2), and blue denotes wide intervals crossing zero.</figcaption></figure>
-<p><strong>Pilot Findings and Feasibility.</strong> Two representative findings (<strong>Figure 1</strong>) validate our design and answer the pilot question:</p>
-<ol><li><em>Stronger features raise overall discrimination without guaranteeing subgroup parity.</em> Upgrading from color baseline M1 to ResNet50 probe M4a raises overall ROC-AUC from 0.599 to 0.737 (paired DeLong p &lt; 0.001) and doubles sensitivity at matched ~80% specificity (0.259 to 0.554). At this operating point, shallow models M1 (ΔSens = −0.233, Holm p = 0.042) and M3a (−0.257, Holm p = 0.042) show Holm-significant dark-skin sensitivity deficits. Wide CIs crossing zero in M4a (+0.046, p = 0.641) and M4b (−0.054, p = 0.603) reflect limited statistical power in the dark-skin malignant group (48 cases), leaving equivalence unconfirmed.</li><li><em>Threshold sensitivity and preprocessing checks confirm baseline stability.</em> Shifting to an 80%-sensitivity anchor reverses M3a's gap from −0.257 to +0.050, confirming that fairness conclusions depend on the operating point. Supplementary cropping and brightness normalization checks slightly reduced M4a AUC (0.698–0.711 vs. 0.737) without Holm-significant gap gains, confirming raw uncropped images as our baseline.</li></ol>
+<p>To validate the modeling pipeline and statistical inference framework before full-scale analysis, a pilot study was completed on the Stanford Diverse Dermatology Images (DDI) dataset. A third candidate dataset (DermaCon-IN) was audited and excluded because cleaning left only 23 malignant images, offering insufficient statistical power.</p>
+<p><strong>Pilot Dataset (DDI).</strong> DDI contains outpatient clinical camera images with biopsy-confirmed binary malignancy labels ($0$ = benign, $1$ = malignant). After removing 5 duplicate or skin-tone-conflicting records, 651 images (166 malignant, 25.5%) were locked across three Fitzpatrick Skin Type (FST) groups (<strong>Table 1</strong>). Because DDI lacks patient identifiers, the single image serves as the analysis unit in the pilot study.</p>
+<table><thead><tr><th style="text-align:left">Fitzpatrick Skin Type (FST)</th><th style="text-align:right">Benign Images</th><th style="text-align:right">Malignant Images</th><th style="text-align:right">Total Images</th><th style="text-align:right">Malignancy Rate</th></tr></thead><tbody><tr><td style="text-align:left">Light (FST I–II)</td><td style="text-align:right">159</td><td style="text-align:right">45</td><td style="text-align:right">204</td><td style="text-align:right">22.1%</td></tr><tr><td style="text-align:left">Medium (FST III–IV)</td><td style="text-align:right">167</td><td style="text-align:right">73</td><td style="text-align:right">240</td><td style="text-align:right">30.4%</td></tr><tr><td style="text-align:left">Dark (FST V–VI)</td><td style="text-align:right">159</td><td style="text-align:right">48</td><td style="text-align:right">207</td><td style="text-align:right">23.2%</td></tr><tr><td style="text-align:left"><strong>DDI Total</strong></td><td style="text-align:right"><strong>485</strong></td><td style="text-align:right"><strong>166</strong></td><td style="text-align:right"><strong>651</strong></td><td style="text-align:right"><strong>25.5%</strong></td></tr></tbody></table>
+<p><strong>Comparison Groups and Leak-Free Design.</strong> On uncropped raw images, six models spanning three complexity tiers are compared to isolate visual representation from classifier nonlinearity:</p>
+<ul><li><strong>Statistical Baselines (M1, M2):</strong> L2-regularized Logistic Regression (LR) on 24-dimensional RGB and HSV color statistics (Model M1), and on 36-dimensional color plus center-surround contrast features (Model M2).</li><li><strong>Nonlinear Tabular Models (M3a, M3b):</strong> Random Forest (RF, Model M3a) and Radial Basis Function Support Vector Machine (RBF-SVM, Model M3b) trained on the same 36 features.</li><li><strong>Frozen Deep Visual Probes (M4a, M4b):</strong> ImageNet-pretrained Residual Network (ResNet50, Model M4a) and Vision Transformer (ViT-B/16, Model M4b) embeddings paired with L2 logistic probes.</li></ul>
+<p>All six models share an identical 5-fold outer by 4-fold inner stratified nested cross-validation (stratified by skin tone and malignancy, fixed seed 42). Feature scaling, regularization tuning, and operating thresholds are fitted strictly inside inner folds without class reweighting, keeping predicted probabilities aligned with natural prevalence.</p>
+<p><strong>Metrics, Operating Thresholds, and Statistical Tests.</strong> Evaluation quantities and inference methods are specified prior to analysis:</p>
+<ul><li><strong>Diagnostic Metrics:</strong> Sensitivity measures malignant recall (missed-cancer risk), and Specificity measures benign exclusion (false-alarm risk). Area Under the Receiver Operating Characteristic Curve (ROC-AUC) summarizes threshold-free ranking, while the Brier score ($\frac{1}{N}\sum (p_i - y_i)^2$) jointly captures discrimination and probability calibration.</li><li><strong>Clinical Rationale for 80% Specificity:</strong> Anchoring inner-fold thresholds to target 80% overall specificity keeps false-positive referrals manageable in primary-care triage so models are compared under a controlled false-alarm budget. Because anchoring a single error rate does not jointly balance false positives and false negatives, the formal extended study will also explore dual-error threshold alignment methods such as overall accuracy or Youden's index.</li><li><strong>Paired Tests and Holm-Bonferroni Rationale:</strong> Stratified bootstrap resampling (1,000 replicates) estimates 95% Confidence Intervals (CIs). Pairwise ROC-AUC differences use the paired DeLong test via U-statistic covariance:</li></ul>
+<div class="math-block">$$Z = \frac{\mathrm{AUC}_A - \mathrm{AUC}_B}{\sqrt{\mathrm{Var}(\mathrm{AUC}_A) + \mathrm{Var}(\mathrm{AUC}_B) - 2\,\mathrm{Cov}(\mathrm{AUC}_A, \mathrm{AUC}_B)}}$$</div>
+<p>Binary error-rate differences use the exact McNemar test on discordant pairs ($b$ vs. $c$). Each p-value quantifies the probability of observing a difference at least as extreme under the null hypothesis of equal performance. Testing six models simultaneously inflates Type I error; therefore, Holm-Bonferroni step-down adjustment is applied across the six-model family to control the family-wise error rate with higher power than standard Bonferroni.</p>
+<ul><li><strong>Pilot Fairness Criterion:</strong> As an initial pilot criterion, disparity is measured by $\Delta\mathrm{Sens} = \mathrm{Sens}_{\text{FST V--VI}} - \mathrm{Sens}_{\text{FST I--II}}$ and worst-group sensitivity. Because sensitivity alone omits false-positive balance, the extended study will add subgroup overall accuracy ($\mathrm{Acc} = \frac{\mathrm{TP} + \mathrm{TN}}{N}$) and balanced accuracy to evaluate both error types together.</li></ul>
+<figure class="prop-fig"><img src="figures/prop_fig1_ddi_pilot_en.png" alt="DDI Pilot Results: Overall ROC and Dark-vs-Light Sensitivity Gap"><figcaption>Figure 1. Pilot evaluation on DDI ($n = 651$). (A) Overall ROC curves comparing color models (M1–M3b) against frozen deep probes (M4a, M4b). (B) Dark-minus-light sensitivity gap ($\Delta\mathrm{Sens}$) with 95% bootstrap CIs at 80% target specificity.</figcaption></figure>
+<p><strong>Pilot Findings and Feasibility.</strong> Two findings (<strong>Figure 1</strong>) validate pipeline feasibility and address the pilot question:</p>
+<ul><li><strong>Discrimination Gains vs. Subgroup Parity:</strong> Upgrading from M1 to ResNet50 probe M4a raises overall ROC-AUC from $0.599$ to $0.737$ (paired DeLong $p &lt; 0.001$) and doubles sensitivity at matched ~80% specificity ($0.259$ to $0.554$). At this threshold, shallow models M1 ($\Delta\mathrm{Sens} = -0.233$, Holm $p = 0.042$) and M3a ($-0.257$, Holm $p = 0.042$) show Holm-significant dark-skin deficits. Wide CIs crossing zero in M4a ($+0.046$, $p = 0.641$) and M4b ($-0.054$, $p = 0.603$) reflect limited power ($48$ dark malignant cases), leaving equivalence unconfirmed.</li><li><strong>Threshold Sensitivity and Baseline Stability:</strong> Switching to an 80%-sensitivity anchor reverses M3a's gap from $-0.257$ to $+0.050$, confirming that fairness conclusions depend on the operating point. Supplementary cropping and brightness checks slightly reduced M4a AUC ($0.698\text{--}0.711$ vs. $0.737$) without Holm-significant gap gains, confirming raw uncropped images as the study baseline.</li></ul>
 <hr>
 <h2>3. Extended Project: Age Fairness, Confounding Control, and Mitigation on PAD-UFES-20</h2>
-<p>Building on the validated DDI pilot pipeline, the formal extended study investigates age-related disparities, confounding mechanisms, and mitigation strategies on <strong>PAD-UFES-20</strong> (smartphone clinical images). After excluding 730 precancerous actinic keratosis (ACK) lesions and 22 conflicting records, the overall classification cohort holds 1,236 lesions (966 patients), and the consistent-age fairness cohort locks <strong>1,224 lesions across 961 patients</strong> (<strong>Table 2</strong>). Because one patient can contribute multiple lesions, lesion probabilities are averaged per lesion (patient + lesion key), folds are split strictly at the patient level, and <strong>patient-clustered bootstrap</strong> and clustered Wald tests serve as primary inference.</p>
-<table><thead><tr><th>Age Group</th><th>Benign Lesions</th><th>Malignant Lesions</th><th>Total Lesions</th><th>Patients</th><th>Malignancy Rate</th></tr></thead><tbody><tr><td>Younger (&lt;50 yrs)</td><td>180</td><td>104</td><td>284</td><td>243</td><td>36.6%</td></tr><tr><td>Middle-Aged (50–64 yrs)</td><td>109</td><td>313</td><td>422</td><td>331</td><td>74.2%</td></tr><tr><td>Older (≥65 yrs)</td><td>115</td><td>403</td><td>518</td><td>387</td><td>77.8%</td></tr><tr><td><strong>PAD Age Cohort Total</strong></td><td><strong>404</strong></td><td><strong>820</strong></td><td><strong>1,224</strong></td><td><strong>961</strong></td><td><strong>67.0%</strong></td></tr></tbody></table>
-<p><strong>Research Hypotheses and Study Design.</strong> The extended study tests three hypotheses:</p>
-<ul><li><em>Hypothesis 1 (Disease-Spectrum Confounding)</em>: Benign diagnosis composition shifts strongly with age in PAD (76.7% melanocytic nevi [NEV] under 50 yrs vs. 94.8% seborrheic keratoses [SEK] at 65+ yrs). Using direct standardization across NEV and SEK proportions and within-SEK stratification, we will test whether age specificity gaps vanish once diagnosis mix is matched or persist within identical benign diagnoses.</li><li><em>Hypothesis 2 (Demographic Shortcut Hazard)</em>: Because malignancy prevalence doubles from 36.6% to 77.8% across age groups, concatenating explicit age features or age-image interaction terms (via Principal Component Analysis [PCA]) may act as a prevalence shortcut (Yang et al., 2024), increasing false alarms on older benign lesions.</li><li><em>Hypothesis 3 (Demographic-Free Mitigation)</em>: Without demographic inputs at test time, Group Distributionally Robust Optimization (Group DRO, Sagawa et al., 2020) or block-normalized fusion of age-stable local contrast features (M2) with deep embeddings can narrow elderly specificity gaps and improve worst-group performance while maintaining overall AUC within a pragmatic 0.020 working tolerance (subject to sensitivity checks across operating points).</li></ul>
-<figure class="prop-fig"><img src="figures/prop_fig2_spectrum_confounding_en.png" alt="Confounding Standardization and Demographic Shortcut Audit on PAD"><figcaption>Figure 2. Exploratory PAD confounding and shortcut checks (1,224 lesions, 961 patients). (A) Direct standardization across benign NEV and SEK proportions preserves ResNet50 (M4a)'s elderly specificity drop. (B) Age alone predicts malignancy strongly (AUC 0.706), and explicit age fusion widens elderly false-alarm gaps.</figcaption></figure>
-<p><strong>Brief Note on Preliminary Exploration.</strong> Initial exploratory runs on PAD have been executed to verify pipeline readiness (<strong>Figure 2</strong>). Early observations suggest that M4a's elderly specificity drop persists after NEV/SEK standardization, explicit age fusion exploits the age-prevalence shortcut to widen elderly false-alarm gaps, and M2-plus-deep fusion alongside Group DRO show promising mitigation patterns. An exploratory automatic skin-tone fusion test on DDI yielded no meaningful benefit and is excluded from further development.</p>
-<p><strong>Risks and Mitigations.</strong> First, signed difference-in-differences (ΔΔ = Gap_new − Gap_base) can reach significance while worst-group gains or three-group maximum absolute gaps (MaxAbsGap) remain exploratory after Holm adjustment; we will report signed ΔΔ, absolute-gap reductions, and worst-group CIs side by side. Second, fold-frozen cuts can cause modest realized specificity drift across methods (roughly 79%–83%, up to 77.0%–83.5%); we will audit dual-error alignment alongside fixed-sensitivity points. Third, only 15.7% of PAD benign lesions are biopsy-verified and DDI lacks patient identifiers; both are treated as contextual study boundaries rather than causal claims.</p>
+<p>Building on the validated pilot pipeline, the formal extended study investigates age disparities, confounding mechanisms, and mitigation strategies on <strong>PAD-UFES-20</strong> (smartphone clinical images). Excluding 730 precancerous actinic keratosis (ACK) lesions and 22 conflicting records yields 1,236 lesions (966 patients) overall, and <strong>1,224 lesions across 961 patients</strong> in the consistent-age fairness cohort (<strong>Table 2</strong>). Because patients can contribute multiple lesions, folds are split strictly by patient, image probabilities are averaged per lesion, and <strong>patient-clustered bootstrap</strong> and clustered Wald tests serve as primary inference.</p>
+<table><thead><tr><th style="text-align:left">Age Group</th><th style="text-align:right">Benign Lesions</th><th style="text-align:right">Malignant Lesions</th><th style="text-align:right">Total Lesions</th><th style="text-align:right">Patients</th><th style="text-align:right">Malignancy Rate</th></tr></thead><tbody><tr><td style="text-align:left">Younger (&lt;50 yrs)</td><td style="text-align:right">180</td><td style="text-align:right">104</td><td style="text-align:right">284</td><td style="text-align:right">243</td><td style="text-align:right">36.6%</td></tr><tr><td style="text-align:left">Middle-Aged (50–64 yrs)</td><td style="text-align:right">109</td><td style="text-align:right">313</td><td style="text-align:right">422</td><td style="text-align:right">331</td><td style="text-align:right">74.2%</td></tr><tr><td style="text-align:left">Older ($\ge 65$ yrs)</td><td style="text-align:right">115</td><td style="text-align:right">403</td><td style="text-align:right">518</td><td style="text-align:right">387</td><td style="text-align:right">77.8%</td></tr><tr><td style="text-align:left"><strong>PAD Age Cohort Total</strong></td><td style="text-align:right"><strong>404</strong></td><td style="text-align:right"><strong>820</strong></td><td style="text-align:right"><strong>1,224</strong></td><td style="text-align:right"><strong>961</strong></td><td style="text-align:right"><strong>67.0%</strong></td></tr></tbody></table>
+<p><strong>Hypotheses and Comparison Arms.</strong> The extended study evaluates three hypotheses across structured comparison arms:</p>
+<ul><li><strong>Hypothesis 1 (Spectrum Confounding vs. Model Bias):</strong> Benign diagnosis mix shifts sharply with age in PAD (76.7% melanocytic nevi [NEV] under 50 yrs vs. 94.8% seborrheic keratoses [SEK] at 65+ yrs). Direct standardization across NEV and SEK proportions and within-SEK stratification will test whether elderly specificity gaps ($\Delta\mathrm{Spec} = \mathrm{Spec}_{\ge 65} - \mathrm{Spec}_{&lt;50}$) reflect diagnosis mix or intrinsic model sensitivity to aging skin.</li><li><strong>Hypothesis 2 (Demographic Shortcut Hazard):</strong> Because malignancy prevalence climbs from $36.6\%$ to $77.8\%$, comparing image-only baselines against age-only models and explicit age-fusion or Principal Component Analysis (PCA) interaction arms tests whether explicit age features act as a prevalence shortcut (Yang et al., 2024) that increases older benign false alarms.</li><li><strong>Hypothesis 3 (Demographic-Free Mitigation):</strong> Without age inputs at test time, Group Distributionally Robust Optimization (Group DRO, Sagawa et al., 2020) and block-normalized fusion of age-stable contrast features (M2) with deep embeddings will be tested for reducing elderly specificity gaps within a pragmatic $0.020$ ROC-AUC working tolerance.</li></ul>
+<figure class="prop-fig"><img src="figures/prop_fig2_spectrum_confounding_en.png" alt="Confounding Standardization and Demographic Shortcut Audit on PAD"><figcaption>Figure 2. Exploratory PAD confounding and shortcut checks ($1,224$ lesions, $961$ patients). (A) Direct standardization across NEV and SEK proportions preserves ResNet50 (M4a)'s elderly specificity drop. (B) Age alone predicts malignancy strongly (AUC $0.706$), and explicit age fusion widens elderly false-alarm gaps.</figcaption></figure>
+<p><strong>Preliminary Exploration Status.</strong> Initial exploratory runs on PAD have verified pipeline readiness (<strong>Figure 2</strong>). Early observations indicate that M4a's elderly specificity drop persists after NEV/SEK standardization, explicit age concatenation widens elderly false-alarm gaps, and M2-plus-deep fusion alongside Group DRO show promising mitigation behavior. An exploratory automatic skin-tone fusion test on DDI yielded no meaningful benefit and is excluded from further development.</p>
+<p><strong>Risks and Mitigations.</strong> First, signed difference-in-differences ($\Delta\Delta = \mathrm{Gap}_{\text{new}} - \mathrm{Gap}_{\text{base}}$) can reach significance while worst-group gains or three-group maximum absolute gaps remain exploratory after Holm correction; signed $\Delta\Delta$, absolute-gap reductions, and worst-group CIs will be reported jointly. Second, fold-frozen cuts cause modest realized specificity drift ($79\%\text{--}83\%$, up to $77.0\%\text{--}83.5\%$); dual-error alignment will be audited alongside sensitivity-anchored points. Third, PAD's $15.7\%$ benign biopsy rate and DDI's missing patient identifiers are treated as study boundaries rather than causal claims.</p>
 <hr>
 <h2>4. Substantive Research Plan and Expected Outcomes</h2>
-<p>Following this proposal, work from <strong>December 15 to January 9</strong> centers on rigorous statistical verification, dual-error evaluation, and error analysis (<strong>Table 3</strong>).</p>
-<table><thead><tr><th>Window</th><th>Substantive Research Tasks</th><th>Expected Research Output</th></tr></thead><tbody><tr><td><strong>Dec 7 – Dec 14, 2026</strong></td><td>Finalize research framing, dataset audit tables, and pilot feasibility synthesis</td><td>Written Project Proposal completed</td></tr><tr><td><strong>Dec 15 – Dec 22, 2026</strong></td><td><strong>Dual-Error &amp; Robustness Verification</strong>: evaluate sensitivity-anchored, specificity-anchored, and joint accuracy/balanced-accuracy operating points for Group DRO and feature fusion; audit realized specificity drift and pragmatic AUC tolerance</td><td>Cross-threshold robustness tables and dual-error fairness comparisons</td></tr><tr><td><strong>Dec 23 – Dec 29, 2026</strong></td><td><strong>Multiplicity Audit &amp; Error Analysis</strong>: finalize Holm-Bonferroni family-wise checks (ΔΔ, MaxAbsGap, worst-group CIs); inspect DDI dark-skin false negatives and PAD elderly SEK false positives to identify visual failure patterns</td><td>Error-analysis synthesis and 8-minute English Presentation (Dec 30)</td></tr><tr><td><strong>Dec 31, 2026 – Jan 9, 2027</strong></td><td><strong>Final Synthesis &amp; Reproducibility</strong>: complete 8-section conference-style Final Report and package seed-locked, leak-free analysis scripts</td><td>Conference-style Final Paper and reproducible fairness workflow</td></tr></tbody></table>
-<p><strong>Expected Research Outcomes.</strong> Upon completion, this project will deliver: (1) a reusable, leak-free statistical fairness evaluation framework covering paired tests, patient-clustered resampling, dual-error metrics, and Holm multiplicity control; (2) empirical evidence distinguishing disease-spectrum confounding, demographic shortcut risks, and demographic-free mitigation boundaries; and (3) a fully reproducible analytical pipeline.</p>
+<p>Following this proposal, work from <strong>December 15 to January 9</strong> focuses on statistical verification, dual-error evaluation, and error analysis (<strong>Table 3</strong>).</p>
+<table><thead><tr><th style="text-align:left">Window</th><th style="text-align:left">Substantive Research Tasks</th><th style="text-align:left">Expected Research Output</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Dec 7 – Dec 14, 2026</strong></td><td style="text-align:left">Finalize research framing, cohort tables, and pilot feasibility synthesis</td><td style="text-align:left">Written Project Proposal completed</td></tr><tr><td style="text-align:left"><strong>Dec 15 – Dec 22, 2026</strong></td><td style="text-align:left"><strong>Dual-Error &amp; Robustness Verification:</strong> evaluate sensitivity, specificity, overall accuracy, and balanced-accuracy alignment for Group DRO and feature fusion; audit specificity drift and $0.020$ AUC tolerance</td><td style="text-align:left">Cross-threshold robustness tables and dual-error fairness comparisons</td></tr><tr><td style="text-align:left"><strong>Dec 23 – Dec 29, 2026</strong></td><td style="text-align:left"><strong>Multiplicity Audit &amp; Error Analysis:</strong> verify Holm-Bonferroni families ($\Delta\Delta$, maximum absolute gaps, worst-group CIs); inspect DDI dark-skin false negatives and PAD elderly SEK false positives</td><td style="text-align:left">Error-analysis synthesis and 8-minute English Presentation (Dec 30)</td></tr><tr><td style="text-align:left"><strong>Dec 31, 2026 – Jan 9, 2027</strong></td><td style="text-align:left"><strong>Final Synthesis &amp; Reproducibility:</strong> complete 8-section conference-style Final Report and package seed-locked, leak-free analysis workflow</td><td style="text-align:left">Conference-style Final Paper and reproducible fairness pipeline</td></tr></tbody></table>
+<p><strong>Expected Research Outcomes.</strong> Upon completion, the project will deliver:</p>
+<ul><li><strong>Statistical Evaluation Framework:</strong> A leak-free pipeline integrating paired DeLong/McNemar tests, patient-clustered resampling, dual-error metrics, and Holm multiplicity control.</li><li><strong>Empirical Evidence &amp; Reproducible Workflow:</strong> Clear evidence distinguishing spectrum confounding, demographic shortcut hazards, and demographic-free mitigation boundaries within a reproducible codebase.</li></ul>
 <hr>
-<p><strong>References.</strong> Daneshjou et al. (<em>Sci Adv</em>, 2022, DOI: 10.1126/sciadv.abq6147); Sagawa et al. (<em>ICLR</em>, 2020); Lin et al. (<em>Nat Commun</em>, 2023, DOI: 10.1038/s41467-023-41974-4); Yang et al. (<em>Nat Med</em>, 2024, DOI: 10.1038/s41591-024-03113-4); Pacheco &amp; Krohling (<em>Comput Biol Med</em>, 2020, DOI: 10.1016/j.compbiomed.2019.103545).</p></div></body></html>
+<p class="refs"><strong>References.</strong> Daneshjou et al. (<em>Sci Adv</em>, 2022, DOI: 10.1126/sciadv.abq6147); Sagawa et al. (<em>ICLR</em>, 2020); Lin et al. (<em>Nat Commun</em>, 2023, DOI: 10.1038/s41467-023-41974-4); Yang et al. (<em>Nat Med</em>, 2024, DOI: 10.1038/s41591-024-03113-4); Pacheco &amp; Krohling (<em>Comput Biol Med</em>, 2020, DOI: 10.1016/j.compbiomed.2019.103545).</p></div></body></html>
