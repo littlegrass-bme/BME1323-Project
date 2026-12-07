@@ -27,8 +27,8 @@ recomputed per threshold.
 
 Outputs
 -------
-outputs/tables/Table8_Key_Point_Inference.csv
-outputs/tables/key_point_inference.json
+outputs/ddi/tables/Table8_Key_Point_Inference.csv
+outputs/ddi/tables/key_point_inference.json
 """
 
 from __future__ import annotations
@@ -46,8 +46,8 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parents[1]
-PRED = ROOT / "outputs" / "predictions"
-TABLES = ROOT / "outputs" / "tables"
+PRED = ROOT / "outputs" / "ddi" / "predictions"
+TABLES = ROOT / "outputs" / "ddi" / "tables"
 
 MODELS = ["M1", "M2", "M3a", "M3b", "M4a", "M4b"]
 GROUPS = [("FST I-II", 12), ("FST III-IV", 34), ("FST V-VI", 56)]

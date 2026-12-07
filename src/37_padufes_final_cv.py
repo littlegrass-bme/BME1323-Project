@@ -24,9 +24,9 @@ Outputs
 -------
 cache/padufes/final_analysis.csv              locked per-image analysis table
 cache/padufes/final_nested_cv.csv             lesion-level table with fold ids
-outputs/tables/PAD_Table19_Final_Cohorts.csv
-outputs/tables/PAD_Table20_Fold_Composition.csv
-outputs/tables/padufes_final_cv.json
+outputs/pad/tables/PAD_Table19_Final_Cohorts.csv
+outputs/pad/tables/PAD_Table20_Fold_Composition.csv
+outputs/pad/tables/padufes_final_cv.json
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "cache" / "padufes"
-OUT_DIR = ROOT / "outputs" / "tables"
+OUT_DIR = ROOT / "outputs" / "pad" / "tables"
 SEED = 42
 N_OUTER = 5
 N_INNER = 4

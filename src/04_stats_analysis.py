@@ -46,8 +46,8 @@ if hasattr(sys.stdout, "reconfigure"):
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "cache"
-PRED = ROOT / "outputs" / "predictions"
-TABLES = ROOT / "outputs" / "tables"
+PRED = ROOT / "outputs" / "ddi" / "predictions"
+TABLES = ROOT / "outputs" / "ddi" / "tables"
 TABLES.mkdir(parents=True, exist_ok=True)
 
 SEED = 42
@@ -1157,7 +1157,7 @@ def main() -> int:
                 "name": "empirical inner ROC operating point",
                 "target_specificity": 0.80,
                 "calibrated_inside": "inner OOF benign scores of each outer fold",
-                "tau_source": "outputs/predictions/fold_params.json",
+                "tau_source": "outputs/ddi/predictions/fold_params.json",
             },
             "multiple_comparison": {
                 "method": "Holm-Bonferroni step-down, monotone, capped at 1.0",

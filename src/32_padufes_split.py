@@ -24,9 +24,9 @@ Outputs
 -------
 cache/padufes/split_patient.csv
 cache/padufes/folds_patient.csv
-outputs/tables/PAD_Table8_Split_Verification.csv
-outputs/tables/PAD_Table9_TestSet_Projection.csv
-outputs/tables/padufes_split.json
+outputs/pad/tables/PAD_Table8_Split_Verification.csv
+outputs/pad/tables/PAD_Table9_TestSet_Projection.csv
+outputs/pad/tables/padufes_split.json
 """
 
 from __future__ import annotations
@@ -44,7 +44,7 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT = Path(__file__).resolve().parents[1]
 META = ROOT / "cache" / "padufes" / "metadata.csv"
 CACHE = ROOT / "cache" / "padufes"
-OUT_DIR = ROOT / "outputs" / "tables"
+OUT_DIR = ROOT / "outputs" / "pad" / "tables"
 CACHE.mkdir(parents=True, exist_ok=True)
 
 MALIGNANT = {"BCC", "SCC", "MEL"}

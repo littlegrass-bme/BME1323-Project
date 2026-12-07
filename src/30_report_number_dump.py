@@ -18,7 +18,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parents[1]
-T = ROOT / "outputs" / "tables"
+T = ROOT / "outputs" / "ddi" / "tables"
 MODELS = ["M1", "M2", "M3a", "M3b", "M4a", "M4b"]
 SCOPES = ["Overall", "FST I-II", "FST III-IV", "FST V-VI"]
 

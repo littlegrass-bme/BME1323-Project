@@ -36,10 +36,10 @@ Outputs
 -------
 cache/padufes/image_manifest.csv        per-image audit record (local only)
 cache/padufes/duplicate_pairs.csv       every confirmed near-duplicate pair
-outputs/tables/PAD_Table14_Image_Manifest.csv      summary, no per-image rows
-outputs/tables/PAD_Table15_Duplicate_Audit.csv     duplicate classes and conflicts
-outputs/tables/PAD_Table16_Image_Properties.csv    property distributions
-outputs/tables/padufes_images.json
+outputs/pad/tables/PAD_Table14_Image_Manifest.csv      summary, no per-image rows
+outputs/pad/tables/PAD_Table15_Duplicate_Audit.csv     duplicate classes and conflicts
+outputs/pad/tables/PAD_Table16_Image_Properties.csv    property distributions
+outputs/pad/tables/padufes_images.json
 """
 
 from __future__ import annotations
@@ -64,7 +64,7 @@ ROOT = Path(__file__).resolve().parents[1]
 META = ROOT / "cache" / "padufes" / "metadata.csv"
 IMG_DIR = ROOT / "cache" / "padufes" / "images"
 CACHE = ROOT / "cache" / "padufes"
-OUT_DIR = ROOT / "outputs" / "tables"
+OUT_DIR = ROOT / "outputs" / "pad" / "tables"
 CACHE.mkdir(parents=True, exist_ok=True)
 
 TARGET_SIZE = 224

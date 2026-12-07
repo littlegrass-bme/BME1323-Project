@@ -16,7 +16,7 @@ Runtime
 -------
 Per image, batch size 1, 10 warm-up passes, time.perf_counter(), with
 torch.cuda.synchronize() around every GPU forward. Results are written to
-outputs/predictions/per_image_runtime.csv.
+outputs/ddi/predictions/per_image_runtime.csv.
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "ddi_data"
 IMG_DIR = DATA_DIR / "Files_files"
 CACHE = ROOT / "cache"
-PRED_DIR = ROOT / "outputs" / "predictions"
+PRED_DIR = ROOT / "outputs" / "ddi" / "predictions"
 CACHE.mkdir(parents=True, exist_ok=True)
 PRED_DIR.mkdir(parents=True, exist_ok=True)
 

@@ -35,10 +35,10 @@ H. Duplicate risk: repeated images per lesion, and lesions shared across
 
 Outputs
 -------
-outputs/tables/PAD_Table1_Provenance.csv
-outputs/tables/PAD_Table2_Diagnostic_Biopsy.csv
-outputs/tables/PAD_Table3_Age_Distribution.csv
-outputs/tables/padufes_audit.json
+outputs/pad/tables/PAD_Table1_Provenance.csv
+outputs/pad/tables/PAD_Table2_Diagnostic_Biopsy.csv
+outputs/pad/tables/PAD_Table3_Age_Distribution.csv
+outputs/pad/tables/padufes_audit.json
 """
 
 from __future__ import annotations
@@ -56,7 +56,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 ROOT = Path(__file__).resolve().parents[1]
 META = ROOT / "cache" / "padufes" / "metadata.csv"
-OUT_DIR = ROOT / "outputs" / "tables"
+OUT_DIR = ROOT / "outputs" / "pad" / "tables"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Pinned from the Mendeley Data API record for doi:10.17632/zr7vgbcyr2.1.

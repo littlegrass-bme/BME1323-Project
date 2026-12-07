@@ -28,8 +28,8 @@ experiment script.
 
 Outputs
 -------
-outputs/figures/FigS3_Preprocess_Samples.png
-outputs/tables/preprocess_variant_params.json
+outputs/ddi/figures/FigS3_Preprocess_Samples.png
+outputs/ddi/tables/preprocess_variant_params.json
 cache/preprocess/  (derived images, git-ignored)
 """
 
@@ -54,9 +54,9 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "ddi_data"
 IMG = DATA / "Files_files"
-PRED = ROOT / "outputs" / "predictions"
-TABLES = ROOT / "outputs" / "tables"
-FIGS = ROOT / "outputs" / "figures"
+PRED = ROOT / "outputs" / "ddi" / "predictions"
+TABLES = ROOT / "outputs" / "ddi" / "tables"
+FIGS = ROOT / "outputs" / "ddi" / "figures"
 CACHE = ROOT / "cache" / "preprocess"
 CACHE.mkdir(parents=True, exist_ok=True)
 

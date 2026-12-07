@@ -21,9 +21,9 @@ Deterministic rule (fixed before looking at any downstream result)
 
 Outputs
 -------
-outputs/predictions/inclusion_manifest.csv   one row per image, with decision
-outputs/tables/TableS7_Inclusion_Manifest_Summary.csv   group x outcome counts
-outputs/tables/inclusion_manifest.json       machine-readable record
+outputs/ddi/predictions/inclusion_manifest.csv   one row per image, with decision
+outputs/ddi/tables/TableS7_Inclusion_Manifest_Summary.csv   group x outcome counts
+outputs/ddi/tables/inclusion_manifest.json       machine-readable record
 """
 
 from __future__ import annotations
@@ -40,8 +40,8 @@ if hasattr(sys.stdout, "reconfigure"):
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "ddi_data"
-PRED = ROOT / "outputs" / "predictions"
-OUT_T = ROOT / "outputs" / "tables"
+PRED = ROOT / "outputs" / "ddi" / "predictions"
+OUT_T = ROOT / "outputs" / "ddi" / "tables"
 PRED.mkdir(parents=True, exist_ok=True)
 
 GROUP_LABELS = {12: "FST I-II", 34: "FST III-IV", 56: "FST V-VI"}

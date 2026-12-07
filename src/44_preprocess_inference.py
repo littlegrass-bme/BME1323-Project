@@ -29,9 +29,9 @@ Three additions, and why each is needed
 
 Outputs
 -------
-outputs/tables/Table10_Preprocess_Paired_Tests.csv   (rewritten, with Holm)
-outputs/tables/Table11_Preprocess_Gap_Paired.csv     (gap differences)
-outputs/tables/preprocess_inference.json
+outputs/ddi/tables/Table10_Preprocess_Paired_Tests.csv   (rewritten, with Holm)
+outputs/ddi/tables/Table11_Preprocess_Gap_Paired.csv     (gap differences)
+outputs/ddi/tables/preprocess_inference.json
 """
 
 from __future__ import annotations
@@ -48,8 +48,8 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parents[1]
-PRED = ROOT / "outputs" / "predictions"
-TABLES = ROOT / "outputs" / "tables"
+PRED = ROOT / "outputs" / "ddi" / "predictions"
+TABLES = ROOT / "outputs" / "ddi" / "tables"
 CACHE = ROOT / "cache"
 CACHE.mkdir(exist_ok=True)
 

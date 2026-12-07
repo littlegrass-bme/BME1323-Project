@@ -15,8 +15,8 @@ Checks
 
 Outputs
 -------
-outputs/tables/image_content_audit.json          machine-readable record
-outputs/tables/TableS3_Image_Content_Audit.csv   human-readable summary
+outputs/ddi/tables/image_content_audit.json          machine-readable record
+outputs/ddi/tables/TableS3_Image_Content_Audit.csv   human-readable summary
 
 Exit code is non-zero if exact duplicates exist, any image is unreadable, or the
 ID / filename pairing has unexplained exceptions. Near duplicates are reported
@@ -43,7 +43,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "ddi_data"
 META_PATH = DATA_DIR / "ddi_metadata.csv"
 IMG_DIR = DATA_DIR / "Files_files"
-OUT_DIR = ROOT / "outputs" / "tables"
+OUT_DIR = ROOT / "outputs" / "ddi" / "tables"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 GROUP_LABELS = {12: "FST I-II", 34: "FST III-IV", 56: "FST V-VI"}

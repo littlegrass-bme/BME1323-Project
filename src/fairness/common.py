@@ -75,7 +75,7 @@ def compute_metrics(y: np.ndarray, p: np.ndarray, d: np.ndarray) -> dict:
 
 def load_ddi_bundle() -> dict:
     """Load exact locked 651-image DDI sample, cached features, and 5x4 splits."""
-    man = pd.read_csv(ROOT / "outputs" / "predictions" / "inclusion_manifest.csv")
+    man = pd.read_csv(ROOT / "outputs" / "ddi" / "predictions" / "inclusion_manifest.csv")
     man["included"] = man["included"].astype(str).str.lower().isin(["true", "1"])
     man["malignant"] = man["malignant"].astype(str).str.lower().isin(["true", "1"])
     inc = man[man["included"]].reset_index(drop=True)

@@ -14,8 +14,8 @@ better to know it up front.
 
 Outputs
 -------
-outputs/tables/preprocess_image_profile.csv     per-image measurements
-outputs/tables/preprocess_profile_summary.json  aggregate + group comparison
+outputs/ddi/tables/preprocess_image_profile.csv     per-image measurements
+outputs/ddi/tables/preprocess_profile_summary.json  aggregate + group comparison
 """
 
 from __future__ import annotations
@@ -36,8 +36,8 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "ddi_data"
 IMG = DATA / "Files_files"
-PRED = ROOT / "outputs" / "predictions"
-TABLES = ROOT / "outputs" / "tables"
+PRED = ROOT / "outputs" / "ddi" / "predictions"
+TABLES = ROOT / "outputs" / "ddi" / "tables"
 TABLES.mkdir(parents=True, exist_ok=True)
 
 GROUP_LABELS = {12: "FST I-II", 34: "FST III-IV", 56: "FST V-VI"}

@@ -31,12 +31,12 @@ The three discrepancies and their causes
 
 Outputs
 -------
-outputs/tables/PAD_Table22_Reconciliation.csv
-outputs/tables/PAD_Table23_Final_Locked_Counts.csv
-outputs/tables/PAD_Table24_Age_Groups_Locked.csv
+outputs/pad/tables/PAD_Table22_Reconciliation.csv
+outputs/pad/tables/PAD_Table23_Final_Locked_Counts.csv
+outputs/pad/tables/PAD_Table24_Age_Groups_Locked.csv
 cache/padufes/final_locked_analysis.csv
 cache/padufes/final_locked_lesions.csv
-outputs/tables/padufes_acceptance.json
+outputs/pad/tables/padufes_acceptance.json
 """
 
 from __future__ import annotations
@@ -53,7 +53,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "cache" / "padufes"
-OUT_DIR = ROOT / "outputs" / "tables"
+OUT_DIR = ROOT / "outputs" / "pad" / "tables"
 META = CACHE / "metadata.csv"
 FULL = CACHE / "analysis_set_with_exclusions.csv"
 

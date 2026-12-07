@@ -15,8 +15,8 @@ Checks
 
 Outputs
 -------
-outputs/tables/disease_label_audit.json         machine-readable record
-outputs/tables/TableS4_Disease_Label_Audit.csv  human-readable summary
+outputs/ddi/tables/disease_label_audit.json         machine-readable record
+outputs/ddi/tables/TableS4_Disease_Label_Audit.csv  human-readable summary
 
 Nothing in ddi_data/ is ever written. This script only reads.
 """
@@ -37,7 +37,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 ROOT = Path(__file__).resolve().parents[1]
 META_PATH = ROOT / "ddi_data" / "ddi_metadata.csv"
-OUT_DIR = ROOT / "outputs" / "tables"
+OUT_DIR = ROOT / "outputs" / "ddi" / "tables"
 PRIOR_AUDIT = OUT_DIR / "data_audit.json"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 

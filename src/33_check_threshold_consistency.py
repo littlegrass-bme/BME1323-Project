@@ -10,8 +10,8 @@ import pandas as pd
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parents[1]
-PRED = ROOT / "outputs" / "predictions"
-TABLES = ROOT / "outputs" / "tables"
+PRED = ROOT / "outputs" / "ddi" / "predictions"
+TABLES = ROOT / "outputs" / "ddi" / "tables"
 
 MODELS = ["M1", "M2", "M3a", "M3b", "M4a", "M4b"]
 

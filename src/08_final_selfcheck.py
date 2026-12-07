@@ -2,7 +2,7 @@
 
 Delivery gate for the BME1323 pilot. Verifies the numbers quoted in
 reports/pilot_summary.md (now written in Chinese) against
-outputs/tables/stats_results.json, plus the repo-compliance rules
+outputs/ddi/tables/stats_results.json, plus the repo-compliance rules
 (5 MB cap, git-ignore policy, 300 DPI figures).
 
 Checks
@@ -40,9 +40,9 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parents[1]
-PRED = ROOT / "outputs" / "predictions"
-TABLES = ROOT / "outputs" / "tables"
-FIGS = ROOT / "outputs" / "figures"
+PRED = ROOT / "outputs" / "ddi" / "predictions"
+TABLES = ROOT / "outputs" / "ddi" / "tables"
+FIGS = ROOT / "outputs" / "ddi" / "figures"
 REPORT = ROOT / "reports" / "中文实验进展报告.md"
 STATS = TABLES / "stats_results.json"
 
@@ -88,10 +88,10 @@ AUDIT_JSONS = [
 
 # Regenerable per-image intermediates: must be ignored, never committed.
 REGENERABLE = [
-    "outputs/predictions/inner_oof_probs.csv",
-    "outputs/predictions/oof_by_threshold.csv",
-    "outputs/predictions/per_image_runtime.csv",
-    "outputs/predictions/fold_params.json",
+    "outputs/ddi/predictions/inner_oof_probs.csv",
+    "outputs/ddi/predictions/oof_by_threshold.csv",
+    "outputs/ddi/predictions/per_image_runtime.csv",
+    "outputs/ddi/predictions/fold_params.json",
 ]
 # Raw data / cache paths that must stay ignored.
 # NOTE: the supplementary-dataset (DermaCon / PAD-UFES) artifacts are produced by
@@ -104,11 +104,11 @@ MUST_IGNORE = [
     "DermaCon_data/",
     "cache/",
     "cache/dermacon/",
-    "outputs/predictions/probe.npy",
+    "outputs/ddi/predictions/probe.npy",
 ] + REGENERABLE
 # Deliverables that must stay commit-able (never ignored).
-MUST_NOT_IGNORE = ["outputs/predictions/oof_probabilities.csv"] + [
-    f"outputs/figures/{stem}.png" for stem in FIGURES
+MUST_NOT_IGNORE = ["outputs/ddi/predictions/oof_probabilities.csv"] + [
+    f"outputs/ddi/figures/{stem}.png" for stem in FIGURES
 ]
 
 failures: list[str] = []

@@ -35,10 +35,10 @@ metric, not merely above a hand-picked number.
 
 Outputs
 -------
-outputs/tables/duplicate_adjudication.json
-outputs/tables/TableS5_Duplicate_Adjudication.csv
-outputs/tables/TableS6_Duplicate_Negative_Control.csv
-outputs/figures/FigS1_Duplicate_Pairs.png
+outputs/ddi/tables/duplicate_adjudication.json
+outputs/ddi/tables/TableS5_Duplicate_Adjudication.csv
+outputs/ddi/tables/TableS6_Duplicate_Negative_Control.csv
+outputs/ddi/figures/FigS1_Duplicate_Pairs.png
 """
 
 from __future__ import annotations
@@ -59,8 +59,8 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "ddi_data"
 IMG = DATA / "Files_files"
-OUT_T = ROOT / "outputs" / "tables"
-OUT_F = ROOT / "outputs" / "figures"
+OUT_T = ROOT / "outputs" / "ddi" / "tables"
+OUT_F = ROOT / "outputs" / "ddi" / "figures"
 OUT_T.mkdir(parents=True, exist_ok=True)
 OUT_F.mkdir(parents=True, exist_ok=True)
 

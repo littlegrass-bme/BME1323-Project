@@ -27,11 +27,11 @@ and the choice is left to the reviewer:
 
 Outputs
 -------
-outputs/tables/PAD_Table4_Inclusion_Flow.csv
-outputs/tables/PAD_Table5_Age_Schemes.csv
-outputs/tables/PAD_Table6_CI_Projection.csv
-outputs/tables/PAD_Table7_AgeConflict_Sensitivity.csv
-outputs/tables/padufes_inclusion.json
+outputs/pad/tables/PAD_Table4_Inclusion_Flow.csv
+outputs/pad/tables/PAD_Table5_Age_Schemes.csv
+outputs/pad/tables/PAD_Table6_CI_Projection.csv
+outputs/pad/tables/PAD_Table7_AgeConflict_Sensitivity.csv
+outputs/pad/tables/padufes_inclusion.json
 """
 
 from __future__ import annotations
@@ -48,7 +48,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 ROOT = Path(__file__).resolve().parents[1]
 META = ROOT / "cache" / "padufes" / "metadata.csv"
-OUT_DIR = ROOT / "outputs" / "tables"
+OUT_DIR = ROOT / "outputs" / "pad" / "tables"
 
 MALIGNANT = {"BCC", "SCC", "MEL"}
 BENIGN = {"NEV", "SEK"}

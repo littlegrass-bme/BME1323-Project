@@ -14,8 +14,8 @@ English labels, 300 dpi, matching the DDI pilot figure conventions.
 
 Outputs
 -------
-outputs/figures/FigPAD1_Inclusion_Flow.png / .pdf
-outputs/figures/FigPAD2_Age_Distribution.png / .pdf
+outputs/pad/figures/FigPAD1_Inclusion_Flow.png / .pdf
+outputs/pad/figures/FigPAD2_Age_Distribution.png / .pdf
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "cache" / "padufes"
-OUT_DIR = ROOT / "outputs" / "figures"
+OUT_DIR = ROOT / "outputs" / "pad" / "figures"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
@@ -52,7 +52,7 @@ def fig_flow() -> None:
     # All locked numbers come from the acceptance record, which is the single
     # source of truth after reconciliation. Reading the older dedup/criteria
     # JSONs here is what let stale counts reach the figure in the first place.
-    acc = json.loads((ROOT / "outputs" / "tables" / "padufes_acceptance.json").read_text(encoding="utf-8"))
+    acc = json.loads((ROOT / "outputs" / "pad" / "tables" / "padufes_acceptance.json").read_text(encoding="utf-8"))
     locked = {r["cohort"] + "|" + r["unit"]: r for r in acc["locked_counts"]}
 
     n_raw = locked["raw release|images"]["total"]

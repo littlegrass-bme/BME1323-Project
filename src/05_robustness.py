@@ -17,14 +17,14 @@ gaps, then check whether the sign and the model ranking of the gaps survive.
 Single source of truth
 ----------------------
 Every reported metric value and 95% CI for the primary tau80 rule is taken from
-outputs/tables/stats_results.json, not recomputed here. The per-image labels are
+outputs/ddi/tables/stats_results.json, not recomputed here. The per-image labels are
 still read so the two alternative rules can be scored, and the tau80 numbers are
 re-derived only to assert that they reproduce the sidecar exactly.
 
 Outputs
 -------
-outputs/tables/Table5_Robustness_Thresholds.csv
-outputs/predictions/oof_by_threshold.csv
+outputs/ddi/tables/Table5_Robustness_Thresholds.csv
+outputs/ddi/predictions/oof_by_threshold.csv
 """
 
 from __future__ import annotations
@@ -41,8 +41,8 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parents[1]
-PRED = ROOT / "outputs" / "predictions"
-TABLES = ROOT / "outputs" / "tables"
+PRED = ROOT / "outputs" / "ddi" / "predictions"
+TABLES = ROOT / "outputs" / "ddi" / "tables"
 MODELS = ["M1", "M2", "M3a", "M3b", "M4a", "M4b"]
 RULES = ["tau80", "tau0.5", "tauJ"]
 SCHEMA_EXPECTED_PREFIX = "2."

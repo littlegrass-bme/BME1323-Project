@@ -31,7 +31,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 ROOT = Path(__file__).resolve().parents[1]
-FIGDIR = ROOT / "outputs" / "figures"
+FIGDIR = ROOT / "outputs" / "ddi" / "figures"
 
 FIGURES = [
     "Fig1_Fairness_Metrics_by_SkinTone",

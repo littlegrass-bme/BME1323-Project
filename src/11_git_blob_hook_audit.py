@@ -21,7 +21,7 @@ commits, removes, or rewrites anything.
 
 Outputs
 -------
-outputs/tables/git_blob_hook_audit.json
+outputs/ddi/tables/git_blob_hook_audit.json
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_DIR = ROOT / "outputs" / "tables"
+OUT_DIR = ROOT / "outputs" / "ddi" / "tables"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 MAX_BYTES = 5 * 1024 * 1024
@@ -210,9 +210,9 @@ def main() -> int:
     print("\n-- Per-image prediction artefacts --")
     pred = []
     for name, role, keep in PREDICTION_FILES:
-        p = ROOT / "outputs" / "predictions" / name
+        p = ROOT / "outputs" / "ddi" / "predictions" / name
         size = p.stat().st_size if p.is_file() else -1
-        tracked_flag = f"outputs/predictions/{name}" in tracked
+        tracked_flag = f"outputs/ddi/predictions/{name}" in tracked
         if name.endswith(".json"):
             rows_n = None
         else:
@@ -239,14 +239,14 @@ def main() -> int:
 
     policy = [
         "# keep the 656-row core deliverable",
-        "!outputs/predictions/oof_probabilities.csv",
+        "!outputs/ddi/predictions/oof_probabilities.csv",
         "# keep bulky regenerable intermediates local",
-        "outputs/predictions/inner_oof_probs.csv",
-        "outputs/predictions/oof_by_threshold.csv",
-        "outputs/predictions/per_image_runtime.csv",
-        "outputs/predictions/fold_params.json",
+        "outputs/ddi/predictions/inner_oof_probs.csv",
+        "outputs/ddi/predictions/oof_by_threshold.csv",
+        "outputs/ddi/predictions/per_image_runtime.csv",
+        "outputs/ddi/predictions/fold_params.json",
     ]
-    print("\n  proposed .gitignore block for outputs/predictions/:")
+    print("\n  proposed .gitignore block for outputs/ddi/predictions/:")
     for line in policy:
         print(f"    {line}")
 

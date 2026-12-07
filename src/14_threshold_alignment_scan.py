@@ -51,10 +51,10 @@ threshold_scan.json, never into the assignment table.
 
 Outputs
 -------
-outputs/predictions/threshold_assignments.csv   per model, per fold, per target
-outputs/tables/Table6_Threshold_Alignment_Scan.csv     long format, all targets
-outputs/tables/Table7_Key_Operating_Points.csv         the three pre-set key points
-outputs/tables/threshold_scan.json                     machine-readable record,
+outputs/ddi/predictions/threshold_assignments.csv   per model, per fold, per target
+outputs/ddi/tables/Table6_Threshold_Alignment_Scan.csv     long format, all targets
+outputs/ddi/tables/Table7_Key_Operating_Points.csv         the three pre-set key points
+outputs/ddi/tables/threshold_scan.json                     machine-readable record,
                                                        incl. per-fold audits
 """
 
@@ -72,8 +72,8 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parents[1]
-PRED = ROOT / "outputs" / "predictions"
-TABLES = ROOT / "outputs" / "tables"
+PRED = ROOT / "outputs" / "ddi" / "predictions"
+TABLES = ROOT / "outputs" / "ddi" / "tables"
 TABLES.mkdir(parents=True, exist_ok=True)
 
 # Shared threshold implementations, imported rather than re-implemented, so that

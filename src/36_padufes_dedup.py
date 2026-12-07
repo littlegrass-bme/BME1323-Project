@@ -33,9 +33,9 @@ Nothing is deleted from disk. Exclusions live in the analysis tables only.
 
 Outputs
 -------
-outputs/tables/PAD_Table17_Duplicate_Adjudication.csv
+outputs/pad/tables/PAD_Table17_Duplicate_Adjudication.csv
 cache/padufes/analysis_set.csv
-outputs/tables/padufes_dedup.json
+outputs/pad/tables/padufes_dedup.json
 """
 
 from __future__ import annotations
@@ -55,7 +55,7 @@ META = ROOT / "cache" / "padufes" / "metadata.csv"
 MAN = ROOT / "cache" / "padufes" / "image_manifest.csv"
 PAIRS = ROOT / "cache" / "padufes" / "duplicate_pairs.csv"
 CACHE = ROOT / "cache" / "padufes"
-OUT_DIR = ROOT / "outputs" / "tables"
+OUT_DIR = ROOT / "outputs" / "pad" / "tables"
 
 MALIGNANT = {"BCC", "SCC", "MEL"}
 BENIGN = {"NEV", "SEK"}

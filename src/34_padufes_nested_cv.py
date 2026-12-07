@@ -37,8 +37,8 @@ Outputs
 -------
 cache/padufes/nested_cv_lesion.csv
 cache/padufes/nested_cv_patient.csv
-outputs/tables/PAD_Table13_Nested_CV.csv
-outputs/tables/padufes_nested_cv.json
+outputs/pad/tables/PAD_Table13_Nested_CV.csv
+outputs/pad/tables/padufes_nested_cv.json
 """
 
 from __future__ import annotations
@@ -56,7 +56,7 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT = Path(__file__).resolve().parents[1]
 META = ROOT / "cache" / "padufes" / "metadata.csv"
 CACHE = ROOT / "cache" / "padufes"
-OUT_DIR = ROOT / "outputs" / "tables"
+OUT_DIR = ROOT / "outputs" / "pad" / "tables"
 CACHE.mkdir(parents=True, exist_ok=True)
 
 MALIGNANT = {"BCC", "SCC", "MEL"}

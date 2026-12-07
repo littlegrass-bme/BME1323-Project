@@ -23,9 +23,9 @@ that affects under the approved rule.
 
 Outputs
 -------
-outputs/tables/PAD_Table11_AgeConflict_Locked.csv
-outputs/tables/PAD_Table12_Analysis_Cohorts.csv
-outputs/tables/padufes_criteria.json
+outputs/pad/tables/PAD_Table11_AgeConflict_Locked.csv
+outputs/pad/tables/PAD_Table12_Analysis_Cohorts.csv
+outputs/pad/tables/padufes_criteria.json
 """
 
 from __future__ import annotations
@@ -42,7 +42,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 ROOT = Path(__file__).resolve().parents[1]
 META = ROOT / "cache" / "padufes" / "metadata.csv"
-OUT_DIR = ROOT / "outputs" / "tables"
+OUT_DIR = ROOT / "outputs" / "pad" / "tables"
 
 MALIGNANT = {"BCC", "SCC", "MEL"}
 BENIGN = {"NEV", "SEK"}

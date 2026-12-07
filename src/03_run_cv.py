@@ -34,7 +34,7 @@ natural prevalence scale so that Brier score and calibration are honest.
 Analysis sample (round 3)
 -------------------------
 The raw metadata still holds 656 images, but 5 of them are excluded by the
-derived inclusion manifest (`outputs/predictions/inclusion_manifest.csv`):
+derived inclusion manifest (`outputs/ddi/predictions/inclusion_manifest.csv`):
 291/405, 292/406, 293/407 are one photograph at two encodings and the
 lower-resolution member is dropped (291, 292, 293); 297 and 546 are the same
 photograph but carry CONFLICTING skin-tone labels, so the whole group is
@@ -51,12 +51,12 @@ while reporting how far the naive "first 651 rows" slice would be off.
 
 Outputs
 -------
-outputs/predictions/oof_probabilities.csv   long format, 651 x 6 models
-outputs/predictions/inner_oof_probs.csv     inner OOF probs per outer fold
-outputs/predictions/fold_params.json        per-fold hyper-params, tau_k, timings,
+outputs/ddi/predictions/oof_probabilities.csv   long format, 651 x 6 models
+outputs/ddi/predictions/inner_oof_probs.csv     inner OOF probs per outer fold
+outputs/ddi/predictions/fold_params.json        per-fold hyper-params, tau_k, timings,
                                             plus a _provenance block (sample size,
                                             excluded DDI_IDs, alignment evidence)
-outputs/tables/TableS2_Fold_Thresholds.csv  tau_k stability across folds
+outputs/ddi/tables/TableS2_Fold_Thresholds.csv  tau_k stability across folds
 """
 
 from __future__ import annotations
@@ -96,8 +96,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "cache"
 DATA = ROOT / "ddi_data"
 IMG_DIR = DATA / "Files_files"
-PRED = ROOT / "outputs" / "predictions"
-TABLES = ROOT / "outputs" / "tables"
+PRED = ROOT / "outputs" / "ddi" / "predictions"
+TABLES = ROOT / "outputs" / "ddi" / "tables"
 for d in (PRED, TABLES):
     d.mkdir(parents=True, exist_ok=True)
 

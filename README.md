@@ -1,99 +1,56 @@
-# BME1323-Project
+# BME1323-Project: Evaluating and Mitigating Demographic Disparities in Skin-Lesion Classification
 
-Pilot experiment, statistical testing and visualisation for the BME1323 course project.
+Independent course research project for **ShanghaiTech BME1323 (Medical Statistics and Data Analysis)**.
 
-**Topic.** Performance, calibration and skin-tone fairness of classical image statistics,
-traditional machine learning, and deep features in malignant skin lesion classification on
-the Stanford Diverse Dermatology Images (DDI) dataset.
+**Core Research Question.** Does improving overall diagnostic performance (from simple color statistics to pretrained deep features) automatically improve demographic fairness across skin tones and age groups? If not, how can we mitigate subgroup disparities without adding training samples or relying on demographic shortcuts?
 
-## What is here
+## Key Findings (Frozen)
 
-```
-docs/
-  BME1323_Research_Plan_v4.md   研究方案（分组口径、模型阶梯、统计方法）
-  AI_EXECUTION_PLAN.md          详细执行规范与验收标准
-  Final Project 项目要求.md       课程要求原文
-  统计学分析.md                  统计方法说明
-  数据库使用.md                  数据集筛选与纳入排除清单
-  worklogs/                     过程记录
-src/
-  01_audit_data.py        metadata and image-readability audit, resolution profile
-  02_extract_features.py  M1 (24-d), M2 (36-d) hand-crafted; frozen ResNet50 (2048-d)
-                          and ViT-B/16 (768-d); per-image runtime instrumentation
-  03_run_cv.py            outer 5-fold x inner 4-fold nested CV, leak-free tau_k
-  04_stats_analysis.py    group tests, DeLong, bootstrap CIs, McNemar, runtime tests
-  05_robustness.py        threshold robustness (80% specificity vs 0.5 vs Youden's J)
-  06_plot_figures.py      Fig1-Fig4 (300 DPI PNG + vector PDF) and Markdown tables
-  07_check_figures.py     renderer-bbox layout audit for clipping and overlap
-  08_final_selfcheck.py   delivery gate: OOF integrity, inventory, report cross-check
-scripts/
-  precommit_size_check.ps1  blocks any commit with a file > 5 MB or a data/weight path
-outputs/
-  predictions/  per-image OOF probabilities and runtime (light CSV only)
-  tables/       Table1-Table5, TableS1-S2, each as .csv and .md, plus stats_results.json
-  figures/      Fig1-Fig4 as PNG and PDF
+1. **Higher overall AUC does not guarantee fairness.** Pretrained ResNet50 (`M4a`) and ViT-B/16 (`M4b`) substantially outperform color baselines (`M1–M3b`) in overall ROC-AUC on both **DDI** (0.737 vs 0.599) and **PAD-UFES-20** (0.954 vs 0.859). At 80% target specificity, `M1` and `M3a` show Holm-significant dark-skin sensitivity deficits on DDI (`ΔSens` −0.233 / −0.257, Holm *p* = 0.042), whereas `M4a` shows a Holm-significant elderly specificity drop on PAD (`ΔSpec` −0.155, Holm *p* = 0.006) that persists even within the same benign diagnosis (`SEK` direct standardization −0.189). Non-significance in DDI deep probes (`n_dark_malignant = 48`) does not prove fairness.
+2. **Explicit demographic fusion exploits prevalence shortcuts and worsens disparities.** On PAD, age alone (`D1`) predicts malignancy with AUC 0.706 because malignancy prevalence climbs from 36.6% (`<50`) to 77.8% (`≥65`). Appending age (`D2`/`D4`) nudges overall AUC (+0.006) while worsening elderly `ΔSpec` from −0.155 to −0.252 / −0.266 (*p* ≤ 0.003).
+3. **Targeted mitigation without demographic inputs at test time.** Fusing 36-d local color-contrast features (`M2`) with ResNet50 (`M2+M4a`) lifts PAD AUC to 0.942 (+0.023, **Holm *p* = 0.002**) and narrows `ΔSpec` to −0.058 (*p* = 0.012). Applying **Group DRO** (`A2`) to PAD `M4b` preserves non-inferior AUC (0.946 vs 0.954, pre-specified margin −0.020), shifts signed `ΔSpec` to +0.006 (`ΔΔSpec` +0.126, *p* = 0.001), and yields an exploratory worst-group specificity rise from 0.730 to 0.798 (raw *p* = 0.026, Holm *p* = 0.156).
+
+---
+
+## Repository Structure
+
+```text
+deliverables/
+  proposal/             # Dec 14 Written Proposal (EN & ZH MD / HTML / <=4-page PDF + EN figures)
 reports/
-  pilot_summary.md   all key numbers, CIs, p-values, deviations and caveats
+  BME1323_项目研究报告.md / .html   # Concise human-readable research overview (Humanizer-zh)
+  项目进度总览.md                     # Current milestone & deliverable status
+  archive/                            # Archived intermediate progress & data-audit reports
+docs/
+  Final Project 项目要求.md           # Course grading rubric & deadlines
+  Fairness_Optimization_Protocol.md  # Pre-specified protocol, non-inferiority margin & Holm families
+  REPO_CLEANUP_SUGGESTIONS.md        # Conservative cleanup audit for logs/legacy files
+src/
+  01..15_*.py, 40..44_*.py           # DDI baseline CV, stats, robustness & P0-P3 preprocessing
+  30..39_*.py, pad/                  # PAD data acceptance, GPU feature extraction & clustered inference
+  fairness/                          # Spectrum confounding, Group DRO & fusion experiments
+  report/                            # Proposal PDF builder, EN proposal figs & Chinese HTML renderer
+outputs/
+  ddi/                               # DDI tables, figures & tracked OOF/manifest
+  pad/                               # PAD data-prep & modeling tables/figures (patient predictions gitignored)
+  fairness/                          # Phase-2 confounding, Group DRO & fusion tables/JSONs
+  report_figures/                    # Unified Chinese report figures (fig01..fig15)
+  archive/dermacon/                  # Terminated DermaCon-IN audit tables
+  OUTPUT_LAYOUT.md                   # Output subtree map
 ```
 
-`ddi_data/`, `DermaCon_data/`, `cache/` and the archive folder are git-ignored and never
-committed: raw images, extracted feature caches and any model weight stay local.
+## Privacy & Reproducibility Rules
 
-## Environment
+- **Local-only files (`.gitignore` enforced):** `ddi_data/`, `cache/`, raw images, model checkpoints, files `> 5 MB`, `outputs/pad/predictions/*.csv`, and `outputs/fairness/predictions/*.csv` (containing `patient_id`) are never committed to GitHub.
+- **Python environment:** `E:\anaconda\envs\py39\python.exe` (PyTorch CUDA on NVIDIA RTX 5060 Ti, scikit-learn 1.6.1, scipy 1.13.1, statsmodels 0.14.6).
 
-Windows, Python 3.9, PyTorch with CUDA. Verified stack:
-
-```
-torch 2.8.0+cu128        torchvision 0.23.0+cu128
-scikit-learn 1.6.1       scipy 1.13.1
-statsmodels 0.14.6       pandas 2.3.3
-numpy 2.0.2              matplotlib 3.9.2
-seaborn 0.13.2           tabulate
-```
-
-GPU used: NVIDIA RTX 5060 Ti (sm_120), CUDA 12.8.
-
-## Reproduce
-
-Run from the project root, in order. Each script is idempotent.
+## Key Build & Verification Commands
 
 ```powershell
-python src/01_audit_data.py
-python src/02_extract_features.py     # ~2 min, caches to cache/
-python src/03_run_cv.py               # ~65 s
-python src/04_stats_analysis.py       # ~70 s
-python src/05_robustness.py           # ~5 s
-python src/06_plot_figures.py
-python src/07_check_figures.py        # layout audit, exits non-zero on defects
-python src/08_final_selfcheck.py      # delivery gate
+# Render Chinese HTML report
+E:\anaconda\envs\py39\python.exe src\report\render_html_report.py
+
+# Regenerate <=4-page EN & ZH Pilot Proposal PDFs (from existing frozen results)
+E:\anaconda\envs\py39\python.exe src\report\plot_proposal_figures_en.py
+E:\anaconda\envs\py39\python.exe src\report\build_proposal.py
 ```
-
-## Protocol summary
-
-- Stratification key `skin_tone x malignant` (6 strata), `seed = 42` everywhere.
-- Outer `StratifiedKFold(5)`, inner `StratifiedKFold(4)` inside each outer training fold.
-  The inner splits are generated explicitly from the 6-level joint key and reused for both
-  the hyper-parameter search and the threshold calibration, so the two passes see identical
-  folds; passing the splitter object would make sklearn re-derive them from malignancy alone.
-- Hyper-parameters chosen by minimum inner CV log loss; standardisation fitted per fold.
-- Decision threshold `tau_k` = empirical ROC operating point on the inner out-of-fold benign
-  scores: the observed score value whose realised specificity sits closest to the 80% target
-  without falling below it, with ties at the cut counted as positive. Only realisable cut
-  points are eligible, so no interpolated quantile is used. Frozen before the outer test fold
-  is predicted; no test-fold label ever touches the threshold.
-- No `class_weight='balanced'` and no resampling, so probabilities stay on the natural
-  26.1% prevalence scale and Brier/calibration remain interpretable.
-- Holm-Bonferroni correction is applied to two pre-specified test families (the six models'
-  dSens bootstrap p-values, and the six models' 3-group sensitivity and specificity
-  chi-square p-values). Raw p-values are always reported next to the adjusted ones.
-- `outputs/tables/stats_results.json` is the single source of truth for metric values and
-  CIs; 05 and 06 read it rather than recomputing.
-
-## Notes
-
-- `n_jobs=1` throughout: the workspace and TEMP paths contain non-ASCII characters which
-  crash joblib's memmapping resource tracker. With n = 656 the serial run is fast enough.
-- Per-image latency is dominated by native image resolution (Spearman rho = 0.995 for the
-  hand-crafted pipeline). Skin-tone groups differ systematically in resolution, so the
-  raw group-wise latency test is confounded; `Table4` reports a within-megapixel-quartile
-  test alongside it. See `reports/pilot_summary.md` section 6.

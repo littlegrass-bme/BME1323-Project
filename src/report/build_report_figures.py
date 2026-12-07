@@ -32,8 +32,8 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT = Path(__file__).resolve().parents[2]
 DDI_IMG_DIR = ROOT / "ddi_data" / "Files_files"
 PAD_IMG_DIR = ROOT / "cache" / "padufes" / "images"
-DDI_TAB = ROOT / "outputs" / "tables"
-DDI_PRED = ROOT / "outputs" / "predictions"
+DDI_TAB = ROOT / "outputs" / "ddi" / "tables"
+DDI_PRED = ROOT / "outputs" / "ddi" / "predictions"
 PAD_TAB = ROOT / "outputs" / "pad" / "tables"
 PAD_PRED = ROOT / "outputs" / "pad" / "predictions"
 FIG_DIR = ROOT / "outputs" / "report_figures"

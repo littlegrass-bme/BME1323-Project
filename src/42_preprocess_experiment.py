@@ -29,9 +29,9 @@ Fairness   : the gap is reported alongside AUC / sensitivity / specificity /
 
 Outputs
 -------
-outputs/tables/Table9_Preprocess_Comparison.csv
-outputs/tables/Table10_Preprocess_Paired_Tests.csv
-outputs/tables/preprocess_experiment.json
+outputs/ddi/tables/Table9_Preprocess_Comparison.csv
+outputs/ddi/tables/Table10_Preprocess_Paired_Tests.csv
+outputs/ddi/tables/preprocess_experiment.json
 """
 
 from __future__ import annotations
@@ -63,8 +63,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "ddi_data"
 IMG = DATA / "Files_files"
 CACHE = ROOT / "cache"
-PRED = ROOT / "outputs" / "predictions"
-TABLES = ROOT / "outputs" / "tables"
+PRED = ROOT / "outputs" / "ddi" / "predictions"
+TABLES = ROOT / "outputs" / "ddi" / "tables"
 PCACHE = CACHE / "preprocess"
 
 SEED = 42

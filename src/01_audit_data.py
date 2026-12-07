@@ -12,8 +12,8 @@ Checks
 
 Outputs
 -------
-outputs/tables/data_audit.json          machine-readable audit record
-outputs/tables/TableS1_Data_Audit.csv   group-level audit table
+outputs/ddi/tables/data_audit.json          machine-readable audit record
+outputs/ddi/tables/TableS1_Data_Audit.csv   group-level audit table
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "ddi_data"
 META_PATH = DATA_DIR / "ddi_metadata.csv"
 IMG_DIR = DATA_DIR / "Files_files"
-OUT_DIR = ROOT / "outputs" / "tables"
+OUT_DIR = ROOT / "outputs" / "ddi" / "tables"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 GROUP_LABELS = {12: "FST I-II", 34: "FST III-IV", 56: "FST V-VI"}

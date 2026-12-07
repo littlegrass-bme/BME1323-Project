@@ -160,8 +160,8 @@ def run_spectrum_analysis() -> dict:
         })
 
     # 2. DDI shared malignant diseases (present in both FST 12 and FST 56)
-    ddi_oof = pd.read_csv(ROOT / "outputs" / "predictions" / "oof_probabilities.csv")
-    man = pd.read_csv(ROOT / "outputs" / "predictions" / "inclusion_manifest.csv")
+    ddi_oof = pd.read_csv(ROOT / "outputs" / "ddi" / "predictions" / "oof_probabilities.csv")
+    man = pd.read_csv(ROOT / "outputs" / "ddi" / "predictions" / "inclusion_manifest.csv")
     man["included"] = man["included"].astype(str).str.lower().isin(["true", "1"])
     man = man[man["included"]][["DDI_ID", "disease"]]
     ddi_m = ddi_oof.merge(man, on="DDI_ID", how="left")

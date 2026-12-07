@@ -1,26 +1,11 @@
-# Output layout: DDI and supplementary datasets
+# Output Layout: Unified Workstream Subtrees
 
-Two workstreams write into `outputs/`. To stop them overwriting each
-other, ownership is recorded here and each stream is assigned its own
-subtree. Nothing has been moved yet: existing paths stay valid so that
-reports and in-flight work are not broken.
+Migration completed on **2026-12-07**. All scripts now write to isolated workstream subtrees without flat `outputs/{tables,figures,predictions}/` collisions:
 
-| stream | target subtree | files now |
+| Workstream | Directory | Contents |
 |---|---|---|
-| DDI main pilot | `outputs/ddi/` | 68 |
-| supplementary datasets | `outputs/pad/` | 60 |
-| unclassified | `outputs/unclassified/` | 0 |
-
-## Rule going forward
-
-- DDI scripts (`01`-`19`, `40`-`49`) write only under `outputs/ddi/`.
-- Supplementary-dataset scripts (`20`-`39`) write only under `outputs/pad/`.
-- Script number ranges are disjoint, so a new file cannot silently
-  collide the way `34_preprocess_profile.py` collided with
-  `34_padufes_nested_cv.py`.
-
-## Migration
-
-See `outputs/output_layout.json` for the exact current-to-target path of
-every file. The move should be done when neither workstream is mid-run,
-followed by updating the output path constants in the writing scripts.
+| **DDI Pilot** | `outputs/ddi/` | `tables/` (`Table1..11`, `TableS1..S7`, JSONs), `figures/` (`Fig1..6`, `FigS1/S3`), `predictions/` (`oof_probabilities.csv` & `inclusion_manifest.csv` tracked; intermediates gitignored) |
+| **PAD-UFES-20 Main** | `outputs/pad/` | `tables/` (`PAD_Table1..24`, `PAD_Table_Main..`, JSONs), `figures/` (`FigPAD1..2`, `PAD_Fig*`), `predictions/` (gitignored locally due to `patient_id`) |
+| **Fairness & Confounding** | `outputs/fairness/` | `tables/` (`Fair_Table1..5.{csv,md}`, JSONs), `predictions/` (gitignored locally due to `patient_id`) |
+| **Unified Report Figures** | `outputs/report_figures/` | `fig01_project_roadmap.png` .. `fig15_demographic_and_fusion.png` (300 DPI PNG) |
+| **Archived DermaCon** | `outputs/archive/dermacon/` | Terminated dataset audit tables (`DermaCon_Table0..15`, JSONs) |
