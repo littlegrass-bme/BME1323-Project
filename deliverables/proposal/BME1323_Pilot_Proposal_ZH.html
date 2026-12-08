@@ -4,140 +4,130 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
 <style>
-:root {
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #1e293b;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --accent: #0072b2;
-  --accent-soft: #eff6ff;
-}
 @page {
   size: A4;
-  margin: 12mm 14mm 12mm 14mm;
+  margin: 11mm 13mm 11mm 13mm;
 }
 * { box-sizing: border-box; }
 body {
-  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, -apple-system, sans-serif;
-  font-size: 9.5pt;
-  line-height: 1.52;
-  color: var(--text);
-  background: var(--bg);
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.43;
+  color: #111827;
+  background: #ffffff;
   margin: 0;
   padding: 0;
 }
-@media print {
-  body { background: #ffffff; }
-}
 .container {
-  max-width: 820px;
+  max-width: 800px;
   margin: 0 auto;
-  background: var(--card);
+  background: #ffffff;
 }
 @media screen {
   .container {
-    margin: 20px auto;
-    padding: 28px 34px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    margin: 22px auto;
+    padding: 20px 28px;
   }
 }
 h1.doc-title {
   font-size: 14.5pt;
-  line-height: 1.32;
+  line-height: 1.28;
   color: #0f172a;
-  margin: 0 0 6px 0;
-  border-bottom: 2px solid var(--accent);
-  padding-bottom: 6px;
+  margin: 0 0 4px 0;
+  border-bottom: 1.8px solid #0072b2;
+  padding-bottom: 5px;
 }
 .meta-line {
-  font-size: 8.6pt;
-  color: var(--muted);
-  margin: 0 0 10px 0;
+  font-size: 9.0pt;
+  color: #475569;
+  margin: 0 0 8px 0;
 }
 h2 {
-  font-size: 11.4pt;
+  font-size: 11.6pt;
   color: #0f172a;
-  margin: 12px 0 6px 0;
-  border-left: 4px solid var(--accent);
-  padding-left: 8px;
+  margin: 10px 0 4px 0;
+  border-left: 3.5px solid #0072b2;
+  padding-left: 7px;
   break-after: avoid;
 }
 p {
-  margin: 0 0 6.5px 0;
+  margin: 0 0 5px 0;
   text-align: justify;
 }
 ul, ol {
-  margin: 4px 0 7px 0;
+  margin: 3px 0 5.5px 0;
   padding-left: 18px;
 }
 li {
-  margin: 3px 0;
+  margin: 2px 0;
 }
 hr {
   border: none;
-  border-top: 1px solid var(--border);
-  margin: 8px 0;
+  border-top: 1px solid #cbd5e1;
+  margin: 6px 0;
 }
 .math-block {
-  margin: 5px 0 7px 0;
+  margin: 4px 0 5px 0;
   text-align: center;
   break-inside: avoid;
 }
-.katex { font-size: 0.98em; }
+.katex { font-size: 0.96em; }
+.table-caption {
+  font-size: 9.2pt;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 6px 0 2.5px 0;
+  text-align: left;
+  break-after: avoid;
+}
 table {
   width: 100%;
   border-collapse: collapse;
-  margin: 7px 0 9px 0;
-  font-size: 8.3pt;
-  line-height: 1.35;
+  margin: 0 0 7px 0;
+  font-size: 8.6pt;
+  line-height: 1.30;
+  border-top: 1.5px solid #1e293b;
+  border-bottom: 1.5px solid #1e293b;
   break-inside: avoid;
 }
 th, td {
-  border: 1px solid var(--border);
-  padding: 4.5px 7px;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 3.8px 6px;
   text-align: left;
 }
 th {
-  background: var(--accent-soft);
+  background: #f8fafc;
   color: #0f172a;
   font-weight: 600;
-}
-tr:nth-child(even) td {
-  background: #f8fafc;
+  border-bottom: 1.2px solid #475569;
 }
 figure.prop-fig {
-  margin: 7px 0 9px 0;
-  padding: 7px 8px;
+  margin: 5px 0 6px 0;
+  padding: 2px 0;
   background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 8px;
   text-align: center;
   break-inside: avoid;
 }
 figure.prop-fig img {
-  max-width: 98%;
-  max-height: 54mm;
+  max-width: 96%;
+  max-height: 46mm;
   width: auto;
   height: auto;
   display: block;
-  margin: 0 auto 4px auto;
-  border-radius: 3px;
+  margin: 0 auto 3px auto;
 }
 figure.prop-fig figcaption {
-  font-size: 8.0pt;
-  line-height: 1.38;
-  color: var(--muted);
+  font-size: 8.5pt;
+  line-height: 1.34;
+  color: #334155;
   text-align: left;
-  padding: 0 3px;
+  padding: 0 2px;
 }
 .refs {
-  font-size: 8.0pt;
-  line-height: 1.40;
-  color: var(--muted);
-  margin-top: 8px;
+  font-size: 8.5pt;
+  line-height: 1.34;
+  color: #334155;
+  margin-top: 6px;
 }
 </style></head><body><div class='container'><h1 class="doc-title">皮肤病变良恶性识别中的人口学公平性评估与改进研究计划</h1>
 <p class="meta-line"><strong>作者</strong>：独立学生研究者 | <strong>课程</strong>：BME1323 医学统计与数据分析 | <strong>日期</strong>：2026 年 12 月 14 日</p>
@@ -149,35 +139,31 @@ figure.prop-fig figcaption {
 <ul><li><strong>系统评估与混杂拆解</strong>：在严格防泄漏的嵌套交叉验证框架下比较颜色统计基线、传统机器学习模型与冻结深度视觉特征，定量评估决策阈值、病种构成与患病率梯度对亚组公平性的影响。</li><li><strong>无人口学捷径的改进验证</strong>：检验不依赖人口学输入特征的公平性改进策略，为皮肤病变辅助筛查模型提供一套可复现的亚组安全性统计学评估流程。</li></ul>
 <hr>
 <h2>2. 预实验：DDI 肤色公平性可行性验证（Pilot Project）</h2>
-<p>在开展正式研究前，基于斯坦福大学 DDI（Diverse Dermatology Images）数据集完成预实验，以验证建模流水线、防泄漏划分与统计推断框架的可行性。另一候选数据集 DermaCon-IN 经清洗核查后仅剩 23 例恶性图像，统计检验力不足，已在数据筛选阶段排除。</p>
+<p>在开展正式研究前，基于斯坦福大学 DDI（Diverse Dermatology Images）数据集（Daneshjou et al., 2022）完成预实验，以验证建模流水线、防泄漏划分与统计推断框架的可行性。另一候选数据集 DermaCon-IN 经清洗核查后仅剩 23 例恶性图像，统计检验力不足，已在数据筛选阶段排除。</p>
 <p><strong>预实验数据集（DDI）。</strong> DDI 收录门诊相机拍摄的皮肤病变图像，所有样本均经病理活检确诊良恶性（$0$ 代表良性，$1$ 代表恶性）。剔除 5 张重复或肤色标签冲突的图像后，共锁定 651 张图像（166 例恶性，占比 25.5%），按菲茨帕特里克皮肤分型（Fitzpatrick Skin Type, FST）分为三组（<strong>表 1</strong>）。由于 DDI 未提供患者编号，预实验以单张图像作为分析单位。</p>
+<p class="table-caption"><strong>表 1：DDI 预实验数据集按菲茨帕特里克皮肤分型（FST）的分布情况（n = 651）</strong></p>
 <table><thead><tr><th style="text-align:left">菲茨帕特里克皮肤分型（FST）</th><th style="text-align:right">良性图像数</th><th style="text-align:right">恶性图像数</th><th style="text-align:right">总图像数</th><th style="text-align:right">恶性占比</th></tr></thead><tbody><tr><td style="text-align:left">浅色皮肤（FST I–II）</td><td style="text-align:right">159</td><td style="text-align:right">45</td><td style="text-align:right">204</td><td style="text-align:right">22.1%</td></tr><tr><td style="text-align:left">中等肤色（FST III–IV）</td><td style="text-align:right">167</td><td style="text-align:right">73</td><td style="text-align:right">240</td><td style="text-align:right">30.4%</td></tr><tr><td style="text-align:left">深色皮肤（FST V–VI）</td><td style="text-align:right">159</td><td style="text-align:right">48</td><td style="text-align:right">207</td><td style="text-align:right">23.2%</td></tr><tr><td style="text-align:left"><strong>DDI 合计</strong></td><td style="text-align:right"><strong>485</strong></td><td style="text-align:right"><strong>166</strong></td><td style="text-align:right"><strong>651</strong></td><td style="text-align:right"><strong>25.5%</strong></td></tr></tbody></table>
 <p><strong>对照组设置与防泄漏设计。</strong> 为剥离特征表征与分类器非线性带来的影响，在未裁剪原始图像上对比三档六个模型：</p>
-<ul><li><strong>统计学基线组（M1、M2）</strong>：基于 24 维红绿蓝/色调饱和度明度（RGB/HSV）颜色统计特征的 L2 正则化逻辑回归（Logistic Regression, LR，模型 M1），以及加入病灶中心与外周局部对比度的 36 维特征逻辑回归（模型 M2）。</li><li><strong>传统非线性对照组（M3a、M3b）</strong>：基于同套 36 维特征的随机森林（Random Forest, RF，模型 M3a）与径向基核支持向量机（Radial Basis Function Support Vector Machine, RBF-SVM，模型 M3b）。</li><li><strong>冻结深度视觉探针组（M4a、M4b）</strong>：提取冻结的残差网络（Residual Network, ResNet50，模型 M4a）与视觉 Transformer（Vision Transformer, ViT-B/16，模型 M4b）特征后接 L2 逻辑回归探针。</li></ul>
+<ul><li><strong>统计学基线组（M1、M2）</strong>：基于 24 维红绿蓝与色调饱和度明度（Red-Green-Blue / Hue-Saturation-Value, RGB/HSV）颜色统计特征的 L2 正则化逻辑回归（Logistic Regression, LR，模型 M1），以及加入病灶中心与外周局部对比度的 36 维特征逻辑回归（模型 M2）。</li><li><strong>传统非线性对照组（M3a、M3b）</strong>：基于同套 36 维特征的随机森林（Random Forest, RF，模型 M3a）与径向基核支持向量机（Radial Basis Function Support Vector Machine, RBF-SVM，模型 M3b）。</li><li><strong>冻结深度视觉探针组（M4a、M4b）</strong>：提取冻结的残差网络（Residual Network, ResNet50，模型 M4a）与视觉 Transformer（Vision Transformer, ViT-B/16，模型 M4b）特征后接 L2 逻辑回归探针。</li></ul>
 <p>六个模型共享同一套外层 5 折乘内层 4 折的分层嵌套交叉验证（按肤色与良恶性联合分层，固定随机种子 42）。特征标准化、超参数选择与阈值标定均在内层折完成，且保留自然患病率先验以维持概率校准。</p>
-<p><strong>评价指标、决策阈值与统计检验设计。</strong> 鉴于良恶性样本不平衡，分析前明确如下指标与检验依据：</p>
-<ul><li><strong>基础诊断指标</strong>：<strong>敏感度（Sensitivity）</strong>衡量真实恶性病例的检出比例（对应漏诊风险）；<strong>特异度（Specificity）</strong>衡量真实良性病例的排除比例（对应误诊风险）；<strong>受试者工作特征曲线下面积（Area Under the Receiver Operating Characteristic Curve, ROC-AUC）</strong>反映跨阈值的全局排序能力；<strong>布莱尔分数（Brier Score）</strong>定义为 $\frac{1}{N}\sum (p_i - y_i)^2$，综合反映判别力与概率校准准确度。</li><li><strong>80% 总体特异度的临床依据与局限</strong>：在基层或远程皮肤科初筛中，将总体特异度锚定在 80% 可把假阳性转诊率控制在临床可承受范围内，使不同模型在同等误诊代价下比较恶性检出能力。同时，仅锚定特异度只控制了单一方向的分类错误；在后续正式研究中，将进一步探索同时平衡漏诊与误诊两类错误的阈值对齐方法（如总体准确率最大化或约登指数 [Youden's Index]）。</li><li><strong>统计检验方法与 Holm-Bonferroni 校正原因</strong>：采用 1,000 次分层自助法重抽样（Bootstrap）估算 <strong>95% 置信区间（Confidence Interval, CI）</strong>。跨模型 AUC 比较采用<strong>配对 DeLong 检验</strong>，利用 U 统计量协方差构建检验统计量：</li></ul>
-<div class="math-block">$$Z = \frac{\mathrm{AUC}_A - \mathrm{AUC}_B}{\sqrt{\mathrm{Var}(\mathrm{AUC}_A) + \mathrm{Var}(\mathrm{AUC}_B) - 2\,\mathrm{Cov}(\mathrm{AUC}_A, \mathrm{AUC}_B)}}$$</div>
-<p>二分类错误率比较采用<strong>精确 McNemar 检验</strong>，检验两模型预测不一致样本（$b$ 与 $c$）的对称性。<strong>p 值</strong>表示在原假设（两组性能相等）成立的前提下，观测到当前或更极端差异的概率。由于同时比较 6 个模型会显著放大第一类错误（假阳性）概率，按模型族执行 <strong>Holm-Bonferroni 逐步校正</strong>，在严格控制族错误率的同时保留比传统 Bonferroni 更高的检验效能。</p>
-<ul><li><strong>预实验公平性指标与后续拓展</strong>：预实验阶段采用有符号深浅敏感度差 $\Delta\mathrm{Sens} = \mathrm{Sens}_{\text{FST V--VI}} - \mathrm{Sens}_{\text{FST I--II}}$ 及最差组敏感度作为初步评估标准。由于仅考察敏感度未能同时兼顾两类错误，正式研究阶段将把亚组<strong>总体准确率</strong>（$\mathrm{Acc} = \frac{\mathrm{TP} + \mathrm{TN}}{N}$）与<strong>平衡准确率</strong>纳入公平性评价体系，以同时衡量漏诊与误诊。</li></ul>
-<figure class="prop-fig"><img src="../../outputs/report_figures/fig08_ddi_gap_forest_roc.png" alt="DDI 预实验结果：整体 ROC 曲线与深浅肤色敏感度落差森林图"><figcaption>图 1：DDI 预实验结果（$n = 651$）。左图为整体 ROC 曲线，深度视觉特征（M4a、M4b）明显高于颜色特征模型。右图为 80% 目标特异度下的深浅肤色敏感度差（$\Delta\mathrm{Sens}$）及 95% 置信区间：红色表示 Holm 校正后仍显著，橙色表示仅原始 $p &lt; 0.05$，蓝色表示在当前样本量下区间跨零。</figcaption></figure>
-<p><strong>预实验可行性结论与研究问题回应。</strong> 图 1 证实了验证流程的有效性，并给出阶段性答案：</p>
-<ul><li><strong>总体性能提升本身不足以消除组间差异</strong>：由颜色基线 M1 升级至 ResNet50 探针 M4a，总体 ROC-AUC 由 $0.599$ 显著提升至 $0.737$（配对 DeLong 检验 $p &lt; 0.001$），80% 目标特异度下的敏感度由 $0.259$ 翻倍至 $0.554$。在该工作点下，浅层模型 M1（$\Delta\mathrm{Sens} = -0.233$，Holm $p = 0.042$）与 M3a（$-0.257$，Holm $p = 0.042$）在深肤色组漏诊明显偏多。M4a（$+0.046$，$p = 0.641$）与 M4b（$-0.054$，$p = 0.603$）置信区间跨零，主要源于深肤色恶性样本仅 48 例、检验效能有限，公平性尚待更大样本或年龄队列进一步验证。</li><li><strong>公平性对决策阈值敏感且裁剪收益有限</strong>：将工作点换为 80% 敏感度时，M3a 的敏感度差由 $-0.257$ 反转为 $+0.050$，表明公平性结论依赖工作点选择。此外，去标尺裁剪与亮度调整等预处理略微拉低了 M4a 的总体 AUC（$0.698\text{--}0.711$ 对 $0.737$）且未产生显著公平性改善，从而确立了原始图像作为正式研究基准。</li></ul>
+<p><strong>评价指标、阈值对齐与统计检验设计。</strong> 记真阳性、真阴性、假阳性、假阴性分别为 $\mathrm{TP}$、$\mathrm{TN}$、$\mathrm{FP}$、$\mathrm{FN}$：</p>
+<ul><li><strong>基础诊断指标与对应组间差距</strong>：<strong>敏感度</strong>（$\mathrm{Sens} = \frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}$）衡量恶性检出率，<strong>特异度</strong>（$\mathrm{Spec} = \frac{\mathrm{TN}}{\mathrm{TN}+\mathrm{FP}}$）衡量良性排除率，<strong>总体准确率</strong>（$\mathrm{Acc} = \frac{\mathrm{TP}+\mathrm{TN}}{N}$）与<strong>平衡准确率</strong>（$\mathrm{BAcc} = \frac{\mathrm{Sens}+\mathrm{Spec}}{2}$）共同反映两类分类错误；<strong>受试者工作特征曲线下面积</strong>（Area Under the Receiver Operating Characteristic Curve, ROC-AUC）评估全局排序能力，<strong>布莱尔分数</strong>（Brier Score）衡量概率预测均方误差。针对任一指标 $\mathrm{M} \in \{\mathrm{Sens}, \mathrm{Spec}, \mathrm{Acc}, \mathrm{BAcc}\}$，定义预实验深浅肤色组间差距为 $\Delta\mathrm{M} = \mathrm{M}_{\text{FST V--VI}} - \mathrm{M}_{\text{FST I--II}}$。</li><li><strong>跨模型指标对齐与指标最大化</strong>：预实验将内层折阈值统一对齐到 <strong>80% 总体特异度</strong>，作为全模型的统一比较工作点，从而在固定的 20% 假阳性率水平下比较各模型的恶性检出能力。需区分“跨模型指标对齐”（固定一项错误率以公平对比另一项）与“指标最大化”（选取使总体准确率、平衡准确率或约登指数 $J = \mathrm{Sens}+\mathrm{Spec}-1$ 达到最大的阈值）。预实验阶段主要观察 $\Delta\mathrm{Sens}$ 与最差组敏感度；正式研究将补充兼顾两类错误的阈值对齐与评价（$\mathrm{Acc}$、$\mathrm{BAcc}$ 与 $J$）。</li><li><strong>配对自助法（Paired Bootstrap）与多重校正</strong>：配对自助法在每次重抽样中对所有模型使用完全相同的图像索引（DDI）或患者簇索引（PAD）重复抽样 1,000 次，保留样本内相关性以估计组间差距与差值变化的 95% 置信区间（Confidence Interval, CI）及 p 值，无需正态分布假设。跨模型整体 AUC 与二分类错误率分别采用配对 DeLong 检验与精确 McNemar 检验。同时检验 6 个模型会放大第一类错误概率，故按模型族执行 <strong>Holm-Bonferroni 逐步校正</strong>以控制族错误率。</li></ul>
+<figure class="prop-fig"><img src="../../outputs/report_figures/fig08_ddi_gap_forest_roc.png" alt="DDI 预实验结果：整体 ROC 曲线与深浅肤色敏感度落差森林图"><figcaption>图 1：DDI 预实验结果（$n = 651$）。左图为整体 ROC 曲线，深度视觉特征（M4a、M4b）明显高于颜色特征模型。右图为 80% 统一特异度比较工作点下的深浅肤色敏感度差 $\Delta\mathrm{Sens}$ 及 95% 配对自助法置信区间。</figcaption></figure>
+<p><strong>预实验结论与后续衔接。</strong> 如 <strong>图 1</strong> 所示，预训练深度模型显著提升了整体判别性能：ResNet50（M4a）将总体 ROC-AUC 由 M1 的 $0.599$ 提升至 $0.737$（配对 DeLong 检验 $p &lt; 0.001$），80% 统一特异度下的敏感度由 $0.259$ 翻倍至 $0.554$。同时，浅层模型 M1（$\Delta\mathrm{Sens} = -0.233$，Holm $p = 0.042$）与 M3a（$-0.257$，Holm $p = 0.042$）呈现显著深肤色漏诊差距，而深度模型 M4a（$+0.046$，$p = 0.641$）与 M4b（$-0.054$，$p = 0.603$）呈现出较小的点估计肤色差距，其置信区间跨零主要受限于深肤色恶性样本量较小（48 例）。阈值扫描显示工作点切换至 80% 敏感度时 M3a 差距反转为 $+0.050$。预实验确立了建模与推断流程的可行性，后续正式研究将开展跨模型差距的直接配对检验（$\Delta\Delta$）并拓展至年龄维度分析。</p>
 <hr>
 <h2>3. 拓展研究：PAD 年龄公平性、混杂控制与改进设计（Extended Project）</h2>
-<p>在预实验验证流程有效后，正式研究转向智能手机采集的 <strong>PAD-UFES-20</strong> 数据集，系统拆解年龄差异的成因并验证公平性改进方案。排除 730 张光化性角化病（Actinic Keratosis, ACK）癌前病变及 22 张重复冲突图像后，整体队列含 1,236 个病变（966 名患者），年龄一致分析队列锁定 <strong>1,224 个病变（961 名患者）</strong>（<strong>表 2</strong>）。由于同一患者可能存在多个病变，全流程严格按患者隔离划分折，将同病变多图预测概率取算术平均，并以<strong>患者级聚类自助法（Patient-Clustered Bootstrap）</strong>与聚类 Wald 检验作为主要统计推断。</p>
+<p>正式研究转向智能手机采集的 <strong>PAD-UFES-20</strong> 数据集（Pacheco et al., 2020），系统拆解年龄差异成因并验证公平性改进方案。排除 730 张光化性角化病（Actinic Keratosis, ACK）癌前病变及 22 张重复冲突图像后，整体队列含 1,236 个病变（966 名患者），年龄一致分析队列锁定 <strong>1,224 个病变（961 名患者）</strong>（<strong>表 2</strong>）。全流程严格按患者隔离划分折，将同病变多图预测概率取算术平均，并以<strong>患者级聚类自助法（Patient-Clustered Bootstrap）</strong>与聚类 Wald 检验作为主要统计推断。</p>
+<p class="table-caption"><strong>表 2：PAD-UFES-20 年龄一致分析队列按年龄组的分布情况（1,224 个病变，961 名患者）</strong></p>
 <table><thead><tr><th style="text-align:left">年龄分组</th><th style="text-align:right">良性病变数</th><th style="text-align:right">恶性病变数</th><th style="text-align:right">总病变数</th><th style="text-align:right">患者数</th><th style="text-align:right">恶性占比</th></tr></thead><tbody><tr><td style="text-align:left">青年组（&lt;50 岁）</td><td style="text-align:right">180</td><td style="text-align:right">104</td><td style="text-align:right">284</td><td style="text-align:right">243</td><td style="text-align:right">36.6%</td></tr><tr><td style="text-align:left">中年组（50–64 岁）</td><td style="text-align:right">109</td><td style="text-align:right">313</td><td style="text-align:right">422</td><td style="text-align:right">331</td><td style="text-align:right">74.2%</td></tr><tr><td style="text-align:left">老年组（$\ge 65$ 岁）</td><td style="text-align:right">115</td><td style="text-align:right">403</td><td style="text-align:right">518</td><td style="text-align:right">387</td><td style="text-align:right">77.8%</td></tr><tr><td style="text-align:left"><strong>PAD 年龄队列合计</strong></td><td style="text-align:right"><strong>404</strong></td><td style="text-align:right"><strong>820</strong></td><td style="text-align:right"><strong>1,224</strong></td><td style="text-align:right"><strong>961</strong></td><td style="text-align:right"><strong>67.0%</strong></td></tr></tbody></table>
-<p><strong>研究假设与对照设计。</strong> 正式研究围绕三项假设设置明确对照组：</p>
-<ul><li><strong>假设 H1（病谱混杂 vs 模型偏好）</strong>：PAD 良性病种随年龄显著变化（50 岁以下组 76.7% 为色素痣 [Melanocytic Nevus, NEV]，65 岁及以上组 94.8% 为脂溢性角化病 [Seborrheic Keratosis, SEK]）。通过按 NEV 与 SEK 比例直接标化以及同病种内分层对照，检验年龄特异度差（$\Delta\mathrm{Spec} = \mathrm{Spec}_{\ge 65} - \mathrm{Spec}_{&lt;50}$）是否由病谱分布引起。</li><li><strong>假设 H2（人口学捷径风险）</strong>：PAD 恶性比例随年龄从 $36.6\%$ 升至 $77.8\%$。通过对比<strong>纯图像基线组</strong>、<strong>纯年龄预测组</strong>、<strong>图像加年龄拼接组</strong>以及基于主成分分析（Principal Component Analysis, PCA）的<strong>年龄交互组</strong>，检验显式引入年龄是否触发患病率捷径（Yang et al., 2024）而加剧老年误诊。</li><li><strong>假设 H3（无人口学输入的公平性改进）</strong>：在测试时不输入年龄标签的条件下，对比<strong>普通交叉熵基线</strong>、<strong>群体分布鲁棒优化</strong>（Group Distributionally Robust Optimization, Group DRO，Sagawa et al., 2020）以及<strong>局部颜色对比度（M2）与深度特征块标准化融合组</strong>，预期可在保持总体 AUC 处于 $0.020$ 实用容忍度（该经验阈值将在后续敏感性分析中核验）以内的前提下缩小高龄特异度落差。</li></ul>
-<figure class="prop-fig"><img src="../../outputs/report_figures/fig13_spectrum_confounding.png" alt="PAD 良性病谱直接标化与 DDI 共有恶性病种分层"><figcaption>图 2：PAD 混杂控制探索结果（$1,224$ 病变 / $961$ 患者）。左图为原始队列（蓝）与按 NEV/SEK 比例直接标化后（红）的年龄特异度差 $\Delta\mathrm{Spec}$，可见 ResNet50（M4a）的老年特异度下降在标化后依然存在；右图为 DDI 共有恶性病种分层对照。</figcaption></figure>
-<p><strong>探索性实验进展简要说明。</strong> 目前已完成 PAD 队列与改进策略的初步探索性运行（<strong>图 2</strong>），验证了正式研究流程的可操作性：初步结果提示，ResNet50 的老年特异度下滑在 NEV/SEK 标化后仍未消失；直接拼接年龄会放大高龄误诊差距；而融合局部对比度特征与 Group DRO 训练均展现出改善潜力。此外，DDI 上基于内层交叉拟合的自动肤色预测融合未能带来有益增益，后续不再拓展该方向。</p>
-<p><strong>潜在风险与应对措施。</strong></p>
-<ul><li><strong>多重比较与有符号差值陷阱</strong>：若跨模型双重差分（$\Delta\Delta = \mathrm{Gap}_{\text{new}} - \mathrm{Gap}_{\text{base}}$）使组间差值跨过零点，可能出现有符号变化显著而最差组提升或最大绝对差距未过 Holm 校正的情况；后续将并列报告有符号与绝对差距变化，严格区分确认性结论与探索性线索。</li><li><strong>工作点校准漂移与数据边界</strong>：折内冻结阈值会导致实测特异度小幅波动（约 $79\%\text{--}83\%$，部分改进损失下为 $77.0\%\text{--}83.5\%$），后续将补充双错误平衡工作点对照；同时 PAD 良性病变仅 $15.7\%$ 经活检确认且 DDI 缺患者编号，将在讨论中将其限定为研究边界。</li></ul>
+<p><strong>研究假设与核心方法原理。</strong> 正式研究围绕三项假设开展对照检验：</p>
+<ul><li><strong>假设 H1 与病谱直接标化</strong>：PAD 良性病种随年龄显著变化（50 岁以下组 76.7% 为色素痣 [Melanocytic Nevus, NEV]，65 岁及以上组 94.8% 为脂溢性角化病 [Seborrheic Keratosis, SEK]）。<strong>病谱直接标化</strong>将各年龄组在 NEV 与 SEK 上的特异度按统一参考病种比例（$w_{\text{NEV}}, w_{\text{SEK}}$）加权重构，用于剥离病谱构成混杂、检验高龄特异度差（$\Delta\mathrm{Spec} = \mathrm{Spec}_{\ge 65} - \mathrm{Spec}_{&lt;50}$）是否源于模型对老化皮肤征象的自身偏好。</li><li><strong>假设 H2 与人口学捷径审计</strong>：PAD 恶性比例随年龄从 $36.6\%$ 升至 $77.8\%$。通过对比纯图像基线、纯年龄预测、图像加年龄拼接以及基于主成分分析（Principal Component Analysis, PCA）的年龄交互组，检验显式引入年龄是否利用患病率捷径（Yang et al., 2024）加剧老年误诊。</li><li><strong>假设 H3、Group DRO 原理与非劣效判断规则</strong>：在测试时不输入年龄标签的条件下，<strong>群体分布鲁棒优化</strong>（Group Distributionally Robust Optimization, Group DRO；Sagawa et al., 2020）通过指数梯度更新在训练中动态抬高当前损失最大亚组的权重，从而直接改善最差组表现；同时检验局部颜色对比度（M2）与深度特征融合。组间差距变化通过双重差分（$\Delta\Delta = \mathrm{Gap}_{\text{new}} - \mathrm{Gap}_{\text{base}}$）检验。整体 AUC 非劣效性依据 $\Delta\mathrm{AUC} = \mathrm{AUC}_{\text{new}} - \mathrm{AUC}_{\text{base}}$ 的 95% 置信区间下限判断（当 $\mathrm{CI}_{\text{low}} &gt; -\delta$ 时支持非劣效），其中 $\delta = 0.02$ 设为探索性容忍度，后续将对比 $\delta \in \{0.01, 0.02, 0.03\}$ 下的敏感性。</li></ul>
+<figure class="prop-fig"><img src="../../outputs/report_figures/fig13_spectrum_confounding.png" alt="PAD 良性病谱直接标化与 DDI 共有恶性病种分层"><figcaption>图 2：PAD 混杂控制初步探索结果（$1,224$ 病变 / $961$ 患者）。左图为原始队列（蓝）与按 NEV/SEK 比例直接标化后（红）的年龄特异度差 $\Delta\mathrm{Spec}$，可见 ResNet50（M4a）的老年特异度下降在标化后依然存在；右图为 DDI 共有恶性病种分层对照。</figcaption></figure>
+<p><strong>探索性进展与研究边界。</strong> 初步 PAD 探索性运行（<strong>图 2</strong>）验证了流水线可运行性，提示 ResNet50 的老年特异度下滑在病谱标化后依然存在，直接拼接年龄倾向于扩大老年误诊差距，而 Group DRO 与对比度特征融合展现出改善潜力。需控制的风险包括：有符号 $\Delta\Delta$ 改善跨零时最差组提升或三组最大绝对差距可能未过 Holm 校正，需并列报告；折内冻结阈值会带来实测特异度小幅漂移（$77.0\%\text{--}83.5\%$），需补充双错误工作点核对；PAD 良性仅 $15.7\%$ 经活检确认且 DDI 缺患者编号，将在终稿中限定为研究边界。</p>
 <hr>
 <h2>4. 后续研究计划与预期产出（Timeline &amp; Expected Outcomes）</h2>
 <p>12 月 14 日完成开题定稿后，<strong>12 月 15 日至 29 日</strong>将重点开展稳健性验证、双错误评价补充与典型误差剖析（<strong>表 3</strong>）。</p>
-<table><thead><tr><th style="text-align:left">时间窗口</th><th style="text-align:left">实质性研究任务</th><th style="text-align:left">阶段性研究产出</th></tr></thead><tbody><tr><td style="text-align:left"><strong>12 月 7 日 – 12 月 14 日</strong></td><td style="text-align:left">凝练研究主线，锁定双数据集分析队列与预实验基线口径</td><td style="text-align:left">完成开题研究计划定稿</td></tr><tr><td style="text-align:left"><strong>12 月 15 日 – 12 月 22 日</strong></td><td style="text-align:left"><strong>稳健性与双错误平衡验证</strong>：在敏感度、特异度及兼顾两类错误的总体准确率与平衡准确率对齐点下，复核 Group DRO 与特征融合的稳定性及 $0.020$ AUC 容忍度敏感性</td><td style="text-align:left">多阈值稳健性对照表与实测校准漂移评估</td></tr><tr><td style="text-align:left"><strong>12 月 23 日 – 12 月 29 日</strong></td><td style="text-align:left"><strong>统计复核与典型误差剖析</strong>：逐族核对 Holm 校正、双重差分与最差组区间一致性；剖析 DDI 深肤色漏诊与 PAD 老年 SEK 误诊病例的视觉特征成因</td><td style="text-align:left">误差分析报告、公平性证据分级总结与英文口头汇报准备（12 月 30 日）</td></tr><tr><td style="text-align:left"><strong>12 月 31 日 – 1 月 9 日</strong></td><td style="text-align:left"><strong>终稿撰写与流程归档</strong>：完成八章节英文会议论文格式终稿，整理固定随机种子与防泄漏检查流程</td><td style="text-align:left">英文终稿论文与完整可复现公平性分析流水线</td></tr></tbody></table>
-<p><strong>预期核心产出。</strong> 课题结题时将形成两项核心成果：</p>
-<ul><li><strong>公平性统计学评价框架</strong>：融合配对 DeLong/McNemar 检验、患者级聚类重抽样、双错误平衡指标与 Holm 多重校正的完整统计分析方法。</li><li><strong>实证依据与可复现流程</strong>：明确区分病谱混杂、人口学捷径危害与无人口学输入改进边界的系统性实证依据，以及结构清晰、完全可复现的分析流水线。</li></ul>
+<p class="table-caption"><strong>表 3：后续研究工作安排与预期阶段产出</strong></p>
+<table><thead><tr><th style="text-align:left">时间窗口</th><th style="text-align:left">实质性研究任务</th><th style="text-align:left">阶段性研究产出</th></tr></thead><tbody><tr><td style="text-align:left"><strong>12 月 7 日 – 12 月 14 日</strong></td><td style="text-align:left">凝练研究主线，锁定双数据集分析队列与预实验基线口径</td><td style="text-align:left">完成开题研究计划定稿</td></tr><tr><td style="text-align:left"><strong>12 月 15 日 – 12 月 22 日</strong></td><td style="text-align:left"><strong>双错误平衡与非劣效敏感性验证</strong>：补充总体准确率、平衡准确率及约登指数对齐工作点对照，比较 $\delta \in \{0.01, 0.02, 0.03\}$ 下的非劣效判断稳定性</td><td style="text-align:left">多阈值稳健性对照表与双错误公平性评估</td></tr><tr><td style="text-align:left"><strong>12 月 23 日 – 12 月 29 日</strong></td><td style="text-align:left"><strong>统计复核与典型误差剖析</strong>：逐族核对 Holm 校正（$\Delta\Delta$、$\Delta\mathrm{Acc}$、$\Delta\mathrm{BAcc}$ 及最差组区间）；剖析 DDI 深肤色漏诊与 PAD 老年 SEK 误诊特征成因</td><td style="text-align:left">误差分析报告、公平性证据分级结论与英文汇报准备（12 月 30 日）</td></tr><tr><td style="text-align:left"><strong>12 月 31 日 – 1 月 9 日</strong></td><td style="text-align:left"><strong>终稿撰写与流程归档</strong>：完成八章节英文会议论文格式终稿，整理固定随机种子与防泄漏检查流程</td><td style="text-align:left">英文终稿论文与完整可复现公平性分析流水线</td></tr></tbody></table>
+<p><strong>预期核心产出。</strong> 课题结题时将形成融合配对重抽样、双错误平衡指标与 Holm 多重校正的公平性统计学评价框架，区分病谱混杂、人口学捷径危害与无人口学输入改进边界的系统性实证依据，以及完全可复现的分析流水线。</p>
 <hr>
-<p class="refs"><strong>参考文献</strong>：Daneshjou et al. (<em>Sci Adv</em>, 2022, DOI: 10.1126/sciadv.abq6147)；Sagawa et al. (<em>ICLR</em>, 2020)；Lin et al. (<em>Nat Commun</em>, 2023, DOI: 10.1038/s41467-023-41974-4)；Yang et al. (<em>Nat Med</em>, 2024, DOI: 10.1038/s41591-024-03113-4)；Pacheco &amp; Krohling (<em>Comput Biol Med</em>, 2020, DOI: 10.1016/j.compbiomed.2019.103545)。</p></div></body></html>
+<p class="refs"><strong>参考文献</strong>：Daneshjou et al. (<em>Sci Adv</em>, 2022, DOI: 10.1126/sciadv.abq6147)；Pacheco et al. (<em>Data in Brief</em>, 2020, DOI: 10.1016/j.dib.2020.106221)；Sagawa et al. (<em>ICLR</em>, 2020)；Yang et al. (<em>Nat Med</em>, 2024, DOI: 10.1038/s41591-024-03113-4)；Lin et al. (<em>Nat Commun</em>, 2023, DOI: 10.1038/s41467-023-41974-4)。</p></div></body></html>

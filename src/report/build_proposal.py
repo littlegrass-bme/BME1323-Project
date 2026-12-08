@@ -1,8 +1,8 @@
 """build_proposal.py
 
 Convert deliverables/proposal/BME1323_Pilot_Proposal_{EN,ZH}.md into
-publication-style HTML (with KaTeX math and unified Pilot Report styling)
-and <=4-page A4 PDFs via headless Chrome, then verify page counts with PyMuPDF.
+standard white-background academic HTML (10.5 pt body, KaTeX math) and
+<=4-page A4 PDFs via headless Chrome, then verify page counts with PyMuPDF.
 """
 
 from __future__ import annotations
@@ -23,140 +23,130 @@ PROP_DIR = ROOT / "deliverables" / "proposal"
 CHROME = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
 
 CSS = """
-:root {
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #1e293b;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --accent: #0072b2;
-  --accent-soft: #eff6ff;
-}
 @page {
   size: A4;
-  margin: 12mm 14mm 12mm 14mm;
+  margin: 11mm 13mm 11mm 13mm;
 }
 * { box-sizing: border-box; }
 body {
-  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, -apple-system, sans-serif;
-  font-size: 9.5pt;
-  line-height: 1.52;
-  color: var(--text);
-  background: var(--bg);
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.43;
+  color: #111827;
+  background: #ffffff;
   margin: 0;
   padding: 0;
 }
-@media print {
-  body { background: #ffffff; }
-}
 .container {
-  max-width: 820px;
+  max-width: 800px;
   margin: 0 auto;
-  background: var(--card);
+  background: #ffffff;
 }
 @media screen {
   .container {
-    margin: 20px auto;
-    padding: 28px 34px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    margin: 22px auto;
+    padding: 20px 28px;
   }
 }
 h1.doc-title {
   font-size: 14.5pt;
-  line-height: 1.32;
+  line-height: 1.28;
   color: #0f172a;
-  margin: 0 0 6px 0;
-  border-bottom: 2px solid var(--accent);
-  padding-bottom: 6px;
+  margin: 0 0 4px 0;
+  border-bottom: 1.8px solid #0072b2;
+  padding-bottom: 5px;
 }
 .meta-line {
-  font-size: 8.6pt;
-  color: var(--muted);
-  margin: 0 0 10px 0;
+  font-size: 9.0pt;
+  color: #475569;
+  margin: 0 0 8px 0;
 }
 h2 {
-  font-size: 11.4pt;
+  font-size: 11.6pt;
   color: #0f172a;
-  margin: 12px 0 6px 0;
-  border-left: 4px solid var(--accent);
-  padding-left: 8px;
+  margin: 10px 0 4px 0;
+  border-left: 3.5px solid #0072b2;
+  padding-left: 7px;
   break-after: avoid;
 }
 p {
-  margin: 0 0 6.5px 0;
+  margin: 0 0 5px 0;
   text-align: justify;
 }
 ul, ol {
-  margin: 4px 0 7px 0;
+  margin: 3px 0 5.5px 0;
   padding-left: 18px;
 }
 li {
-  margin: 3px 0;
+  margin: 2px 0;
 }
 hr {
   border: none;
-  border-top: 1px solid var(--border);
-  margin: 8px 0;
+  border-top: 1px solid #cbd5e1;
+  margin: 6px 0;
 }
 .math-block {
-  margin: 5px 0 7px 0;
+  margin: 4px 0 5px 0;
   text-align: center;
   break-inside: avoid;
 }
-.katex { font-size: 0.98em; }
+.katex { font-size: 0.96em; }
+.table-caption {
+  font-size: 9.2pt;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 6px 0 2.5px 0;
+  text-align: left;
+  break-after: avoid;
+}
 table {
   width: 100%;
   border-collapse: collapse;
-  margin: 7px 0 9px 0;
-  font-size: 8.3pt;
-  line-height: 1.35;
+  margin: 0 0 7px 0;
+  font-size: 8.6pt;
+  line-height: 1.30;
+  border-top: 1.5px solid #1e293b;
+  border-bottom: 1.5px solid #1e293b;
   break-inside: avoid;
 }
 th, td {
-  border: 1px solid var(--border);
-  padding: 4.5px 7px;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 3.8px 6px;
   text-align: left;
 }
 th {
-  background: var(--accent-soft);
+  background: #f8fafc;
   color: #0f172a;
   font-weight: 600;
-}
-tr:nth-child(even) td {
-  background: #f8fafc;
+  border-bottom: 1.2px solid #475569;
 }
 figure.prop-fig {
-  margin: 7px 0 9px 0;
-  padding: 7px 8px;
+  margin: 5px 0 6px 0;
+  padding: 2px 0;
   background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 8px;
   text-align: center;
   break-inside: avoid;
 }
 figure.prop-fig img {
-  max-width: 98%;
-  max-height: 54mm;
+  max-width: 96%;
+  max-height: 46mm;
   width: auto;
   height: auto;
   display: block;
-  margin: 0 auto 4px auto;
-  border-radius: 3px;
+  margin: 0 auto 3px auto;
 }
 figure.prop-fig figcaption {
-  font-size: 8.0pt;
-  line-height: 1.38;
-  color: var(--muted);
+  font-size: 8.5pt;
+  line-height: 1.34;
+  color: #334155;
   text-align: left;
-  padding: 0 3px;
+  padding: 0 2px;
 }
 .refs {
-  font-size: 8.0pt;
-  line-height: 1.40;
-  color: var(--muted);
-  margin-top: 8px;
+  font-size: 8.5pt;
+  line-height: 1.34;
+  color: #334155;
+  margin-top: 6px;
 }
 """
 
@@ -169,7 +159,6 @@ KATEX_HEAD = """
 
 
 def format_inline(text: str) -> str:
-    # Protect display math $$...$$ and inline math $...$ before markdown formatting
     math_tokens: list[str] = []
 
     def _save_math(m):
@@ -238,7 +227,6 @@ def md_to_html_body(md_text: str) -> tuple[str, str]:
             i += 1
             continue
 
-        # Standalone display math $$...$$
         if s.startswith("$$"):
             if s.endswith("$$") and len(s) > 4:
                 out.append(f'<div class="math-block">{html.escape(s, quote=False)}</div>')
@@ -255,7 +243,6 @@ def md_to_html_body(md_text: str) -> tuple[str, str]:
             out.append(f'<div class="math-block">{html.escape(" ".join(math_lines), quote=False)}</div>')
             continue
 
-        # Image optionally followed by *Caption* paragraph
         im = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", s)
         if im:
             alt = html.escape(im.group(1).strip())
@@ -279,7 +266,6 @@ def md_to_html_body(md_text: str) -> tuple[str, str]:
             i += 1
             continue
 
-        # Table
         if s.startswith("|") and i + 1 < n and is_table_sep(lines[i + 1]):
             headers = parse_row(lines[i])
             sep_cells = parse_row(lines[i + 1])
@@ -313,7 +299,6 @@ def md_to_html_body(md_text: str) -> tuple[str, str]:
             out.append("".join(tbl))
             continue
 
-        # Ordered list
         if re.match(r"^\d+\.\s+", s):
             items = []
             while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
@@ -322,7 +307,6 @@ def md_to_html_body(md_text: str) -> tuple[str, str]:
             out.append("<ol>" + "".join(f"<li>{format_inline(it)}</li>" for it in items) + "</ol>")
             continue
 
-        # Unordered list
         if re.match(r"^[-*]\s+", s):
             items = []
             while i < n and re.match(r"^[-*]\s+", lines[i].strip()):
@@ -331,7 +315,6 @@ def md_to_html_body(md_text: str) -> tuple[str, str]:
             out.append("<ul>" + "".join(f"<li>{format_inline(it)}</li>" for it in items) + "</ul>")
             continue
 
-        # Paragraph
         para = [s]
         i += 1
         while i < n:
@@ -350,8 +333,12 @@ def md_to_html_body(md_text: str) -> tuple[str, str]:
             para.append(nxt)
             i += 1
         joined = " ".join(para)
-        cls = ' class="meta-line"' if joined.startswith("**Author:**") or joined.startswith("**作者**") else ""
-        if joined.startswith("**References") or joined.startswith("**参考文献"):
+        cls = ""
+        if joined.startswith("**Author:**") or joined.startswith("**作者**"):
+            cls = ' class="meta-line"'
+        elif re.match(r"^\*\*(Table \d+|表 \d+)", joined):
+            cls = ' class="table-caption"'
+        elif joined.startswith("**References") or joined.startswith("**参考文献"):
             cls = ' class="refs"'
         out.append(f"<p{cls}>{format_inline(joined)}</p>")
     return title, "\n".join(out)
