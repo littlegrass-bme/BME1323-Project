@@ -6,6 +6,7 @@
 
 # ---- Raw data (never commit) ----
 ddi_data/
+PAD-UFES-20/
 data/
 DermaCon_data/
 归档/
@@ -64,18 +65,24 @@ logs/
 tmp/
 scratch/
 
-# ---- Regenerable per-image intermediates under outputs/*/predictions/ ----
-# Rebuildable locally; core DDI OOF and manifest stay tracked under outputs/ddi/predictions/.
-# PAD and Fairness prediction CSVs contain patient_id/lesion_key and MUST stay local only.
-/outputs/ddi/predictions/inner_oof_probs.csv
-/outputs/ddi/predictions/oof_by_threshold.csv
-/outputs/ddi/predictions/per_image_runtime.csv
-/outputs/ddi/predictions/fold_params.json
-/outputs/ddi/predictions/threshold_assignments.csv
-!/outputs/ddi/predictions/oof_probabilities.csv
-!/outputs/ddi/predictions/inclusion_manifest.csv
-/outputs/pad/predictions/*.csv
-/outputs/fairness/predictions/*.csv
+# ---- Private replay trees and case-level material ----
+# Existing tracked files and Git history are unaffected by these rules.
+# Share the curated release only. A run tree contains confidential row keys.
+runs/
+**/outputs/*/predictions/
+**/outputs/pad/tables/padufes_images.json
+**/outputs/pad/tables/padufes_acceptance.json
+**/outputs/pad/tables/PAD_Table17_Duplicate_Adjudication.csv
+**/outputs/pad/tables/padufes_dedup.json
+**/outputs/ddi/tables/duplicate_adjudication.json
+**/outputs/ddi/tables/preprocess_image_profile.csv
+**/outputs/ddi/tables/TableS*_Duplicate_*.csv
+**/outputs/fairness/tables/ext_error_analysis.json
+**/outputs/audit/pad_age_sensitivity.json
+**/outputs/audit/*_oof.csv
+**/outputs/summary/
+**/run.json
+**/logs/
 
 # ---- Local scratch ----
 /outputs/_check_*.py

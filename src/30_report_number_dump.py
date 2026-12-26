@@ -113,8 +113,7 @@ def main() -> int:
     man = json.loads((T / "inclusion_manifest.json").read_text(encoding="utf-8"))
     print(f"raw images {man['n_raw']}, included {man['n_included']}, "
           f"excluded {man['n_excluded']}")
-    for e in man["excluded"]:
-        print(f"  excluded {e['DDI_ID']:>3} {e['reason']:<26} tone {e['tone']}")
+    print("  reasons", pd.Series([e["reason"] for e in man["excluded"]]).value_counts().to_dict())
     adj = json.loads((T / "duplicate_adjudication.json").read_text(encoding="utf-8"))
     print(f"adjudication exceedance {adj['per_metric_exceedance']}")
 
@@ -125,7 +124,7 @@ def main() -> int:
               f"CV {r['tau CV']:.4f}")
 
     # optional: stage-2 key points if they exist
-    kp = T / "Table8_Key_Point_Inference.csv"
+    kp = ROOT / "outputs/reviewed/ddi/Table8_Key_Point_Inference.csv"
     if kp.exists():
         print("\n" + "=" * 78)
         print("STAGE 2 KEY OPERATING POINTS")

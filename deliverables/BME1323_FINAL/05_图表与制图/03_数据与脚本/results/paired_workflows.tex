@@ -1,0 +1,42 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\renewcommand{\rmdefault}{ptm}
+\usepackage[textwidth=516pt,top=16mm,bottom=17mm]{geometry}
+\usepackage{graphicx,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{172B39}
+\definecolor{green}{HTML}{006D60}
+\definecolor{blue}{HTML}{005F92}
+\hypersetup{pdftitle={BME1323: Methods in English and Chinese},pdfauthor={Mengyao Dai}}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\newcommand{\pair}[5]{%
+\pdfbookmark[0]{#2}{pair#1}%
+{\color{navy}\small\textsc{BME1323 \quad / \quad Medical Statistics and Data Analysis}\hfill Methods \quad #1 / 03\par}
+\vspace{4pt}{\color{navy}\hrule height .6pt}\vspace{13pt}
+{\color{navy}\fontsize{19}{23}\selectfont\bfseries #2\par}
+\vspace{6pt}{\fontsize{12}{15}\selectfont #3\par}
+\vfill
+{\color{blue}\large\bfseries English\par}\vspace{7pt}
+\includegraphics[width=\linewidth]{figures/#4.pdf}\par
+\vfill
+{\color{green}\large\bfseries Chinese\par}\vspace{7pt}
+\includegraphics[width=\linewidth]{figures/#4_zh.pdf}\par
+\vfill
+{\color{navy}\hrule height .45pt}\vspace{6pt}
+{\fontsize{11}{14}\selectfont #5\par}}
+\begin{document}
+\pair{01}{From photographs to the comparison groups}
+{Which observations contribute to each group rate?}
+{fig01_cohorts}
+{DDI sensitivity counts malignant images. PAD specificity counts benign lesions. A patient may contribute more than one lesion. The age comparison excludes patients whose records span more than one age band.}
+\newpage
+\pair{02}{Choosing a cutoff without using the outer test fold}
+{How do model selection and statistical evaluation use different cases?}
+{fig02_validation}
+{Each outer training set has its own four inner folds. In PAD, all photographs from one patient stay together. Lesion scores are the mean of the image probabilities. Patient resampling preserves the dependence among lesions.}
+\newpage
+\pair{03}{Six classifiers and the comparisons they support}
+{Which comparisons change the image representation and which change the classifier?}
+{fig03_models}
+{M1, M2, M4a, and M4b use logistic regression on different image features. M2, M3a, and M3b use the same color and contrast features with different classifiers. The two deep image encoders retain their pretrained weights.}
+\end{document}

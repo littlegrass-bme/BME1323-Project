@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAD 年龄差的两项补充核查</title><style>
+* { box-sizing:border-box; }
+:root { --ink:#122f48; --muted:#536a7d; --water:#00668d; --green:#006d5a; --line:#bed1db; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:#edf2f5; color:var(--ink); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+nav, header, footer, h1, h2, h3, h4, blockquote, th, figcaption {
+  font-family:"Times New Roman","Microsoft YaHei",sans-serif;
+}
+main { margin:18px auto 18px max(calc(50vw - 294px), 294px); width:210mm; }
+nav { position:fixed; left:0; top:0; width:268px; height:100vh; padding:25px 20px 36px 22px;
+  overflow-y:auto; background:#f9fbfd; border-right:1px solid #ccdae2; font-size:14px; line-height:1.6; }
+nav strong { font-size:19px; color:var(--ink); }
+nav a { display:block; text-decoration:none; margin-top:11px; }
+nav a.sub { color:#51687a; font-size:13px; margin:6px 0 0 12px; }
+a { color:#006496; text-underline-offset:3px; }
+a:hover { color:#a7480b; }
+.sheet { --k:1; position:relative; width:210mm; height:296.8mm; padding:0 16mm; background:white;
+   margin:0 auto 18px; box-shadow:0 2px 12px #142c3e16; }
+header,footer { display:flex; justify-content:space-between; align-items:center; font-size:12.5px;
+   color:var(--muted); font-weight:500; letter-spacing:.3px; }
+header { height:17.5mm; padding-top:4.3mm; border-bottom:1.55px solid var(--water); }
+footer { position:absolute; left:16mm; right:16mm; bottom:0; height:15.3mm; padding-bottom:3.4mm;
+   border-top:1px solid var(--line); }
+header b { font-size:14px; color:var(--water); }
+footer b { font-size:14px; }
+article { font:calc(16.6px * var(--k))/1.7 "Times New Roman","SimSun",serif; color:#172f40;
+   padding-top:1.23em; display:flow-root; overflow-wrap:break-word; }
+.reader article, .talk article, .primer article, .defense article {font-family:"Times New Roman","Microsoft YaHei",sans-serif; line-height:1.79;}
+.audit article, .review article, .style article {line-height:1.65;}
+h1,h2,h3,h4,p,blockquote,table,figure,ol,ul { margin:0; }
+h1,h2,h3,h4 { letter-spacing:.016em; color:var(--ink); line-height:1.38; }
+h1 {font-size:1.88em; margin-bottom:.35em; font-weight:700; }
+h1 + p { font: .9em/1.6 "Times New Roman","Microsoft YaHei",sans-serif; color:var(--muted); margin-top:.23em;}
+h2 {font-size:1.47em; margin:1em 0 .59em;}
+h3 {font-size:1.14em; color:var(--water); margin:1.08em 0 .46em;}
+h4 {font-size:1em; margin-top:.8em;}
+article > :first-child { margin-top:0; }
+article > h3:first-child {font-size:1.4em; color:var(--ink); margin:0 0 .63em;}
+h2+h3 {margin-top:.6em;}
+p {margin:.7em 0; text-align:justify; text-justify:inter-ideograph; orphans:3; widows:3;}
+article > :last-child {margin-bottom:0;}
+strong { color:#124467; font-weight:700; }
+p strong {font-family:"Times New Roman","Microsoft YaHei",sans-serif; font-size:.97em;}
+ol,ul {padding-left:1.65em; margin:.48em 0;}
+li {margin:.26em 0;}
+li::marker {color:var(--water);font-weight:700}
+blockquote { padding:.68em 1em; background:#edf7f5; color:#174a48; border-left:3px solid #128374;
+   font-size:.94em; margin:1em 0; line-height:1.65; }
+code {font:.82em/1.45 Consolas,"Microsoft YaHei",monospace; color:#234e67; overflow-wrap:anywhere;}
+figure {margin:1em auto .77em; text-align:center; }
+figure img {width:100%; display:block; max-height:84mm; object-fit:contain; }
+figcaption {color:var(--muted); font-size:.79em; line-height:1.55; margin-top:.4em; text-align:left; }
+.table-wrap {margin:.8em 0 .96em;}
+table {border-collapse:collapse; width:100%; border-top:1.4px solid var(--water);
+   border-bottom:1.1px solid var(--water); font-size:.91em; line-height:1.49; font-variant-numeric:tabular-nums; }
+td,th {padding:.37em .55em; vertical-align:middle; overflow-wrap:break-word;}
+th {background:#e8f2f7; font-size:.97em; color:#123c59; border-bottom:1px solid var(--line);}
+td {border-top:1px solid #d8e3e8;}
+tr:nth-child(even) td {background:#f7fafb;}
+td:first-child {color:#193955;}
+table:is(.cols-6,.cols-7,.cols-8) {font-size:.867em;}
+table:is(.cols-7,.cols-8) :is(th,td) {padding:.34em .41em;}
+table :is(th,td)[style="text-align:right"] {white-space:nowrap;}
+table :is(th,td)[style="text-align:right"]:has(code){white-space:normal;}
+@media screen and (max-width:1110px) {
+  nav {position:static; width:100%;height:auto;max-height:210px;border-bottom:1px solid var(--line);}
+  main { margin:12px auto; }
+}
+@media screen and (max-width:804px) {
+  main,.sheet { width:100%; }
+  header, footer {font-size:11px;}
+  .sheet {height:auto; padding:0 5vw 6px;}
+  footer {position:static; margin-top:18px;}
+  article {font-size:16px!important;}
+  .table-wrap {overflow-x:auto;}
+  table:not(.cols-2) {min-width:540px;}
+  header span:last-child {display:none;}
+}
+@page {size:A4; margin:0;}
+@media print {
+  nav {display:none;}
+  body {background:white;}
+  main {margin:0;}
+  .sheet {box-shadow:none; margin:0; break-after:page;}
+  .sheet:last-child {break-after:auto;}
+  a[href]:not([href^="https:"]) {color:inherit; text-decoration:none;}
+}
+</style></head>
+<body class="supplement"><nav aria-label="目录"><strong>补充核查</strong><a href="#p1">从头阅读</a><a class="main" href="#sec-1">一　每位患者权重相同，结果会变吗？</a><a class="sub" href="#sec-2">先分清抽样单位和统计量</a><a class="sub" href="#sec-3">换权重后，两端差移动了多少</a><a class="sub" href="#sec-4">区间怎样得到</a><a class="main" href="#sec-5">二　年龄差是否只出现在某种编码下？</a><a class="sub" href="#sec-6">让比较只改变输入</a><a class="sub" href="#sec-7">为什么不能把两种变化相加</a><a class="sub" href="#sec-8">核算边界与复现</a></nav>
+<main><section class="sheet" id="p1">
+<header><b>BME1323　/　补充核查</b><span>上海科技大学　医学统计与数据分析</span></header>
+<article><h1 class="doc-title">PAD 年龄差的两项补充核查</h1>
+<h2 id="sec-1">一　每位患者权重相同，结果会变吗？</h2>
+<p><strong>两种深度模型在高龄组的误报仍然更多。</strong> 改按患者等权以后，ResNet-50 和 ViT 的特异度差分别向零移动 1.24 和 1.13 个百分点。按患者平均后，两种模型的组间差仍超过 12 个百分点。</p>
+<h3 id="sec-2">先分清抽样单位和统计量</h3>
+<p>如果一个人有三个良性病灶，模型判对两个，主分析把这三次判断都计入组内总数。补充分析先给这位患者记 2/3，再把组里每个人的比例取平均。两种算法都按整位患者重抽。第二种算法仍然在评价病灶分类，没有把患者改判成良性或恶性。</p>
+<div class="table-wrap"><table class="cols-4"><thead><tr><th style="text-align:left">年龄组</th><th style="text-align:right">良性病灶</th><th style="text-align:right">至少有一个良性病灶的患者</th><th style="text-align:right">有多个良性病灶的患者</th></tr></thead><tbody><tr><td style="text-align:left">&lt;50 岁</td><td style="text-align:right">180</td><td style="text-align:right">154</td><td style="text-align:right">21</td></tr><tr><td style="text-align:left">50–64 岁</td><td style="text-align:right">109</td><td style="text-align:right">95</td><td style="text-align:right">11</td></tr><tr><td style="text-align:left">≥65 岁</td><td style="text-align:right">115</td><td style="text-align:right">100</td><td style="text-align:right">12</td></tr><tr><td style="text-align:left">合计</td><td style="text-align:right">404</td><td style="text-align:right">349</td><td style="text-align:right">44</td></tr></tbody></table></div>
+<h3 id="sec-3">换权重后，两端差移动了多少</h3>
+<p>下表的差值 G 等于高龄组特异度减年轻组特异度，单位是百分点。移动量为按人等权的 G 减去按病灶等权的 G。最后一列是移动量的配对区间。</p>
+<div class="table-wrap"><table class="cols-5"><thead><tr><th style="text-align:left">模型</th><th style="text-align:right">按病灶</th><th style="text-align:right">按患者</th><th style="text-align:right">移动量</th><th style="text-align:right">移动量的 95% 区间</th></tr></thead><tbody><tr><td style="text-align:left">颜色基线</td><td style="text-align:right">−10.60</td><td style="text-align:right">−9.99</td><td style="text-align:right">+0.61</td><td style="text-align:right">−2.39 至 +4.03</td></tr><tr><td style="text-align:left">ResNet-50</td><td style="text-align:right">−15.05</td><td style="text-align:right">−13.81</td><td style="text-align:right">+1.24</td><td style="text-align:right">−1.62 至 +4.58</td></tr><tr><td style="text-align:left">ViT-B/16</td><td style="text-align:right">−13.38</td><td style="text-align:right">−12.25</td><td style="text-align:right">+1.13</td><td style="text-align:right">−1.80 至 +4.48</td></tr><tr><td style="text-align:left">ResNet-50 融合</td><td style="text-align:right">−9.59</td><td style="text-align:right">−8.72</td><td style="text-align:right">+0.87</td><td style="text-align:right">−2.01 至 +4.33</td></tr><tr><td style="text-align:left">ViT + Group DRO</td><td style="text-align:right">−1.04</td><td style="text-align:right">+0.51</td><td style="text-align:right">+1.55</td><td style="text-align:right">−1.09 至 +4.41</td></tr></tbody></table></div>
+<p>按人等权后，ResNet-50 的差为 −13.81，95% 区间为 −23.86 至 −3.98。与颜色基线相比，它的差值变化为 −3.82，区间为 −16.06 至 +8.37。仍有证据显示模型内存在年龄差，但无法确定换模型后差距扩大了。</p>
+<p>ViT 加 Group DRO 后，两端的点估计次序换了。按病灶为 −1.04，按患者为 +0.51，两个区间都包含零。两种口径下，中年组的特异度都最低。单看两端差的正负，会漏掉这一点。</p>
+<h3 id="sec-4">区间怎样得到</h3>
+<p>先用 966 名患者的全部 1,236 个病灶确定分层，再取良性分母。按年龄与良恶性构成分层，配对重抽整位患者 50,000 次。每次重抽都用相同的患者重复次数重算两种口径，直接对两者之差取百分位数。四个配对变化的完整结果见 <code>patient_changes.csv</code>。</p></article>
+<footer><span>PAD 年龄组特异度与输入编码</span><b>01　/　02</b></footer></section><section class="sheet" id="p2">
+<header><b>BME1323　/　补充核查</b><span>上海科技大学　医学统计与数据分析</span></header>
+<article><h2 id="sec-5">二　年龄差是否只出现在某种编码下？</h2>
+<p><strong>单独加入连续年龄或年龄段，两个模型的两端差都更负。</strong> 相比采用相同缩放的图像参照，四个单独输入的 AUC 仅增加 0.0008 至 0.0026。四个配对 AUC 增量的区间都包含零。</p>
+<h3 id="sec-6">让比较只改变输入</h3>
+<p>固定图像特征和患者分折。附加输入为一列连续年龄、三列年龄段指示。每次将不用的列置零，保留四列和相同的缩放分母。每个外折只用训练集选择正则化强度、年龄权重和阈值。以 ResNet-50 为例，汇报第 8 页用原图像模型作参照，AUC 从 0.9188 增至 0.9257。本表把图像特征的缩放也固定，参照为 0.9221，因此同一完整年龄模型的增量为 0.0036。</p>
+<div class="table-wrap"><table class="cols-5"><thead><tr><th style="text-align:left">图像编码器</th><th style="text-align:left">年龄输入</th><th style="text-align:right">AUC</th><th style="text-align:right">两端差 G</th><th style="text-align:right">相对参照的变化 [95% 区间]</th></tr></thead><tbody><tr><td style="text-align:left">ResNet-50</td><td style="text-align:left">仅图像</td><td style="text-align:right">0.9221</td><td style="text-align:right">−15.60</td><td style="text-align:right">参照</td></tr><tr><td style="text-align:left">ResNet-50</td><td style="text-align:left">连续年龄</td><td style="text-align:right">0.9244</td><td style="text-align:right">−26.69</td><td style="text-align:right">−11.09 [−16.73, −6.04]</td></tr><tr><td style="text-align:left">ResNet-50</td><td style="text-align:left">年龄段</td><td style="text-align:right">0.9247</td><td style="text-align:right">−25.19</td><td style="text-align:right">−9.59 [−14.74, −5.09]</td></tr><tr><td style="text-align:left">ResNet-50</td><td style="text-align:left">两者并用</td><td style="text-align:right">0.9257</td><td style="text-align:right">−25.19</td><td style="text-align:right">−9.59 [−15.15, −4.44]</td></tr><tr><td style="text-align:left">ViT-B/16</td><td style="text-align:left">仅图像</td><td style="text-align:right">0.9537</td><td style="text-align:right">−11.96</td><td style="text-align:right">参照</td></tr><tr><td style="text-align:left">ViT-B/16</td><td style="text-align:left">连续年龄</td><td style="text-align:right">0.9548</td><td style="text-align:right">−20.12</td><td style="text-align:right">−8.16 [−13.94, −2.84]</td></tr><tr><td style="text-align:left">ViT-B/16</td><td style="text-align:left">年龄段</td><td style="text-align:right">0.9545</td><td style="text-align:right">−20.68</td><td style="text-align:right">−8.72 [−13.77, −4.21]</td></tr><tr><td style="text-align:left">ViT-B/16</td><td style="text-align:left">两者并用</td><td style="text-align:right">0.9551</td><td style="text-align:right">−24.88</td><td style="text-align:right">−12.92 [−19.04, −7.33]</td></tr></tbody></table></div>
+<p>AUC 使用全部 1,236 个病灶。G 及其变化按良性病灶等权计算，单位是百分点。5 名患者的 12 个病灶因年龄跨组，不计入分组特异度，但仍参与训练、选阈值和总体 AUC。用连续年龄的模型保留这 5 人的最大记录年龄，三列年龄段指示均为零。仅用年龄段时，全体的连续年龄列都置零。</p>
+<h3 id="sec-7">为什么不能把两种变化相加</h3>
+<p>以 ResNet-50 为例，仅用年龄段和两者并用时，年轻组都判对 169/180，高龄组都判对 79/115，中年组却分别判对 76/109 和 77/109。相同的两端差可以掩盖其他差别。连续年龄与年龄段共享信息，各臂的有效维度和总权重也不同。实验说明结论对编码方式的敏感程度，无法分离年龄本身的因果作用。</p>
+<h3 id="sec-8">核算边界与复现</h3>
+<p>两项核查都在看到主结果后设计。95% 区间逐项计算，固定折外预测和阈值，未覆盖重新训练的变异。补充分析没有新增确证性检验，主论文的校正族保持原样。</p>
+<p>在提交包完成全流程复跑后，进入本页所在目录，将命令中的 RUN 换成含 <code>run.json</code> 的私有运行目录。输出目录须为新目录。</p>
+<p><code>python pad_sensitivity.py --run-dir RUN --out checked</code></p>
+<p>四张 CSV 保留原始比例。<code>age_changes.csv</code> 还列出两者并用相对于每个简化输入的变化。<code>details.json</code> 保存每折参数、分母和主汇总摘要。</p></article>
+<footer><span>PAD 年龄组特异度与输入编码</span><b>02　/　02</b></footer></section></main><script>
+async function arrange(){
+ await document.fonts.ready;
+ await Promise.all([...document.images].map(im=>im.decode()));
+ const result=[];
+ for(const sheet of document.querySelectorAll(".sheet")){
+   let a=sheet.querySelector("article"), f=sheet.querySelector("footer");
+   const freeroom=()=>f.getBoundingClientRect().top-a.getBoundingClientRect().bottom;
+   let k=105;
+   for(; k>=80; k--){
+     sheet.style.setProperty("--k",k/100);
+     if(freeroom()>=14 && a.scrollWidth<=a.clientWidth+1)break;
+   }
+   result.push({page:result.length+1, scale:k/100, free:Math.round(freeroom()), over:a.scrollWidth-a.clientWidth});
+ }
+ window.pageFit=result;
+}
+arrange().catch(e=>window.fitError=String(e));
+</script></body></html>

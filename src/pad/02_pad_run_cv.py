@@ -4,7 +4,7 @@ Nested 5x4 patient-level cross-validation for PAD-UFES-20 across all 6 models
 (M1, M2, M3a, M3b, M4a, M4b) using the locked splits in final_locked_analysis.csv.
 
 Key rules:
-- Patient-level grouping: outer_fold (5) and inner_fold (4) from locked CSV.
+- Patient-level grouping: five outer folds and four inner folds per outer training set.
 - Image-level fitting, lesion-level arithmetic-mean probability aggregation.
 - Hyperparameter selection by inner lesion-level log-loss minimisation.
 - Threshold calibration strictly inside inner OOF lesion predictions:
@@ -21,32 +21,19 @@ from __future__ import annotations
 import json
 import sys
 import time
-import warnings
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.exceptions import ConvergenceWarning
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import log_loss
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler
-from sklearn.svm import SVC
-
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-warnings.filterwarnings("ignore", category=ConvergenceWarning)
-warnings.filterwarnings("ignore", category=UserWarning)
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from thresholds import (  # noqa: E402
-    achievable_points,
-    specificity_floor_cut,
-    youden_point,
-)
+from pad_folds import outer_splits
+from models import aggregate_lesion, build_estimator, param_grid, select_model
+from thresholds import dual_metrics, policy_cuts
 
 PAD_CACHE = ROOT / "cache" / "padufes"
 FEAT_DIR = PAD_CACHE / "features"
@@ -56,14 +43,9 @@ PRED_DIR.mkdir(parents=True, exist_ok=True)
 TAB_DIR.mkdir(parents=True, exist_ok=True)
 
 SEED = 42
-N_JOBS = 1
 SPEC_TARGET = 0.80
-SENS_TARGET = 0.80
-ACC_TARGET = 0.75
 TOL = 1e-12
 
-C_GRID = [1e-4, 1e-3, 1e-2, 0.1, 1.0, 10.0, 100.0]
-SVM_C_GRID = [0.1, 1.0, 10.0, 50.0]
 MODELS = ["M1", "M2", "M3a", "M3b", "M4a", "M4b"]
 
 FEATURE_FILES = {
@@ -85,129 +67,22 @@ DESCRIPTIONS = {
 }
 
 
-def build_estimator(model: str, params: dict):
-    if model in ("M1", "M2", "M4a", "M4b"):
-        clf = LogisticRegression(
-            penalty="l2",
-            C=params["C"],
-            max_iter=4000,
-            solver="lbfgs",
-            random_state=SEED,
-        )
-    elif model == "M3a":
-        clf = RandomForestClassifier(
-            n_estimators=300,
-            max_depth=params["max_depth"],
-            min_samples_leaf=params["min_samples_leaf"],
-            random_state=SEED,
-            n_jobs=N_JOBS,
-        )
-    elif model == "M3b":
-        clf = SVC(
-            kernel="rbf",
-            C=params["C"],
-            gamma="scale",
-            probability=True,
-            random_state=SEED,
-        )
-    else:
-        raise ValueError(model)
-    return Pipeline([("scaler", StandardScaler()), ("clf", clf)])
-
-
-def param_grid(model: str) -> list[dict]:
-    if model in ("M1", "M2", "M4a", "M4b"):
-        return [{"C": c} for c in C_GRID]
-    if model == "M3a":
-        return [
-            {"max_depth": d, "min_samples_leaf": l}
-            for d in (3, 5, 8, 12)
-            for l in (2, 5)
-        ]
-    if model == "M3b":
-        return [{"C": c} for c in SVM_C_GRID]
-    raise ValueError(model)
-
-
-def aggregate_lesion(df_sub: pd.DataFrame, probs: np.ndarray) -> pd.DataFrame:
-    tmp = pd.DataFrame({
-        "lesion_key": df_sub["lesion_key"].values,
-        "patient_id": df_sub["patient_id"].values,
-        "label": df_sub["label"].values,
-        "age_group": df_sub["age_group"].values,
-        "in_age_analysis": df_sub["in_age_analysis"].values,
-        "outer_fold": df_sub["outer_fold"].values,
-        "prob": probs,
-    })
-    agg = (
-        tmp.groupby("lesion_key", sort=False)
-        .agg(
-            patient_id=("patient_id", "first"),
-            label=("label", "first"),
-            age_group=("age_group", "first"),
-            in_age_analysis=("in_age_analysis", "first"),
-            outer_fold=("outer_fold", "first"),
-            n_images=("prob", "count"),
-            prob=("prob", "mean"),
-        )
-        .reset_index()
-    )
-    return agg
+def cutoff_record(scores, labels, tau, *, primary):
+    stats = dual_metrics(labels, scores >= tau)
+    out = {"tau": tau, **{"inner_" + k: v for k, v in stats.items()}}
+    if primary:
+        out["floor_met"] = stats["spec"] >= SPEC_TARGET - TOL
+        out["ties"] = int(np.sum(scores[labels == 0] == tau))
+    return out
 
 
 def calibrate_all_thresholds(p_les: np.ndarray, y_les: np.ndarray) -> dict:
-    # 1. Primary: specificity >= 0.80
-    cal_spec = specificity_floor_cut(p_les[y_les == 0], SPEC_TARGET)
-    tau_spec80 = float(cal_spec["tau"])
-
-    points = achievable_points(p_les, y_les)
-
-    # 2. Sensitivity >= 0.80
-    feas_sens = [pt for pt in points if pt.sens >= SENS_TARGET - TOL]
-    if feas_sens:
-        pt_sens = max(feas_sens, key=lambda pt: (pt.spec, pt.sens))
-        sens_feasible = True
-    else:
-        pt_sens = max(points, key=lambda pt: pt.sens)
-        sens_feasible = False
-
-    # 3. Accuracy = 0.75 (closest, tie -> higher sens)
-    errs = [abs(pt.acc - ACC_TARGET) for pt in points]
-    err_min = min(errs)
-    closest_acc = [pt for pt, e in zip(points, errs) if e <= err_min + TOL]
-    pt_acc = max(closest_acc, key=lambda pt: (pt.sens, -abs(pt.acc - ACC_TARGET)))
-
-    # 4. Youden's J
-    pt_youden = youden_point(points)
-
-    return {
-        "spec80": {
-            "tau": tau_spec80,
-            "inner_spec": float(np.mean(p_les[y_les == 0] < tau_spec80)),
-            "inner_sens": float(np.mean(p_les[y_les == 1] >= tau_spec80)),
-            "floor_met": bool(cal_spec["specificity_floor_met"]),
-            "ties": int(cal_spec["tied_benign_at_cut"]),
-        },
-        "sens80": {
-            "tau": float(pt_sens.cut),
-            "inner_spec": float(pt_sens.spec),
-            "inner_sens": float(pt_sens.sens),
-            "floor_met": bool(sens_feasible),
-        },
-        "acc75": {
-            "tau": float(pt_acc.cut),
-            "inner_acc": float(pt_acc.acc),
-            "inner_spec": float(pt_acc.spec),
-            "inner_sens": float(pt_acc.sens),
-        },
-        "tau05": {"tau": 0.50},
-        "youden": {
-            "tau": float(pt_youden.cut),
-            "inner_youden": float(pt_youden.youden),
-            "inner_spec": float(pt_youden.spec),
-            "inner_sens": float(pt_youden.sens),
-        },
-    }
+    """Use the shared cutoffs for the five recorded PAD decision columns."""
+    cuts = policy_cuts(p_les, y_les, "pad")
+    rules = {"spec80": "spec=0.80", "sens80": "sens=0.80", "acc75": "acc=0.75",
+             "05": "tau=0.50", "youden": "youden_max"}
+    return {name: cutoff_record(p_les, y_les, cuts[key], primary=name == "spec80")
+            for name, key in rules.items()}
 
 
 def main() -> int:
@@ -231,26 +106,15 @@ def main() -> int:
     n_img = len(df)
     n_les = len(les_ref)
     assert n_img == 1546 and n_les == 1236
-    outer_folds = sorted(df["outer_fold"].unique())
-    inner_folds = sorted(df["inner_fold"].unique())
+    partitions = list(outer_splits(df, PAD_CACHE))
     print(f"images: {n_img}, lesions: {n_les}, patients: {df['patient_id'].nunique()}")
-    print(f"outer folds: {outer_folds}, inner folds: {inner_folds}")
-
-    # Verify zero patient leakage across outer & inner folds upfront
-    for of in outer_folds:
-        tr_mask = (df["outer_fold"] != of).values
-        te_mask = (df["outer_fold"] == of).values
-        assert set(df.loc[tr_mask, "patient_id"]).isdisjoint(set(df.loc[te_mask, "patient_id"]))
-        df_tr = df.loc[tr_mask]
-        for inf in inner_folds:
-            itr_p = set(df_tr.loc[df_tr["inner_fold"] != inf, "patient_id"])
-            iva_p = set(df_tr.loc[df_tr["inner_fold"] == inf, "patient_id"])
-            assert itr_p.isdisjoint(iva_p)
+    print(f"outer folds: {len(partitions)}, inner folds per training set: {len(partitions[0][-1])}")
 
     y_all = df["label"].to_numpy()
 
     oof_img_rows = []
     oof_les_rows = []
+    inner_les_rows = []
     fold_records = {m: [] for m in MODELS}
     train_times = {m: [] for m in MODELS}
 
@@ -267,41 +131,27 @@ def main() -> int:
         img_tau_spec80 = np.full(n_img, np.nan)
         les_oof_parts = []
 
-        for of in outer_folds:
-            tr_idx = np.flatnonzero((df["outer_fold"] != of).values)
-            te_idx = np.flatnonzero((df["outer_fold"] == of).values)
+        for of, tr_idx, te_idx, inner_splits in partitions:
             df_tr = df.iloc[tr_idx].reset_index(drop=True)
             df_te = df.iloc[te_idx].reset_index(drop=True)
             X_tr, y_tr = feats[tr_idx], y_all[tr_idx]
             X_te = feats[te_idx]
 
-            inner_splits = []
-            for inf in inner_folds:
-                itr = np.flatnonzero((df_tr["inner_fold"] != inf).values)
-                iva = np.flatnonzero((df_tr["inner_fold"] == inf).values)
-                inner_splits.append((itr, iva))
+            for j, (_, valid) in enumerate(inner_splits):
+                df_tr.loc[valid, "inner_fold"] = f"fold{j}"
 
             # 1. Inner CV hyperparameter selection by lesion-level log-loss
-            best_loss = float("inf")
-            best_params = None
-            best_p_inner_img = None
-
-            for params in grid:
-                p_in = np.full(len(tr_idx), np.nan)
-                for itr, iva in inner_splits:
-                    est = build_estimator(model, params)
-                    est.fit(X_tr[itr], y_tr[itr])
-                    p_in[iva] = est.predict_proba(X_tr[iva])[:, 1]
-                assert not np.isnan(p_in).any()
-                les_in = aggregate_lesion(df_tr, p_in)
-                loss_les = float(log_loss(les_in["label"].values, les_in["prob"].values, labels=[0, 1]))
-                if loss_les < best_loss:
-                    best_loss = loss_les
-                    best_params = params
-                    best_p_inner_img = p_in
+            best_loss, best_params, best_p_inner_img = select_model(
+                model, X_tr, y_tr, inner_splits, pad_rows=df_tr,
+            )
 
             # 2. Calibrate all thresholds on inner OOF lesion predictions
             les_inner = aggregate_lesion(df_tr, best_p_inner_img)
+            # Cache selected inner scores locally. Step 05 and the audit can
+            # now reuse the exact training-fold calibration sample.
+            inner_les_rows.append(les_inner[["lesion_key", "label", "prob"]].assign(
+                model=model, held_out_fold=of,
+                inner_fold=les_inner.lesion_key.map(df_tr.groupby("lesion_key").inner_fold.first())))
             cal = calibrate_all_thresholds(
                 les_inner["prob"].to_numpy(), les_inner["label"].to_numpy()
             )
@@ -320,17 +170,10 @@ def main() -> int:
 
             les_te = aggregate_lesion(df_te, p_te_img)
             les_te["model"] = model
-            les_te["tau_spec80"] = cal["spec80"]["tau"]
-            les_te["tau_sens80"] = cal["sens80"]["tau"]
-            les_te["tau_acc75"] = cal["acc75"]["tau"]
-            les_te["tau_05"] = 0.50
-            les_te["tau_youden"] = cal["youden"]["tau"]
-
-            les_te["pred_spec80"] = (les_te["prob"] >= cal["spec80"]["tau"]).astype(int)
-            les_te["pred_sens80"] = (les_te["prob"] >= cal["sens80"]["tau"]).astype(int)
-            les_te["pred_acc75"] = (les_te["prob"] >= cal["acc75"]["tau"]).astype(int)
-            les_te["pred_05"] = (les_te["prob"] >= 0.50).astype(int)
-            les_te["pred_youden"] = (les_te["prob"] >= cal["youden"]["tau"]).astype(int)
+            for name, details in cal.items():
+                les_te["tau_" + name] = details["tau"]
+            for name in cal:
+                les_te["pred_" + name] = (les_te.prob >= les_te["tau_" + name]).astype(int)
             les_oof_parts.append(les_te)
 
             fold_records[model].append({
@@ -341,14 +184,14 @@ def main() -> int:
                 "n_test_lesions": int(len(les_te)),
                 "best_params": best_params,
                 "inner_lesion_log_loss": round(best_loss, 6),
-                "tau_spec80": round(cal["spec80"]["tau"], 6),
+                "tau_spec80": float(cal["spec80"]["tau"]),
                 "inner_spec_at_spec80": round(cal["spec80"]["inner_spec"], 4),
                 "inner_sens_at_spec80": round(cal["spec80"]["inner_sens"], 4),
-                "tau_sens80": round(cal["sens80"]["tau"], 6),
+                "tau_sens80": float(cal["sens80"]["tau"]),
                 "inner_spec_at_sens80": round(cal["sens80"]["inner_spec"], 4),
-                "tau_acc75": round(cal["acc75"]["tau"], 6),
+                "tau_acc75": float(cal["acc75"]["tau"]),
                 "inner_acc_at_acc75": round(cal["acc75"]["inner_acc"], 4),
-                "tau_youden": round(cal["youden"]["tau"], 6),
+                "tau_youden": float(cal["youden"]["tau"]),
                 "fit_seconds": round(t_fit, 4),
             })
             print(
@@ -398,6 +241,9 @@ def main() -> int:
     oof_les = pd.concat(oof_les_rows, ignore_index=True)
     oof_img.to_csv(PRED_DIR / "pad_oof_image_probs.csv", index=False, encoding="utf-8")
     oof_les.to_csv(PRED_DIR / "pad_oof_lesion_probs.csv", index=False, encoding="utf-8")
+
+    pd.concat(inner_les_rows, ignore_index=True).to_csv(
+        PRED_DIR / "pad_inner_lesion_probs.csv", index=False, encoding="utf-8")
 
     summary = {}
     thresh_rows = []

@@ -1,75 +1,35 @@
-"""Check whether the primary analysis and the threshold scan pick the same cut
-for the 80% specificity operating point, and how each handles tied scores."""
-
-import json
-import sys
+"""Compare all reviewed DDI specificity cuts with refits and frozen decisions."""
 from pathlib import Path
+import json
 
 import numpy as np
 import pandas as pd
 
-sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parents[1]
-PRED = ROOT / "outputs" / "ddi" / "predictions"
-TABLES = ROOT / "outputs" / "ddi" / "tables"
+PRED = ROOT / "cache/reviewed/ddi/predictions"
+REFERENCE = ROOT / "outputs/ddi/predictions/oof_probabilities.csv"
 
-MODELS = ["M1", "M2", "M3a", "M3b", "M4a", "M4b"]
 
-fp = json.loads((PRED / "fold_params.json").read_text(encoding="utf-8"))
-scan = pd.read_csv(TABLES / "Table6_Threshold_Alignment_Scan.csv")
-scan = scan[scan["Alignment"] != "fixed"].copy()
-scan["Target"] = scan["Target"].astype(float)
-scan_spec = scan[(scan["Alignment"] == "specificity")
-                 & np.isclose(scan["Target"], 0.80)]
+def main():
+    params = json.loads((PRED / "fold_params.json").read_text(encoding="utf-8"))
+    rows = pd.read_csv(PRED / "threshold_assignments.csv", float_precision="round_trip")
+    rows = rows[(rows.alignment == "specificity") & (rows.target == .80)]
+    index = ["model", "outer_fold", "DDI_ID"]
+    a = rows.set_index(index, verify_integrity=True).sort_index()
+    b = pd.read_csv(REFERENCE, float_precision="round_trip").set_index(index, verify_integrity=True).sort_index()
+    pd.testing.assert_index_equal(a.index, b.index)
+    np.testing.assert_array_equal(a.pred, b.pred_tau80)
+    np.testing.assert_array_equal(a.pred, (a.prob >= a.cut).astype(int))
+    cuts = a.groupby(level=[0, 1]).cut
+    if len(cuts) != 30 or not cuts.nunique().eq(1).all():
+        raise ValueError("Expected one observed cut for each of 30 model-fold pairs")
+    paired = cuts.first()
+    expected = np.asarray([params[m]["folds"][k-1]["tau_k"] for m, k in paired.index])
+    # The old, persisted OOF scores and freshly fitted probabilities may differ
+    # in the last few bits. Never round to the decimal display precision.
+    np.testing.assert_allclose(paired, expected, atol=1e-10, rtol=0)
+    print(f"{len(a)} matching DDI calls, {len(paired)} cut pairs, max drift {np.abs(paired - expected).max():.3g}")
 
-print("=" * 78)
-print("A. PRIMARY ANALYSIS (step 03) cuts at 80% specificity")
-print("=" * 78)
-prim = {}
-for m in MODELS:
-    cuts = [f["tau_k"] for f in fp[m]["folds"]]
-    spec = [f["inner_specificity_at_tau"] for f in fp[m]["folds"]]
-    prim[m] = cuts
-    print(f"  {m:<5} cuts {['%.6f' % c for c in cuts]}")
-    print(f"        inner spec {['%.4f' % s for s in spec]}")
 
-print()
-print("=" * 78)
-print("B. THRESHOLD SCAN (step 14) cuts at specificity = 0.80")
-print("=" * 78)
-asg = pd.read_csv(PRED / "threshold_assignments.csv")
-asg = asg[(asg["alignment"] == "specificity") & np.isclose(asg["target"].astype(float), 0.80)]
-for m in MODELS:
-    sub = asg[asg["model"] == m]
-    cuts = [round(sub[sub["outer_fold"] == k]["cut"].iloc[0], 6) for k in range(1, 6)]
-    print(f"  {m:<5} cuts {['%.6f' % c for c in cuts]}")
-
-print()
-print("=" * 78)
-print("C. DIFFERENCE")
-print("=" * 78)
-diff_count = 0
-for m in MODELS:
-    sub = asg[asg["model"] == m]
-    sc = [round(sub[sub["outer_fold"] == k]["cut"].iloc[0], 6) for k in range(1, 6)]
-    d = [round(a - b, 9) for a, b in zip(prim[m], sc)]
-    nz = [x for x in d if abs(x) > 1e-9]
-    if nz:
-        diff_count += 1
-    print(f"  {m:<5} max |diff| {max(abs(x) for x in d):.3e}  folds differing {len(nz)}/5")
-
-print()
-print(f"models whose 0.80-specificity cuts differ between the two paths: {diff_count}/6")
-
-print()
-print("=" * 78)
-print("D. OOF PREDICTION AGREEMENT AT specificity=0.80")
-print("=" * 78)
-oof = pd.read_csv(PRED / "oof_probabilities.csv")
-for m in MODELS:
-    o = oof[oof["model"] == m].sort_values("row_index")
-    a = o["pred_tau80"].to_numpy()
-    b = asg[asg["model"] == m].sort_values("row_index")["pred"].to_numpy()
-    agree = float((a == b).mean())
-    print(f"  {m:<5} prediction agreement {agree*100:.3f}%  "
-          f"disagreeing images {int((a != b).sum())}")
+if __name__ == "__main__":
+    main()

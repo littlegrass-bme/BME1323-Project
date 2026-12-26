@@ -1,0 +1,109 @@
+{
+  "overall_pass": true,
+  "seeds": {
+    "all_ok": true,
+    "scripts": {
+      "03_run_cv.py": {
+        "has_seed_42": true,
+        "uses_rng_or_cv": true,
+        "ok": true
+      },
+      "04_stats_analysis.py": {
+        "has_seed_42": true,
+        "uses_rng_or_cv": true,
+        "ok": true
+      },
+      "02_pad_run_cv.py": {
+        "has_seed_42": true,
+        "uses_rng_or_cv": true,
+        "ok": true
+      },
+      "03_pad_stats_analysis.py": {
+        "has_seed_42": true,
+        "uses_rng_or_cv": true,
+        "ok": true
+      },
+      "common.py": {
+        "has_seed_42": true,
+        "uses_rng_or_cv": true,
+        "ok": true
+      },
+      "01_spectrum_and_baseline_dd.py": {
+        "has_seed_42": true,
+        "uses_rng_or_cv": true,
+        "ok": true
+      },
+      "02_fairness_aware_training.py": {
+        "has_seed_42": true,
+        "uses_rng_or_cv": true,
+        "ok": true
+      },
+      "03_demographic_and_feature_fusion.py": {
+        "has_seed_42": true,
+        "uses_rng_or_cv": true,
+        "ok": true
+      },
+      "05_multithreshold_dual_error.py": {
+        "has_seed_42": true,
+        "uses_rng_or_cv": true,
+        "ok": true
+      },
+      "06_spectrum_ni_holm_unified.py": {
+        "has_seed_42": true,
+        "uses_rng_or_cv": true,
+        "ok": true
+      },
+      "07_error_case_analysis.py": {
+        "has_seed_42": false,
+        "uses_rng_or_cv": false,
+        "ok": true
+      },
+      "10_lightweight_addons.py": {
+        "has_seed_42": true,
+        "uses_rng_or_cv": true,
+        "ok": true
+      },
+      "11_posthoc_calibration.py": {
+        "has_seed_42": true,
+        "uses_rng_or_cv": true,
+        "ok": true
+      }
+    }
+  },
+  "oof_and_leakage": {
+    "ddi_n_models": 6,
+    "ddi_n_images_per_model": 651,
+    "ddi_n_malignant": 166,
+    "ddi_n_benign": 485,
+    "ddi_has_nan": false,
+    "pad_n_models": 6,
+    "pad_n_lesions_overall": 1236,
+    "pad_n_patients_overall": 966,
+    "pad_n_lesions_age_cohort": 1224,
+    "pad_n_patients_age_cohort": 961,
+    "pad_patient_multi_fold_violations": 0,
+    "pad_has_nan": false,
+    "pad_benign_biopsy_rate_overall": 0.15012106537530268,
+    "pad_benign_biopsy_rate_age_cohort": 0.15099009900990099,
+    "pass": true
+  },
+  "cross_table_consistency": {
+    "ddi_m4a_auc_diff": 0.0,
+    "ddi_m4a_sens_diff": 0.0,
+    "ddi_m1_dsens_diff": 0.0,
+    "pad_m4a_dspec_diff": 0.0,
+    "pad_m4b_sek_spec_plus_fp_diff": 0.0,
+    "ddi_m4a_dark_sens_plus_fn_diff": 0.0,
+    "pad_fusion_recovery_diff": 0.0,
+    "max_diff": 0.0,
+    "pass": true
+  },
+  "deliverables": {
+    "n_expected_tables": 15,
+    "missing_tables": [],
+    "n_expected_figs": 3,
+    "missing_figs": [],
+    "pad_fusion_lesion_oof_exists": true,
+    "pass": true
+  }
+}

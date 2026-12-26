@@ -2,32 +2,9 @@
 
 Final acceptance and reconciliation for the PAD-UFES-20 data preparation stage.
 
-This script exists because three counts in the earlier tables did not add up.
-Each is resolved here, and every resolution is enforced by an assertion so the
-numbers cannot drift again.
-
-The three discrepancies and their causes
------------------------------------------
-1. "29 images excluded" versus "22 fewer". Both are right, they count different
-   sets. The 29 covers every image dropped by the duplicate adjudication,
-   including 3 ACK images. ACK leaves the analysis before that step, so the
-   tumour-only comparison sees 26, and of those 26 only 22 disappear from the
-   image count of the tumour cohort because some were images of lesions that
-   still survive through their other photographs.
-
-2. "5 cross-group age conflicts" versus "13 fewer patients". Also different
-   units. Thirteen patients leave the age cohort, of whom only 5 are the
-   cross-group conflicts. The other 8 were excluded by a bug: step 36 measured a
-   patient's age spread over ALL rows including ACK, while ACK has already been
-   removed and its age should not influence the tumour analysis. Those 8
-   patients have a second age only on an ACK lesion and are single-aged within
-   the tumour cohort. They are restored here.
-
-3. "Overall benign lesions fewer than age-subset benign lesions". Not a
-   contradiction, a unit mix-up. The cohort table reports IMAGES; the age group
-   table reports LESIONS. A lesion can carry several images, so 460 benign
-   images become 406 benign lesions. Both tables now carry an explicit unit
-   column.
+Report exclusions across all diagnoses separately from exclusions after ACK
+removal. Age conflicts are defined on retained tumour images only. Never mix
+image counts and lesion counts. Reconciliation text is built from those counts.
 
 Outputs
 -------
@@ -36,6 +13,7 @@ outputs/pad/tables/PAD_Table23_Final_Locked_Counts.csv
 outputs/pad/tables/PAD_Table24_Age_Groups_Locked.csv
 cache/padufes/final_locked_analysis.csv
 cache/padufes/final_locked_lesions.csv
+cache/padufes/inner_assignments.csv
 outputs/pad/tables/padufes_acceptance.json
 """
 
@@ -48,6 +26,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from pad_folds import N_INNER, N_OUTER, SEED, balance_folds, band, build_inner, patients_from_images
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -59,54 +39,6 @@ FULL = CACHE / "analysis_set_with_exclusions.csv"
 
 MALIGNANT = {"BCC", "SCC", "MEL"}
 BENIGN = {"NEV", "SEK"}
-AGE_CUTS = (50, 65)
-SEED = 42
-N_OUTER = 5
-N_INNER = 4
-
-
-def band(age: int) -> str:
-    if age < AGE_CUTS[0]:
-        return "<50"
-    if age < AGE_CUTS[1]:
-        return "50-64"
-    return ">=65"
-
-
-def band_code(age: int) -> int:
-    return 0 if age < AGE_CUTS[0] else (1 if age < AGE_CUTS[1] else 2)
-
-
-def balance_folds(pat: pd.DataFrame, n_folds: int, seed: int, key: str) -> pd.Series:
-    rng = np.random.RandomState(seed)
-    out = pd.Series(index=pat.index, dtype=object)
-    strata = (pat["age_group"].astype(str) + "|"
-              + pat["has_malignant"].astype(str) + "|"
-              + pat["has_benign"].astype(str))
-    for s in sorted(strata.unique()):
-        idx = np.where(strata == s)[0]
-        order = rng.permutation(idx)
-        offset = rng.randint(0, n_folds)
-        for rank, i in enumerate(order):
-            out.iloc[i] = f"fold{(rank + offset) % n_folds}"
-    return out
-
-
-def wilson(k: int, n: int, z: float = 1.959963985) -> tuple[float, float]:
-    if n == 0:
-        return 0.0, 0.0
-    p = k / n
-    d = 1 + z * z / n
-    c = (p + z * z / (2 * n)) / d
-    h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
-    return max(0.0, c - h), min(1.0, c + h)
-
-
-def ci_width(n: int, p: float) -> float:
-    if n == 0:
-        return float("nan")
-    lo, hi = wilson(int(round(p * n)), n)
-    return round(100 * (hi - lo), 1)
 
 
 def main() -> int:
@@ -138,7 +70,7 @@ def main() -> int:
          "note": "includes ACK images dropped by the same rule"},
         {"item": "of those, ACK images",
          "images": n_excl_ack,
-         "note": "ACK already out of the tumour analysis, so invisible there"},
+         "note": "also counted among the ACK exclusions"},
         {"item": "of those, tumour images",
          "images": n_excl_tumour,
          "note": "the tumour-only exclusion count"},
@@ -157,23 +89,10 @@ def main() -> int:
     # irrelevant here: ACK never enters the analysis that groups patients.
     pa = tumour_kept.groupby("patient_id")["age"].agg(age_min="min", age_max="max").reset_index()
     pa["n_age"] = tumour_kept.groupby("patient_id")["age"].nunique().values
-    pa["cross_group"] = pa["age_min"].map(band_code) != pa["age_max"].map(band_code)
+    pa["cross_group"] = pa["age_min"].map(band) != pa["age_max"].map(band)
 
     cross_ids = set(pa.loc[pa["cross_group"], "patient_id"])
     multi_age_ids = set(pa.loc[pa["n_age"] > 1, "patient_id"])
-
-    # What the buggy step 36 produced, computed the wrong way, for the record.
-    pa_buggy = full.groupby("patient_id")["age"].agg(["min", "max"])
-    cross_buggy = set(
-        pa_buggy.index[(pa_buggy["min"].map(band_code) != pa_buggy["max"].map(band_code))]
-    )
-    wrongly_excluded = cross_buggy - cross_ids
-
-    age_df = tumour_kept.copy()
-    age_df["cross_group"] = age_df["patient_id"].isin(cross_ids)
-    age_df["age_group"] = np.where(
-        age_df["cross_group"], "excluded",
-        age_df["age"].map(band))
 
     print("\n[1] exclusion reconciliation")
     print(reconcile.to_string(index=False))
@@ -181,21 +100,11 @@ def main() -> int:
     print(f"  tumour patients              : {len(pa)}")
     print(f"  patients with >1 recorded age: {len(multi_age_ids)}")
     print(f"  cross-group conflicts        : {len(cross_ids)}")
-    print(f"  wrongly excluded by step 36  : {len(wrongly_excluded)} "
-          f"{sorted(wrongly_excluded)}")
     assert len(cross_ids) == 5, f"expected 5 cross-group conflicts, got {len(cross_ids)}"
 
     # ------------------------------------------------------------------ 3
-    # Build the locked analysis table with an explicit unit column on every
-    # summary so images and lesions can never be mixed again.
-    #
-    # A patient contributes one age to the grouping, so the age has to be
-    # collapsed at patient level. Two rounds of records exist for 40 patients,
-    # mostly one year apart because lesions were photographed at different
-    # visits. The rule is the maximum recorded tumour age, i.e. the most recent
-    # visit, applied identically to every patient. None of these differ across a
-    # cut point, so the choice cannot move anyone between groups; it only makes
-    # each patient carry a single age.
+    # Use the maximum recorded age without inferring visit chronology.
+    # Patients spanning bands enter pooled analysis but no age-band estimate.
     patient_age = (tumour_kept.groupby("patient_id")["age"].max()
                    .rename("patient_age").reset_index())
 
@@ -210,16 +119,11 @@ def main() -> int:
     # Rebuild folds on the corrected cohort. Stratification uses the recorded
     # band; patients excluded from the age analysis keep their observed band so
     # they still spread across folds.
-    pat = locked.groupby("patient_id").agg(age=("patient_age", "max")).reset_index()
-    pat["age_group"] = pat["age"].map(band)
-    pat["has_malignant"] = pat["patient_id"].isin(
-        locked.loc[locked["label"] == 1, "patient_id"]).astype(int)
-    pat["has_benign"] = pat["patient_id"].isin(
-        locked.loc[locked["label"] == 0, "patient_id"]).astype(int)
-    pat["outer_fold"] = balance_folds(pat, N_OUTER, SEED, "outer")
-    pat["inner_fold"] = balance_folds(pat, N_INNER, SEED + 1, "inner")
-    locked = locked.merge(pat[["patient_id", "outer_fold", "inner_fold"]],
-                          on="patient_id", how="left")
+    pat = patients_from_images(locked)
+    pat["outer_fold"] = balance_folds(pat, N_OUTER, SEED)
+    locked = locked.merge(pat[["patient_id", "outer_fold"]], on="patient_id", validate="many_to_one")
+    inner = build_inner(pat)
+    inner.to_csv(CACHE / "inner_assignments.csv", index=False, encoding="utf-8-sig")
 
     locked.to_csv(CACHE / "final_locked_analysis.csv", index=False, encoding="utf-8-sig")
 
@@ -292,8 +196,6 @@ def main() -> int:
             "benign_lesions": int(s.loc[s["label"] == 0, "lesion_key"].nunique()),
             "malignant_patients": int(s.loc[s["label"] == 1, "patient_id"].nunique()),
             "benign_patients": int(s.loc[s["label"] == 0, "patient_id"].nunique()),
-            "sens_ci_width": ci_width(nmal, 0.80),
-            "spec_ci_width": ci_width(nben, 0.80),
         })
     ag = pd.DataFrame(rows)
     ag.to_csv(OUT_DIR / "PAD_Table24_Age_Groups_Locked.csv", index=False,
@@ -310,7 +212,7 @@ def main() -> int:
     check("excluded images total 29", n_excl_all == 29, str(n_excl_all))
     check("tumour images reconcile", len(tumour_raw) - n_excl_tumour == len(tumour_kept),
           f"{len(tumour_raw)}-{n_excl_tumour}={len(tumour_kept)}")
-    check("cross-group conflicts are 5", len(cross_ids) == 5, str(sorted(cross_ids)))
+    check("cross-group conflicts are 5", len(cross_ids) == 5, str(len(cross_ids)))
     check("age cohort patients = all patients - 5",
           age_counts["patients"] == all_locked["patients"] - 5,
           f"{all_locked['patients']} - 5 = {age_counts['patients']}")
@@ -331,19 +233,23 @@ def main() -> int:
           f"{int(ag['malignant_lesions'].sum())}")
     check("no patient in two outer folds",
           int((locked.groupby("patient_id")["outer_fold"].nunique() > 1).sum()) == 0)
-    check("no patient in two inner folds",
-          int((locked.groupby("patient_id")["inner_fold"].nunique() > 1).sum()) == 0)
+    check("one inner assignment per outer-training patient",
+          not inner.duplicated(["held_out_fold", "patient_id"]).any()
+          and all(set(g.patient_id) == set(pat.loc[pat.outer_fold != of, "patient_id"])
+                  and g.inner_fold.nunique() == N_INNER for of, g in inner.groupby("held_out_fold"))
+          and inner.held_out_fold.nunique() == N_OUTER)
     check("every outer fold has both classes",
           all(g["label"].nunique() == 2 for _, g in locked.groupby("outer_fold")))
     check("every age group has both classes in every outer fold",
-          all(sub.groupby("outer_fold")["label"].nunique().eq(2).all()
+          all(sub.outer_fold.nunique() == N_OUTER and sub.groupby("outer_fold")["label"].nunique().eq(2).all()
               for _, sub in age_locked.groupby("age_group")))
     check("lesion carries a single label",
           int((locked.groupby("lesion_key")["label"].nunique() > 1).sum()) == 0)
+    check("recorded age is constant within a lesion", locked.groupby("lesion_key").age.nunique().max() == 1)
     check("patient age is single-valued in the age cohort",
           int((age_locked.groupby("patient_id")["patient_age"].nunique() > 1).sum()) == 0)
     check("patient age band matches its recorded band",
-          int((age_locked["age_group"] != age_locked["patient_age"].map(band)).sum()) == 0)
+          age_locked.age_group.eq(age_locked.age.map(band)).all())
     check("no ACK rows in the locked set",
           int((locked["cls"] == "premalignant").sum()) == 0)
     check("labels are only 0/1", set(locked["label"].unique()) == {0, 1})
@@ -366,8 +272,7 @@ def main() -> int:
                 age_group=("age_group", "first"),
                 in_age_analysis=("in_age_analysis", "first"),
                 n_images=("img_id", "count"),
-                outer_fold=("outer_fold", "first"),
-                inner_fold=("inner_fold", "first"))
+                outer_fold=("outer_fold", "first"))
            .reset_index())
     les.to_csv(CACHE / "final_locked_lesions.csv", index=False, encoding="utf-8-sig")
 
@@ -376,17 +281,9 @@ def main() -> int:
             "adjudicated_exclusions_total": n_excl_all,
             "of_which_ack": n_excl_ack,
             "of_which_tumour": n_excl_tumour,
-            "explanation_1": "29 counts every dropped image including 3 ACK; the "
-                             "tumour view sees 26 because ACK left earlier.",
-            "explanation_2": "13 patients left the age cohort: 5 cross-group "
-                             "conflicts plus 8 wrongly excluded by measuring the "
-                             "age spread over ACK rows as well. The 8 are restored.",
-            "explanation_3": "benign 460 images vs 406 lesions is a unit "
-                             "difference, not a contradiction. Every table now "
-                             "carries an explicit unit column.",
         },
-        "cross_group_conflicts": sorted(cross_ids),
-        "wrongly_excluded_restored": sorted(wrongly_excluded),
+        "patients_with_multiple_recorded_ages": len(multi_age_ids),
+        "patients_spanning_bands": len(cross_ids),
         "locked_counts": table.to_dict(orient="records"),
         "age_groups": ag.to_dict(orient="records"),
         "assertions": checks,
@@ -397,6 +294,7 @@ def main() -> int:
             "grouping_key": "patient_id",
             "outer_folds": N_OUTER,
             "inner_folds": N_INNER,
+            "inner_scope": "Outer-training patients only. Separate allocation for each held-out fold.",
             "threshold": "80% specificity target, calibrated on inner OOF of the "
                          "outer training part, applied unchanged to test and to "
                          "every age group",

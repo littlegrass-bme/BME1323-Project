@@ -1,0 +1,22 @@
+# Private inputs, per-case results, derived arrays, and local runtime files.
+ddi_data/
+PAD-UFES-20/
+data/
+inputs/
+weights/
+torch-cache/
+*.zip
+*.pth
+*.npy
+*.npz
+runs/
+cache/
+outputs/
+logs/
+run.json
+__pycache__/
+*.py[cod]
+.venv/
+*.log
+*.aux
+*.out

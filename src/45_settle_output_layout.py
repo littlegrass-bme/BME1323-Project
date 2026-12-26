@@ -1,164 +1,111 @@
-"""45_settle_output_layout.py
+"""Inventory current source and output trees. Do not move or replace study data.
 
-Round-4 item 6: give DDI and the supplementary-dataset workstream their own
-output subtrees, so neither can overwrite the other.
-
-The conflict has already happened twice. A parallel commit swept a batch of
-files into the repository under the wrong workstream, and two of my scripts
-collided with PAD script numbers 34-37. Neither was a data loss, but both cost
-time and both were avoidable.
-
-Approach, deliberately conservative
------------------------------------
-Nothing is moved and nothing is deleted. Existing paths stay valid, so every
-figure and table already referenced by a report keeps working and the parallel
-workstream is not disturbed mid-flight. What this script does is:
-
-  * create the target subtrees (outputs/ddi, outputs/pad) and a mapping file
-    recording where each artefact belongs and where it currently lives,
-  * classify every file under outputs/tables and outputs/figures by its name,
-  * report anything it cannot classify, rather than guessing.
-
-A later migration can then move files with the mapping in hand. Doing the move
-now, while the PAD workstream is still writing, is exactly the kind of
-half-finished relocation that loses work.
-
-Outputs
--------
-outputs/OUTPUT_LAYOUT.md     human-readable layout record
-outputs/output_layout.json   machine-readable mapping
+The flat-directory migration is complete. The historical map output_layout.json
+uses pre-migration paths and remains available for interpreting old logs.
 """
-
 from __future__ import annotations
 
+import ast
+from collections import Counter, defaultdict
+import csv
+import hashlib
 import json
-import re
-import sys
 from pathlib import Path
-
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
-TABLES = OUT / "tables"
-FIGS = OUT / "figures"
-PRED = OUT / "predictions"
-
-# DDI owns the main pilot: six models, nested CV, fairness, threshold scan,
-# preprocessing. Its tables are numbered Table1..Table11 plus TableS*.
-DDI_TABLE = re.compile(r"^(Table\d+|TableS\d+|stats_results|inclusion_manifest|"
-                       r"duplicate_adjudication|threshold_scan|key_point_inference|"
-                       r"preprocess_|data_audit|disease_label_audit|"
-                       r"image_content_audit|git_blob_hook_audit)")
-DDI_FIG = re.compile(r"^(Fig\d+|FigS[13]_)")
-# Every DDI prediction artefact is written by src/03, 12 or 14; none of the
-# supplementary workstreams write here.
-DDI_PRED = re.compile(r"^(oof_probabilities|inner_oof_probs|oof_by_threshold|"
-                      r"per_image_runtime|fold_params|inclusion_manifest|"
-                      r"threshold_assignments)")
-PAD_TABLE = re.compile(r"^(PAD_|padufes_|DermaCon_|dermacon_)", re.IGNORECASE)
-PAD_FIG = re.compile(r"^(FigPAD|FigDermaCon)", re.IGNORECASE)
+BEFORE = ROOT / "归档/audit_20261216/before"
+AUDIT = OUT / "audit"
 
 
-def classify(name: str, kind: str) -> str:
-    if kind == "table":
-        if PAD_TABLE.match(name):
-            return "pad"
-        if DDI_TABLE.match(name):
-            return "ddi"
-    elif kind == "prediction":
-        if DDI_PRED.match(name):
-            return "ddi"
-    else:
-        if PAD_FIG.match(name):
-            return "pad"
-        if DDI_FIG.match(name):
-            return "ddi"
-    return "unclassified"
+def role(path):
+    folder, name = path.parent.name, path.name
+    no = name[:2] if name[:2].isdigit() else ""
+    if folder == "audit":
+        return "reproduction and verification"
+    if folder == "pad":
+        return "PAD feature extraction, CV and inference"
+    if folder == "fairness":
+        if no in {"04","08"}:
+            return "compatibility entry for the conference figures"
+        if no == "09":
+            return "current project audit entry"
+        if no == "01":
+            return "baseline contrasts and descriptive spectrum"
+        return "supplementary analyses and shared utilities"
+    if folder in {"report","talk"}:
+        if "proposal" in name:
+            return "proposal only, keep read-only"
+        return "final report, figures and slides"
+    if name.startswith(("30_report","33_check","45_")):
+        return "readout and inventory"
+    if "20" <= no <= "29":
+        return "archived DermaCon, outside both study cohorts"
+    if ("30" <= no <= "34") or no in {"37","38"}:
+        return "PAD preparation or earlier design"
+    if no in {"35","36","39"}:
+        return "PAD source audit and locked cohorts"
+    if no in {"01","09","10","11"}:
+        return "DDI source or project audit"
+    if no in {"06","07","08","41","43"}:
+        return "earlier DDI display or pilot checks"
+    if no in {"40","42","44"} or name=="ddi_preprocess.py":
+        return "DDI preprocessing analysis"
+    return "DDI primary analysis and shared thresholds"
 
 
-def main() -> int:
-    print("=" * 78)
-    print("STEP 45  OUTPUT LAYOUT RECORD (DDI vs supplementary datasets)")
-    print("=" * 78)
-
-    for sub in ("ddi/tables", "ddi/figures", "ddi/predictions", "pad/tables",
-                "pad/figures", "pad/predictions"):
-        (OUT / sub).mkdir(parents=True, exist_ok=True)
-
-    mapping: dict[str, list[dict]] = {"ddi": [], "pad": [], "unclassified": []}
-    for kind, d in (("table", TABLES), ("figure", FIGS), ("prediction", PRED)):
-        if not d.exists():
+def source_inventory():
+    rows, signatures = [], defaultdict(list)
+    for path in sorted((ROOT / "src").rglob("*")):
+        if not path.is_file() or path.suffix not in (".py",".mjs",".html"):
             continue
-        for f in sorted(d.iterdir()):
-            if not f.is_file():
+        rel = path.relative_to(ROOT)
+        prior = BEFORE / rel
+        body = path.read_bytes()
+        changed = "new" if not prior.is_file() else "same" if prior.read_bytes()==body else "updated"
+        rows.append(dict(source=rel.as_posix(), purpose=role(path), snapshot=changed, lines=len(body.splitlines()),
+                         previous_lines=len(prior.read_bytes().splitlines()) if prior.is_file() else "",
+                         sha256=hashlib.sha256(body).hexdigest()))
+        if path.suffix != ".py":
+            continue
+        for f in ast.parse(body).body:
+            if not isinstance(f, ast.FunctionDef) or f.end_lineno - f.lineno < 7:
                 continue
-            owner = classify(f.name, kind)
-            mapping[owner].append({
-                "kind": kind,
-                "current": str(f.relative_to(ROOT)).replace("\\", "/"),
-                "target": f"outputs/{owner}/{kind}s/{f.name}"
-                          if owner != "unclassified" else None,
-            })
+            label = rel.as_posix()+"#"+f.name
+            f.name = "fn"
+            if ast.get_docstring(f):
+                f.body = f.body[1:]
+            signatures[ast.dump(f)].append(label)
+    with (AUDIT/"source_inventory.csv").open("w", encoding="utf-8-sig", newline="") as out:
+        writer = csv.DictWriter(out, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    return {"files_by_role":dict(Counter(row["purpose"] for row in rows)),
+            "files_by_suffix":dict(Counter(Path(row["source"]).suffix for row in rows)),
+            "files_against_snapshot":dict(Counter(row["snapshot"] for row in rows)),
+            "method":"Top-level Python functions at least 8 lines long. Ignore function name and docstring.",
+            "identical_functions":[v for v in signatures.values() if len(v)>1]}
 
-    for owner in ("ddi", "pad", "unclassified"):
-        print(f"\n-- {owner}: {len(mapping[owner])} file(s)")
-        if owner == "unclassified":
-            for m in mapping[owner]:
-                print(f"   {m['current']}")
-        else:
-            kinds: dict[str, int] = {}
-            for m in mapping[owner]:
-                kinds[m["kind"]] = kinds.get(m["kind"], 0) + 1
-            print(f"   " + ", ".join(f"{k} {v}" for k, v in sorted(kinds.items())))
 
-    with open(OUT / "output_layout.json", "w", encoding="utf-8") as f:
-        json.dump({
-            "policy": {
-                "ddi": "main pilot: six models, nested CV, fairness, threshold "
-                       "alignment, preprocessing experiment",
-                "pad": "supplementary datasets: DermaCon and PAD-UFES-20 audits, "
-                       "age grouping, split design",
-                "rule": ("each workstream writes only inside its own subtree once "
-                         "migration completes; until then the mapping below records "
-                         "ownership so a migration can be done deliberately"),
-                "no_deletion": "this script moves nothing and deletes nothing",
-            },
-            "counts": {k: len(v) for k, v in mapping.items()},
-            "files": mapping,
-        }, f, indent=2, ensure_ascii=False)
-
-    md = ["# Output layout: DDI and supplementary datasets", "",
-          "Two workstreams write into `outputs/`. To stop them overwriting each",
-          "other, ownership is recorded here and each stream is assigned its own",
-          "subtree. Nothing has been moved yet: existing paths stay valid so that",
-          "reports and in-flight work are not broken.", "",
-          "| stream | target subtree | files now |", "|---|---|---|"]
-    for owner, label in (("ddi", "DDI main pilot"), ("pad", "supplementary datasets"),
-                         ("unclassified", "unclassified")):
-        md.append(f"| {label} | `outputs/{owner}/` | {len(mapping[owner])} |")
-    md += ["", "## Rule going forward", "",
-           "- DDI scripts (`01`-`19`, `40`-`49`) write only under `outputs/ddi/`.",
-           "- Supplementary-dataset scripts (`20`-`39`) write only under `outputs/pad/`.",
-           "- Script number ranges are disjoint, so a new file cannot silently",
-           "  collide the way `34_preprocess_profile.py` collided with",
-           "  `34_padufes_nested_cv.py`.", "",
-           "## Migration", "",
-           "See `outputs/output_layout.json` for the exact current-to-target path of",
-           "every file. The move should be done when neither workstream is mid-run,", 
-           "followed by updating the output path constants in the writing scripts.", ""]
-    if mapping["unclassified"]:
-        md += ["## Unclassified files", ""]
-        for m in mapping["unclassified"]:
-            md.append(f"- `{m['current']}`")
-        md.append("")
-    (OUT / "OUTPUT_LAYOUT.md").write_text("\n".join(md), encoding="utf-8")
-
-    print(f"\nwritten: outputs/OUTPUT_LAYOUT.md")
-    print(f"written: outputs/output_layout.json")
-    return 0
+def main():
+    AUDIT.mkdir(parents=True, exist_ok=True)
+    counts, sizes, hashes = Counter(), Counter(), defaultdict(list)
+    for path in sorted(OUT.rglob("*")):
+        if not path.is_file() or AUDIT in path.parents:
+            continue
+        folder = path.relative_to(OUT).parts[0] if path.parent != OUT else "(root)"
+        counts[folder] += 1
+        sizes[folder] += path.stat().st_size
+        hashes[hashlib.sha256(path.read_bytes()).digest()].append(path)
+    records = {"scope":"outputs except the audit folder itself. Byte duplicates only, no deletion.",
+               "files":dict(counts), "bytes":dict(sizes),
+               "identical_file_sets":sum(len(v)>1 for v in hashes.values()),
+               "redundant_bytes":sum((len(v)-1)*v[0].stat().st_size for v in hashes.values()),
+               "sources":source_inventory()}
+    (AUDIT/"repository_inventory.json").write_text(json.dumps(records, indent=2)+"\n",encoding="utf-8")
+    print("Source inventory:", records["sources"]["files_by_suffix"])
+    print("Output comparison:", sum(counts.values()), "files,", records["identical_file_sets"], "duplicate sets")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

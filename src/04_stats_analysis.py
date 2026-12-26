@@ -1,27 +1,8 @@
-"""04_stats_analysis.py
+"""DDI performance, group contrasts and paired comparisons on the eligible images.
 
-Group-difference tests, runtime tests, paired model comparisons and bootstrap CIs.
-
-Implements
-----------
-* DeLong AUC variance (fast midrank algorithm), used in two forms:
-    - paired DeLong: same 656 images, two models (covariance term retained)
-    - independent DeLong: disjoint skin-tone groups, same model
-* Stratified bootstrap (1000 replicates, strata = skin_tone x malignant) giving
-  95% CIs for all five metrics (Sensitivity, Specificity, F1, ROC-AUC, Brier)
-  in every scope, Overall and the middle FST III-IV group included
-* Holm-Bonferroni step-down correction for two pre-specified test families,
-  with the raw p-values retained alongside the adjusted ones:
-    family1_dsens_vvi_vs_iii : 6 models, bootstrap p of the dSens V-VI vs I-II gap
-    family2a_sens_3group     : 6 models, 3-group sensitivity chi-square p
-    family2b_spec_3group     : 6 models, 3-group specificity chi-square p
-* R x 2 chi-square with automatic exact / Monte-Carlo fallback
-* Fisher exact test for two-group sensitivity / specificity contrasts
-* Exact McNemar (binomial) on the 171 malignant cases
-* Shapiro-Wilk, Levene, Kruskal-Wallis, Mann-Whitney U for runtime
-
-Outputs Table1..Table4 as .csv, plus stats_results.json, the single source of
-truth every downstream consumer reads for metric values and CIs.
+The primary extreme-group contrast is FST V-VI minus I-II. Bootstrap samples
+preserve the skin type by malignancy counts. The group-level sensitivity
+contrast and the two three-group tests use separate six-model Holm families.
 """
 
 from __future__ import annotations
@@ -33,19 +14,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy import stats
-from scipy.stats import rankdata
-from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler
-from sklearn.svm import SVC
+from inference import compute_metrics as metrics, holm_bonferroni, boot_pvalue
 import time
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parents[1]
-CACHE = ROOT / "cache"
 PRED = ROOT / "outputs" / "ddi" / "predictions"
 TABLES = ROOT / "outputs" / "ddi" / "tables"
 TABLES.mkdir(parents=True, exist_ok=True)
@@ -58,54 +33,12 @@ SCOPES = [g for g, _ in GROUPS]
 METRIC_KEYS = ["sens", "spec", "f1", "auc", "brier"]
 # bootstrap array suffixes: o_* for the overall scope, *_lo / *_mid / *_hi per group
 SCOPE_BOOT_SUFFIX = {"Overall": "o", "FST I-II": "lo", "FST III-IV": "mid", "FST V-VI": "hi"}
-RNG = np.random.default_rng(SEED)
-SCHEMA_VERSION = "2.0.0"
+SCHEMA_VERSION = "3.0.0"
 
 
 # =========================================================================== #
-# metrics
-# =========================================================================== #
-def fast_auc(y: np.ndarray, p: np.ndarray) -> float:
-    """Rank-based AUC with tie handling (Mann-Whitney U / (n1*n0))."""
-    pos = y == 1
-    n1 = int(pos.sum())
-    n0 = int((~pos).sum())
-    if n1 == 0 or n0 == 0:
-        return float("nan")
-    r = rankdata(p)
-    return float((r[pos].sum() - n1 * (n1 + 1) / 2.0) / (n1 * n0))
+# DeLong estimates for DDI images
 
-
-def metrics(y: np.ndarray, p: np.ndarray, d: np.ndarray) -> dict:
-    pos = y == 1
-    neg = ~pos
-    tp = int((d[pos] == 1).sum())
-    fn = int((d[pos] == 0).sum())
-    fp = int((d[neg] == 1).sum())
-    tn = int((d[neg] == 0).sum())
-    sens = tp / (tp + fn) if (tp + fn) else float("nan")
-    spec = tn / (tn + fp) if (tn + fp) else float("nan")
-    prec = tp / (tp + fp) if (tp + fp) else 0.0
-    f1 = 2 * prec * sens / (prec + sens) if (prec + sens) > 0 else 0.0
-    return {
-        "n": int(len(y)),
-        "n_mal": int(pos.sum()),
-        "n_ben": int(neg.sum()),
-        "sens": float(sens),
-        "spec": float(spec),
-        "f1": float(f1),
-        "auc": fast_auc(y, p),
-        "brier": float(np.mean((p - y) ** 2)),
-        "tp": tp,
-        "fn": fn,
-        "fp": fp,
-        "tn": tn,
-    }
-
-
-# =========================================================================== #
-# DeLong machinery
-# =========================================================================== #
 def _compute_midrank(x: np.ndarray) -> np.ndarray:
     J = np.argsort(x)
     Z = x[J]
@@ -121,13 +54,6 @@ def _compute_midrank(x: np.ndarray) -> np.ndarray:
     T2 = np.empty(N, dtype=float)
     T2[J] = T
     return T2
-
-
-def _midrank_fast(pred_sorted: np.ndarray):
-    """pred_sorted: (k, n) columns sorted so positives come first."""
-    k, total = pred_sorted.shape
-    m = int((pred_sorted[0] == pred_sorted[0]).sum())  # placeholder, real m passed below
-    return k, total
 
 
 def delong_cov(pred: np.ndarray, y: np.ndarray):
@@ -203,47 +129,6 @@ def stratified_index_arrays(strata: np.ndarray, n_boot: int, rng) -> np.ndarray:
         idx = np.concatenate([rng.choice(mem, size=len(mem), replace=True) for mem in members])
         out[b] = idx
     return out
-
-
-def holm_bonferroni(p_raw: dict, family: str, description: str) -> dict:
-    """Holm-Bonferroni step-down adjustment for one pre-specified test family.
-
-    Sort the m raw p-values ascending, multiply the i-th smallest (1-based) by
-    (m - i + 1), then enforce monotonicity with a running maximum and cap at 1.
-    Raw p-values are kept untouched in the output; adjusted values are additive.
-    """
-    names = list(p_raw.keys())
-    m = len(names)
-    if m == 0:
-        return {"family": family, "description": description, "m": 0, "members": []}
-    p = np.array([float(p_raw[n]) for n in names], dtype=float)
-    if not np.isfinite(p).all():
-        raise ValueError(f"{family}: non-finite raw p-value")
-    order = np.argsort(p, kind="mergesort")  # ascending, ties keep input order
-    adjusted = np.empty(m, dtype=float)
-    running = 0.0
-    for rank, idx in enumerate(order, start=1):
-        val = min(1.0, (m - rank + 1) * p[idx])
-        running = max(running, val)  # monotone non-decreasing in the sorted order
-        adjusted[idx] = running
-    members = []
-    for rank, idx in enumerate(order, start=1):
-        members.append({
-            "test": names[idx],
-            "p_raw": float(p[idx]),
-            "p_holm": float(adjusted[idx]),
-            "rank": rank,
-            "multiplier": m - rank + 1,
-        })
-    return {
-        "family": family,
-        "description": description,
-        "method": "Holm-Bonferroni step-down (monotone, capped at 1.0)",
-        "m": int(m),
-        "members": members,
-        "p_holm": {names[i]: float(adjusted[i]) for i in range(m)},
-        "p_raw": {names[i]: float(p[i]) for i in range(m)},
-    }
 
 
 def bootstrap_gap(
@@ -322,14 +207,14 @@ def validate_sidecar(path: Path) -> dict:
     Checks, for each model and each scope: all five metrics present with a finite
     point estimate and a finite, ordered 95% CI; all group test p-values present
     in raw form, with Holm-adjusted companions and the family label; gap blocks
-    with estimates, CIs and p-values; paired and runtime blocks non-empty; and a
+    with estimates, CIs and p-values; paired comparisons present; and a
     provenance header carrying n_boot, seed and schema_version.
     """
     obj = json.loads(path.read_text(encoding="utf-8"))
     problems: list[str] = []
 
     for key in ("schema_version", "provenance", "metrics", "gap", "group_tests",
-                "holm", "paired", "runtime"):
+                "holm", "paired"):
         if key not in obj:
             problems.append(f"missing top-level key {key!r}")
     prov = obj.get("provenance", {})
@@ -374,9 +259,8 @@ def validate_sidecar(path: Path) -> dict:
                 problems.append(f"group_tests[{m}] missing {key!r}")
             elif "p" not in rec or "p_holm" not in rec or "p_family" not in rec:
                 problems.append(f"group_tests[{m}][{key}] lacks raw p / p_holm / p_family")
-        for key in ("paired", "runtime"):
-            if not obj.get(key):
-                problems.append(f"{key} block is empty")
+    if not obj.get("paired"):
+        problems.append("paired block is empty")
     for fam in ("family1_dsens_vvi_vs_iii", "family2a_sens_3group",
                 "family2b_spec_3group"):
         rec = obj["holm"].get(fam)
@@ -397,19 +281,6 @@ def validate_sidecar(path: Path) -> dict:
     return obj
 
 
-def boot_pvalue(boot_diff: np.ndarray, obs: float) -> float:
-    """Shifted-null bootstrap test: H0 says the gap is 0."""
-    a = boot_diff[np.isfinite(boot_diff)]
-    if a.size == 0:
-        return float("nan")
-    shifted = a - np.mean(a)
-    p = float(np.mean(np.abs(shifted) >= abs(obs)))
-    return max(p, 1.0 / (a.size + 1))
-
-
-# =========================================================================== #
-# exact tests
-# =========================================================================== #
 def chi2_or_exact(table: np.ndarray) -> dict:
     """R x 2 table. Pearson chi-square, with exact/Monte-Carlo fallback."""
     table = np.asarray(table, dtype=int)
@@ -463,80 +334,24 @@ def exact_mcnemar(b: int, c: int) -> dict:
 
 
 # =========================================================================== #
-# runtime measurement for the classifiers
-# =========================================================================== #
-FEATURE_FILES = {
-    "M1": "m1_features.npy", "M2": "m2_features.npy", "M3a": "m2_features.npy",
-    "M3b": "m2_features.npy", "M4a": "resnet50_features.npy", "M4b": "vit_b16_features.npy",
-}
-DIMS = {"M1": 24, "M2": 36, "M3a": 36, "M3b": 36, "M4a": 2048, "M4b": 768}
-COMPLEXITY = {
-    "M1": "O(N d) per fit, O(d) per image",
-    "M2": "O(N d) per fit, O(d) per image",
-    "M3a": "O(T N log N d) per fit, O(T depth) per image",
-    "M3b": "O(N^2 d) to O(N^3) per fit, O(N_SV d) per image",
-    "M4a": "O(N d) probe; backbone O(1) per image (constant heavy)",
-    "M4b": "O(N d) probe; backbone O(1) per image (constant heavy)",
-}
-
-
-def measure_inference_ms(model: str, meta: pd.DataFrame, y: np.ndarray, params: dict) -> np.ndarray:
-    """Per-image single-sample predict_proba latency, in milliseconds.
-
-    meta must carry a `cache_row` column so the full 656-row feature cache can be
-    subset to the analysis sample. Fitting uses the analysis sample; timing then
-    walks the same rows in the same order.
-    """
-    full = np.load(CACHE / FEATURE_FILES[model])
-    rows = meta["cache_row"].to_numpy()
-    feats = full[rows]
-    if model in ("M1", "M2", "M4a", "M4b"):
-        clf = LogisticRegression(penalty="l2", C=params["C"], max_iter=4000,
-                                 solver="lbfgs", random_state=SEED)
-    elif model == "M3a":
-        clf = RandomForestClassifier(n_estimators=300, max_depth=params["max_depth"],
-                                     min_samples_leaf=params["min_samples_leaf"],
-                                     random_state=SEED, n_jobs=1)
-    else:
-        clf = SVC(kernel="rbf", C=params["C"], gamma="scale", probability=True,
-                  random_state=SEED)
-    pipe = Pipeline([("scaler", StandardScaler()), ("clf", clf)])
-    pipe.fit(feats, y)
-
-    # warm-up
-    for i in range(20):
-        pipe.predict_proba(feats[i % len(feats)][None, :])
-
-    out = np.empty(len(feats))
-    for i in range(len(feats)):
-        x = feats[i][None, :]
-        t0 = time.perf_counter()
-        pipe.predict_proba(x)
-        out[i] = (time.perf_counter() - t0) * 1e3
-    return out
-
 
 def main() -> int:
     print("=" * 78)
     print("STEP 04  STATISTICAL ANALYSIS")
     print("=" * 78)
 
-    oof = pd.read_csv(PRED / "oof_probabilities.csv")
-    meta = oof[oof["model"] == "M1"].reset_index(drop=True).copy()
-    # attach the full-cache row index so the 656-row feature caches can be
-    # subset to the analysis sample by DDI_ID rather than by position
-    _key = pd.read_csv(CACHE / "feature_ids.csv")
-    _row_of_id = {int(v): int(r) for r, v in enumerate(_key["DDI_ID"])}
-    meta["cache_row"] = [ _row_of_id[int(i)] for i in meta["DDI_ID"] ]
+    oof = pd.read_csv(PRED / "oof_probabilities.csv", float_precision="round_trip")
+    meta = oof[oof["model"] == "M1"].sort_values("row_index").reset_index(drop=True).copy()
     y = meta["malignant"].to_numpy().astype(int)
     tone = meta["skin_tone"].to_numpy().astype(int)
-    strata = np.array([f"{t}" for t in tone])
     strata_key = np.array([f"{t}_{yy}" for t, yy in zip(tone, y)])
 
     pred_map = {}
     for m in MODELS:
         sub = oof[oof["model"] == m].sort_values("row_index")
         assert (sub["row_index"].to_numpy() == np.arange(len(meta))).all()
+        for col in ("DDI_ID", "malignant", "skin_tone", "outer_fold"):
+            np.testing.assert_array_equal(sub[col].to_numpy(), meta[col].to_numpy())
         pred_map[m] = {
             "prob": sub["prob"].to_numpy(),
             "pred": sub["pred_tau80"].to_numpy().astype(int),
@@ -546,9 +361,6 @@ def main() -> int:
     print(f"loaded OOF: {len(meta)} images x {len(MODELS)} models")
     print(f"malignant {y.sum()}, groups "
           f"{ {int(t): int((tone==t).sum()) for t in (12,34,56)} }")
-
-    with open(PRED / "fold_params.json", encoding="utf-8") as f:
-        fold_params = json.load(f)
 
     # ------------------------------------------------------------------ point
     point = {}
@@ -751,7 +563,7 @@ def main() -> int:
             d["delong_by_group"][gname] = paired_delong(
                 pred_map[challenger]["prob"][mask], pred_map["M1"]["prob"][mask], y_[mask])
 
-        # exact McNemar on the 171 malignant cases
+        # exact McNemar on the eligible malignant images
         mal = y_ == 1
         a = pred_map[challenger]["pred"][mal]
         b = pred_map["M1"]["pred"][mal]
@@ -804,133 +616,6 @@ def main() -> int:
               f"p={d['boot']['df1_p']:.4f} | McNemar p={d['mcnemar_malignant']['p']:.4f} "
               f"| ddSens={obs_ddsens:+.3f} [{d['boot']['dd_sens_ci'][0]:+.3f},"
               f"{d['boot']['dd_sens_ci'][1]:+.3f}]")
-
-    # ------------------------------------------------------------------ runtime
-    print("\n-- runtime instrumentation --")
-    rt = pd.read_csv(PRED / "per_image_runtime.csv")
-    # per_image_runtime.csv covers all 656 raw images; keep only the analysis
-    # sample, then order it to match the OOF rows by DDI_ID
-    rt = rt[rt["DDI_ID"].isin(meta["DDI_ID"])].copy()
-    rt = rt.merge(meta[["DDI_ID", "row_index"]], on="DDI_ID", how="left")
-    rt = rt.sort_values("row_index").reset_index(drop=True)
-    assert len(rt) == len(meta)
-
-    # per-image classifier inference latency
-    infer_ms = {}
-    for m in MODELS:
-        taus = [r["best_params"] for r in fold_params[m]["folds"]]
-        params = taus[0] if m != "M1" else {"C": 0.1}
-        infer_ms[m] = measure_inference_ms(m, meta, y, params)
-        print(f"  {m}: inference median {np.median(infer_ms[m]):.4f} ms")
-
-    total_ms = {}
-    total_ms["M1"] = rt["t_load_ms"] + rt["t_hsv_ms"] + rt["m1_extract_ms"] + infer_ms["M1"]
-    total_ms["M2"] = (rt["t_load_ms"] + rt["t_hsv_ms"] + rt["m1_extract_ms"]
-                      + rt["m2_extract_ms"] + infer_ms["M2"])
-    total_ms["M3a"] = (rt["t_load_ms"] + rt["t_hsv_ms"] + rt["m1_extract_ms"]
-                       + rt["m2_extract_ms"] + infer_ms["M3a"])
-    total_ms["M3b"] = (rt["t_load_ms"] + rt["t_hsv_ms"] + rt["m1_extract_ms"]
-                       + rt["m2_extract_ms"] + infer_ms["M3b"])
-    total_ms["M4a"] = rt["t_load_ms"] + rt["resnet_pre_ms"] + rt["resnet_forward_ms"] + infer_ms["M4a"]
-    total_ms["M4b"] = rt["t_load_ms"] + rt["vit_pre_ms"] + rt["vit_forward_ms"] + infer_ms["M4b"]
-
-    rt_rows = []
-    runtime_tests = {}
-    for m in MODELS:
-        t = total_ms[m].to_numpy()
-        groups = {g: t[tone == v] for g, v in (("FST I-II", 12), ("FST III-IV", 34), ("FST V-VI", 56))}
-        shapiro = {g: stats.shapiro(v) for g, v in groups.items()}
-        levene = stats.levene(*groups.values())
-        normal = all(s.pvalue >= 0.05 for s in shapiro.values())
-        if normal:
-            kw = stats.kruskal(*groups.values())
-            mwu = {
-                "I-II vs III-IV": stats.ttest_ind(groups["FST I-II"], groups["FST III-IV"], equal_var=False),
-                "III-IV vs V-VI": stats.ttest_ind(groups["FST III-IV"], groups["FST V-VI"], equal_var=False),
-                "I-II vs V-VI": stats.ttest_ind(groups["FST I-II"], groups["FST V-VI"], equal_var=False),
-            }
-            test_used = "one-way ANOVA / Welch t"
-            overall_test = stats.f_oneway(*groups.values())
-        else:
-            kw = stats.kruskal(*groups.values())
-            mwu = {
-                "I-II vs III-IV": stats.mannwhitneyu(groups["FST I-II"], groups["FST III-IV"], alternative="two-sided"),
-                "III-IV vs V-VI": stats.mannwhitneyu(groups["FST III-IV"], groups["FST V-VI"], alternative="two-sided"),
-                "I-II vs V-VI": stats.mannwhitneyu(groups["FST I-II"], groups["FST V-VI"], alternative="two-sided"),
-            }
-            test_used = "Kruskal-Wallis / Mann-Whitney U"
-            overall_test = kw
-
-        mp = (rt["width"].to_numpy() * rt["height"].to_numpy()) / 1e6
-        rho, rho_p = stats.spearmanr(t, mp)
-
-        # Resolution-adjusted check: the three skin-tone groups differ sharply in
-        # native image size (see data audit), so raw per-image latency is
-        # confounded by megapixels. Test the per-megapixel latency as well.
-        t_per_mp = t / mp
-        g_mp = {g: t_per_mp[tone == v] for g, v in
-                (("FST I-II", 12), ("FST III-IV", 34), ("FST V-VI", 56))}
-        kw_mp = stats.kruskal(*g_mp.values())
-        mwu_mp = stats.mannwhitneyu(g_mp["FST I-II"], g_mp["FST V-VI"], alternative="two-sided")
-
-        # Stronger confound control: compare groups only WITHIN megapixel
-        # quartiles, so that native resolution is held roughly constant.
-        q = pd.qcut(mp, 4, labels=False, duplicates="drop")
-        within = {}
-        for qi in np.unique(q):
-            sel = q == qi
-            if sel.sum() < 30:
-                continue
-            strata_g = [t[sel & (tone == v)] for v in (12, 34, 56)]
-            if min(len(s) for s in strata_g) < 8:
-                continue
-            within[int(qi)] = float(stats.kruskal(*strata_g).pvalue)
-        n_sig_within = int(sum(p < 0.05 for p in within.values()))
-
-        runtime_tests[m] = {
-            "shapiro": {g: {"W": float(s.statistic), "p": float(s.pvalue)} for g, s in shapiro.items()},
-            "levene": {"W": float(levene.statistic), "p": float(levene.pvalue)},
-            "normal": bool(normal),
-            "test_used": test_used,
-            "overall": {"stat": float(kw.statistic), "p": float(kw.pvalue)},
-            "pairwise": {k: {"stat": float(v.statistic), "p": float(v.pvalue)} for k, v in mwu.items()},
-            "spearman_time_vs_megapixel": {"rho": float(rho), "p": float(rho_p)},
-            "per_megapixel": {
-                "kw_stat": float(kw_mp.statistic), "kw_p": float(kw_mp.pvalue),
-                "mwu_i_ii_vs_v_vi_p": float(mwu_mp.pvalue),
-                "group_median": {g: float(np.median(v)) for g, v in g_mp.items()},
-            },
-            "within_megapixel_quartile": {
-                "p_by_quartile": within,
-                "n_quartiles_significant": n_sig_within,
-                "n_quartiles_tested": len(within),
-            },
-            "group_median": {g: float(np.median(v)) for g, v in groups.items()},
-            "group_iqr": {g: [float(np.percentile(v, 25)), float(np.percentile(v, 75))] for g, v in groups.items()},
-        }
-        rt_rows.append({
-            "Model": m,
-            "Feature dim": DIMS[m],
-            "Theoretical complexity": COMPLEXITY[m],
-            "Mean fold training time (s)": fold_params[m]["mean_fit_seconds"],
-            "Overall median [IQR] (ms)": f"{np.median(t):.3f} [{np.percentile(t,25):.3f}-{np.percentile(t,75):.3f}]",
-            "FST I-II median [IQR] (ms)": f"{np.median(groups['FST I-II']):.3f} [{np.percentile(groups['FST I-II'],25):.3f}-{np.percentile(groups['FST I-II'],75):.3f}]",
-            "FST III-IV median [IQR] (ms)": f"{np.median(groups['FST III-IV']):.3f} [{np.percentile(groups['FST III-IV'],25):.3f}-{np.percentile(groups['FST III-IV'],75):.3f}]",
-            "FST V-VI median [IQR] (ms)": f"{np.median(groups['FST V-VI']):.3f} [{np.percentile(groups['FST V-VI'],25):.3f}-{np.percentile(groups['FST V-VI'],75):.3f}]",
-            "Shapiro p (min over groups)": f"{min(s.pvalue for s in shapiro.values()):.3e}",
-            "Levene p": f"{levene.pvalue:.3e}",
-            "Omnibus test": test_used,
-            "3-group p": f"{kw.pvalue:.3e}",
-            "MWU I-II vs V-VI p": f"{mwu['I-II vs V-VI'].pvalue:.3e}",
-            "KW p (per megapixel)": f"{kw_mp.pvalue:.3e}",
-            "MWU I-II vs V-VI p (per megapixel)": f"{mwu_mp.pvalue:.3e}",
-            "Within-MP-quartile KW significant": f"{n_sig_within}/{len(within)}",
-            "Spearman rho (time vs megapixels)": f"{rho:.3f}",
-            "Spearman p": f"{rho_p:.3e}",
-        })
-        print(f"  {m}: median {np.median(t):8.3f} ms | KW p={kw.pvalue:.3e} | "
-              f"MWU V-VI vs I-II p={mwu['I-II vs V-VI'].pvalue:.3e} | "
-              f"rho(time,MP)={rho:.3f} | KW p per-MP={kw_mp.pvalue:.3e}")
 
     # ------------------------------------------------------------------ tables
     # Table 1: long format, four scopes plus a gap row block.
@@ -1052,7 +737,7 @@ def main() -> int:
             "Delta Brier bootstrap p": f"{b['dbrier_p']:.4g}",
             "Delta Sens": f"{b['dsens']:+.3f}",
             "Delta Sens 95% CI": f"{b['dsens_ci'][0]:+.3f} to {b['dsens_ci'][1]:+.3f}",
-            "Exact McNemar p (171 malignant)": f"{d['mcnemar_malignant']['p']:.4g}",
+            f"Exact McNemar p ({int(y.sum())} malignant images)": f"{d['mcnemar_malignant']['p']:.4g}",
             "McNemar discordant b/c": f"{d['mcnemar_malignant']['b']}/{d['mcnemar_malignant']['c']}",
             "Delta-Delta Sens (V-VI - I-II)": f"{b['dd_sens']:+.3f}",
             "Delta-Delta Sens 95% CI": f"{b['dd_sens_ci'][0]:+.3f} to {b['dd_sens_ci'][1]:+.3f}",
@@ -1062,17 +747,7 @@ def main() -> int:
     t3 = pd.DataFrame(t3_rows)
     t3.to_csv(TABLES / "Table3_Model_Paired_Tests.csv", index=False, encoding="utf-8")
 
-    # Table 4: runtime
-    t4 = pd.DataFrame(rt_rows)
-    t4.to_csv(TABLES / "Table4_Runtime_Complexity_Tests.csv", index=False, encoding="utf-8")
-
-    # ------------------------------------------------------------- sidecar json
-    # Single source of truth for every downstream consumer (05_robustness,
-    # 06_plot_figures). For each model and scope it carries the point estimates,
-    # the bootstrap 95% CIs of all five metrics, every group-test p-value in raw
-    # and Holm-adjusted form, the gap estimates with CIs and p-values, the paired
-    # comparisons and the runtime tests. The legacy "point" / "gap" / "runtime"
-    # layouts are preserved so existing readers keep working.
+    # Numeric estimates for the threshold and cross-table checks.
     metrics_block = {}
     for m in MODELS:
         metrics_block[m] = {}
@@ -1175,11 +850,6 @@ def main() -> int:
                 "brier": "mean squared error of the predicted probability",
             },
         },
-        "models": {
-            m: {"description": str(fold_params[m].get("description", m)),
-                "feature_dim": int(fold_params[m]["feature_dim"])}
-            for m in MODELS
-        },
         "metrics": metrics_block,
         "gap": gap_block,
         "group_tests": _clean({
@@ -1196,12 +866,6 @@ def main() -> int:
         }),
         "holm": _clean(holm),
         "paired": _clean(paired),
-        "runtime": _clean(runtime_tests),
-        "runtime_table": t4.to_dict(orient="records"),
-        # ---- back-compatible blocks (existing readers) ----
-        "point": _clean(point),
-        "n_boot": N_BOOT,
-        "seed": SEED,
     }
     with open(TABLES / "stats_results.json", "w", encoding="utf-8") as f:
         json.dump(_clean(sidecar), f, indent=2, default=float, ensure_ascii=False)
@@ -1212,7 +876,7 @@ def main() -> int:
     print("\n" + "=" * 78)
     print("TABLES WRITTEN")
     for p in ["Table1_Main_Performance_Fairness.csv", "Table2_SkinTone_Group_Tests.csv",
-              "Table3_Model_Paired_Tests.csv", "Table4_Runtime_Complexity_Tests.csv",
+              "Table3_Model_Paired_Tests.csv",
               "stats_results.json"]:
         print(f"  {TABLES / p}")
     return 0

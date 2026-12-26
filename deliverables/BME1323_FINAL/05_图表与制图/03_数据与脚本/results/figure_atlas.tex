@@ -1,0 +1,83 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\renewcommand{\rmdefault}{ptm}
+\usepackage[textwidth=516pt,top=16mm,bottom=17mm]{geometry}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Skin Type, Age, and Errors in Skin Lesion Classification: Figure Atlas},pdfauthor={Mengyao Dai}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcounter{plate}
+\newcommand{\header}[2]{%
+  \pdfbookmark[0]{#1}{page\thepage}%
+  {\small\textsc{Skin Type, Age, and Errors in Skin Lesion Classification}\hfill BME1323 \quad / \quad \thepage}\par
+  \vspace{3pt}\hrule height 0.5pt\vspace{9pt}
+  {\fontsize{18}{20}\selectfont\bfseries #1\par}\vspace{4pt}
+  {\fontsize{11}{14}\selectfont #2\par}\vspace{10pt}}
+\newcommand{\captiontext}[2]{\stepcounter{plate}%
+  {\fontsize{10}{12.5}\selectfont\textbf{Fig. \arabic{plate}. #1.} #2\par}}
+\newcommand{\panel}[3]{\begin{minipage}{\linewidth}%
+  \includegraphics[width=\linewidth]{figures/#1.pdf}\par\vspace{4pt}
+  \captiontext{#2}{#3}\end{minipage}\par}
+\newcommand{\readout}[2]{\vfill\hrule height 0.35pt\vspace{5pt}%
+  {\fontsize{10}{13}\selectfont\textit{#1.} #2\par}}
+\begin{document}
+\header{From photographs to an out-of-fold prediction}{Which observations contribute to a group rate? The malignant images in DDI and the benign lesions with unambiguous age bands in PAD-UFES-20 supply the two denominators.}
+\panel{fig01_cohorts}{Cohort selection}{DDI has no patient key for grouping. PAD has 966 patients overall. Five patients with conflicting age bands contribute to overall model performance only. FST denotes Fitzpatrick skin type.}
+\vfill
+\panel{fig02_validation}{Training and evaluation}{Each outer fold serves as the test set once. The decision threshold is learned from inner predictions. In PAD, we average image probabilities within each lesion and resample whole patients.}
+\vfill
+\panel{fig03_models}{Representations and classifiers}{M1 is the color baseline. M2 adds local contrast. M3a and M3b change the classifier while keeping M2 features. M4a and M4b fit a logistic classifier on frozen image features.}
+\newpage
+\header{Ranking and errors answer different questions}{AUC counts concordant malignant--benign pairs. Sensitivity and specificity also depend on where the decision threshold falls. The primary rule targeted at least 80\% specificity in the inner predictions.}
+\panel{fig04_performance}{Overall performance}{Pooled AUC compares scores across all test folds. Same-fold AUC restricts comparisons to pairs evaluated by one fitted model. FNR and FPR denote the false negative and false positive rates. Balanced accuracy (BAcc) is the mean of sensitivity and specificity. Youden's $J$ equals twice BAcc minus one.}
+\vfill
+\panel{fig05_primary}{Group rates and signed differences}{DDI shows true positives among malignant images. PAD shows true negatives among benign lesions. Each point subtracts the first group's rate from the last group's rate. The middle group contributes to neither term. Holm correction covers the six models within each dataset.}
+\readout{Read the denominators}{At age 65 or older, M4a made 32 false positive calls among 115 benign lesions. Below age 50 it made 23 among 180. The difference in specificity was $-15.05$ percentage points (pp). Intervals across this atlas condition on fitted predictions and selected thresholds.}
+\newpage
+\header{Which errors changed when the model changed?}{Each model evaluated the same observations. A paired comparison keeps that correspondence when estimating both the change in AUC and the change in a signed group difference.}
+\panel{fig06_paired}{Changes from M1}{The left panels show the candidate's AUC minus M1's AUC. The right panels show the candidate's signed group difference minus M1's. The Holm values refer to five paired changes in group differences per dataset. A positive value alone cannot establish that the groups moved closer together.}
+\vfill
+\panel{fig07_reclassified}{False positives corrected and introduced in PAD}{A corrected error is a benign lesion called positive by M1 and negative by the candidate. A new error is the reverse. Subtracting new errors from corrected errors gives the change in the number of correctly classified benign lesions.}
+\readout{A zero net change can conceal many switches}{In the oldest group, M4a corrected 16 of M1's errors and introduced 16. In the youngest group, it corrected 20 and introduced 12. The difference in these net gains explains the entire $-4.44$ pp change in the M4a age gap.}
+\newpage
+\header{Sensitivity to the decision rule and to fold assignment}{The threshold comparison holds the fitted scores fixed. The allocation comparison repeats the model search and selects new thresholds under each split.}
+\panel{fig08_thresholds}{Six operating rules}{All entries are signed percentage-point differences. Orange indicates lower sensitivity in FST V--VI than I--II, or lower specificity at age 65 or older than below age 50. The target is applied to inner predictions. The observed test rate may differ.}
+\vfill
+\panel{fig09_allocations}{Ten allocations of the same cases}{M1, M4a, and M4b were refit for each allocation. The upper plots show group differences and the lower plots subtract the M1 difference from each candidate's difference within that allocation. Each column represents a split, with no time ordering.}
+\readout{How stable is the sign?}{In PAD, both deep classifiers had lower specificity in the oldest group under every rule and every allocation examined. In DDI, their sensitivity differences crossed zero across allocations. The ranges describe split sensitivity. All ten fits used the same cohort.}
+\newpage
+\header{A common diagnostic mix changes the comparison}{Age groups in PAD differ substantially in the types of benign lesion they contain. Reweighting both groups to the same distribution asks how much of the difference persists under that particular mix.}
+\vfill
+\begin{minipage}[c]{252pt}\includegraphics[width=\linewidth]{figures/fig10_diagnoses.pdf}\end{minipage}\hfill
+\begin{minipage}[c]{240pt}
+\captiontext{Benign diagnoses in PAD}{Nevi account for 90.0\% of benign lesions in the youngest group and 5.2\% in the oldest. The six nevi in the oldest group come from six patients. Under the common mix, each contributes about 8.7 pp to that group's standardized specificity.}
+\end{minipage}\par
+\vfill
+\panel{fig11_spectrum}{Restricting or standardizing diagnoses}{In DDI, eight malignant diagnoses occur in both endpoint groups. Removing mycosis fungoides (MF) from this shared subset leaves 30 and 17 images. In PAD, the standardized analysis assigns the pooled age-cohort mix of 211 nevi and 193 seborrheic keratoses to each age group. The intervals show the effect of sampling variation at these fixed weights.}
+\readout{Why the standardized interval widens}{Of 50,000 paired patient draws, 101 lacked a required diagnostic cell. The M4a estimate was $-16.15$ pp, with a 95\% interval of $-41.66$ to $+5.64$ pp on the remaining 49,899 draws. The estimate depends heavily on the small set of older patients with nevi.}
+\newpage
+\header{The cost of changing the training loss}{Training changes can shift group rates and the ranking of scores in different directions. A tolerance on AUC loss must be specified before judging a result against it.}
+\panel{fig12_interventions}{Changes relative to each image-only reference}{Each row compares a training strategy or feature combination with the corresponding baseline. An AUC margin is listed when the lower endpoint of the paired 95\% interval exceeds the negative margin. These are exploratory comparisons. The margins use AUC units.}
+\vfill
+\panel{fig13_group_dro}{Group distributionally robust optimization (Group DRO) on M4b}{The three intervals form a simultaneous 95\% band for the specificity changes in this comparison. The oldest group gained eleven true negatives. The youngest group lost five. The signed difference and the three-group range summarize different features of this change.}
+\readout{A margin can change the answer}{For pooled AUC the lower confidence limit was $-0.0115$. It clears a margin of 0.02 but misses 0.01. Restricting evaluation to pairs within the same test fold gave a lower limit of $-0.0083$.}
+\newpage
+\header{What did the extra input or training method contribute?}{Adding a block of features can also change the scale of the original block. Changing the training loss can change the optimizer. Matched comparisons isolate these effects more closely.}
+\panel{fig14_input}{Recorded and predicted demographic inputs}{The DDI comparison adds recorded FST, estimated FST, or interactions to M4a. The PAD comparison adds age features or interactions to each image model. The evaluation groups always use the recorded categories. Age alone predicts malignancy in this sample.}
+\vfill
+\panel{fig15_controls}{Matched comparisons in PAD}{For feature fusion, the control uses the same scaling with the added block set to zero. For Group DRO, the controls keep the Adam optimizer and tune against the same objective. One weights eligible images equally. The other weights the six age-by-outcome groups equally.}
+\readout{Choosing the reference}{For M4b, the signed specificity difference shifted by $+12.34$ pp versus the original baseline. It shifted by $+4.03$ pp versus fixed equal group weights. The latter comparison is more directly relevant to whether adapting the weights contributed an additional benefit.}
+\newpage
+\header{Repeat the fits and inspect the scores}{We refit two PAD strategies across ten patient allocations, then examined the calibration of the selected Group DRO models in the primary allocation of each dataset.}
+\panel{fig16_refits}{Paired changes across allocations}{Each column compares a candidate with its own reference using the same patients, folds, and evaluation rule. A positive range reduction means the highest and lowest group rates moved closer. For M4b, Group DRO reduced the range and lowered pooled AUC in all ten allocations.}
+\vfill
+\panel{fig17_calibration}{Temperature scaling}{Points compare the mean predicted probability and observed malignant fraction in each bin. We merged adjacent sparse bins for display. The expected calibration error (ECE) uses the original ten equal-width bins. Brier score averages squared probability errors over all evaluation units.}
+\readout{Why predictions can stay the same}{A positive temperature preserves score order within each fold. Selecting the cutoff again on the transformed inner scores left every binary decision unchanged. Temperatures differed across folds, allowing changes in the ordering of scores from different folds.}
+\newpage
+\header{Preprocessing and the choice of disparity measure}{A preprocessing change may help one group and hurt another. The direction of a contrast and the distance between groups therefore need separate summaries.}
+\panel{fig18_preprocessing}{DDI image preprocessing}{P1 removes artifacts and crops selected images. P2 stretches CIELAB lightness after P1. P3 augments training images after P1. We used 2,000 paired image draws and adjusted the six possible arm comparisons within each classifier and metric. The figure displays the three changes from P0.}
+\vfill
+\panel{fig19_disparities}{Signed and unsigned changes}{Let $G$ denote the last group's rate minus the first group's. A signed change is $G_{\rm candidate}-G_{\rm reference}$. An absolute reduction is $|G_{\rm reference}|-|G_{\rm candidate}|$. A range reduction subtracts the candidate's three-group range from the reference range. Only the last measure always considers the middle group.}
+\readout{Reading the intervals}{Signed changes use paired percentiles. For absolute and range reductions, the intervals project simultaneous confidence bands for each comparison. These wider intervals allow for a change in the sign of the difference or in the identity of the lowest-performing group.}
+\end{document}

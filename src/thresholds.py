@@ -2,18 +2,10 @@
 
 Single source of truth for threshold calibration.
 
-Both the primary nested cross-validation (03) and the multi-metric alignment
-scan (14) import from this module, so the 80% specificity operating point is
-computed by exactly one piece of code. Before this module existed the two paths
-used subtly different tie and floor rules, which shifted a handful of frozen
-cuts in the third or fourth decimal and flipped one to three predictions per
-model. That is small but it is exactly the kind of drift that makes a figure and
-a table disagree, so it is removed at the source rather than patched downstream.
-
 Calibration discipline (shared by every caller)
 -----------------------------------------------
-* Only *observed* scores are eligible cuts. A threshold that no classifier output
-  ever produces is not realisable and is never returned by linear interpolation.
+* The primary specificity floor uses observed benign scores only. General
+  scans also allow the all-negative endpoint, one float above the maximum.
 * Predicting positive when p >= cut means every case tied at the cut is positive,
   so ties are accounted for explicitly rather than assumed away.
 * Nothing here looks at any label outside the scores it is given. Callers pass
@@ -70,128 +62,62 @@ class OperatingPoint:
 
 
 def achievable_points(scores: np.ndarray, y: np.ndarray) -> list[OperatingPoint]:
-    """Every distinct achievable operating point, ties handled by construction.
+    """Enumerate p >= cut in descending order, including both endpoints.
 
-    Sorting once yields all operating points in O(n log n). A cut is placed only
-    between distinct score values, so no two returned points share the same
-    (tp, fp) pair.
+    After consuming a tie block ending at offset i, s[i-1] is the smallest
+    positive score. Using s[i] would silently include the *next* block.
     """
     scores = np.asarray(scores, dtype=float)
-    y = np.asarray(y, dtype=int)
+    y = np.asarray(y)
+    if scores.ndim != 1 or not scores.size or scores.shape != y.shape:
+        raise ValueError("expected two nonempty, aligned score/label vectors")
+    if not np.isfinite(scores).all() or not np.isin(y, [0, 1]).all():
+        raise ValueError("expected finite scores and binary labels")
     order = np.argsort(-scores, kind="mergesort")
-    s, yy = scores[order], y[order]
-    n_pos = int(y.sum())
-    n_neg = int(len(y) - n_pos)
-
-    tp = np.concatenate([[0], np.cumsum(yy)])
-    fp = np.concatenate([[0], np.cumsum(1 - yy)])
-
-    bounds = [0]
-    for i in range(1, len(s)):
-        if s[i] != s[i - 1]:
-            bounds.append(i)
-    bounds.append(len(s))
-
-    points: list[OperatingPoint] = []
-    seen: set[tuple[int, int]] = set()
-    for i in bounds:
-        t, f = int(tp[i]), int(fp[i])
-        if (t, f) in seen:
-            continue
-        seen.add((t, f))
-        cut = float(s[i]) if i < len(s) else float(s[-1]) + 1e-12
-        points.append(OperatingPoint(cut=cut, tp=t, fn=n_pos - t, fp=f, tn=n_neg - f))
+    s = scores[order]
+    tp = np.cumsum(y[order], dtype=np.int64)
+    pos = int(tp[-1])
+    neg = len(y) - pos
+    points = [OperatingPoint(float(np.nextafter(s[0], np.inf)), 0, pos, 0, neg)]
+    for last in np.flatnonzero(np.r_[s[1:] != s[:-1], True]):
+        t = int(tp[last])
+        f = int(last) + 1 - t
+        points.append(OperatingPoint(float(s[last]), t, pos - t, f, neg - f))
     return points
 
 
-def specificity_floor_point(points: list[OperatingPoint], target: float) -> dict:
-    """The operating point for a specificity FLOOR.
-
-    This is the primary analysis rule. Specificity is treated as a constraint
-    ("do not fall below the target"), not as a value to hit exactly, because a
-    classifier cannot be tuned to an arbitrary specificity to the third decimal.
-
-    Among the points whose realised specificity is at or above the target, the
-    one CLOSEST TO THE TARGET is taken. Closeness to the target is the primary
-    criterion; sensitivity is only a tie-break when two points share the same
-    specificity, in which case the higher sensitivity wins, since with
-    specificity held equal a higher sensitivity is unambiguously better.
-
-    Returning to the target from above rather than maximising sensitivity is what
-    keeps the primary operating point comparable across models: every model is
-    pinned near 80% specificity, so their sensitivities are then read off at
-    like-for-like error rates.
-
-    If no point reaches the floor (heavy ties can jump over it), the closest
-    attainable value from below is returned and the result is flagged.
-    """
-    if not points:
-        raise ValueError("no candidate operating points")
-    tol = NUM_TOL
-    floor = target - tol
-
-    ok = [p for p in points if p.spec >= floor]
-    if ok:
-        # closest to the target from above; tie -> higher sensitivity
-        best = min(ok, key=lambda p: (abs(p.spec - target), -p.sens))
-        return {"point": best, "floor_met": True,
-                "target_attainable": bool(abs(best.spec - target) <= tol),
-                "max_sens_at_floor": max(p.sens for p in ok)}
-    # nothing reaches the floor: closest attainable from below
-    best = max(points, key=lambda p: p.spec)
-    return {"point": best, "floor_met": False,
-            "target_attainable": False, "max_sens_at_floor": float("nan")}
-
-
 def specificity_floor_cut(p_benign: np.ndarray, target: float) -> dict:
-    """Convenience wrapper used by the primary CV: benign scores in, cut out.
+    """Select the lowest observed benign cutoff with specificity at least target.
 
-    Benign scores alone determine specificity, so candidates are enumerated over
-    the benign score distribution. Each candidate is scored by its realised
-    specificity, that is the fraction of benign cases strictly BELOW the cut
-    (cases tied at the cut are predicted positive, so they count against
-    specificity). Sensitivity is unknown here because malignant scores are not
-    part of this call; it therefore cannot be used as a tie-break, and among
-    candidates with identical realised specificity the higher cut is taken,
-    which is the more conservative choice and never lowers specificity.
+    Scores at the cutoff are positive. Each distinct score therefore has a
+    distinct attainable specificity. A target between steps is valid, but
+    a floor above the highest attainable step has no admissible cutoff.
     """
     p_benign = np.asarray(p_benign, dtype=float)
-    if p_benign.size == 0:
-        raise ValueError("no benign scores to calibrate the threshold on")
+    if p_benign.ndim != 1 or not p_benign.size or not np.isfinite(p_benign).all():
+        raise ValueError("expected a nonempty vector of finite benign scores")
+    if not 0 <= target <= 1:
+        raise ValueError("specificity target must lie in [0, 1]")
     n_ben = p_benign.size
-
-    candidates = np.unique(p_benign)[::-1]  # descending
-    specs = np.array([np.mean(p_benign < t) for t in candidates])
-    ties = np.array([np.count_nonzero(p_benign == t) for t in candidates])
-
-    floor = target - NUM_TOL
-    ok = np.flatnonzero(specs >= floor)
-    if ok.size:
-        # closest to the target from above; the score array is descending so
-        # idx increases as specificity rises. Ties on |spec - target| resolve to
-        # the SMALLER index (higher cut / higher specificity).
-        dist = np.abs(specs[ok] - target)
-        idx = int(ok[int(np.argmin(dist))])
-        floor_met = True
-    else:
-        idx = int(np.argmax(specs))
-        floor_met = False
-
-    above = specs[specs >= target - NUM_TOL]
-    below = specs[specs <= target + NUM_TOL]
+    candidates, ties = np.unique(p_benign, return_counts=True)
+    specs = (ties.cumsum() - ties) / n_ben
+    idx = int(np.searchsorted(specs, target - NUM_TOL))
+    if idx == len(specs):
+        raise ValueError(f"No observed benign cutoff reaches specificity {target:g}. "
+                         f"Maximum {specs[-1]:.9g} with {n_ben} benign scores.")
+    below = int(np.searchsorted(specs, target + NUM_TOL, side="right")) - 1
     return {
         "tau": float(candidates[idx]),
         "realised_specificity": float(specs[idx]),
         "tied_benign_at_cut": int(ties[idx]),
         "target": float(target),
         "target_attainable": bool(abs(specs[idx] - target) <= NUM_TOL),
-        "specificity_floor_met": bool(floor_met),
-        "nearest_attainable_above": float(above.min()) if above.size else float("nan"),
-        "nearest_attainable_below": float(below.max()) if below.size else float("nan"),
+        "specificity_floor_met": bool(specs[idx] >= target - NUM_TOL),
+        "nearest_attainable_above": float(specs[idx]),
+        "nearest_attainable_below": float(specs[below]),
         "n_benign": int(n_ben),
         "n_candidates": int(candidates.size),
-        "rule": "floor: closest realised specificity at or above target; "
-                "tie -> higher cut",
+        "rule": "lowest observed benign cutoff at or above the specificity target",
     }
 
 
@@ -199,5 +125,67 @@ def youden_point(points: list[OperatingPoint]) -> OperatingPoint:
     return max(points, key=lambda p: (p.youden, p.sens))
 
 
-def max_f1_point(points: list[OperatingPoint]) -> OperatingPoint:
-    return max(points, key=lambda p: (p.f1, p.sens))
+def sensitivity_point(points, target):
+    """Maximize specificity subject to sensitivity >= target, then prefer higher sensitivity."""
+    feasible = [p for p in points if p.sens >= target - NUM_TOL]
+    if not feasible:
+        raise ValueError("No feasible sensitivity threshold. Check the positive class.")
+    return max(feasible, key=lambda p: (p.spec, p.sens))
+
+
+def nearest_point(points, metric, target):
+    """Return the best point and all ties for the nearest accuracy or F1 target."""
+    if metric not in ("accuracy", "f1"):
+        raise ValueError(metric)
+    errors = [abs((p.acc if metric == "accuracy" else p.f1) - target) for p in points]
+    cutoff = min(errors) + NUM_TOL
+    tied = [(p, err) for p, err in zip(points, errors) if err <= cutoff]
+    return max(tied, key=lambda item: (item[0].sens, -item[1]))[0], [p for p, _ in tied]
+
+
+# Baseline decisions and the preprocessing sensitivity study share these rules.
+ACCURACY = {"ddi": .70, "pad": .75}
+INDEX = {"ddi": .12, "pad": .50}
+
+
+def policy_names(dataset):
+    return ("spec=0.80", "sens=0.80", f"acc={ACCURACY[dataset]:.2f}", "tau=0.50",
+            "youden_max", f"youden_aligned_J{INDEX[dataset]:.2f}")
+
+
+def policy_cuts(p, y, dataset, *, scan=False):
+    """Learn all cutoffs on one outer training set's inner out-of-fold scores."""
+    p, y = np.asarray(p, dtype=float), np.asarray(y)
+    points = achievable_points(p, y)
+    if not 0 < y.sum() < y.size:
+        raise ValueError("Each inner score vector must contain both outcomes")
+
+    def floor(t):
+        return specificity_floor_cut(p[y == 0], t)["tau"]
+
+    j = INDEX[dataset]
+    aligned = min((q for q in points if q.spec >= .50 - NUM_TOL),
+                  key=lambda q: (abs(q.youden - j), -q.spec, -q.sens))
+    cuts = dict(zip(policy_names(dataset), (
+        floor(.8), sensitivity_point(points, .8).cut, nearest_point(points, "accuracy", ACCURACY[dataset])[0].cut,
+        .50, youden_point(points).cut, aligned.cut)))
+    if scan:
+        for value in (.60, .70, .90):
+            cuts[f"sens={value:.2f}"] = sensitivity_point(points, value).cut
+            cuts[f"spec={value:.2f}"] = floor(value)
+        for value in (.65, .675, .725):
+            cuts[f"acc={value}"] = nearest_point(points, "accuracy", value)[0].cut
+        for value in (.30, .35, .40):
+            cuts[f"f1={value:.2f}"] = nearest_point(points, "f1", value)[0].cut
+        cuts["f1_max"] = max(points, key=lambda q: (q.f1, q.sens)).cut
+    return cuts
+
+
+def dual_metrics(y, pred):
+    """Point estimates over one nonempty set of positive and negative cases."""
+    y, pred = np.asarray(y), np.asarray(pred, dtype=int)
+    if not 0 < y.sum() < y.size:
+        raise ValueError("Sensitivity and specificity require both labels")
+    sen, sp = float(pred[y == 1].mean()), float((1 - pred[y == 0]).mean())
+    return {"sens": sen, "spec": sp, "acc": float(np.mean(pred == y)),
+            "bacc": (sen + sp) / 2, "youden": sen + sp - 1}

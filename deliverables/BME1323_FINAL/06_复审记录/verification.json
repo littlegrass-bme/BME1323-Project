@@ -1,0 +1,1259 @@
+{
+  "submission": {
+    "zip_name": "BME1323_Report_and_Code.zip",
+    "sha256": "532069c92c8a6163be63ce18393fa57f3ba9d7ed2e1479339d01e561dc2624e1",
+    "bytes": 1065981,
+    "entries_including_checksums": 71,
+    "checksums": 70,
+    "public_results_sha256": "fbd88410587f428287c4f108d29a08b34cfc3164cd729856d65eb5cd2469dd47",
+    "included_by_extension": {
+      ".gitattributes": 1,
+      ".gitignore": 1,
+      ".md": 1,
+      ".pdf": 7,
+      ".cls": 1,
+      ".tex": 2,
+      ".txt": 2,
+      ".lock": 1,
+      ".json": 4,
+      ".csv": 11,
+      ".py": 39
+    },
+    "analysis_scripts": 33,
+    "pdf_pages": {
+      "paper/BME1323_Final_Report_EN.pdf": 7,
+      "paper/figures/fig02_validation.pdf": 1,
+      "paper/figures/fig05_primary.pdf": 1,
+      "paper/figures/fig06_paired.pdf": 1,
+      "paper/figures/fig10_diagnoses.pdf": 1,
+      "paper/figures/fig13_group_dro.pdf": 1,
+      "paper/figures/fig16_refits.pdf": 1
+    },
+    "all_checksums_and_zip_crc_match": true,
+    "private_directories_included": 0,
+    "identifier_or_machine_path_hits": 0,
+    "pdf_external_file_or_bitmap_hits": 0,
+    "raw_images_or_weights_included": 0
+  },
+  "reference_run_I": {
+    "versions": {
+      "python": "3.9.25",
+      "torch": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "numpy": "2.0.2",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.13.1",
+      "Pillow": "11.1.0",
+      "opencv-python": "4.13.0.92",
+      "scikit-image": "0.24.0"
+    },
+    "device": "NVIDIA GeForce RTX 5060 Ti",
+    "cuda_version": "12.8",
+    "seed": 42,
+    "analysis_modules": 33,
+    "stages": 20,
+    "cohort_files": 3,
+    "output_files": 51,
+    "stage_time_seconds_sum": 2942.851,
+    "input_images": {
+      "ddi": 656,
+      "pad": 2298
+    },
+    "study_sha256": "1e1e059066c98d75eaf62134a3a859ed920c2b7b8a7477595dc33ae9585ec056",
+    "run_manifest_sha256": "c610b0b56ade16bc1b7b06a9e97e7e6382c3568a8e37df5ca6e7abd36b65b162",
+    "aggregate_sha256": "fbd88410587f428287c4f108d29a08b34cfc3164cd729856d65eb5cd2469dd47"
+  },
+  "cross_tables": {
+    "status": "PASS",
+    "table_rows": {
+      "calibration": 10,
+      "empirical_check": 22,
+      "endpoint_counts": 165,
+      "group_calibration": 165,
+      "models": 55,
+      "paired": 354,
+      "planning": 8,
+      "preprocessing": 60,
+      "refits": 80,
+      "threshold_secondary": 216,
+      "thresholds": 72
+    },
+    "table_row_count": 1207,
+    "effect_types": {
+      "auc_change": 58,
+      "within_auc_change": 58,
+      "signed_change": 58,
+      "worst_gain": 58,
+      "range_reduction": 58,
+      "absolute_reduction": 58,
+      "brier_change": 6
+    },
+    "paper_model_cells": 60,
+    "checks": {
+      "165 group rates": {
+        "tests": 165,
+        "maximum_abs_error": 0.0
+      },
+      "gap, minimum, and range": {
+        "tests": 165,
+        "maximum_abs_error": 0.0
+      },
+      "paired baseline count": {
+        "tests": 36,
+        "maximum_abs_error": 0.0
+      },
+      "paired auc_change": {
+        "tests": 58,
+        "maximum_abs_error": 0.0
+      },
+      "paired within_auc_change": {
+        "tests": 58,
+        "maximum_abs_error": 0.0
+      },
+      "paired signed_change": {
+        "tests": 58,
+        "maximum_abs_error": 0.0
+      },
+      "paired worst_gain": {
+        "tests": 58,
+        "maximum_abs_error": 0.0
+      },
+      "paired range_reduction": {
+        "tests": 58,
+        "maximum_abs_error": 0.0
+      },
+      "paired absolute_reduction": {
+        "tests": 58,
+        "maximum_abs_error": 0.0
+      },
+      "paired brier_change": {
+        "tests": 6,
+        "maximum_abs_error": 1.3877787807814457e-16
+      },
+      "four endpoint contrasts": {
+        "tests": 288,
+        "maximum_abs_error": 0.0
+      },
+      "Youden vs balanced accuracy": {
+        "tests": 72,
+        "maximum_abs_error": 0.0
+      },
+      "balanced accuracy": {
+        "tests": 72,
+        "maximum_abs_error": 0.0
+      },
+      "main rule vs model truth": {
+        "tests": 36,
+        "maximum_abs_error": 0.0
+      },
+      "refit summaries": {
+        "tests": 240,
+        "maximum_abs_error": 0.0
+      },
+      "refit contrast directions": {
+        "tests": 400,
+        "maximum_abs_error": 0.0
+      },
+      "first refit vs main": {
+        "tests": 24,
+        "maximum_abs_error": 1.1102230246251565e-16
+      },
+      "calibration vs models": {
+        "tests": 10,
+        "maximum_abs_error": 0.0
+      }
+    },
+    "tables": {
+      "calibration.csv": "27eab49156b570af7990bd864d5921c54ad60b04f8e727860e8750f1cca42d9c",
+      "empirical_check.csv": "9269ccc46b46ac7de473f8dd0759d935c0d4cc982628888c9e4f449fa7015ec8",
+      "endpoint_counts.csv": "4d920266a855d2e6924df3ef89443e31cb7681a9e44d7a91338a6ca506ea6d98",
+      "group_calibration.csv": "ec486ae5eaa8ebdfcaa625403fbe24921c4e83175eb45a62fe11630fd300aeff",
+      "models.csv": "b2288f1f2fe8bec710f082e61da6a38bde8f7608e0840493f4ad9816441c7777",
+      "paired.csv": "9e0ee0177fa688968581b1be7da520b0027a7346074621358cd1b2ef787fa29b",
+      "planning.csv": "98ddcbccaa294159be918bf4acc7d4cbe0dcad4e885edc51595cc6f815e40dfc",
+      "preprocessing.csv": "6f5a74af5b078f58d996037fd480227eac96e35ae0eb3097df4d274ec5f0c525",
+      "refits.csv": "5b40738efefbfaa3d20c4890b22fb09adf57608fcdf14223d12e4a28ecd56ab3",
+      "threshold_secondary.csv": "e33fa030d81396721c93c5fec47546cf0f492689a01753c5a6f17d2c0c612271",
+      "thresholds.csv": "33a4827e20bb49d63af1baedec3fe8e5e37a5c454f47cad8117443280c93ab4e"
+    }
+  },
+  "independent_checks": {
+    "figure_quality": {
+      "pdf_count": 22,
+      "svg_count": 22,
+      "png_count": 44,
+      "all_english_pdf_cjk_free": true,
+      "all_english_svg_cjk_free": true,
+      "chinese_pdf_cjk_files": 3,
+      "english_times_new_roman_present": true,
+      "chinese_font_present_when_expected": true,
+      "font_names": {
+        "TimesNewRomanPS-BoldMT": 304,
+        "TimesNewRomanPSMT": 784,
+        "MicrosoftYaHei-Bold": 33,
+        "MicrosoftYaHei": 39,
+        "TimesNewRomanPS-ItalicMT": 3
+      },
+      "font_size_range_pt": [
+        9.0,
+        11.0
+      ],
+      "max_width_height_ratio_error": 6.255147112854686e-05,
+      "max_pdf_index_dimension_error_in": 4.444444444473561e-05,
+      "all_pdfs_single_page": true,
+      "out_of_bounds_spans": [],
+      "all_svg_text_as_paths": true,
+      "regular_png_inferred_dpi_range": [
+        719.6150115645751,
+        720.013796671553
+      ],
+      "regular_png_metadata_720dpi": true,
+      "png300_inferred_dpi_range": [
+        299.6464602914547,
+        300.0
+      ],
+      "png300_dimensions_and_metadata_ok": true
+    },
+    "figure_language_counts": {
+      "english": 19,
+      "chinese": 3
+    },
+    "tables_all_match": true,
+    "derived_estimand_sign_checks": {
+      "models": {
+        "checks": 165,
+        "failures": 0,
+        "max_abs_error": 0.0
+      },
+      "comparisons": {
+        "checks": 406,
+        "failures": 0,
+        "max_abs_error": 0.0
+      }
+    },
+    "holm_recalculation": {
+      "family_count": 129,
+      "family_size_histogram": {
+        "1": 8,
+        "2": 32,
+        "3": 6,
+        "4": 6,
+        "5": 6,
+        "6": 71
+      },
+      "rows_checked": 570,
+      "max_abs_error": 0.0,
+      "failure_count": 0,
+      "failures": [],
+      "declared_m_mismatch_count": 0,
+      "declared_m_mismatches": []
+    },
+    "discrete_tail_holm_recalculation": {
+      "family_blocks": 8,
+      "adjustment_sets": 8,
+      "adjusted_values_checked": 44,
+      "all_family_sizes_expected": true,
+      "max_abs_error": 0.0,
+      "mismatch_count": 0,
+      "blocks": [
+        {
+          "dataset": "ddi",
+          "metric": "gap",
+          "tail": "inclusive",
+          "family_size": 6,
+          "expected_m": 6,
+          "declared_m_present": false,
+          "max_abs_error": 0.0,
+          "mismatches": []
+        },
+        {
+          "dataset": "ddi",
+          "metric": "gap",
+          "tail": "strict",
+          "family_size": 6,
+          "expected_m": 6,
+          "declared_m_present": false,
+          "max_abs_error": 0.0,
+          "mismatches": []
+        },
+        {
+          "dataset": "ddi",
+          "metric": "signed_change",
+          "tail": "inclusive",
+          "family_size": 5,
+          "expected_m": 5,
+          "declared_m_present": false,
+          "max_abs_error": 0.0,
+          "mismatches": []
+        },
+        {
+          "dataset": "ddi",
+          "metric": "signed_change",
+          "tail": "strict",
+          "family_size": 5,
+          "expected_m": 5,
+          "declared_m_present": false,
+          "max_abs_error": 0.0,
+          "mismatches": []
+        },
+        {
+          "dataset": "pad",
+          "metric": "gap",
+          "tail": "inclusive",
+          "family_size": 6,
+          "expected_m": 6,
+          "declared_m_present": false,
+          "max_abs_error": 0.0,
+          "mismatches": []
+        },
+        {
+          "dataset": "pad",
+          "metric": "gap",
+          "tail": "strict",
+          "family_size": 6,
+          "expected_m": 6,
+          "declared_m_present": false,
+          "max_abs_error": 0.0,
+          "mismatches": []
+        },
+        {
+          "dataset": "pad",
+          "metric": "signed_change",
+          "tail": "inclusive",
+          "family_size": 5,
+          "expected_m": 5,
+          "declared_m_present": false,
+          "max_abs_error": 0.0,
+          "mismatches": []
+        },
+        {
+          "dataset": "pad",
+          "metric": "signed_change",
+          "tail": "strict",
+          "family_size": 5,
+          "expected_m": 5,
+          "declared_m_present": false,
+          "max_abs_error": 0.0,
+          "mismatches": []
+        }
+      ]
+    },
+    "interval_inclusion_failures": []
+  },
+  "inference": {
+    "source_sha256": "fbd88410587f428287c4f108d29a08b34cfc3164cd729856d65eb5cd2469dd47",
+    "reduced_before_numeric_export_sha256": "5e05eef13979bd0ff4f52259c0f9d183f1eca9436687d40351f1620fed3d2628",
+    "n_tests": 570,
+    "n_families": 129,
+    "family_sizes": {
+      "6": 71,
+      "5": 6,
+      "3": 6,
+      "2": 32,
+      "1": 8,
+      "4": 6
+    },
+    "maximum_holm_error": 0.0,
+    "zero_tails": 23,
+    "noninferiority_decisions": 348,
+    "empirical_adjustments": 8,
+    "empirical_p_values": 44,
+    "preprocessing": {
+      "rows": 60,
+      "old_draws": 2000,
+      "points_lost_precision": 55,
+      "intervals_lost_precision": 60,
+      "max_old_point_difference": 4.985716060114387e-05,
+      "max_old_ci_difference": 4.973295242836212e-05,
+      "changed_exclusion_of_zero": 0,
+      "changed_p": 0
+    },
+    "other_changes_except_one_family_label": 0
+  },
+  "git_transport": {
+    "git": "git version 2.53.0.windows.3",
+    "core_autocrlf": {
+      "false": {
+        "files_checked": 71,
+        "line_ending_conversion_disabled": 71,
+        "git_blob_mismatches": []
+      },
+      "true": {
+        "files_checked": 71,
+        "line_ending_conversion_disabled": 71,
+        "git_blob_mismatches": []
+      },
+      "input": {
+        "files_checked": 71,
+        "line_ending_conversion_disabled": 71,
+        "git_blob_mismatches": []
+      }
+    }
+  },
+  "inner_fold_perturbation": {
+    "n": 966,
+    "old_outer_match": true,
+    "new_inner_rows": 3864,
+    "test": "Within each held-out fold only, complement all lesion outcomes. Mixed outcomes remain mixed. Keep outer membership fixed. Repeat for the first single-class patient in sorted order. Count changes both before and after best matching of four inner fold names and also changes in pairwise co-membership.",
+    "records": [
+      {
+        "held_out": "fold0",
+        "train": 773,
+        "test": 193,
+        "heldout_strata_changed": 187,
+        "original_all": {
+          "labels_changed": 563,
+          "after_best_relabel": 562,
+          "pairs_changed": 111751
+        },
+        "original_one": {
+          "labels_changed": 230,
+          "after_best_relabel": 230,
+          "pairs_changed": 71156
+        },
+        "revised_all": {
+          "labels_changed": 0,
+          "after_best_relabel": 0,
+          "pairs_changed": 0
+        },
+        "revised_one": {
+          "labels_changed": 0,
+          "after_best_relabel": 0,
+          "pairs_changed": 0
+        }
+      },
+      {
+        "held_out": "fold1",
+        "train": 773,
+        "test": 193,
+        "heldout_strata_changed": 187,
+        "original_all": {
+          "labels_changed": 552,
+          "after_best_relabel": 551,
+          "pairs_changed": 111341
+        },
+        "original_one": {
+          "labels_changed": 257,
+          "after_best_relabel": 257,
+          "pairs_changed": 77058
+        },
+        "revised_all": {
+          "labels_changed": 0,
+          "after_best_relabel": 0,
+          "pairs_changed": 0
+        },
+        "revised_one": {
+          "labels_changed": 0,
+          "after_best_relabel": 0,
+          "pairs_changed": 0
+        }
+      },
+      {
+        "held_out": "fold2",
+        "train": 771,
+        "test": 195,
+        "heldout_strata_changed": 190,
+        "original_all": {
+          "labels_changed": 556,
+          "after_best_relabel": 556,
+          "pairs_changed": 111172
+        },
+        "original_one": {
+          "labels_changed": 204,
+          "after_best_relabel": 204,
+          "pairs_changed": 64688
+        },
+        "revised_all": {
+          "labels_changed": 0,
+          "after_best_relabel": 0,
+          "pairs_changed": 0
+        },
+        "revised_one": {
+          "labels_changed": 0,
+          "after_best_relabel": 0,
+          "pairs_changed": 0
+        }
+      },
+      {
+        "held_out": "fold3",
+        "train": 774,
+        "test": 192,
+        "heldout_strata_changed": 188,
+        "original_all": {
+          "labels_changed": 575,
+          "after_best_relabel": 546,
+          "pairs_changed": 111632
+        },
+        "original_one": {
+          "labels_changed": 141,
+          "after_best_relabel": 141,
+          "pairs_changed": 47762
+        },
+        "revised_all": {
+          "labels_changed": 0,
+          "after_best_relabel": 0,
+          "pairs_changed": 0
+        },
+        "revised_one": {
+          "labels_changed": 0,
+          "after_best_relabel": 0,
+          "pairs_changed": 0
+        }
+      },
+      {
+        "held_out": "fold4",
+        "train": 773,
+        "test": 193,
+        "heldout_strata_changed": 187,
+        "original_all": {
+          "labels_changed": 572,
+          "after_best_relabel": 556,
+          "pairs_changed": 111553
+        },
+        "original_one": {
+          "labels_changed": 259,
+          "after_best_relabel": 259,
+          "pairs_changed": 77337
+        },
+        "revised_all": {
+          "labels_changed": 0,
+          "after_best_relabel": 0,
+          "pairs_changed": 0
+        },
+        "revised_one": {
+          "labels_changed": 0,
+          "after_best_relabel": 0,
+          "pairs_changed": 0
+        }
+      }
+    ]
+  },
+  "threshold_edge_cases": {
+    "feasible": 2920,
+    "unavailable": 1760,
+    "real_cases": 200,
+    "invalid_probs_rejected": 5,
+    "legal_bounds_accepted": 2,
+    "repeated_index_rejected": true
+  },
+  "all_models_I_versus_other_installation_F": {
+    "ddi": {
+      "units": 651,
+      "cutoff_keys": 570,
+      "unique_rules": [
+        "spec=0.80",
+        "sens=0.80",
+        "acc=0.70",
+        "tau=0.50",
+        "youden_max",
+        "youden_aligned_J0.12",
+        "sens=0.60",
+        "spec=0.60",
+        "sens=0.70",
+        "spec=0.70",
+        "sens=0.90",
+        "spec=0.90",
+        "acc=0.65",
+        "acc=0.675",
+        "acc=0.725",
+        "f1=0.30",
+        "f1=0.35",
+        "f1=0.40",
+        "f1_max"
+      ],
+      "total": 74214,
+      "six_rules": 23436,
+      "extras": 50778,
+      "main_checks": 3906,
+      "pad_secondary_fields": 0,
+      "reported_endpoints_each": 612,
+      "score_mismatches": 2177,
+      "cutoff_mismatches": 317,
+      "main_flips": 0,
+      "six_rule_flips": 0,
+      "all_flips": 0,
+      "affected_units": 0,
+      "patients_affected": null,
+      "eligible_flips": 0,
+      "outcome_counts": {},
+      "changes_by_rule_and_model": {}
+    },
+    "pad": {
+      "units": 1236,
+      "cutoff_keys": 180,
+      "unique_rules": [
+        "spec=0.80",
+        "sens=0.80",
+        "acc=0.75",
+        "tau=0.50",
+        "youden_max",
+        "youden_aligned_J0.50"
+      ],
+      "total": 44496,
+      "six_rules": 44496,
+      "extras": 0,
+      "main_checks": 7416,
+      "pad_secondary_fields": 29664,
+      "reported_endpoints_each": 612,
+      "score_mismatches": 5436,
+      "cutoff_mismatches": 119,
+      "main_flips": 0,
+      "six_rule_flips": 16,
+      "all_flips": 16,
+      "affected_units": 15,
+      "patients_affected": 15,
+      "eligible_flips": 16,
+      "outcome_counts": {
+        "0": 8,
+        "1": 8
+      },
+      "changes_by_rule_and_model": {
+        "acc=0.75 M1": 3,
+        "sens=0.80 M1": 1,
+        "tau=0.50 M1": 3,
+        "youden_aligned_J0.50 M1": 4,
+        "youden_aligned_J0.50 M2": 1,
+        "youden_max M1": 4
+      }
+    }
+  },
+  "numerical_environment": {
+    "software": {
+      "python": "3.9.25",
+      "system": "Windows",
+      "machine": "AMD64",
+      "numpy": "2.0.2",
+      "scipy": "1.13.1",
+      "sklearn": "1.6.1",
+      "reference_lock_sha256": "1913433baffbf9ecf8b866401bda55967ec2d87624976e9b3e314a357633c5f1",
+      "native_libraries": [
+        {
+          "api": "openblas",
+          "library": "libopenblas_v0.3.27--3aa239bc726cfb0bd8e5330d8d4c15c6.dll",
+          "version": "0.3.27",
+          "threads": 1,
+          "sha256": "2ee0262b429173f6fa3569d7b242e696736996210b2152c73fbce0b5d61dcfc1"
+        },
+        {
+          "api": "openblas",
+          "library": "libscipy_openblas64_-caad452230ae4ddb57899b8b3a33c55c.dll",
+          "version": "0.3.27",
+          "threads": 1,
+          "sha256": "44629a7d27806ea076daeae8e829b0cfbdec9e25099561a19af8e5910bd635c5"
+        },
+        {
+          "api": "openmp",
+          "library": "vcomp140.dll",
+          "version": null,
+          "threads": 1,
+          "sha256": "036b9b3f7ece8dfd48aeccd77113721c5305043aaa9c64d1e72812252727aa7c"
+        }
+      ]
+    },
+    "reference_profile_captured": "After I and before J",
+    "full_diagnostics_in_zip": "results/numerics/",
+    "profile_matches_lock": true,
+    "checks_at_all_three_tolerances_have_no_convergence_warning": true
+  },
+  "powerpoint": {
+    "pptx_sha256": "28e1748cfc76f5dce8b04a9dcbb4712024e5f188a25b74997a661e296aa77961",
+    "powerpoint_rendered": 19,
+    "talk_pages": 11,
+    "hidden_qa_pages": 8,
+    "planned_talk_seconds": 455,
+    "chinese_notes": 19,
+    "rendered_font_names": [
+      "CambriaMath",
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT"
+    ],
+    "native_equations": 4,
+    "native_tables": 16,
+    "native_charts_with_workbooks": 3,
+    "powerpoint_text_overflows_gt_2pt": [],
+    "integrity_findings": 0,
+    "layout_findings": 0
+  },
+  "slides_numeric_reference": {
+    "summary": "fbd88410587f428287c4f108d29a08b34cfc3164cd729856d65eb5cd2469dd47",
+    "tex": "53de71d9584d466c2dfd8e0b5d326d58fe85aeaae83fc54f62f2fed8b0bb9e65"
+  },
+  "documents": {
+    "English paper": {
+      "pages": 7,
+      "sha256": "7321021531ac227160c1e4e03cc8f3dc78c0d0ca7f5d02f3c98bc106c8096277"
+    },
+    "English figure atlas": {
+      "pages": 9,
+      "sha256": "bf3b31332674b88d29f792170f2936690f79c57e931588c837fead98e2734604"
+    },
+    "Bilingual methods": {
+      "pages": 3,
+      "sha256": "d9a5c7b056c7cbeac8002852809178ffae8a64ae7c9749a4e40a0b7a9fd99a11"
+    },
+    "Chinese outline": {
+      "pages": 4,
+      "sha256": "801cb37878383c8c1e1d0713055177a299c03b9a20d721e40ffc1b14d6abdcd2"
+    },
+    "Chinese report": {
+      "pages": 20,
+      "sha256": "cf97a00597cac22164ee8bc5c4f79d275654b0f94ab6a617bcbe696b501930ec"
+    },
+    "Study guide": {
+      "pages": 14,
+      "sha256": "7e474e8039fa5313140c145f2cb2128c1f0e4f1b6a2a3296268eaac2c132d9e3"
+    },
+    "Methods audit": {
+      "pages": 14,
+      "sha256": "f39df7dbcf80bf2138e5dfb4a6f66a595b80eb0459ee66bcb0682273c13a3178"
+    },
+    "Graphics and writing": {
+      "pages": 9,
+      "sha256": "47fb1ba79c48f0fb107ee21878d073677f1cfc78ad54754a3d7523da214d7301"
+    },
+    "Rehearsal guide": {
+      "pages": 7,
+      "sha256": "986d6480b2ef72a374c0c7c8adc1b1c2095713ae9e4e1d5173d6bff52019bd3d"
+    },
+    "Slide math": {
+      "pages": 4,
+      "sha256": "afb95a702b856c1b8a5372e8901c363ebcda35286eca917a12bc9d162617261e"
+    },
+    "Class presentation": {
+      "pages": 11,
+      "sha256": "4af5930ec305144dc14ab322239f6309fd4cdd60dd329c3d126b79dd8050ce1e"
+    },
+    "All slides": {
+      "pages": 19,
+      "sha256": "a058aa40f34e304d87cabbac8220cafe57bbd8c08f21e7fd4b036aeff6652d94"
+    },
+    "PAD sensitivity supplement": {
+      "pages": 2,
+      "sha256": "c9a68cfd827d98abe0b2931e457aa5c44f8fb8a4b84b17f3285f7eaaa6263969"
+    }
+  },
+  "reading": {
+    "n": 72,
+    "errors": [],
+    "widths": [
+      [
+        1440,
+        0,
+        0,
+        0
+      ],
+      [
+        1100,
+        0,
+        0,
+        0
+      ],
+      [
+        812,
+        0,
+        0,
+        0
+      ],
+      [
+        760,
+        0,
+        0,
+        0
+      ],
+      [
+        430,
+        0,
+        0,
+        0
+      ],
+      [
+        375,
+        0,
+        0,
+        0
+      ]
+    ],
+    "counts": true,
+    "intervals": true,
+    "holm": true,
+    "accuracy_rates": true,
+    "reset": true
+  },
+  "report_rebuild": {
+    "paper": {
+      "reference_sha256": "7321021531ac227160c1e4e03cc8f3dc78c0d0ca7f5d02f3c98bc106c8096277",
+      "rebuilt_sha256": "acdd538bf5846fe6009a3affb250d38b0e2d55ce4ef0306731538305cc05850f",
+      "pages_checked": 7,
+      "same_bytes": false,
+      "all_pages_same_text": true,
+      "all_pages_same_render": true,
+      "dpi": 144,
+      "fonts": [
+        "CMMI10",
+        "CMMI7",
+        "CMMI8",
+        "CMMI9",
+        "CMR10",
+        "CMR7",
+        "CMR8",
+        "CMR9",
+        "CMSY10",
+        "CMSY7",
+        "CMSY8",
+        "CMSY9",
+        "NimbusMonL-Regu",
+        "NimbusRomNo9L-Medi",
+        "NimbusRomNo9L-MediItal",
+        "NimbusRomNo9L-Regu",
+        "NimbusRomNo9L-ReguItal",
+        "TimesNewRomanPS-BoldMT",
+        "TimesNewRomanPSMT"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "chars": 4797,
+          "text_sha256": "09a86f1ad9af6d36614c5becff9837aa66103ec5c35cbd1ae5941e1e29f9acde",
+          "display_sha256": "99d2a10f0d5e213f746c6d97243027ae43071a5f637d39f07c8bf31193144b8f"
+        },
+        {
+          "page": 2,
+          "chars": 4483,
+          "text_sha256": "cfc8c140a3e0d05ff40f090a973cd3dd3c92d7f11e4643fe9447922e68101c6b",
+          "display_sha256": "d68586840f4ed60ed2f89f8f3dba776d6b03d9ca8845525645deb704f1f380ed"
+        },
+        {
+          "page": 3,
+          "chars": 5706,
+          "text_sha256": "289588ac14874268229b5439451e148041a7fc20dc0dc376cf7f4c7e330da72e",
+          "display_sha256": "ee510dd92fef8b04e6678e8513e43892f3525f84730bbe66960363ae95507d28"
+        },
+        {
+          "page": 4,
+          "chars": 3911,
+          "text_sha256": "867a169df97125721e32da98bb0f297e0b2dc17abd6f5f5e13b8ab1d3d2a8753",
+          "display_sha256": "b2726a795290748ee62618d2fdd67da2f1925b589ef597ed1d301d75e29e7a1c"
+        },
+        {
+          "page": 5,
+          "chars": 3554,
+          "text_sha256": "c03165619b9f9e33c53dc59bfe2784af0c5d3cf63417329255d306b8ebaae67a",
+          "display_sha256": "d40358ebda0cef1765101fe8ff9f29e11364683f689eaa70d29288203e3974e1"
+        },
+        {
+          "page": 6,
+          "chars": 3070,
+          "text_sha256": "92ab804dc6bfbdd9838b4a7c8a627d5f52566c3eff214efd8d117a8281d5d10e",
+          "display_sha256": "1b35fb8d1bd0254cc46ff3432c04809c4fd3ff37a49a2334b7786c81ba642193"
+        },
+        {
+          "page": 7,
+          "chars": 5343,
+          "text_sha256": "b99731ef7fce88986f01899e36660b8a976ac77af5fbe34d6cb976d8979ea667",
+          "display_sha256": "f4f7ab4e98a60fc54ecf96a5ffbc22bdf0238ea555580b6ba750371c1959741a"
+        }
+      ]
+    },
+    "atlas": {
+      "reference_sha256": "bf3b31332674b88d29f792170f2936690f79c57e931588c837fead98e2734604",
+      "rebuilt_sha256": "64239bfa4c0c3711052c51241a58bd1cc6507af6368c284bc254bcfa0e8898c0",
+      "pages_checked": 9,
+      "same_bytes": false,
+      "all_pages_same_text": true,
+      "all_pages_same_render": true,
+      "dpi": 144,
+      "fonts": [
+        "CMMI10",
+        "CMR10",
+        "CMR7",
+        "CMSY10",
+        "NimbusRomNo9L-Medi",
+        "NimbusRomNo9L-Regu",
+        "NimbusRomNo9L-ReguItal",
+        "TimesNewRomanPS-BoldMT",
+        "TimesNewRomanPS-ItalicMT",
+        "TimesNewRomanPSMT"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "chars": 2853,
+          "text_sha256": "ddb51a2b9507c2481141b5a254c1edc73106e6fdf04f2a64ecb263c768a82640",
+          "display_sha256": "65dbb18c7a0be1cfabe24ba1577e2334f14ee9952c7fe7f2f2bcb37a765576ec"
+        },
+        {
+          "page": 2,
+          "chars": 2991,
+          "text_sha256": "cb7b2fa0e70b855da8c21a0eb36ce39b6967b992cf63371d916226587ec355a4",
+          "display_sha256": "75ba46126fb765cfe02ab0416ba8f5d59aecb6c9a56a798130925ac4bc3db50d"
+        },
+        {
+          "page": 3,
+          "chars": 2147,
+          "text_sha256": "dd0e9809f336d1316bcc691deadd1d896efb163e5a33120c1b4affa0a66fb9e9",
+          "display_sha256": "835f55707c19fd2f66cbe0fab939245c7dd8bc95ca2fdd280f74fbdc215ed24b"
+        },
+        {
+          "page": 4,
+          "chars": 2287,
+          "text_sha256": "246927d937fa51d97d31d507cb2c4a5edde46fdcf74d0bd1980f6f7e9dde330c",
+          "display_sha256": "b47b8f858fe46ae0a44b6208d40d781b5d52e7594153f2dc913740956f4aefc4"
+        },
+        {
+          "page": 5,
+          "chars": 2057,
+          "text_sha256": "75eba03fb7e0c45720b85e50f0e3d643847e27f9d5167dc119392cff742d508d",
+          "display_sha256": "0f13e593969e79836b4176e02a842fec08166cc62406acbf4bacb47b3eaba01d"
+        },
+        {
+          "page": 6,
+          "chars": 2429,
+          "text_sha256": "9c432926165488979d7f9f91ac9e4c9a9b5cb5c5508b5ae9b0ac337d809bef91",
+          "display_sha256": "e69b3b1e1f4b7a600d253c5e6ab086522ba1456d652146f35db74f684925c02a"
+        },
+        {
+          "page": 7,
+          "chars": 2463,
+          "text_sha256": "c16a1c6265bef84584b423fad02b5e6ec49510c1393dbf51083ea3281b3d4a7b",
+          "display_sha256": "a927ed0cbfbe32e1506204f624f558b5f06aa0ba7a701bfcd8c6ed728169b554"
+        },
+        {
+          "page": 8,
+          "chars": 2066,
+          "text_sha256": "89fea2a56e6310e858c3fd8e96c1912766c3a5b7c5dbeea2f82653e07c259c79",
+          "display_sha256": "c8f082023a9a76af53b9fe1a6afcb8e87e108e2f8ffc1d375aa6c1b35c0d610c"
+        },
+        {
+          "page": 9,
+          "chars": 2242,
+          "text_sha256": "3bdf3449fdf7f274aa4110a2dc4083ea4e76d62078e50d38e2a24ae296a979c7",
+          "display_sha256": "ea61e6ab098094e59005e4931353826b4fdf991b3e0f8e78086f33984d17b19c"
+        }
+      ]
+    },
+    "main_log": {
+      "Underfull": [
+        "Underfull \\vbox (badness 2772) has occurred while \\output is active []"
+      ],
+      "Overfull": [],
+      "undefined": [],
+      "Missing character": []
+    },
+    "figure_atlas_log": {
+      "Underfull": [],
+      "Overfull": [],
+      "undefined": [],
+      "Missing character": []
+    }
+  },
+  "redraw": {
+    "reference_csv_files_byte_exact": 11,
+    "reference_figure_files_byte_exact": 88,
+    "reference_figure_index_byte_exact": true,
+    "separate_redraw_kit_all_csv_and_figure_files_byte_exact": true,
+    "alternate_installation": {
+      "vector_files_byte_exact": 44,
+      "raster_files_pixel_different": 44,
+      "pixel_comparison": {
+        "720dpi": {
+          "images": 22,
+          "dimensions_equal_count": 22,
+          "pixel_exact_count": 0,
+          "mean_changed_pixel_fraction": 0.004081501893178307,
+          "mean_absolute_channel_difference": 0.11789063042482963,
+          "max_absolute_channel_difference": 232,
+          "target_and_redraw_dpi_equal": true,
+          "same_matplotlib_software_tag": true
+        },
+        "300dpi": {
+          "images": 22,
+          "dimensions_equal_count": 22,
+          "pixel_exact_count": 0,
+          "mean_changed_pixel_fraction": 0.02976960341247472,
+          "mean_absolute_channel_difference": 1.9444098578672466,
+          "max_absolute_channel_difference": 232,
+          "target_and_redraw_dpi_equal": true,
+          "same_matplotlib_software_tag": true
+        }
+      },
+      "reference_graphics": {
+        "python": "3.9.25",
+        "matplotlib": "3.9.2",
+        "pillow": "11.1.0",
+        "freetype": "2.6.1",
+        "build": "local",
+        "ft2font_sha256": "ab764fc06475ded46428a8369521f4b4b0fbac45ca1cb39524615d80a1c8a5ce",
+        "pillow_freetype": "2.13.3",
+        "fonts": {
+          "Times New Roman normal": {
+            "name": "times.ttf",
+            "sha256": "0bf1b21b27b370039b60eca23d532c3fe3fb308750d8f13816db70a6cb666804"
+          },
+          "Times New Roman bold": {
+            "name": "timesbd.ttf",
+            "sha256": "cb8f85dedb0ab01792baad20da28d26773485ac9c21e112bb5c511a8b2001eee"
+          },
+          "Microsoft YaHei normal": {
+            "name": "msyh.ttc",
+            "sha256": "d79c55e68b1131eea0cc1c47be4f572d964f28c682e143db2ad09c1e4cb07a3f"
+          },
+          "Microsoft YaHei bold": {
+            "name": "msyhbd.ttc",
+            "sha256": "4508821b3dffe01f0ef5e5326a3e60df705a44633858811f67b6982dce3f6ee6"
+          }
+        }
+      },
+      "alternate_graphics": {
+        "python": "3.9.25",
+        "matplotlib": "3.9.2",
+        "pillow": "11.1.0",
+        "freetype": "2.14.1",
+        "build": "system",
+        "ft2font_sha256": "c10da2d4338a6f9251c15383756688845af3128bd70a46d8383b21995f961f50",
+        "pillow_freetype": "2.14.1",
+        "fonts": {
+          "Times New Roman normal": {
+            "name": "times.ttf",
+            "sha256": "0bf1b21b27b370039b60eca23d532c3fe3fb308750d8f13816db70a6cb666804"
+          },
+          "Times New Roman bold": {
+            "name": "timesbd.ttf",
+            "sha256": "cb8f85dedb0ab01792baad20da28d26773485ac9c21e112bb5c511a8b2001eee"
+          },
+          "Microsoft YaHei normal": {
+            "name": "msyh.ttc",
+            "sha256": "d79c55e68b1131eea0cc1c47be4f572d964f28c682e143db2ad09c1e4cb07a3f"
+          },
+          "Microsoft YaHei bold": {
+            "name": "msyhbd.ttc",
+            "sha256": "4508821b3dffe01f0ef5e5326a3e60df705a44633858811f67b6982dce3f6ee6"
+          }
+        }
+      }
+    }
+  },
+  "replay_J": {
+    "status": "PASS",
+    "run": {
+      "versions": {
+        "python": "3.9.25",
+        "torch": "2.8.0+cu128",
+        "torchvision": "0.23.0+cu128",
+        "numpy": "2.0.2",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.6.1",
+        "scipy": "1.13.1",
+        "Pillow": "11.1.0",
+        "opencv-python": "4.13.0.92",
+        "scikit-image": "0.24.0"
+      },
+      "device": "NVIDIA GeForce RTX 5060 Ti",
+      "cuda_version": "12.8",
+      "seed": 42,
+      "analysis_modules": 33,
+      "stages": 20,
+      "cohort_files": 3,
+      "output_files": 51,
+      "stage_time_seconds_sum": 2807.07,
+      "input_images": {
+        "ddi": 656,
+        "pad": 2298
+      },
+      "study_sha256": "1e1e059066c98d75eaf62134a3a859ed920c2b7b8a7477595dc33ae9585ec056",
+      "run_manifest_sha256": "55d78414307ca60214eb0cec7be091bf429502949e8fd8ad4aed3564980339fb",
+      "aggregate_sha256": "fbd88410587f428287c4f108d29a08b34cfc3164cd729856d65eb5cd2469dd47"
+    },
+    "method": "Full replay using the code unpacked from the submission ZIP in a separate directory.",
+    "equal_manifest_fields": [
+      "study_sha256",
+      "scripts",
+      "source_sha256",
+      "versions",
+      "feature_device",
+      "cuda_version",
+      "seed",
+      "input_images",
+      "weight_sha256",
+      "cohort_sha256"
+    ],
+    "byte_different_outputs": [
+      "outputs/audit/pad_grouped_calibration.json",
+      "outputs/ddi/predictions/fold_params.json",
+      "outputs/ddi/tables/TableS2_Fold_Thresholds.csv",
+      "outputs/pad/predictions/pad_fold_params.json",
+      "outputs/pad/tables/PAD_Table_Fold_Thresholds.csv"
+    ],
+    "fit_timing_fields_changed": {
+      "outputs/ddi/predictions/fold_params.json": {
+        "fit_seconds": 30,
+        "mean_fit_seconds": 6,
+        "sd_fit_seconds": 4
+      },
+      "outputs/ddi/tables/TableS2_Fold_Thresholds.csv": {
+        "Mean fit time (s)": 6
+      },
+      "outputs/pad/predictions/pad_fold_params.json": {
+        "fit_seconds": 30,
+        "mean_fit_seconds": 6,
+        "sd_fit_seconds": 6
+      },
+      "outputs/pad/tables/PAD_Table_Fold_Thresholds.csv": {
+        "mean_fit_s": 6
+      }
+    },
+    "input_hash_fields_changed": {
+      "outputs/audit/pad_grouped_calibration.json": {
+        "changed_key": "inputs_sha256",
+        "dependent_input": "outputs/pad/predictions/pad_fold_params.json"
+      }
+    },
+    "output_files_byte_exact": 46,
+    "verified_against_reference": "verify.py --run-dir",
+    "prelaunch_numerics_match": true,
+    "feature_files": {
+      "cache/m1_features.npy": "f1fe256992a6d65ba2f6ee806fb9d026bb026f6ca4591a7b9d2e8f02ef4d84ad",
+      "cache/m2_features.npy": "6169e4a35cdaa081e654a4c515634615487b4b98ab446f315aa67ac19bb29cc5",
+      "cache/resnet50_features.npy": "a410c66e4bc5051bd524bd00109a18cc57495eadfa74495c49f2bada0c010e28",
+      "cache/vit_b16_features.npy": "2bda8290e278840160bf3135ad2078be7e331f68733e1ab285cd3f15b7ec3a40",
+      "cache/padufes/features/m1_features.npy": "7f0d4afd699291d54610a27c7ffb8d2d6746f23114e20ddc81bef4804bbb95c9",
+      "cache/padufes/features/m2_features.npy": "f979157c3261f7153d40de981248a8edef2c6453e7a4f5ff791ee75877762090",
+      "cache/padufes/features/resnet50_features.npy": "d36894cbad24b1ff2979f1f9a92a0bccd6202cc5e2d7d2a24acfffceea748829",
+      "cache/padufes/features/vit_b16_features.npy": "4153204fdd96c010358db75c2e0579d04386705958a6c7f1ffe80fe9781360fa"
+    },
+    "solver_check_matches": true,
+    "holm_families_match": true,
+    "matched_predictions": {
+      "files": 14,
+      "matched_rows": 48411,
+      "numeric_fields": 278286,
+      "flips": 0,
+      "max_abs_error": 0.0
+    },
+    "decisions_I_versus_J": {
+      "ddi": {
+        "units": 651,
+        "cutoff_keys": 570,
+        "unique_rules": [
+          "spec=0.80",
+          "sens=0.80",
+          "acc=0.70",
+          "tau=0.50",
+          "youden_max",
+          "youden_aligned_J0.12",
+          "sens=0.60",
+          "spec=0.60",
+          "sens=0.70",
+          "spec=0.70",
+          "sens=0.90",
+          "spec=0.90",
+          "acc=0.65",
+          "acc=0.675",
+          "acc=0.725",
+          "f1=0.30",
+          "f1=0.35",
+          "f1=0.40",
+          "f1_max"
+        ],
+        "total": 74214,
+        "six_rules": 23436,
+        "extras": 50778,
+        "main_checks": 3906,
+        "pad_secondary_fields": 0,
+        "reported_endpoints_each": 612,
+        "score_mismatches": 0,
+        "cutoff_mismatches": 0,
+        "main_flips": 0,
+        "six_rule_flips": 0,
+        "all_flips": 0,
+        "affected_units": 0,
+        "patients_affected": null,
+        "eligible_flips": 0,
+        "outcome_counts": {},
+        "changes_by_rule_and_model": {}
+      },
+      "pad": {
+        "units": 1236,
+        "cutoff_keys": 180,
+        "unique_rules": [
+          "spec=0.80",
+          "sens=0.80",
+          "acc=0.75",
+          "tau=0.50",
+          "youden_max",
+          "youden_aligned_J0.50"
+        ],
+        "total": 44496,
+        "six_rules": 44496,
+        "extras": 0,
+        "main_checks": 7416,
+        "pad_secondary_fields": 29664,
+        "reported_endpoints_each": 612,
+        "score_mismatches": 0,
+        "cutoff_mismatches": 0,
+        "main_flips": 0,
+        "six_rule_flips": 0,
+        "all_flips": 0,
+        "affected_units": 0,
+        "patients_affected": 0,
+        "eligible_flips": 0,
+        "outcome_counts": {},
+        "changes_by_rule_and_model": {}
+      }
+    },
+    "aggregate_byte_identical": true
+  },
+  "post_hoc_PAD": {
+    "exploratory": true,
+    "matched_replay_files": {
+      "age_changes.csv": "1b689f088ccab9aed7d3bb23df8fbe31adcf7526466a45932ce867d00f7ce2b7",
+      "age_encoding.csv": "2f9372eeb1f85dfcd8dd184d52c310404ffce5f3fb0d1de533f8e1b80c953ae3",
+      "patient_changes.csv": "3434e15db3a3332b9d577b7f70d9c03cf85f1f2255ca7ad141951ea6521de663",
+      "patient_weighting.csv": "82430327d631927793a2c4161b5f0c5741dcd34c7420a937dbef70bd531044e2",
+      "details.json": "ce56be97d78a4d0cbac5a0ffeda07f10cdc765c7669096f3ad30e2153a09708b"
+    },
+    "script_sha256": "45d4998f2dad98749e62c600decf92590e1c0a3207f3f455a761cecdc9cae91d",
+    "paired_bootstrap_draws": 50000,
+    "seed": 42,
+    "age_models_and_arms": 8,
+    "patient_weighting_models": 5,
+    "new_confirmatory_tests": 0,
+    "conditioning": "Same full-cohort patient multiplicities. Predictions and cutoffs fixed during resampling.",
+    "independent_comparison": {
+      "weighting_summary_errors": {
+        "n": 5,
+        "maximum_absolute_error_point_estimates": 5.273559366969494e-16
+      },
+      "paired_summary_errors": {
+        "n": 4,
+        "maximum_absolute_error_point_estimates": 9.367506770274758e-17
+      },
+      "age_partial_refits": {
+        "n": 4,
+        "maximum_absolute_error_point_estimates": 1.1102230246251565e-16
+      },
+      "age_contrast_errors": {
+        "n": 10,
+        "maximum_absolute_error_point_estimates": 2.220446049250313e-16
+      },
+      "scaled_and_D2_replay": {
+        "n": 4,
+        "maximum_absolute_error_point_estimates": 2.220446049250313e-16
+      }
+    },
+    "patient_first_interval_check": {
+      "draws": 50000,
+      "full_patients": 966,
+      "strata": 11,
+      "analytical_patients": [
+        154,
+        95,
+        100
+      ],
+      "independent_approach": "Patient totals and within-person means, computed before sampling",
+      "estimates": 27,
+      "percentile_limits": 54,
+      "maximum_error": 4.440892098500626e-16
+    }
+  }
+}

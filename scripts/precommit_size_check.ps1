@@ -1,106 +1,126 @@
-# Pre-commit size and safety gate for BME1323-Project
-# Usage: powershell -NoProfile -ExecutionPolicy Bypass -File scripts\precommit_size_check.ps1
-#
-# Blocks the commit (exit 1) when a staged file:
-#   1. is larger than 5 MB,
-#   2. lives under a raw-data / cache / weights path,
-#   3. has a forbidden data or archive extension,
-#   4. is one of the regenerable per-image intermediates that must stay local.
-#
-# Installed through scripts/git-hooks/pre-commit (POSIX shell wrapper).
-# PowerShell 5.1 compatible: no ternaries, no `??`, no `5 MB` with a space.
-
+﻿# Check the staged tree only. Run directly or through scripts/git-hooks/pre-commit.
+# The script uses Windows PowerShell 5.1-compatible APIs.
 $ErrorActionPreference = "Stop"
 
-$MaxBytes = 5MB
-$Forbidden = @("ddi_data/", "DermaCon_data/", "cache/", "weights/", "checkpoints/", "data/", "归档/")
-$ForbiddenExt = @(".npy", ".npz", ".pth", ".pt", ".bin", ".ckpt", ".safetensors", ".onnx", ".pkl", ".joblib", ".h5", ".zip", ".tar", ".gz", ".7z", ".rar")
+$maxBytes = 5MB
+$privateFolder = '(^|/)(ddi_data|PAD-UFES-20|DermaCon_data|data|cache|weights|checkpoints|models|归档)/'
+$privateExt = '\.(npy|npz|pth|pt|bin|ckpt|safetensors|onnx|pkl|joblib|h5|hdf5|zip|tar|tgz|gz|7z|rar)$'
+$predictionFolder = '^outputs/(?:(?:pad|fairness|archive/dermacon)/predictions|reviewed/(?:[^/]+/)*predictions)/'
+$publicDdiPrediction = '^outputs/ddi/predictions/(oof_probabilities|inclusion_manifest)\.csv$'
+$publicPadParams = '^outputs/pad/predictions/pad_fold_params\.json$'
+$patientToken = '(?i)\b(?:PAT[_-]?\d+|SUB\d{4,})(?:[|_-][a-z0-9][a-z0-9_.-]*)*\b'
+$identifierKey = '(?:patient_id|subject_id|lesion_key|img_id)'
+$identifierField = '(?im)"' + $identifierKey + '"\s*:\s*("(?!")[^"\r\n]+?"|\d+)\s*[,}]'
+$identifierHeader = '(?i)(^|[,;|\t])\s*"?' + $identifierKey + '"?\s*(?=[,;|\t]|$)'
+$dermaconImages = '(?i)"[^"\r\n/\\]+\.(?:jpg|jpeg|png)"'
+$textTypes = @('.csv', '.tsv', '.json', '.jsonl', '.md', '.txt', '.html', '.py')
 
-# Regenerable per-image intermediates under outputs/predictions/.
-# They are rebuildable from src/03_run_cv.py and src/05_robustness.py, so they
-# must never enter the remote. The core deliverable oof_probabilities.csv is
-# deliberately absent from this list and stays tracked.
-$RegenerableNames = @(
-    "inner_oof_probs.csv",
-    "oof_by_threshold.csv",
-    "per_image_runtime.csv",
-    "fold_params.json"
-)
-$RegenerablePrefix = "outputs/predictions/"
-
-# Always operate on the repository root, no matter where the caller stands.
-$RepoRoot = $null
-try {
-    $RepoRoot = (git rev-parse --show-toplevel 2>$null)
-} catch {
-    $RepoRoot = $null
+function Read-Git([string]$Arguments) {
+    $info = New-Object System.Diagnostics.ProcessStartInfo
+    $info.FileName = "git"
+    $info.Arguments = $Arguments
+    $info.WorkingDirectory = (Get-Location).ProviderPath
+    $info.UseShellExecute = $false
+    $info.RedirectStandardOutput = $true
+    $info.RedirectStandardError = $true
+    $info.StandardOutputEncoding = [Text.Encoding]::UTF8
+    $process = [Diagnostics.Process]::Start($info)
+    try {
+        $errorRead = $process.StandardError.ReadToEndAsync()
+        $output = $process.StandardOutput.ReadToEnd()
+        $process.WaitForExit()
+        $null = $errorRead.GetAwaiter().GetResult()
+        if ($process.ExitCode -ne 0) {
+            throw "Git $($Arguments.Split(' ')[0]) failed (exit $($process.ExitCode))."
+        }
+        return $output
+    } finally {
+        $process.Dispose()
+    }
 }
-if (-not $RepoRoot) {
-    $RepoRoot = Split-Path -Parent $PSScriptRoot
-}
-Set-Location -LiteralPath $RepoRoot
 
-$staged = git diff --cached --name-only --diff-filter=ACMR
-if (-not $staged) {
+function Get-RecordSignals([string]$Blob, [string]$Path) {
+    $pattern = $patientToken
+    if ($Path -match '\.jsonl?$') {
+        $pattern += '|' + $identifierField
+    }
+    if ($Path -match '^outputs/archive/dermacon/') {
+        $pattern += '|' + $dermaconImages
+    }
+    $signals = @{}
+    foreach ($match in [regex]::Matches($Blob, $pattern)) {
+        if ($match.Value -match '^"lesion_key"\s*:\s*"patient_id\s*(?:\+|\|)\s*lesion_id"\s*[,}]$') {
+            continue
+        }
+        $signals[$match.Value]++
+    }
+    if ($Path -match '\.(?:csv|tsv)$') {
+        $lines = $Blob.TrimStart([char]0xFEFF) -split '\r?\n', 2
+        if ($lines.Length -gt 1 -and $lines[0] -match $identifierHeader) {
+            # These columns identify records even when the values use an unknown format.
+            $signals['[identifier column]'] = [regex]::Matches($lines[1], '(?m)^\S.*$').Count
+        }
+    }
+    return $signals
+}
+
+$raw = Read-Git 'diff --cached --raw -z --no-abbrev --no-renames --no-ext-diff --diff-filter=AMT'
+$entries = $raw.Split([char]0)
+if ($entries.Count -eq 1) {
     Write-Host "[gate] staged set is empty, nothing to check."
     exit 0
 }
 
 $failed = $false
-$total = 0
-$largest = 0
-$largestPath = ""
-$rows = @()
-foreach ($f in $staged) {
-    $norm = $f -replace '\\', '/'
-    $full = Join-Path $RepoRoot $f
-    if (-not (Test-Path -LiteralPath $full)) { continue }
-    $len = (Get-Item -LiteralPath $full).Length
-    $total += $len
-    $rows += [pscustomobject]@{ MB = [math]::Round($len / 1MB, 3); Path = $norm }
-    if ($len -gt $largest) {
-        $largest = $len
-        $largestPath = $norm
+$total = [int64]0
+$largest = [int64]0
+$count = 0
+for ($i = 0; $i -lt $entries.Count - 1; $i += 2) {
+    $record = $entries[$i]
+    $path = $entries[$i + 1]
+    if ($record -notmatch '^:\d{6} (\d{6}) ([a-f0-9]{40,64}) ([a-f0-9]{40,64}) [AMT]$') {
+        throw "Unexpected staged diff record."
+    }
+    $mode, $oldObject, $newObject = $Matches[1], $Matches[2], $Matches[3]
+    $displayPath = ([regex]::Replace($path, $patientToken, '[record identifier]') -replace '[\r\n\t]', ' ')
+    $reasons = @()
+    $count++
+    if ($path -match $privateFolder) { $reasons += "raw-data or cache directory" }
+    if ($path -match $privateExt) { $reasons += "private data/model/archive extension" }
+    if (($path -match $predictionFolder -and $path -notmatch $publicPadParams) -or
+        ($path -match '^outputs/(ddi/)?predictions/' -and $path -notmatch $publicDdiPrediction)) {
+        $reasons += "private prediction directory"
     }
 
-    if ($len -gt $MaxBytes) {
-        Write-Host "[gate] FAIL oversized (>5 MB): $norm  $([math]::Round($len/1MB,2)) MB" -ForegroundColor Red
-        $failed = $true
-    }
-    foreach ($p in $Forbidden) {
-        if ($norm.StartsWith($p)) {
-            Write-Host "[gate] FAIL forbidden path: $norm" -ForegroundColor Red
-            $failed = $true
+    if ($mode -ne '160000') {
+        $len = [int64](Read-Git "cat-file -s $newObject").Trim()
+        $total += $len
+        $largest = [Math]::Max($largest, $len)
+        if ($len -gt $maxBytes) { $reasons += "staged blob exceeds 5 MiB" }
+        if ($reasons.Count -eq 0 -and $textTypes -contains [IO.Path]::GetExtension($path)) {
+            $signals = Get-RecordSignals (Read-Git "cat-file blob $newObject") $path
+            if ($signals.Count -gt 0) {
+                $priorSignals = @{}
+                if ($oldObject -notmatch '^0+$') {
+                    $priorSignals = Get-RecordSignals (Read-Git "cat-file blob $oldObject") $path
+                }
+                foreach ($signal in $signals.Keys) {
+                    if ($signals[$signal] -gt [int]$priorSignals[$signal]) {
+                        $reasons += "new or expanded record identifiers"
+                        break
+                    }
+                }
+            }
         }
     }
-    $ext = [System.IO.Path]::GetExtension($norm).ToLower()
-    if ($ForbiddenExt -contains $ext) {
-        Write-Host "[gate] FAIL forbidden extension: $norm" -ForegroundColor Red
+
+    if ($reasons.Count -gt 0) {
+        Write-Host "[gate] FAIL $displayPath ($($reasons -join ', '))" -ForegroundColor Red
         $failed = $true
     }
-    # Regenerable prediction intermediates: match the four exact filenames only
-    # under outputs/predictions/, so unrelated files with the same name elsewhere
-    # are not blocked.
-    if ($norm.StartsWith($RegenerablePrefix)) {
-        $base = $norm.Substring($RegenerablePrefix.Length)
-        if ($RegenerableNames -contains $base) {
-            Write-Host "[gate] FAIL regenerable prediction intermediate must not be committed: $norm" -ForegroundColor Red
-            $failed = $true
-        }
-    }
 }
 
-$rows | Sort-Object MB -Descending | Select-Object -First 15 | Format-Table -AutoSize | Out-String | Write-Host
-if ($largestPath -ne "") {
-    Write-Host ("[gate] largest staged blob: {0} ({1:N2} MB)" -f $largestPath, ($largest / 1MB))
-} else {
-    Write-Host "[gate] largest staged blob: none (all staged paths missing from the worktree)"
-}
-Write-Host ("[gate] staged files: {0}, total: {1:N2} MB" -f $staged.Count, ($total / 1MB))
-
-if ($failed) {
-    Write-Host "[gate] BLOCKED. Fix .gitignore or unstage the offending files." -ForegroundColor Red
-    exit 1
-}
+Write-Host ("[gate] staged files: {0}, total: {1:N2} MiB, largest blob: {2:N2} MiB" -f $count, ($total / 1MB), ($largest / 1MB))
+if ($failed) { exit 1 }
 Write-Host "[gate] PASS." -ForegroundColor Green
 exit 0

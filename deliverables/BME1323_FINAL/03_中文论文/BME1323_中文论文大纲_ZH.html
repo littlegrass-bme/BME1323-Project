@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>皮肤病变分类中的皮肤分型、年龄与错误分布</title><style>
+* { box-sizing:border-box; }
+:root { --ink:#122f48; --muted:#536a7d; --water:#00668d; --green:#006d5a; --line:#bed1db; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:#edf2f5; color:var(--ink); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+nav, header, footer, h1, h2, h3, h4, blockquote, th, figcaption {
+  font-family:"Times New Roman","Microsoft YaHei",sans-serif;
+}
+main { margin:18px auto 18px max(calc(50vw - 294px), 294px); width:210mm; }
+nav { position:fixed; left:0; top:0; width:268px; height:100vh; padding:25px 20px 36px 22px;
+  overflow-y:auto; background:#f9fbfd; border-right:1px solid #ccdae2; font-size:14px; line-height:1.6; }
+nav strong { font-size:19px; color:var(--ink); }
+nav a { display:block; text-decoration:none; margin-top:11px; }
+nav a.sub { color:#51687a; font-size:13px; margin:6px 0 0 12px; }
+a { color:#006496; text-underline-offset:3px; }
+a:hover { color:#a7480b; }
+.sheet { --k:1; position:relative; width:210mm; height:296.8mm; padding:0 16mm; background:white;
+   margin:0 auto 18px; box-shadow:0 2px 12px #142c3e16; }
+header,footer { display:flex; justify-content:space-between; align-items:center; font-size:12.5px;
+   color:var(--muted); font-weight:500; letter-spacing:.3px; }
+header { height:17.5mm; padding-top:4.3mm; border-bottom:1.55px solid var(--water); }
+footer { position:absolute; left:16mm; right:16mm; bottom:0; height:15.3mm; padding-bottom:3.4mm;
+   border-top:1px solid var(--line); }
+header b { font-size:14px; color:var(--water); }
+footer b { font-size:14px; }
+article { font:calc(16.6px * var(--k))/1.7 "Times New Roman","SimSun",serif; color:#172f40;
+   padding-top:1.23em; display:flow-root; overflow-wrap:break-word; }
+.reader article, .talk article, .primer article, .defense article {font-family:"Times New Roman","Microsoft YaHei",sans-serif; line-height:1.79;}
+.audit article, .review article, .style article {line-height:1.65;}
+h1,h2,h3,h4,p,blockquote,table,figure,ol,ul { margin:0; }
+h1,h2,h3,h4 { letter-spacing:.016em; color:var(--ink); line-height:1.38; }
+h1 {font-size:1.88em; margin-bottom:.35em; font-weight:700; }
+h1 + p { font: .9em/1.6 "Times New Roman","Microsoft YaHei",sans-serif; color:var(--muted); margin-top:.23em;}
+h2 {font-size:1.47em; margin:1em 0 .59em;}
+h3 {font-size:1.14em; color:var(--water); margin:1.08em 0 .46em;}
+h4 {font-size:1em; margin-top:.8em;}
+article > :first-child { margin-top:0; }
+article > h3:first-child {font-size:1.4em; color:var(--ink); margin:0 0 .63em;}
+h2+h3 {margin-top:.6em;}
+p {margin:.7em 0; text-align:justify; text-justify:inter-ideograph; orphans:3; widows:3;}
+article > :last-child {margin-bottom:0;}
+strong { color:#124467; font-weight:700; }
+p strong {font-family:"Times New Roman","Microsoft YaHei",sans-serif; font-size:.97em;}
+ol,ul {padding-left:1.65em; margin:.48em 0;}
+li {margin:.26em 0;}
+li::marker {color:var(--water);font-weight:700}
+blockquote { padding:.68em 1em; background:#edf7f5; color:#174a48; border-left:3px solid #128374;
+   font-size:.94em; margin:1em 0; line-height:1.65; }
+code {font:.82em/1.45 Consolas,"Microsoft YaHei",monospace; color:#234e67; overflow-wrap:anywhere;}
+figure {margin:1em auto .77em; text-align:center; }
+figure img {width:100%; display:block; max-height:84mm; object-fit:contain; }
+figcaption {color:var(--muted); font-size:.79em; line-height:1.55; margin-top:.4em; text-align:left; }
+.table-wrap {margin:.8em 0 .96em;}
+table {border-collapse:collapse; width:100%; border-top:1.4px solid var(--water);
+   border-bottom:1.1px solid var(--water); font-size:.91em; line-height:1.49; font-variant-numeric:tabular-nums; }
+td,th {padding:.37em .55em; vertical-align:middle; overflow-wrap:break-word;}
+th {background:#e8f2f7; font-size:.97em; color:#123c59; border-bottom:1px solid var(--line);}
+td {border-top:1px solid #d8e3e8;}
+tr:nth-child(even) td {background:#f7fafb;}
+td:first-child {color:#193955;}
+table:is(.cols-6,.cols-7,.cols-8) {font-size:.867em;}
+table:is(.cols-7,.cols-8) :is(th,td) {padding:.34em .41em;}
+table :is(th,td)[style="text-align:right"] {white-space:nowrap;}
+table :is(th,td)[style="text-align:right"]:has(code){white-space:normal;}
+@media screen and (max-width:1110px) {
+  nav {position:static; width:100%;height:auto;max-height:210px;border-bottom:1px solid var(--line);}
+  main { margin:12px auto; }
+}
+@media screen and (max-width:804px) {
+  main,.sheet { width:100%; }
+  header, footer {font-size:11px;}
+  .sheet {height:auto; padding:0 5vw 6px;}
+  footer {position:static; margin-top:18px;}
+  article {font-size:16px!important;}
+  .table-wrap {overflow-x:auto;}
+  table:not(.cols-2) {min-width:540px;}
+  header span:last-child {display:none;}
+}
+@page {size:A4; margin:0;}
+@media print {
+  nav {display:none;}
+  body {background:white;}
+  main {margin:0;}
+  .sheet {box-shadow:none; margin:0; break-after:page;}
+  .sheet:last-child {break-after:auto;}
+  a[href]:not([href^="https:"]) {color:inherit; text-decoration:none;}
+}
+</style></head>
+<body class="outline"><nav aria-label="目录"><strong>论文大纲</strong><a href="#p1">从头阅读</a><a class="main" href="#sec-1">一　研究问题与论证顺序</a><a class="sub" href="#sec-2">研究问题</a><a class="sub" href="#sec-3">摘要的四个要点</a><a class="sub" href="#sec-4">I　引言</a><a class="sub" href="#sec-5">II　背景与相关工作</a><a class="main" href="#sec-6">二　研究方法与实验安排</a><a class="sub" href="#sec-7">III　方法</a><a class="sub" href="#sec-8">IV　实验</a><a class="main" href="#sec-9">三　结果按五个问题展开</a><a class="sub" href="#sec-10">V　结果</a><a class="sub" href="#sec-11">结果段末尾的补充证据</a><a class="main" href="#sec-12">四　讨论、结论与图表位置</a><a class="sub" href="#sec-13">VI　讨论</a><a class="sub" href="#sec-14">VII　结论</a><a class="sub" href="#sec-15">VIII　参考文献</a><a class="sub" href="#sec-16">论文图、图集和口头汇报对照</a></nav>
+<main><section class="sheet" id="p1">
+<header><b>BME1323　/　论文大纲</b><span>上海科技大学　医学统计与数据分析</span></header>
+<article><h1 class="doc-title">皮肤病变分类中的皮肤分型、年龄与错误分布</h1>
+<p><strong>中文论文大纲　｜　Mengyao Dai　｜　上海科技大学 BME1323</strong></p>
+<h2 id="sec-1">一　研究问题与论证顺序</h2>
+<h3 id="sec-2">研究问题</h3>
+<p>同一批皮肤病变由不同模型评估时，用深度图像特征代替颜色统计量，能否在改善良恶性排序的同时减小不同人群的错误率差距？</p>
+<p>DDI 关注恶性病变是否被漏掉，以皮肤分型分组比较敏感度。PAD-UFES-20 关注良性病变是否被误报，以年龄分组比较特异度。两个队列分别分析，病例单位、分组含义和主要错误各不相同。</p>
+<h3 id="sec-3">摘要的四个要点</h3>
+<div class="table-wrap"><table class="cols-2"><thead><tr><th style="text-align:left">段落</th><th style="text-align:left">应当交代的内容</th></tr></thead><tbody><tr><td style="text-align:left">研究目的</td><td style="text-align:left">区分总体排序、组间差和更换模型引起的差值变化</td></tr><tr><td style="text-align:left">设计与资料</td><td style="text-align:left">DDI 651 张图像。PAD 总体 1,236 个病灶，年龄分析包括 961 名患者的 1,224 个病灶。采用 5×4 嵌套交叉验证</td></tr><tr><td style="text-align:left">核心发现</td><td style="text-align:left">ResNet-50 相对颜色基线的 AUC 在两队列分别增加 0.138 和 0.058。DDI 两端敏感度差方向不稳。PAD 年长组和年轻组的特异度相差 −15.05 个百分点</td></tr><tr><td style="text-align:left">解释</td><td style="text-align:left">PAD 年长组的误报总数保持 32 个。年轻组净减少 8 个误报，解释了观察到的组差变化。需要同时报告各组的绝对表现和改判方向</td></tr></tbody></table></div>
+<h3 id="sec-4">I　引言</h3>
+<p>从阈值决策切入。AUC 衡量模型将恶性病例排在良性病例之前的能力。即使 AUC 提高，固定工作点下的人群错误率仍可能相差很大。研究先比较六个模型的整体表现，再比较相同患者或图像在固定规则下的分类结果。</p>
+<h3 id="sec-5">II　背景与相关工作</h3>
+<p>说明 DDI 的皮肤分型和 PAD 的临床照片分别能回答哪些问题。结合现有皮肤病变分类研究，引出三个影响比较的条件，即病例构成、训练与测试的独立性、工作点的选择。相关研究支持本研究的设计依据，两套数据的观察结果分别报告。</p></article>
+<footer><span>研究问题、证据与章节安排</span><b>01　/　04</b></footer></section><section class="sheet" id="p2">
+<header><b>BME1323　/　论文大纲</b><span>上海科技大学　医学统计与数据分析</span></header>
+<article><h2 id="sec-6">二　研究方法与实验安排</h2>
+<h3 id="sec-7">III　方法</h3>
+<ol><li><strong>重建队列。</strong> DDI 从 656 张图像中按重复裁定排除 5 张，保留 166 张恶性图像。PAD 从 2,298 张照片核对排除交集，以患者和病灶的组合键区分病灶，最终纳入 1,546 张照片。年龄跨组的 5 名患者保留在总体评价中。</li><li><strong>固定评价单位。</strong> DDI 按图像分折和评价。PAD 将同一患者的照片放入同一折，先平均同一病灶的照片概率，再定阈值并计算病灶指标。患者重抽时带上该患者的全部合格病灶。</li><li><strong>比较六个模型。</strong> M1 用全图颜色，M2 添加局部对比。M3a、M3b 保留 M2 特征，分别改用随机森林和核支持向量机。M4a、M4b 在冻结的 ResNet-50、ViT-B/16 特征上拟合逻辑回归。</li><li><strong>锁定训练和测试边界。</strong> 主种子 42，五个外折各留出一次。每次只在外层训练集内重建四个内折。用内层验证对数损失选超参数，再从内层良性分数中选择达到 80% 特异度的最低可用阈值。分数大于或等于阈值时判为恶性。</li><li><strong>定义效应量。</strong> 末组减首组得到有符号差。候选模型的差减去基线的差得到 ΔΔ。绝对差距缩减量从基线的绝对差减去候选值。三组极差同时考虑中间组。比较 AUC 时另核对同一测试折内的病例对。</li><li><strong>给出不确定性。</strong> 主分析做 50,000 次配对重抽，DDI 用分层图像重抽，PAD 用分层患者聚类重抽。报告 95% 区间和族内 Holm 校正值，区分六模型的组间差与五个相对基线变化的检验。</li></ol>
+<h3 id="sec-8">IV　实验</h3>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th style="text-align:left">要排查的问题</th><th style="text-align:left">比较方法</th><th style="text-align:left">主要证据</th></tr></thead><tbody><tr><td style="text-align:left">工作点或划分改变时能否重现</td><td style="text-align:left">六条规则、十次重新分折与拟合</td><td style="text-align:left">图集 08、09、16</td></tr><tr><td style="text-align:left">病种构成是否限制解释</td><td style="text-align:left">共同诊断、直接标化和单病种限制</td><td style="text-align:left">图集 10、11</td></tr><tr><td style="text-align:left">年龄信息或训练方法如何影响分类</td><td style="text-align:left">年龄单独输入、特征融合、Group DRO、匹配对照</td><td style="text-align:left">图集 12–16</td></tr><tr><td style="text-align:left">概率校准、图像处理和差距定义</td><td style="text-align:left">温度缩放、代理分组调整、P0–P3 四臂比较</td><td style="text-align:left">图集 17–19</td></tr></tbody></table></div></article>
+<footer><span>研究问题、证据与章节安排</span><b>02　/　04</b></footer></section><section class="sheet" id="p3">
+<header><b>BME1323　/　论文大纲</b><span>上海科技大学　医学统计与数据分析</span></header>
+<article><h2 id="sec-9">三　结果按五个问题展开</h2>
+<h3 id="sec-10">V　结果</h3>
+<p><strong>1. 排序能力提高了多少？</strong> 先给六模型的总体 AUC，再给同一病例上的配对变化。ResNet-50 相对颜色基线的增量在 DDI 为 0.1382，95% 区间 0.0795 至 0.1966，在 PAD 为 0.0584，区间 0.0359 至 0.0814。折内比较用来检查合并不同外折分数对结果的影响。</p>
+<p><strong>2. 哪些组更容易发生分类错误？</strong> 先报告原始计数，随后解释差值和区间。表中的差值均按末组减首组计算，单位为百分点。</p>
+<div class="table-wrap"><table class="cols-5"><thead><tr><th style="text-align:left">ResNet-50 主要比较</th><th style="text-align:right">首组正确数</th><th style="text-align:right">末组正确数</th><th style="text-align:right">差值</th><th style="text-align:right">95% 区间</th></tr></thead><tbody><tr><td style="text-align:left">DDI 敏感度，V–VI 减 I–II</td><td style="text-align:right">27/45</td><td style="text-align:right">31/48</td><td style="text-align:right">+4.58</td><td style="text-align:right">−15.00 至 +24.03</td></tr><tr><td style="text-align:left">PAD 特异度，≥65 岁减 &lt;50 岁</td><td style="text-align:right">157/180</td><td style="text-align:right">83/115</td><td style="text-align:right">−15.05</td><td style="text-align:right">−25.04 至 −5.40</td></tr></tbody></table></div>
+<p><strong>3. 更换模型是否改变了同一批病例的错误分布？</strong> PAD 的年轻组纠正 20 个误报，同时新增 12 个。年长组各有 16 个。年长组净变化为零，年轻组特异度提高 4.44 个百分点，对应 ΔΔ 为 −4.44，区间 −15.83 至 +6.92。单个模型的年龄差通过六项校正，模型间的差值变化没有通过五项校正。</p>
+<p><strong>4. 结果受哪些样本条件影响？</strong> 六种规则下，PAD 两种深度模型的年长组特异度都较低。年长组仅有 6 个良性色素痣。以统一的良性病种构成标化后，ResNet-50 差值为 −16.15 个百分点，区间扩大到 −41.66 至 +5.64。另报告加入年龄以及改变年龄编码后的结果。</p>
+<p><strong>5. 可以改善哪些指标，代价是什么？</strong> 在 PAD 中，ViT 配合 Group DRO 使两端绝对差缩小 12.34 个百分点，三组极差缩小 10.42 个百分点，最低组特异度提高 7.64 个百分点。三项投影区间都跨零，合并 AUC 下降 0.0077。融合局部颜色对比和 ResNet-50 特征后，AUC 增加 0.0231，年龄差的变化仍不确定。</p>
+<h3 id="sec-11">结果段末尾的补充证据</h3>
+<p>报告温度缩放后的 Brier 分数、不同分箱的 ECE 和分类翻转数。单列 DDI 四臂预处理比较以及两套数值库的敏感性试验，说明哪些结论在改变实现后仍能复现。</p></article>
+<footer><span>研究问题、证据与章节安排</span><b>03　/　04</b></footer></section><section class="sheet" id="p4">
+<header><b>BME1323　/　论文大纲</b><span>上海科技大学　医学统计与数据分析</span></header>
+<article><h2 id="sec-12">四　讨论、结论与图表位置</h2>
+<h3 id="sec-13">VI　讨论</h3>
+<ul><li><strong>差距的临床含义。</strong> 缩小差距有两种可能，一组少犯错误，或者另一组多犯错误。用两端的误报计数和中间组率说明每一种变化的实际来源。</li><li><strong>推断的边界。</strong> DDI 无可靠患者键，两端各只有 45 和 48 张恶性图像。按参考敏感度 0.60 做独立二项近似，在双侧 0.05 水平下，约需 28.6 个百分点的下降才达到 80% 把握度。区间跨零不能证明两组等效。</li><li><strong>病例构成与诊断依据。</strong> PAD 的 413 个良性病灶仅 62 个带活检标记。直接标化改变的是病种权重，无法排除组间诊断核实方式不同的影响。</li><li><strong>泛化与复现。</strong> 配对区间以现有折外预测和工作点为条件。十次分折重用了同一批病例。后续宜固定模型和阈值规则，在新的患者样本中验证，并增加年长组少见良性病种的例数。</li></ul>
+<h3 id="sec-14">VII　结论</h3>
+<p>深度特征改善了良恶性排序。DDI 的敏感度差随分折改变方向。PAD 中，年长组良性病灶更易被两种深度模型误报。相对颜色基线，ResNet-50 观察到的组差扩大来自年轻组少了八个误报。报告组间差异时应保留每组分母和错误转移，分别评价排序、工作点与概率校准。</p>
+<h3 id="sec-15">VIII　参考文献</h3>
+<p>正文按出现顺序引用 17 项资料。数据来源及许可对应 [1]–[4]，相关工作与报告规范对应 [5]–[7]，图像表示和统计设计对应 [8]–[14]，训练策略与校准对应 [15]–[17]。完整篇目与链接列在中英文正文的参考文献部分。</p>
+<h3 id="sec-16">论文图、图集和口头汇报对照</h3>
+<div class="table-wrap"><table class="cols-4"><thead><tr><th style="text-align:left">论文图</th><th style="text-align:left">图集</th><th style="text-align:left">支撑的问题</th><th style="text-align:left">汇报页面</th></tr></thead><tbody><tr><td style="text-align:left">1</td><td style="text-align:left">02</td><td style="text-align:left">五个外折和四个内折各做什么</td><td style="text-align:left">3</td></tr><tr><td style="text-align:left">2、3</td><td style="text-align:left">05、06</td><td style="text-align:left">单个模型组间差与更换模型的效应</td><td style="text-align:left">4–6、17</td></tr><tr><td style="text-align:left">4</td><td style="text-align:left">10</td><td style="text-align:left">年龄组病例构成与标化精度</td><td style="text-align:left">7</td></tr><tr><td style="text-align:left">5、6</td><td style="text-align:left">13、16</td><td style="text-align:left">训练干预、重新分折与 AUC 取舍</td><td style="text-align:left">9–11、14、18</td></tr></tbody></table></div></article>
+<footer><span>研究问题、证据与章节安排</span><b>04　/　04</b></footer></section></main><script>
+async function arrange(){
+ await document.fonts.ready;
+ await Promise.all([...document.images].map(im=>im.decode()));
+ const result=[];
+ for(const sheet of document.querySelectorAll(".sheet")){
+   let a=sheet.querySelector("article"), f=sheet.querySelector("footer");
+   const freeroom=()=>f.getBoundingClientRect().top-a.getBoundingClientRect().bottom;
+   let k=105;
+   for(; k>=80; k--){
+     sheet.style.setProperty("--k",k/100);
+     if(freeroom()>=14 && a.scrollWidth<=a.clientWidth+1)break;
+   }
+   result.push({page:result.length+1, scale:k/100, free:Math.round(freeroom()), over:a.scrollWidth-a.clientWidth});
+ }
+ window.pageFit=result;
+}
+arrange().catch(e=>window.fitError=String(e));
+</script></body></html>

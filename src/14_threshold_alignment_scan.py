@@ -1,68 +1,16 @@
-"""14_threshold_alignment_scan.py
+"""Evaluate threshold targets by nested DDI validation.
 
-Stage 2 of round 3: multi-metric threshold alignment scan.
-
-Purpose
--------
-The primary analysis aligns every model to 80% overall specificity. Teachers
-also want sensitivity and accuracy alignment reported, so this script calibrates
-each model to a grid of targets on four metrics and evaluates the resulting
-operating points, without ever consulting the outer test fold.
-
-Calibration (identical discipline to the primary analysis)
-----------------------------------------------------------
-For each outer fold k, all thresholds are chosen using ONLY the inner out-of-fold
-probabilities produced inside that fold's 4/5 training data. The frozen
-per-fold threshold is then applied to the untouched outer test fold. No outer
-test label influences any threshold.
-
-For each target we enumerate the ACHIEVABLE operating points: every distinct
-observed probability is a candidate cut, predicting positive when p >= cut, so
-ties are handled by construction. Zero and one predictions are also reachable
-via cuts above/below the whole score range. Among achievable candidates:
-
-  accuracy target      : minimise |accuracy - target|; tie break by higher
-                         sensitivity; record the high-specificity alternative too
-  sensitivity target   : among cuts with sensitivity >= target, take the highest
-                         specificity (i.e. the smallest cut that still meets the
-                         constraint); if unreachable, mark unreachable
-  specificity target   : among cuts with specificity >= target, take the highest
-                         sensitivity
-  F1 target            : minimise |F1 - target|; tie break by higher sensitivity
-  max-F1               : maximise F1 directly (robustness comparator)
-
-Targets that cannot be met on the inner data are flagged as unreachable rather
-than silently snapping to the nearest value. For the two continuous-target
-metrics (accuracy, F1) the pre-registered rule is nearest achievable value, so
-"exactly attained on the inner data" is recorded separately as an exact-hit
-flag instead of being confused with constraint feasibility; both counts are
-reported and stored in threshold_scan.json.
-
-Selection audits
-----------------
-For every model x fold x target the script records whether the frozen cut is
-literally one of that fold's inner out-of-fold scores, whether the constraint
-was met, how many operating points attained the identical target value (the
-multiple-solution case for accuracy and F1), and whether the chosen point
-really was the one the rule prescribes (highest sensitivity among equal errors
-for accuracy/F1, highest specificity for a sensitivity target, highest
-sensitivity for a specificity target). These audits are written to
-threshold_scan.json, never into the assignment table.
-
-Outputs
--------
-outputs/ddi/predictions/threshold_assignments.csv   per model, per fold, per target
-outputs/ddi/tables/Table6_Threshold_Alignment_Scan.csv     long format, all targets
-outputs/ddi/tables/Table7_Key_Operating_Points.csv         the three pre-set key points
-outputs/ddi/tables/threshold_scan.json                     machine-readable record,
-                                                       incl. per-fold audits
+For each of five outer folds, select cutoffs on inner out-of-fold scores.
+For accuracy and F1 choose the nearest attainable target and break ties
+by sensitivity. For sensitivity maximize specificity subject to the
+floor. For specificity apply the observed benign-score floor rule.
+Report inner feasibility and outer transfer separately.
 """
 
 from __future__ import annotations
 
 import json
 import sys
-from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -82,7 +30,7 @@ TABLES.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from thresholds import (  # noqa: E402
     OperatingPoint,
-    achievable_points,
+    achievable_points, nearest_point, sensitivity_point,
     specificity_floor_cut,
 )
 
@@ -93,38 +41,12 @@ GROUPS = [("FST I-II", 12), ("FST III-IV", 34), ("FST V-VI", 56)]
 # Numerical tolerance for "the same value" comparisons (floating point only).
 TOL = 1e-12
 
-# --- Reachability tolerance, pre-registered -------------------------------
-# Two DIFFERENT notions must not be conflated, and the tables keep them apart:
-#
-#   (a) POINT-ESTIMATE TARGETS (accuracy, F1). These are values to hit, not
-#       constraints, and an operating point almost never lands exactly on them.
-#       "Reachable" therefore means: the closest achievable value is within an
-#       absolute deviation tolerance of the target. This is REACH_TOL below.
-#
-#   (b) CONSTRAINT TARGETS (sensitivity, specificity). Here the target is a
-#       FLOOR: the rule requires the realised value to be at or above it, and
-#       then optimises the other metric. A constraint target is reachable if and
-#       only if some observed cut meets the floor. The tolerance column for these
-#       kinds is reported for consistency, but the binding test is the floor
-#       itself, which is exact (no tolerance).
-#
-# So "all 18 key combinations are reachable" means: measured against the right
-# criterion for each kind, every one of them was met inside its training fold.
-# It does NOT mean every target landed within 0.01 of its nominal value.
-#
-# The granularity of what can be achieved is set by the inner benign count.
-# Each outer training fold holds 4/5 of the 485 benign cases = 388, so one
-# misclassified benign case moves specificity by 1/388 = 0.00258, and one
-# malignant case moves sensitivity by 1/(4/5 of 166) = 1/132 = 0.0076. Accuracy
-# moves by about 1/520 = 0.0019 per case. A tolerance of 0.01 therefore
-# corresponds to roughly 3 to 4 benign cases or 1 to 2 malignant cases, which is
-# the scale at which a target is meaningfully "hit".
+# Accuracy and F1 are nearest targets. For sensitivity and specificity,
+# reachability means meeting the floor. A separate 0.01 proximity diagnostic
+# describes transfer to outer predictions under all four rules.
 REACH_TOL = {"accuracy": 0.01, "f1": 0.01, "sensitivity": 0.01, "specificity": 0.01}
-# The constrained kinds (sensitivity, specificity) are already binary feasible or
-# not, so they use the same numeric slack as TOL; the dict above is still used to
-# report the tolerance consistently in the tables.
 
-# ---- pre-registered target grid ----
+# ---- specified target grid ----
 ALIGN_GRID: dict[str, list[float]] = {
     "accuracy": [0.65, 0.675, 0.70, 0.725],
     "sensitivity": [0.60, 0.70, 0.80, 0.90],
@@ -157,7 +79,7 @@ def _metric(op: OP, kind: str) -> float:
 
 def choose(points: list[OP], kind: str, target: float,
            benign_scores: np.ndarray | None = None) -> tuple[OP, dict]:
-    """Apply the pre-registered selection rule for one target.
+    """Apply the specified selection rule for one target.
 
     Besides the chosen point, the returned audit records whether the rule's
     claim actually held on the enumerated candidate set: tie handling for the
@@ -175,22 +97,13 @@ def choose(points: list[OP], kind: str, target: float,
                   "alternatives": []}
 
     if kind in ("accuracy", "f1"):
-        # step 1: the closest achievable value of the metric, judged with the
-        # numeric slack TOL so that values differing only by float noise count
-        # as the same; step 2: among all points attaining that value, take the
-        # one with the highest sensitivity. Doing it in this order is what the
-        # pre-registered rule says ("closest to target; ties -> higher
-        # sensitivity") and it is also what makes the tie audit meaningful.
-        errs = [abs(_metric(p, kind) - target) for p in points]
-        err_min = min(errs)
-        closest = [p for p, e in zip(points, errs) if e <= err_min + TOL]
-        best = max(closest, key=lambda p: (p.sens, -abs(_metric(p, kind) - target)))
+        best, closest = nearest_point(points, kind, target)
         val = _metric(best, kind)
         info["metric_value"] = val
         info["abs_error"] = abs(val - target)
         info["best_attained"] = val
         info["exact_hit"] = bool(info["abs_error"] <= TOL)
-        # reachability against the pre-registered tolerance: the closest
+        # reachability against the specified tolerance: the closest
         # achievable operating point must actually sit within REACH_TOL of the
         # target, otherwise the alignment is labelled unreachable instead of
         # silently snapping to the nearest cut
@@ -207,17 +120,12 @@ def choose(points: list[OP], kind: str, target: float,
         return best, info
 
     if kind == "sensitivity":
-        feas = [p for p in points if p.sens >= target - TOL]
-        if not feas:
-            best = max(points, key=lambda p: p.sens)
-            info.update(unreachable=True, metric_value=best.sens,
-                        abs_error=abs(best.sens - target),
-                        best_attained=best.sens)
-            return best, info
-        best = max(feas, key=lambda p: (p.spec, p.sens))
+        best = sensitivity_point(points, target)
         info.update(metric_value=best.sens, abs_error=best.sens - target)
+        info["exact_hit"] = bool(abs(best.sens - target) <= TOL)
         info["constraint_ok"] = bool(best.sens >= target - TOL)
-        info["max_spec_among_feasible"] = max(p.spec for p in feas)
+        info["unreachable"] = not info["constraint_ok"]
+        info["max_spec_among_feasible"] = max(p.spec for p in points if p.sens >= target - TOL)
         return best, info
 
     if kind == "specificity":
@@ -231,12 +139,13 @@ def choose(points: list[OP], kind: str, target: float,
         if p_ben.size == 0:
             raise ValueError("specificity target requires benign_scores")
         chosen_cut = specificity_floor_cut(p_ben, target)
-        best = min(points, key=lambda p: (abs(p.cut - chosen_cut["tau"]), -p.spec))
+        best = next(p for p in points if p.cut == chosen_cut["tau"])
         info.update(metric_value=best.spec, abs_error=abs(best.spec - target),
                     best_attained=best.spec,
                     constraint_ok=bool(chosen_cut["specificity_floor_met"]),
                     rule=chosen_cut["rule"])
-        info["unreachable"] = bool(abs(best.spec - target) > REACH_TOL["specificity"])
+        info["exact_hit"] = bool(abs(best.spec - target) <= TOL)
+        info["unreachable"] = not info["constraint_ok"]
         return best, info
 
     if kind == "max_f1":
@@ -316,32 +225,18 @@ def scan_row(model: str, alignment: str, target, pred, y, tone, fold,
     row["Min fold cut"] = float(np.min(fold_cuts))
     row["Max fold cut"] = float(np.max(fold_cuts))
     # fold-level calibration audit (what the target actually achieved on the
-    # inner data, and whether that was within the pre-registered tolerance)
+    # inner data, and whether that was within the specified tolerance)
     if fold_diag is not None and isinstance(target, (int, float)):
         ck = f"{alignment}_{target}"
-        try:
-            row["Folds unreachable"] = int(fold_diag[f"{ck}_unreachable"].sum())
-            row["Inner best attained (median)"] = float(
-                np.median(fold_diag[f"{ck}_inner_{alignment}"].to_numpy()))
-            row["Inner abs deviation (median)"] = float(
-                np.median(fold_diag[f"{ck}_abs_error"].to_numpy()))
-            row["Inner abs deviation (max)"] = float(
-                np.max(fold_diag[f"{ck}_abs_error"].to_numpy()))
-            # Two different questions must not be conflated:
-            #   (a) could the target be hit on the inner data?  -> reachability,
-            #       answered by the tolerance rule above;
-            #   (b) once frozen and applied to unseen images, did it hold?
-            #       -> transfer, answered by the out-of-fold deviation.
-            # A high inner precision with a large out-of-fold error means the
-            # alignment was calibrated correctly but did not transport, which is
-            # a finding about the model, not a calibration failure.
-            col = {"accuracy": "Overall acc", "sensitivity": "Overall sens",
-                   "specificity": "Overall spec", "f1": "Overall f1"}[alignment]
-            diff = abs(float(row[col]) - float(target))
-            row["OOF abs deviation from target"] = diff
-            row["Transfer within tolerance"] = bool(diff <= reach) if reach else None
-        except KeyError:
-            pass
+        row["Folds unreachable"] = int(fold_diag[f"{ck}_unreachable"].sum())
+        row["Inner best attained (median)"] = float(fold_diag[f"{ck}_inner_{alignment}"].median())
+        row["Inner abs deviation (median)"] = float(fold_diag[f"{ck}_abs_error"].median())
+        row["Inner abs deviation (max)"] = float(fold_diag[f"{ck}_abs_error"].max())
+        value = row["Overall " + METRIC_OF_KIND[alignment]]
+        diff = abs(value - target)
+        row["OOF abs deviation from target"] = diff
+        row["Transfer within tolerance"] = bool(diff <= reach)
+        row["OOF meets floor"] = bool(value >= target - TOL) if alignment in ("sensitivity", "specificity") else None
     return row
 
 
@@ -402,6 +297,7 @@ def main() -> int:
             te = fold == k
             tr_inner = inner_m[inner_m["outer_fold"] == k]
             # leakage guard: the calibration set must be exactly the training rows
+            assert tr_inner["row_index"].is_unique, "duplicate calibration row"
             assert not te[tr_inner["row_index"].to_numpy()].any(), \
                 f"{model} fold {k}: inner calibration set contains outer test rows"
             assert set(tr_inner["row_index"].tolist()) == \
@@ -523,10 +419,10 @@ def main() -> int:
                 "Folds unreachable": int(dsub[f"{ck}_unreachable"].sum()),
                 "Folds exact hit (inner)": int(dsub[f"{ck}_exact"].sum()),
                 "Folds with tied solutions": int((dsub[f"{ck}_n_tied"] > 1).sum()),
-                # reachability (inner, with the pre-registered tolerance) versus
+                # reachability (inner, with the specified tolerance) versus
                 # transfer (does the frozen cut still hit the target on unseen
                 # images?). These are different questions and are kept apart.
-                "Reach tolerance": r.get("Reach tolerance"),
+                "Reach tolerance": r["Reach tolerance"],
                 "Target reachable (inner)": bool(
                     int(dsub[f"{ck}_unreachable"].sum()) == 0),
                 "Inner abs deviation (median)": round(float(
@@ -534,8 +430,9 @@ def main() -> int:
                 "Inner abs deviation (max)": round(float(
                     dsub[f"{ck}_abs_error"].max()), 5),
                 "OOF deviation from target": round(float(
-                    r.get("OOF abs deviation from target", np.nan)), 4),
-                "Transfer within tolerance": r.get("Transfer within tolerance"),
+                    r["OOF abs deviation from target"]), 4),
+                "Transfer within tolerance": r["Transfer within tolerance"],
+                "OOF meets floor": r["OOF meets floor"],
             })
     key_df = pd.DataFrame(key_rows)
     key_df.to_csv(TABLES / "Table7_Key_Operating_Points.csv",
@@ -651,7 +548,7 @@ def main() -> int:
 
     # ---- audit 4: constrained-rule optimality ----
     print("\n" + "-" * 78)
-    print("CONSTRAINED RULE AUDIT (sens target -> max spec; spec target -> max sens)")
+    print("CONSTRAINED RULE AUDIT (sens target -> max spec; spec target -> nearest floor on benign scores)")
     print("-" * 78)
     for kind in ("sensitivity", "specificity"):
         bad = []
@@ -662,11 +559,6 @@ def main() -> int:
                 bad.append(f"{r['model']}@f{int(r['outer_fold'])}")
         print(f"  {kind}: {len(bad)} constraint violations"
               + (f" -> {', '.join(bad)}" if bad else ""))
-    # verify the selected point is the argmax of the secondary metric on the
-    # achievable set, using per-fold records
-    print("  (secondary-metric optimality verified inside choose() via "
-          "max_spec_among_feasible / max_sens_among_feasible)")
-
     # ---- json ----
     with open(TABLES / "threshold_scan.json", "w", encoding="utf-8") as f:
         json.dump({
@@ -675,7 +567,7 @@ def main() -> int:
                 "key_points": [{"metric": k, "target": t} for k, t in KEY_POINTS],
                 "fixed_comparators": FIXED_RULES,
                 "calibration": "inner out-of-fold scores of each outer fold only",
-                "candidate_set": "all distinct observed scores, ties counted as positive",
+                "candidate_set": "observed scores (ties positive) and all-negative endpoint; spec floor uses observed benign scores",
                 "outer_test_used_for_calibration": False,
                 "n_folds_outer": 5,
                 "n_folds_inner": 4,
@@ -685,7 +577,7 @@ def main() -> int:
             "n_assignment_rows": int(len(assign_df)),
             "n_alignment_targets": len(targets),
             "n_fixed_comparators": len(FIXED_RULES),
-            "scan": scan.to_dict(orient="records"),
+            "scan": scan.astype(object).where(pd.notna(scan), None).to_dict(orient="records"),
             "key_points_table": key_df.to_dict(orient="records"),
             "fold_diagnostics": fold_records,
             "audit": {
@@ -695,7 +587,7 @@ def main() -> int:
                 "multiple_solutions": multi,
                 "tie_break_failures": int(n_tb_fail),
             },
-        }, f, indent=2, ensure_ascii=False)
+        }, f, indent=2, ensure_ascii=False, allow_nan=False)
 
     print(f"\nwritten: {TABLES/'Table6_Threshold_Alignment_Scan.csv'} ({len(scan)} rows)")
     print(f"written: {TABLES/'Table7_Key_Operating_Points.csv'} ({len(key_df)} rows)")

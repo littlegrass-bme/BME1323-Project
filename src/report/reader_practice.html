@@ -1,0 +1,76 @@
+<aside id="practice" aria-labelledby="practice-name">
+<style>
+#practice {margin:0 0 18px;padding:36px 7.6%;background:white;color:var(--ink);border-top:4px solid var(--water);font:16px/1.6 "Times New Roman","Microsoft YaHei",sans-serif;scroll-margin-top:12px;box-shadow:0 2px 12px #142c3e16}
+#practice h2 {margin:0 0 .35em;font-size:1.45em}
+#practice p {text-align:left;margin:.65em 0}
+#practice .small {font-size:.92em;color:#415d71}
+#practice .controls {display:flex;gap:10px;flex-wrap:wrap;margin:1.3em 0 .6em}
+#practice label {flex:auto;color:#24445b;font-size:.92em}
+#practice select {display:block;margin-top:4px;width:100%;height:42px;background:#f3f8fb;color:var(--ink);border:1px solid #92b0c0;padding:4px 6px;font:inherit}
+#practice button {font:inherit;color:#005f85;border:1px solid #9bb7c6;background:white;cursor:pointer;padding:.3em .75em}
+#practice :is(button,select):focus-visible {outline:3px solid #e69f00;outline-offset:3px}
+#practice button:hover {background:#eef7fa}
+#practice h3 {margin-top:1.15em;font-size:1.1em}
+#practice .bars {display:grid;grid-template-columns:max-content 1fr max-content max-content;align-items:center;gap:10px 16px;font-variant-numeric:tabular-nums;margin:1em 0}
+#practice .bar {display:block;background:#e6edf1;height:14px}
+#practice .bar i {display:block;background:#0072b2;height:100%}
+#practice .ex-row {display:contents}
+#practice .num {text-align:right}
+#practice .formula {padding:14px 0;border-block:1px solid #adc6d2;color:#193955}
+#practice .calc {font-size:1.18em;font-weight:bold;color:var(--green)}
+#practice .end {display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:1.2em;font-size:.92em}
+@media screen and (max-width:600px) {
+ #practice {padding:26px 5vw;font-size:15px}
+ #practice .bars {display:block;font-size:14px}
+ #practice .ex-row {display:grid;grid-template-columns:1fr auto auto;gap:4px 10px;margin:.85em 0}
+ #practice .bar {grid-column:1/-1;grid-row:2;height:9px}
+}
+@media print {#practice {display:none}}
+</style>
+<h2 id="practice-name">动手算一遍　换条规则，谁更容易判错？</h2>
+<p>先用第三组的比例减去第一组的比例。换一条规则后，各组的分母和错分数变了吗？哪一组的比例最低？</p>
+<div class="controls">
+<label>队列<select id="ex-set"><option value="pad">PAD · 年龄</option><option value="ddi">DDI · 肤色</option></select></label>
+<label>图像模型<select id="ex-model"><option value="M1">M1　全图颜色</option><option value="M2">M2　局部颜色对比</option><option value="M3a">M3a　随机森林</option><option value="M3b">M3b　核支持向量机</option><option value="M4a" selected>M4a　ResNet-50</option><option value="M4b">M4b　ViT-B/16</option></select></label>
+<label>训练时采用的规则<select id="ex-rule"></select></label>
+</div>
+<p class="small" id="ex-guide"></p>
+<div aria-live="polite" aria-atomic="true">
+<h3 id="ex-what"></h3>
+<div class="bars" id="ex-chart"></div>
+<div class="formula"><div id="ex-eqn"></div><div class="small" id="ex-ci"></div></div>
+<p id="ex-summary"></p>
+<p id="ex-rates"></p>
+</div>
+<p class="small" id="ex-source"></p>
+<div class="end"><button type="button" id="ex-reset">回到课堂例题</button><a href="#__NEXT_PAGE__">继续读第 6 节，区间怎么来？</a></div>
+<script>
+(()=>{
+const data=__PRACTICE_RECORDS__;
+const el=k=>document.getElementById("ex-"+k), ds=el("set"), model=el("model"), rule=el("rule");
+const pct=x=>(100*x).toFixed(1)+"%", pp=x=>(x<0?"−":x>0?"+":"")+(Math.abs(x)*100).toFixed(1);
+function refresh(){
+ const pad=ds.value==="pad", acc=pad?"0.75":"0.70", j=pad?"0.50":"0.12", index=Math.max(rule.selectedIndex,0);
+ const rules=["特异度目标 0.80（主规则）","敏感度目标 0.80","准确率接近 "+acc,"固定阈值 0.50","约登指数最大","约登指数接近 "+j];
+ rule.replaceChildren(...rules.map((s,i)=>new Option(s,i)));rule.selectedIndex=index;draw();
+}
+function draw(){
+ const pad=ds.value==="pad", rec=data[ds.value], a=rec.rows[model.value][rule.selectedIndex];
+ const group=pad?["&lt;50 岁","50–64 岁","≥65 岁"]:["FST I–II","FST III–IV","FST V–VI"], error=pad?"误报":"漏诊", metric=pad?"特异度":"敏感度";
+ const [n,ok]=[rec.n,a.correct], rate=ok.map((k,i)=>k/n[i]), diff=rate[2]-rate[0], low=Math.min(...rate), high=Math.max(...rate);
+ el("guide").textContent=["先找出内层特异度达到 0.80 的阈值，再选其中让特异度最接近 0.80 的一个。外层实测值可以更高或更低。","内层先让敏感度达到 0.80，再尽量提高特异度。","在内层选准确率最接近目标的阈值。两队列的目标不同。","所有折都用 0.50。分数恰好等于 0.50 时判恶性。","在内层让敏感度与特异度之和最大。这和让平衡准确率最大得到的排序相同。","先保留内层特异度至少为 0.50 的阈值，再从中挑出约登指数最接近目标的一个。外层实测指数可以偏离目标。"][rule.selectedIndex];
+ el("what").textContent=pad?"特异度　404 个良性病灶里，各组有多少正确排除？":"敏感度　166 张恶性图像里，各组有多少正确检出？";
+ el("chart").innerHTML=group.map((s,i)=>'<div class="ex-row"><span>'+s+'</span><span class="bar" aria-hidden="true"><i style="width:'+100*rate[i]+'%"></i></span><span class="num">'+ok[i]+" / "+n[i]+"　"+pct(rate[i])+'</span><span class="num">'+error+" "+(n[i]-ok[i])+"</span></div>").join("");
+ el("eqn").innerHTML=metric+"差　"+ok[2]+" / "+n[2]+" − "+ok[0]+" / "+n[0]+' = <span class="calc">'+pp(diff)+" 个百分点</span>";
+ el("ci").textContent="95% 区间为 "+pp(a.ci[0])+" 至 "+pp(a.ci[1])+" 个百分点，Holm 校正后 p "+(a.p<.0001?"< 0.0001":"= "+a.p.toFixed(4))+"。";
+ const tied=group.filter((_,i)=>rate[i]===low).join("、");
+ el("summary").innerHTML="三组中，"+tied+"组的"+metric+"最低，为 <strong>"+pct(low)+"</strong>。最高与最低相差 "+((high-low)*100).toFixed(1)+" 个百分点。两端差保留方向，极差只看距离。";
+ el("rates").textContent=(pad?"全部 1,236 个病灶":"全部 651 张图像")+"的敏感度为 "+pct(a.sens)+"，特异度为 "+pct(a.spec)+"。取平均，平衡准确率为 "+pct((a.sens+a.spec)/2)+"。用未舍入的敏感度和特异度相加再减 1，约登指数为 "+(a.sens+a.spec-1).toFixed(3)+"。";
+ el("source").textContent=(pad?"分组只看年龄队列中的良性病灶，按患者重抽样。":"分组只看恶性图像，按图像分层重抽样。")+"区间对应两端差。每个校正族包括同一队列、同一规则、同一指标下的六个模型。每个区间使用 50,000 次重抽。数字可在 thresholds.csv 中查到。";
+}
+ds.onchange=refresh;model.onchange=rule.onchange=draw;
+el("reset").onclick=()=>{ds.value="pad";model.value="M4a";rule.selectedIndex=0;refresh();};
+refresh();
+})();
+</script>
+</aside>

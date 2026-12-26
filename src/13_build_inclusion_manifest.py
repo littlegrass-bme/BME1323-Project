@@ -1,45 +1,24 @@
-"""13_build_inclusion_manifest.py
+"""Use the DDI adjudication table to derive one inclusion decision per source image.
 
-Stage 1 of round 3: build the derived inclusion manifest.
-
-The raw metadata is never modified. De-duplication is expressed only as a
-derived manifest, so the analysis sample is fully reconstructible and auditable
-while `ddi_data/ddi_metadata.csv` stays byte-identical.
-
-Deterministic rule (fixed before looking at any downstream result)
-------------------------------------------------------------------
-1. For a duplicate group that is confirmed to be one photograph, keep the
-   higher-resolution encoding and drop the lower-resolution one. Rationale: the
-   higher-resolution copy carries strictly more information and the two are the
-   same image.
-2. If the members of a duplicate group carry CONFLICTING skin-tone labels, the
-   group is excluded from the main analysis entirely. Skin tone is the fairness
-   axis of this study, so silently inheriting one of two contradictory labels
-   would smuggle a labelling decision into the fairness estimate. Both members
-   are dropped and the exclusion is recorded.
-3. Everything else is included unchanged.
-
-Outputs
--------
-outputs/ddi/predictions/inclusion_manifest.csv   one row per image, with decision
-outputs/ddi/tables/TableS7_Inclusion_Manifest_Summary.csv   group x outcome counts
-outputs/ddi/tables/inclusion_manifest.json       machine-readable record
+Retain the higher-resolution copy of a confirmed pair with concordant FST.
+For discordant FST, exclude both copies from the analysis. The full decision
+log, exclusion reasons and stratum counts remain in the private run directory.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "ddi_data"
+DATA = Path(os.environ["BME_DATA_ROOT"]) / "ddi_data"
 PRED = ROOT / "outputs" / "ddi" / "predictions"
 OUT_T = ROOT / "outputs" / "ddi" / "tables"
 PRED.mkdir(parents=True, exist_ok=True)

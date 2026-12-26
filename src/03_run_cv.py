@@ -1,90 +1,29 @@
-"""03_run_cv.py
+"""DDI image-level 5 by 4 nested validation with joint skin-type/outcome stratification.
 
-Nested cross-validation with leak-free threshold calibration.
-
-Design (fixed by AI_EXECUTION_PLAN.md sections 4.1-4.2)
--------------------------------------------------------
-Outer : StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
-        stratification key = skin_tone + "_" + malignant  (6 joint strata)
-Inner : StratifiedKFold(n_splits=4, shuffle=True, random_state=42)
-        run only on the 4/5 outer-training data, and *explicitly* stratified on
-        the same 6-level joint key. The resulting split list is built once per
-        outer fold and handed as `cv=` to both cross_val_score and
-        cross_val_predict, so the hyper-parameter search and the threshold
-        calibration see exactly the same inner folds. Passing the splitter
-        object instead would silently re-derive the splits from y alone
-        (malignancy only) and leak the skin-tone balance across inner folds.
-
-Per outer fold k:
-  1. inner CV picks the hyper-parameter minimising neg_log_loss
-  2. inner OOF probabilities p_inner are produced with that hyper-parameter
-  3. tau_k = empirical ROC operating point on p_inner over inner BENIGN cases:
-     the smallest observed benign score whose realised specificity
-     mean(p_benign < tau) is still at or above the 80% target, i.e. the tightest
-     attainable cut point. Ties at the cut count as positive, so the realised
-     specificity is an exact value the score distribution can produce, not an
-     interpolated quantile.
-  4. the model is refitted on the whole 4/5 training fold
-  5. p_test is predicted for the held-out 1/5 fold and thresholded with the
-     frozen tau_k, never touching test labels
-
-No class_weight='balanced', no oversampling: probabilities stay on the
-natural prevalence scale so that Brier score and calibration are honest.
-
-Analysis sample (round 3)
--------------------------
-The raw metadata still holds 656 images, but 5 of them are excluded by the
-derived inclusion manifest (`outputs/ddi/predictions/inclusion_manifest.csv`):
-291/405, 292/406, 293/407 are one photograph at two encodings and the
-lower-resolution member is dropped (291, 292, 293); 297 and 546 are the same
-photograph but carry CONFLICTING skin-tone labels, so the whole group is
-excluded rather than inheriting one of two contradictory fairness-axis labels.
-That leaves 651 images / 166 malignant.
-
-The feature caches are keyed by the row order of ALL 656 images
-(`cache/feature_ids.csv`). The 651-row sample is therefore built by looking up
-each included DDI_ID in that key and taking the matching cache row. Row
-position is never used for alignment; `assert_sample_alignment()` proves this by
-recomputing the 24-d M1 vector from the raw image for sampled DDI_IDs and
-requiring an exact match (< 1e-6) against the row reached through the ID lookup,
-while reporting how far the naive "first 651 rows" slice would be off.
-
-Outputs
--------
-outputs/ddi/predictions/oof_probabilities.csv   long format, 651 x 6 models
-outputs/ddi/predictions/inner_oof_probs.csv     inner OOF probs per outer fold
-outputs/ddi/predictions/fold_params.json        per-fold hyper-params, tau_k, timings,
-                                            plus a _provenance block (sample size,
-                                            excluded DDI_IDs, alignment evidence)
-outputs/ddi/tables/TableS2_Fold_Thresholds.csv  tau_k stability across folds
+Join eligible images to feature rows by DDI_ID. Select hyperparameters by mean
+inner-fold log loss and use the same inner scores for the specificity target.
+Only the final fit sees the entire outer-training fold.
 """
 
 from __future__ import annotations
 
 import hashlib
-import importlib.util
 import json
+import os
 import sys
 import time
-import warnings
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from PIL import Image
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.exceptions import ConvergenceWarning
-from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import StratifiedKFold, cross_val_predict, cross_val_score
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler
-from sklearn.svm import SVC
+from sklearn.model_selection import StratifiedKFold
+
+from models import build_estimator, param_grid, select_model
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-warnings.filterwarnings("ignore", category=ConvergenceWarning)
-warnings.filterwarnings("ignore", category=UserWarning)
 
 # Threshold calibration lives in one shared module so that the primary analysis
 # and the multi-metric alignment scan cannot diverge at the 80% specificity
@@ -94,7 +33,7 @@ from thresholds import specificity_floor_cut  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "cache"
-DATA = ROOT / "ddi_data"
+DATA = Path(os.environ["BME_DATA_ROOT"]) / "ddi_data"
 IMG_DIR = DATA / "Files_files"
 PRED = ROOT / "outputs" / "ddi" / "predictions"
 TABLES = ROOT / "outputs" / "ddi" / "tables"
@@ -104,7 +43,7 @@ for d in (PRED, TABLES):
 MANIFEST = PRED / "inclusion_manifest.csv"
 FEATURE_KEY = CACHE / "feature_ids.csv"
 
-# Round-3 analysis sample, fixed by the derived inclusion manifest
+# Counts from the adjudicated image manifest
 N_EXPECTED = 651
 N_MAL_EXPECTED = 166
 EXPECTED_STRATA = {
@@ -112,20 +51,12 @@ EXPECTED_STRATA = {
     "34_False": 167, "34_True": 73,
     "56_False": 159, "56_True": 48,
 }
-EXCLUDED_EXPECTED = [291, 292, 293, 297, 546]
+
 
 SEED = 42
-# Serial execution on purpose: the workspace path contains non-ASCII characters
-# and joblib's memmapping resource tracker crashes on such TEMP paths
-# (UnicodeEncodeError in multiprocessing.resource_tracker). With n=651 the
-# multiprocessing overhead is larger than the gain, so n_jobs=1 everywhere.
-N_JOBS = 1
 N_OUTER = 5
 N_INNER = 4
 SPEC_TARGET = 0.80
-C_GRID = [1e-4, 1e-3, 1e-2, 0.1, 1.0, 10.0, 100.0]
-SVM_C_GRID = [0.1, 1.0, 10.0, 50.0]
-
 MODELS = ["M1", "M2", "M3a", "M3b", "M4a", "M4b"]
 
 FEATURE_FILES = {
@@ -147,54 +78,6 @@ DESCRIPTIONS = {
 }
 
 
-def build_estimator(model: str, params: dict):
-    """Pipeline: StandardScaler -> classifier (scaler fitted inside each fold)."""
-    if model in ("M1", "M2", "M4a", "M4b"):
-        clf = LogisticRegression(
-            penalty="l2",
-            C=params["C"],
-            max_iter=4000,
-            solver="lbfgs",
-            random_state=SEED,
-        )
-    elif model == "M3a":
-        clf = RandomForestClassifier(
-            n_estimators=300,
-            max_depth=params["max_depth"],
-            min_samples_leaf=params["min_samples_leaf"],
-            random_state=SEED,
-            n_jobs=1,
-        )
-    elif model == "M3b":
-        clf = SVC(
-            kernel="rbf",
-            C=params["C"],
-            gamma="scale",
-            probability=True,
-            random_state=SEED,
-        )
-    else:
-        raise ValueError(model)
-    return Pipeline([("scaler", StandardScaler()), ("clf", clf)])
-
-
-def param_grid(model: str) -> list[dict]:
-    if model in ("M1", "M2", "M4a", "M4b"):
-        return [{"C": c} for c in C_GRID]
-    if model == "M3a":
-        return [
-            {"max_depth": d, "min_samples_leaf": l}
-            for d in (3, 5, 8, 12)
-            for l in (2, 5)
-        ]
-    if model == "M3b":
-        return [{"C": c} for c in SVM_C_GRID]
-    raise ValueError(model)
-
-
-# =========================================================================== #
-# analysis sample: 651 images, aligned to the feature caches by DDI_ID
-# =========================================================================== #
 def load_analysis_sample(verbose: bool = True):
     """Load the 651-image analysis sample and its cache row indices.
 
@@ -225,15 +108,16 @@ def load_analysis_sample(verbose: bool = True):
     inc = man[man["included"]].reset_index(drop=True)
     exc = man[~man["included"]]
 
-    # ---- sample-size and label-count assertions (the contract of round 3)
+    # Check the image and label counts before generating folds.
     if len(inc) != N_EXPECTED:
         raise RuntimeError(f"included images {len(inc)} != {N_EXPECTED}")
     if int(inc["malignant"].sum()) != N_MAL_EXPECTED:
         raise RuntimeError(
             f"included malignant {int(inc['malignant'].sum())} != {N_MAL_EXPECTED}")
     excluded_ids = sorted(int(v) for v in exc["DDI_ID"])
-    if excluded_ids != sorted(EXCLUDED_EXPECTED):
-        raise RuntimeError(f"excluded DDI_IDs {excluded_ids} != {EXCLUDED_EXPECTED}")
+    locked = json.loads((ROOT / "outputs/ddi/tables/inclusion_manifest.json").read_text(encoding="utf-8"))
+    if excluded_ids != sorted(x["DDI_ID"] for x in locked["excluded"]):
+        raise RuntimeError("DDI manifest differs from adjudicated exclusions")
 
     # ---- every included DDI_ID exists in the cache exactly once
     missing = [int(v) for v in inc["DDI_ID"] if int(v) not in cache_row_of]
@@ -251,7 +135,7 @@ def load_analysis_sample(verbose: bool = True):
     meta["malignant"] = meta["malignant"].astype(bool)
     meta["cache_row"] = cache_rows
 
-    # ---- joint-stratum sizes must match the pre-specified design
+    # Check every joint stratum against the inclusion manifest.
     strata = (meta["skin_tone"].astype(str) + "_"
               + meta["malignant"].astype(str))
     counts = {str(k): int(v) for k, v in strata.value_counts().items()}
@@ -306,7 +190,7 @@ def assert_feature_alignment(meta: pd.DataFrame, n_spot: int = 6) -> dict:
     Three independent pieces of evidence:
 
     1. Recompute the 24-d M1 vector from the raw image for a handful of sampled
-       DDI_IDs, using the exact functions of 02_extract_features.py, and require
+       DDI_IDs, using the shared image feature functions, and require
        it to match the cache row reached via DDI_ID to better than 1e-6.
     2. Report the mismatch of the same recomputation against the cache row at
        the image's POSITION in the 651-row sample, which is what a positional
@@ -316,10 +200,7 @@ def assert_feature_alignment(meta: pd.DataFrame, n_spot: int = 6) -> dict:
        row by row, and the four duplicate pairs share near-identical deep
        features when looked up by ID.
     """
-    spec = importlib.util.spec_from_file_location(
-        "_extract_features_ref", ROOT / "src" / "02_extract_features.py")
-    ref = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(ref)
+    import image_features as ref
 
     m1 = np.load(CACHE / "m1_features.npy")
     m2 = np.load(CACHE / "m2_features.npy")
@@ -378,15 +259,15 @@ def assert_feature_alignment(meta: pd.DataFrame, n_spot: int = 6) -> dict:
     pos_of_id = {int(v): int(r) for v, r in zip(meta["DDI_ID"], meta["cache_row"])}
     full_ids = pd.read_csv(CACHE / "feature_ids.csv")
     row_of_id_all = {int(v): int(r) for r, v in enumerate(full_ids["DDI_ID"])}
-    pairs = [(291, 405), (292, 406), (293, 407), (297, 546)]
+    report = json.loads((ROOT / "outputs/ddi/tables/duplicate_adjudication.json").read_text(encoding="utf-8"))
+    pairs = [(r["ID_a"], r["ID_b"]) for r in report["pairs"]]
+    deep = {name: np.load(CACHE / f"{name}_features.npy", mmap_mode="r") for name in ("resnet50", "vit_b16")}
     pair_stats = []
     for a, b in pairs:
         if a not in row_of_id_all or b not in row_of_id_all:
             raise RuntimeError(f"duplicate pair {a}/{b} is missing from the feature cache key")
         entry = {"pair": f"{a}-{b}"}
-        for name, fn in (("resnet50", "resnet50_features.npy"),
-                         ("vit_b16", "vit_b16_features.npy")):
-            X = np.load(CACHE / fn)
+        for name, X in deep.items():
             va = X[row_of_id_all[a]].astype(np.float64)
             vb = X[row_of_id_all[b]].astype(np.float64)
             cos = float(va @ vb / (np.linalg.norm(va) * np.linalg.norm(vb)))
@@ -399,18 +280,16 @@ def assert_feature_alignment(meta: pd.DataFrame, n_spot: int = 6) -> dict:
 
     # and confirm the de-duplication actually took effect: for each pair exactly
     # one member is in the sample, except the tone-conflict pair where neither is
-    dropped_check = []
-    for a, b in pairs:
-        in_a = a in pos_of_id
-        in_b = b in pos_of_id
-        dropped_check.append({"pair": f"{a}-{b}", "a_included": in_a, "b_included": in_b})
-    n_both = sum(1 for d in dropped_check if d["a_included"] and d["b_included"])
-    if n_both:
-        raise RuntimeError(f"{n_both} duplicate pair(s) still have both members in the sample")
+    for record in report["pairs"]:
+        a, b = record["ID_a"], record["ID_b"]
+        retained = {k for k in (a, b) if k in pos_of_id}
+        expected = set() if record["tone_conflict"] else {record["id_larger"]}
+        if retained != expected:
+            raise ValueError("DDI duplicate retention rule not applied")
 
     return {
         "method": ("recompute 24-d M1 from the raw image with the exact functions of "
-                   "02_extract_features.py and compare against the cache row reached "
+                   "image_features.py and compare against the cache row reached "
                    "via DDI_ID (tolerance 1e-6); plus M1/M2 row consistency and "
                    "duplicate-pair deep-feature cosine"),
         "spot_checks": spot,
@@ -437,40 +316,8 @@ def subset_features(model: str, meta: pd.DataFrame) -> np.ndarray:
 
 
 
-def specificity_threshold(p_benign: np.ndarray, target: float = SPEC_TARGET) -> dict:
-    """Empirical ROC operating point realising `target` specificity.
-
-    Predict positive when p >= tau. Only *observed* score values are eligible as
-    cut points, so the returned threshold is always realisable: no linear
-    interpolation between two benign scores can produce a tau that no classifier
-    output actually hits.
-
-    Ties matter. If several benign cases sit exactly at tau they all count as
-    positive (p >= tau), which lowers the realised specificity below the nominal
-    1 - target quantile. Enumerating the unique benign scores descending and
-    evaluating mean(p_benign < tau) explicitly accounts for that.
-
-    Selection rule
-    --------------
-    The target is a floor on specificity, so the operating point must not fall
-    below it. Among the candidates whose realised specificity is at least
-    `target` (within 1e-12), the tightest one is chosen: the smallest tau, hence
-    the realised specificity closest to the target from above. If no candidate
-    reaches the target (possible only with heavy ties that jump over it), the
-    closest attainable value from below is used instead. Either way the returned
-    specificity is an exact value realised by the observed score distribution.
-
-    Returns a dict with tau, the realised specificity at it, the tie count at the
-    cut, and the nearest attainable values on both sides for verification.
-    """
-    p_benign = np.asarray(p_benign, dtype=float)
-    if p_benign.size == 0:
-        raise ValueError("no benign scores to calibrate the threshold on")
-    return specificity_floor_cut(p_benign, target)
-
-
 def splits_digest(splits) -> str:
-    """Short stable fingerprint of a split list, used to prove both calls match."""
+    """Record the inner split order with each fitted model."""
     h = hashlib.sha1()
     for itr, iva in splits:
         h.update(np.asarray(itr, dtype=np.int64).tobytes())
@@ -478,47 +325,6 @@ def splits_digest(splits) -> str:
         h.update(np.asarray(iva, dtype=np.int64).tobytes())
         h.update(b"#")
     return h.hexdigest()[:12]
-
-
-class RecordingSplits(list):
-    """List of (train, valid) index pairs that records the pairs it hands out.
-
-    sklearn accepts any iterable of splits as `cv` (it wraps it in
-    _CVIterableWrapper, which materialises it once with list(cv)), so wrapping
-    the list lets us prove that cross_val_score and cross_val_predict really
-    consumed the same splits instead of silently re-deriving their own from y.
-    """
-
-    def __init__(self, splits):
-        super().__init__(splits)
-        self.consumed = []
-
-    def __iter__(self):
-        for pair in super().__iter__():
-            self.consumed.append(pair)
-            yield pair
-
-    def reset(self):
-        self.consumed = []
-
-
-def assert_same_splits(consumed, reference, context: str) -> int:
-    """Raise unless `consumed` consists only of copies of `reference` splits."""
-    n = len(reference)
-    if not consumed:
-        raise RuntimeError(f"{context}: sklearn consumed no splits at all")
-    if len(consumed) % n != 0:
-        raise RuntimeError(
-            f"{context}: consumed {len(consumed)} split pairs, not a multiple of {n}"
-        )
-    ref = splits_digest(reference)
-    for start in range(0, len(consumed), n):
-        if splits_digest(consumed[start:start + n]) != ref:
-            raise RuntimeError(
-                f"{context}: consumed inner splits differ from the explicit joint-key "
-                f"splits (pass {start // n + 1}); sklearn re-derived its own folds"
-            )
-    return len(consumed) // n
 
 
 def main() -> int:
@@ -560,7 +366,7 @@ def main() -> int:
           f"joint key, shared by search and calibration)")
     print(f"threshold rule   : tau_k = empirical ROC point on p_inner[benign], "
           f"realised specificity nearest {SPEC_TARGET:.0%}")
-    print(f"class_weight     : none (probabilities on natural prevalence scale)")
+    print("class_weight     : none (probabilities on natural prevalence scale)")
 
     oof_rows = []
     inner_rows = []
@@ -580,17 +386,11 @@ def main() -> int:
 
         outer = StratifiedKFold(n_splits=N_OUTER, shuffle=True, random_state=SEED)
         for k, (tr_idx, te_idx) in enumerate(outer.split(feats, strat), start=1):
-            t_fold = time.perf_counter()
             X_tr, y_tr = feats[tr_idx], y[tr_idx]
             X_te = feats[te_idx]
             strat_tr = strat[tr_idx]
 
             inner = StratifiedKFold(n_splits=N_INNER, shuffle=True, random_state=SEED)
-            # Build the inner splits ONCE from the 6-level joint key and reuse the
-            # exact same index list for both cross_val_score and
-            # cross_val_predict. Handing sklearn the splitter object would make it
-            # call split(X_tr, y_tr) internally and stratify on malignancy alone,
-            # losing the skin-tone balance between inner folds.
             inner_splits = list(inner.split(X_tr, strat_tr))
             if len(inner_splits) != N_INNER:
                 raise RuntimeError(f"unexpected inner fold count {len(inner_splits)}")
@@ -605,49 +405,18 @@ def main() -> int:
                     )
             digest = splits_digest(inner_splits)
 
-            # --- 1. inner hyper-parameter search by log loss ----------------
-            losses, configs = [], []
-            search_cv = RecordingSplits(inner_splits)
-            for params in grid:
-                est = build_estimator(model, params)
-                search_cv.reset()
-                scores = cross_val_score(
-                    est, X_tr, y_tr, cv=search_cv, scoring="neg_log_loss",
-                    n_jobs=N_JOBS,
-                )
-                assert_same_splits(
-                    search_cv.consumed, inner_splits,
-                    f"{model} fold {k} inner log-loss search",
-                )
-                losses.append(-float(np.mean(scores)))
-                configs.append(params)
-            best_i = int(np.argmin(losses))
-            best = configs[best_i]
-            best_loss = losses[best_i]
-
-            # --- 2. inner OOF probabilities with the selected config --------
+            best_loss, best, p_inner = select_model(model, X_tr, y_tr, inner_splits)
             est = build_estimator(model, best)
-            calib_cv = RecordingSplits(inner_splits)
-            p_inner = cross_val_predict(
-                est, X_tr, y_tr, cv=calib_cv, method="predict_proba",
-                n_jobs=N_JOBS,
-            )[:, 1]
-            assert_same_splits(
-                calib_cv.consumed, inner_splits,
-                f"{model} fold {k} inner threshold calibration",
-            )
-            if p_inner.shape[0] != len(tr_idx):
-                raise RuntimeError("inner OOF length mismatch")
             inner_fold_of_case = np.full(len(tr_idx), -1, dtype=int)
             for j, (_, iva) in enumerate(inner_splits):
                 inner_fold_of_case[iva] = j + 1
             if (inner_fold_of_case < 1).any():
                 raise RuntimeError("some inner cases were never in a validation fold")
 
-            # --- 3. leak-free threshold from inner benign scores ------------
+            # 3. Select the cutoff on inner benign scores.
             # Empirical ROC operating point on the inner OOF benign scores only:
             # the outer test fold plays no part in this choice.
-            cal = specificity_threshold(p_inner[y_tr == 0])
+            cal = specificity_floor_cut(p_inner[y_tr == 0], SPEC_TARGET)
             tau = cal["tau"]
             inner_spec = float(np.mean(p_inner[y_tr == 0] < tau))
             inner_sens = float(np.mean(p_inner[y_tr == 1] >= tau))
@@ -688,8 +457,8 @@ def main() -> int:
                     "n_train": int(len(tr_idx)),
                     "n_test": int(len(te_idx)),
                     "best_params": best,
-                    "inner_log_loss": round(best_loss, 6),
-                    "tau_k": round(tau, 6),
+                    "inner_log_loss": float(best_loss),
+                    "tau_k": float(tau),  # compare at full precision; round only for display
                     "tau_rule": "empirical ROC operating point on inner benign scores",
                     "inner_specificity_at_tau": round(inner_spec, 4),
                     "inner_specificity_target": SPEC_TARGET,

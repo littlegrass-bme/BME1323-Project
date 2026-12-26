@@ -17,10 +17,10 @@ I3  letterbox / border   fraction of pixels in the thickest uniform frame around
                          captures sometimes carry black bars that a resized
                          network would treat as lesion context.
 I4  blank / degenerate   near-constant frames, extreme exposure.
-I5  exact duplicates     byte-identical files (MD5), split by same-patient and
+I5  exact duplicates     byte-identical files (SHA-256), split by same-patient and
                          cross-patient.
 I6  near duplicates      calibrated two-stage screen on 64x64 z-scored
-                         thumbnails plus a multi-scale full-resolution check.
+                         thumbnails plus a multi-scale pixel comparison.
                          IMPORTANT: several images of the same lesion are a
                          deliberate design feature (up to 8 per lesion), so a
                          near-duplicate pair that shares (patient_id, lesion_id)
@@ -35,7 +35,7 @@ I7  label conflicts      within a confirmed duplicate cluster, do the diagnosis,
 Outputs
 -------
 cache/padufes/image_manifest.csv        per-image audit record (local only)
-cache/padufes/duplicate_pairs.csv       every confirmed near-duplicate pair
+cache/padufes/duplicate_pairs.csv       all candidates and confirmation flags
 outputs/pad/tables/PAD_Table14_Image_Manifest.csv      summary, no per-image rows
 outputs/pad/tables/PAD_Table15_Duplicate_Audit.csv     duplicate classes and conflicts
 outputs/pad/tables/PAD_Table16_Image_Properties.csv    property distributions
@@ -56,13 +56,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from PIL import Image, ImageOps
+from pad_images import image_index, open_image
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parents[1]
 META = ROOT / "cache" / "padufes" / "metadata.csv"
-IMG_DIR = ROOT / "cache" / "padufes" / "images"
+DATA = Path(os.environ["BME_DATA_ROOT"])
 CACHE = ROOT / "cache" / "padufes"
 OUT_DIR = ROOT / "outputs" / "pad" / "tables"
 CACHE.mkdir(parents=True, exist_ok=True)
@@ -102,71 +103,58 @@ def _border_stats(arr: np.ndarray) -> tuple[float, float]:
     return float(frac), float(corner.mean() / 255.0)
 
 
-def _thumb_vec(path: Path, size: int) -> np.ndarray:
-    with Image.open(path) as im:
-        g = ImageOps.exif_transpose(im).convert("L").resize((size, size), Image.BILINEAR)
-        v = np.asarray(g, dtype=np.float32).ravel()
+def _thumb_vec(gray, size):
+    v = np.asarray(gray.resize((size, size), Image.BILINEAR), dtype=np.float32).ravel()
     s = float(v.std())
     return (v - float(v.mean())) / (s if s > 1e-6 else 1.0)
 
 
-def _thumb_vec_args(args: tuple[str, int]) -> np.ndarray:
-    """Module-level wrapper so ProcessPoolExecutor can pickle it."""
-    img_id, size = args
-    return _thumb_vec(IMG_DIR / img_id, size)
+def _inspect(img_id):
+    with open_image(img_id) as source:
+        raw = source.read()
+    rec = {"img_id": img_id, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+    with Image.open(io.BytesIO(raw)) as im:
+        im.load()
+        rec["format"] = im.format
+        rec["mode"] = im.mode
+        rec["width"], rec["height"] = im.size
+        exif = im.getexif()
+        rec["exif_orientation"] = int(exif.get(274, 1)) if exif else 1
+        original = ImageOps.exif_transpose(im)
+        thumb = _thumb_vec(original.convert("L"), 64)
+        rgb = original.convert("RGB")
+        arr_full = np.asarray(rgb)
+        arr = np.asarray(
+            rgb.resize(
+                (TARGET_SIZE, TARGET_SIZE), Image.BILINEAR),
+            dtype=np.float32) / 255.0
+        rec["decode_ok"] = True
+        rec["megapixels"] = round(rec["width"] * rec["height"] / 1e6, 3)
+        rec["aspect"] = round(rec["width"] / rec["height"], 3)
+        rec["px_mean"] = float(arr.mean())
+        rec["px_std"] = float(arr.std())
+        rec["dark_fraction"] = float((arr.mean(axis=2) < 0.08).mean())
+        rec["overexposed_fraction"] = float((arr.mean(axis=2) > 0.97).mean())
+        bfrac, bbright = _border_stats(arr_full)
+        rec["border_fraction"] = round(bfrac, 4)
+        rec["border_brightness"] = round(bbright, 4)
+        rec["black_letterbox"] = bool(bfrac > 0.05 and bbright < 0.15)
+        rec["blank_suspect"] = bool(arr.std() < 0.02)
+        rec["preproc_shape_ok"] = arr.shape == (TARGET_SIZE, TARGET_SIZE, 3)
+    return rec, thumb
 
 
-def _inspect(args: tuple[str, str]) -> dict:
-    img_id, path_s = args
-    path = Path(path_s)
-    rec: dict = {"img_id": img_id, "exists": path.is_file()}
-    if not path.is_file():
-        rec.update(decode_ok=False, error="missing_file")
-        return rec
-    raw = path.read_bytes()
-    rec["bytes"] = len(raw)
-    rec["md5"] = hashlib.md5(raw).hexdigest()
-    try:
-        with Image.open(io.BytesIO(raw)) as im:
-            im.load()
-            rec["format"] = im.format
-            rec["mode"] = im.mode
-            rec["width"], rec["height"] = im.size
-            exif = im.getexif()
-            rec["exif_orientation"] = int(exif.get(274, 1)) if exif else 1
-            arr_full = np.asarray(ImageOps.exif_transpose(im).convert("RGB"))
-            arr = np.asarray(
-                ImageOps.exif_transpose(im).convert("RGB").resize(
-                    (TARGET_SIZE, TARGET_SIZE), Image.BILINEAR),
-                dtype=np.float32) / 255.0
-            rec["decode_ok"] = True
-            rec["megapixels"] = round(rec["width"] * rec["height"] / 1e6, 3)
-            rec["aspect"] = round(rec["width"] / rec["height"], 3)
-            rec["px_mean"] = float(arr.mean())
-            rec["px_std"] = float(arr.std())
-            rec["dark_fraction"] = float((arr.mean(axis=2) < 0.08).mean())
-            rec["overexposed_fraction"] = float((arr.mean(axis=2) > 0.97).mean())
-            bfrac, bbright = _border_stats(arr_full)
-            rec["border_fraction"] = round(bfrac, 4)
-            rec["border_brightness"] = round(bbright, 4)
-            rec["black_letterbox"] = bool(bfrac > 0.05 and bbright < 0.15)
-            rec["blank_suspect"] = bool(arr.std() < 0.02)
-            rec["preproc_shape_ok"] = arr.shape == (TARGET_SIZE, TARGET_SIZE, 3)
-    except Exception as exc:  # noqa: BLE001
-        rec.update(decode_ok=False, error=f"{type(exc).__name__}: {exc}")
-    return rec
+def _confirm(a, b):
+    def grayscale(name):
+        with open_image(name) as raw, Image.open(raw) as im:
+            return ImageOps.exif_transpose(im).convert("L")
 
-
-def _confirm(args: tuple[str, str, str]) -> dict:
-    a, b, root = args
-    pa, pb = Path(root) / a, Path(root) / b
+    x, y = grayscale(a), grayscale(b)
     rs = []
     for size in (192, 96, 64):
-        va, vb = _thumb_vec(pa, size), _thumb_vec(pb, size)
+        va, vb = _thumb_vec(x, size), _thumb_vec(y, size)
         rs.append(float(np.dot(va, vb) / va.size))
-    with Image.open(pa) as ia, Image.open(pb) as ib:
-        ga = np.asarray(ImageOps.exif_transpose(ia).convert("L").resize((256, 256), Image.BILINEAR), dtype=np.float32)
-        gb = np.asarray(ImageOps.exif_transpose(ib).convert("L").resize((256, 256), Image.BILINEAR), dtype=np.float32)
+    ga, gb = (np.asarray(g.resize((256, 256), Image.BILINEAR), dtype=np.float32) for g in (x, y))
     mad = float(np.abs(ga - gb).mean())
     return {"img_a": a, "img_b": b, "r_min": round(min(rs), 4), "mad": round(mad, 2),
             "confirmed": bool(min(rs) >= STAGE_B_R and mad <= STAGE_B_MAD)}
@@ -177,9 +165,7 @@ def main() -> int:
     print("=" * 78)
     print("STEP 35  PAD-UFES-20 IMAGE-LEVEL AUDIT")
     print("=" * 78)
-    print(f"images on disk : {IMG_DIR}")
-
-    files = sorted(p.name for p in IMG_DIR.iterdir() if p.is_file())
+    files = sorted(image_index(DATA, os.getpid()))
     meta_ids = set(md["img_id"])
     audit: dict = {}
 
@@ -188,24 +174,29 @@ def main() -> int:
     extra = sorted(set(files) - meta_ids)
     audit["n_files"] = len(files)
     audit["n_meta_rows"] = int(len(md))
-    audit["meta_without_file"] = missing[:50]
     audit["n_meta_without_file"] = len(missing)
-    audit["file_without_meta"] = extra[:50]
     audit["n_file_without_meta"] = len(extra)
     print(f"metadata rows  : {len(md)}; files: {len(files)}")
     print(f"metadata without file: {len(missing)}; files without metadata: {len(extra)}")
 
     # --- I2/I3/I4 per-image --------------------------------------------------
     print("\ndecoding every image ...")
-    tasks = [(i, str(IMG_DIR / i)) for i in files]
-    workers = min(12, os.cpu_count() or 4)
+    if missing or extra or md.img_id.duplicated().any():
+        raise ValueError("PAD filenames do not match image metadata")
+    workers = min(8, os.cpu_count() or 1)
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        recs = list(pool.map(_inspect, tasks, chunksize=16))
+        recs, thumbs = zip(*pool.map(_inspect, files, chunksize=16))
     man = pd.DataFrame(recs)
+    manifest = hashlib.sha256()
+    for row in man.itertuples(index=False):
+        manifest.update(f"{row.img_id}\t{row.sha256}\n".encode("utf-8"))
+    expected = json.loads((ROOT / "study.json").read_text(encoding="utf-8"))["pad_image_manifest_sha256"]
+    if manifest.hexdigest() != expected:
+        raise ValueError("Individual PAD image bytes differ from the study release")
+    audit["image_manifest_sha256"] = expected
     man.to_csv(CACHE / "image_manifest.csv", index=False, encoding="utf-8-sig")
 
     ok = man[man["decode_ok"].fillna(False)]
-    audit["decode_failures"] = man.loc[~man["decode_ok"].fillna(False), "img_id"].tolist()[:50]
     audit["n_decode_failures"] = int((~man["decode_ok"].fillna(False)).sum())
     audit["formats"] = {str(k): int(v) for k, v in ok["format"].value_counts().items()}
     audit["modes"] = {str(k): int(v) for k, v in ok["mode"].value_counts().items()}
@@ -242,22 +233,16 @@ def main() -> int:
     les_key = dict(zip(md["img_id"], md["patient_id"] + "|" + md["lesion_id"].astype(str)))
     diag = dict(zip(md["img_id"], md["diagnostic"]))
     age = dict(zip(md["img_id"], md["age"]))
-    split_of = lambda n: les_key.get(n, "")
 
-    exact = ok.groupby("md5")["img_id"].apply(list)
+    exact = ok.groupby("sha256")["img_id"].apply(list)
     exact_groups = [g for g in exact if len(g) > 1]
     audit["exact_duplicate_groups"] = len(exact_groups)
     audit["exact_duplicate_extra_files"] = int(sum(len(g) - 1 for g in exact_groups))
-    audit["exact_groups_detail"] = exact_groups[:30]
     print(f"\nexact duplicate groups: {len(exact_groups)}")
 
     # --- I6 near duplicates --------------------------------------------------
-    print("computing 64x64 thumbnails ...")
     names = ok["img_id"].tolist()
-    tasks_t = [(n, 64) for n in names]
-    with ProcessPoolExecutor(max_workers=workers) as pool:
-        V = np.stack(list(pool.map(_thumb_vec_args, tasks_t, chunksize=32)))
-    np.save(CACHE / "thumb64.npy", V)
+    V = np.stack(thumbs)
     S = (V @ V.T) / V.shape[1]
     np.fill_diagonal(S, -1.0)
     idx = np.where(S >= STAGE_A_R)
@@ -266,19 +251,20 @@ def main() -> int:
 
     pairs = []
     for a, b in cand:
-        r = _confirm((a, b, str(IMG_DIR)))
+        r = _confirm(a, b)
         r["same_patient"] = subj.get(a) == subj.get(b)
         r["same_lesion"] = les_key.get(a) == les_key.get(b)
         r["same_diagnosis"] = diag.get(a) == diag.get(b)
         r["same_age"] = age.get(a) == age.get(b)
         pairs.append(r)
+    audit["candidate_pairs"] = len(pairs)
     pdf = pd.DataFrame(pairs)
     pdf.to_csv(CACHE / "duplicate_pairs.csv", index=False, encoding="utf-8-sig")
-    conf = pdf[pdf["confirmed"]] if len(pdf) else pdf
+    conf = pdf[pdf["confirmed"]]
 
-    n_same_lesion = int(conf["same_lesion"].sum()) if len(conf) else 0
-    cross_lesion = conf[~conf["same_lesion"]] if len(conf) else conf
-    cross_patient = conf[~conf["same_patient"]] if len(conf) else conf
+    n_same_lesion = int(conf["same_lesion"].sum())
+    cross_lesion = conf[~conf["same_lesion"]]
+    cross_patient = conf[~conf["same_patient"]]
     audit["near_dup_confirmed_pairs"] = int(len(conf))
     audit["near_dup_same_lesion"] = n_same_lesion
     audit["near_dup_cross_lesion"] = int(len(cross_lesion))
@@ -297,7 +283,7 @@ def main() -> int:
             x = parent[x]
         return x
 
-    for a, b in zip(conf.get("img_a", []), conf.get("img_b", [])):
+    for a, b in zip(conf.img_a, conf.img_b):
         ra, rb = find(a), find(b)
         if ra != rb:
             parent[rb] = ra
@@ -305,33 +291,25 @@ def main() -> int:
     for n in names:
         groups[find(n)].append(n)
     clusters = [sorted(g) for g in groups.values() if len(g) > 1]
-    cross_diag = []
-    cross_age = []
-    for g in clusters:
-        if len({diag.get(x) for x in g}) > 1:
-            cross_diag.append({"images": g,
-                               "diagnoses": sorted({diag.get(x) for x in g}),
-                               "patients": sorted({subj.get(x) for x in g})})
-        if len({age.get(x) for x in g}) > 1:
-            cross_age.append({"images": g,
-                              "ages": sorted({int(age.get(x)) for x in g})})
+    cross_diag = sum(len({diag[x] for x in g}) > 1 for g in clusters)
+    cross_age = sum(len({age[x] for x in g}) > 1 for g in clusters)
     audit["clusters"] = len(clusters)
-    audit["images_in_clusters"] = int(sum(len(g) for g in clusters))
+    audit["images_in_clusters"] = sum(map(len, clusters))
     audit["clusters_with_diagnosis_conflict"] = cross_diag
     audit["clusters_with_age_conflict"] = cross_age
 
     dup_tbl = pd.DataFrame([
         {"class": "exact duplicate groups", "n": len(exact_groups),
-         "handling": "keep one file per group"},
+         "handling": "retain one file if diagnoses agree, exclude all if they conflict"},
         {"class": "near-duplicate pairs, same lesion", "n": n_same_lesion,
          "handling": "kept: multiple shots of one lesion are by design"},
         {"class": "near-duplicate pairs, cross lesion", "n": len(cross_lesion),
-         "handling": "flagged for review, not auto-dropped"},
+         "handling": "exclude conflicting diagnoses within a patient in step 36"},
         {"class": "near-duplicate pairs, cross patient", "n": len(cross_patient),
          "handling": "flagged as leakage and label-conflict suspects"},
-        {"class": "clusters with diagnosis conflict", "n": len(cross_diag),
-         "handling": "reported, adjudication deferred to the reviewer"},
-        {"class": "clusters with age conflict", "n": len(cross_age),
+        {"class": "clusters with diagnosis conflict", "n": cross_diag,
+         "handling": "adjudicate exact groups and cross-lesion pairs in step 36"},
+        {"class": "clusters with age conflict", "n": cross_age,
          "handling": "reported"},
     ])
     dup_tbl.to_csv(OUT_DIR / "PAD_Table15_Duplicate_Audit.csv", index=False,

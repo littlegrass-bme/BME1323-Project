@@ -1,41 +1,9 @@
-"""36_padufes_dedup.py
+"""Adjudicate PAD files before defining the two cohorts.
 
-Adjudicate the duplicates found by step 35 and lock the final analysis set.
-
-The rule set is fixed here, before any modelling, and every decision is written
-to a table so it can be reviewed line by line.
-
-Rules
------
-D1  Byte-identical files (MD5 equal). One file is kept and the rest are dropped.
-    When the group's rows disagree on diagnosis, the group is additionally
-    flagged as a label conflict: the same pixels cannot carry two diagnoses, so
-    at least one row is wrong and the diagnosis cannot be trusted. Such groups
-    are removed from the main analysis entirely rather than resolved by picking
-    a winner, because picking one would silently invent a label.
-
-D2  Near-duplicate pairs that share (patient_id, lesion_id). These are several
-    photographs of one lesion, which the dataset is explicitly designed to
-    contain. They are KEPT. Collapsing them would delete the multi-view signal
-    the aggregation rule was built for.
-
-D3  Near-duplicate pairs that cross a lesion boundary but stay inside one
-    patient. These are two lesions the annotators treated as separate. Since the
-    image content is nearly the same, treating them as two independent lesions
-    would double-count, and if their diagnoses differ one of them is wrong. They
-    are flagged and, when diagnoses differ, excluded from the main analysis by
-    the same reasoning as D1.
-
-D4  Near-duplicate pairs that cross a patient boundary. None were found. If any
-    appear in future versions they are leakage and are removed.
-
-Nothing is deleted from disk. Exclusions live in the analysis tables only.
-
-Outputs
--------
-outputs/pad/tables/PAD_Table17_Duplicate_Adjudication.csv
-cache/padufes/analysis_set.csv
-outputs/pad/tables/padufes_dedup.json
+Exact matches with discordant diagnoses are excluded as groups. Keep one
+lexicographic representative if labels agree. Retain distinct views of
+one lesion. For near-matches across lesions of a patient, exclude pairs
+whose diagnoses conflict. Step 39 alone assigns analysis age bands.
 """
 
 from __future__ import annotations
@@ -63,10 +31,12 @@ BENIGN = {"NEV", "SEK"}
 
 def main() -> int:
     md = pd.read_csv(META)
-    man = pd.read_csv(MAN, usecols=["img_id", "md5", "decode_ok", "blank_suspect"])
-    pairs = pd.read_csv(PAIRS) if PAIRS.is_file() else pd.DataFrame()
+    man = pd.read_csv(MAN, usecols=["img_id", "sha256", "decode_ok", "blank_suspect"])
+    pairs = pd.read_csv(PAIRS)
 
-    md = md.merge(man, on="img_id", how="left")
+    if set(md.img_id) != set(man.img_id) or not man.decode_ok.all():
+        raise ValueError("PAD image inventory is incomplete or unreadable")
+    md = md.merge(man, on="img_id", validate="one_to_one")
     md["cls"] = np.where(md["diagnostic"].isin(MALIGNANT), "malignant",
                          np.where(md["diagnostic"].isin(BENIGN), "benign", "premalignant"))
     md["lesion_key"] = md["patient_id"] + "|" + md["lesion_id"].astype(str)
@@ -76,7 +46,7 @@ def main() -> int:
     print("=" * 78)
 
     # --- D1 exact duplicates ------------------------------------------------
-    exact_groups = [g for _, g in md.groupby("md5") if len(g) > 1]
+    exact_groups = [g for _, g in md.groupby("sha256") if len(g) > 1]
     d1_rows = []
     d1_drop = set()            # redundant copies in groups WITHOUT a label conflict
     d1_conflict_drop = set()   # every row of a group WITH a label conflict
@@ -111,10 +81,12 @@ def main() -> int:
     assert not (d1_drop & d1_conflict_drop), "D1 exclusion sets must be disjoint"
 
     # --- D2/D3 near duplicates ----------------------------------------------
-    conf = pairs[pairs["confirmed"]] if len(pairs) else pd.DataFrame()
-    d2 = conf[conf["same_lesion"]] if len(conf) else conf
-    d3 = conf[(~conf["same_lesion"]) & conf["same_patient"]] if len(conf) else conf
-    d4 = conf[~conf["same_patient"]] if len(conf) else conf
+    conf = pairs[pairs["confirmed"]]
+    d2 = conf[conf["same_lesion"]]
+    d3 = conf[(~conf["same_lesion"]) & conf["same_patient"]]
+    d4 = conf[~conf["same_patient"]]
+    if not d4.empty:
+        raise ValueError("Cross-patient image matches require review before splitting")
 
     info = md.set_index("img_id")
     d3_rows = []
@@ -157,7 +129,7 @@ def main() -> int:
             "action": "kept: multiple shots of one lesion by design",
         } for _, r in d2.iterrows()])
         adjud = pd.concat([adjud, adj_d2], ignore_index=True)
-    adjud.to_csv(OUT_DIR / "PAD_Table17_Duplicate_Adjudication.csv", index=False,
+    adjud.to_csv(CACHE / "duplicate_adjudication.csv", index=False,
                  encoding="utf-8-sig")
 
     print(f"D1 exact duplicate groups      : {len(exact_groups)}")
@@ -186,66 +158,15 @@ def main() -> int:
     mark(md["img_id"].isin(d3_exclude), "D3_label_conflict")
     mark(md["img_id"].isin(d1_drop), "D1_redundant_copy")
 
-    kept = md[md["exclude_reason"] == "kept"].copy()
-    kept["label"] = kept["cls"].map({"malignant": 1, "benign": 0})
-
-    # Age rule from step 33: keep same-group conflicts, drop cross-group ones
-    # from the age subgroup analysis only.
-    pa = kept.groupby("patient_id")["age"].agg(["min", "max"]).reset_index()
-    pa["band_min"] = pa["min"].map(lambda a: 0 if a < 50 else (1 if a < 65 else 2))
-    pa["band_max"] = pa["max"].map(lambda a: 0 if a < 50 else (1 if a < 65 else 2))
-    pa["cross_group"] = pa["band_min"] != pa["band_max"]
-    cross_ids = set(pa.loc[pa["cross_group"], "patient_id"])
-    kept["in_age_analysis"] = ~kept["patient_id"].isin(cross_ids)
-    kept["age_group"] = np.where(
-        kept["age"] < 50, "<50", np.where(kept["age"] < 65, "50-64", ">=65"))
-    kept["age_group"] = np.where(kept["in_age_analysis"], kept["age_group"], "excluded")
-
-    kept.to_csv(CACHE / "analysis_set.csv", index=False, encoding="utf-8-sig")
-    # Full table including excluded rows, so the exclusion audit is readable
-    # without re-running the adjudication.
-    md.to_csv(CACHE / "analysis_set_with_exclusions.csv", index=False,
-              encoding="utf-8-sig")
-
-    # --- final counts --------------------------------------------------------
-    def summarise(frame, tag):
-        return {
-            "subset": tag,
-            "images": int(len(frame)),
-            "lesions": int(frame["lesion_key"].nunique()),
-            "patients": int(frame["patient_id"].nunique()),
-        }
-    main = kept[kept["cls"].isin(["malignant", "benign"])]
-    final = pd.DataFrame([
-        {**summarise(md, "raw release"),
-         "malignant_images": int((md["cls"] == "malignant").sum()),
-         "benign_images": int((md["cls"] == "benign").sum())},
-        {**summarise(main, "after dedup, tumours only (main analysis)"),
-         "malignant_images": int((main["cls"] == "malignant").sum()),
-         "benign_images": int((main["cls"] == "benign").sum())},
-        {**summarise(main[main["in_age_analysis"]], "age-fairness cohort"),
-         "malignant_images": int(((main["cls"] == "malignant") & main["in_age_analysis"]).sum()),
-         "benign_images": int(((main["cls"] == "benign") & main["in_age_analysis"]).sum())},
-    ])
-    final.to_csv(OUT_DIR / "PAD_Table18_Final_Sample.csv", index=False,
-                 encoding="utf-8-sig")
-    print("\n" + final.to_string(index=False))
-
-    by_age = (main[main["in_age_analysis"]]
-              .groupby(["age_group", "cls"])
-              .agg(lesions=("lesion_key", "nunique"), images=("img_id", "count"))
-              .unstack(fill_value=0))
-    print("\nfinal age-group composition (lesion level, age cohort):")
-    print(main[main["in_age_analysis"]].pivot_table(
-        index="age_group", columns="cls", values="lesion_key",
-        aggfunc="nunique", fill_value=0).to_string())
+    kept = md[md["exclude_reason"] == "kept"]
+    md.to_csv(CACHE / "analysis_set_with_exclusions.csv", index=False, encoding="utf-8-sig")
 
     summary = {
         "rules": {
             "D1": "byte-identical files: keep one; if diagnoses disagree, drop the whole group",
             "D2": "near-duplicate within one lesion: kept (multi-view by design)",
             "D3": "near-duplicate across two lesions of one patient: kept unless diagnoses disagree",
-            "D4": "near-duplicate across patients: removed (none found)",
+            "D4": "near-duplicate across patients: halt for review (none found)",
         },
         "counts": {
             "exact_duplicate_groups": len(exact_groups),
@@ -270,14 +191,6 @@ def main() -> int:
                 f"{len(d3_exclude & d1_conflict_drop)} rows, which are counted once."
             ),
         },
-        "final": final.to_dict(orient="records"),
-        "age_composition": main[main["in_age_analysis"]].pivot_table(
-            index="age_group", columns="cls", values="lesion_key",
-            aggfunc="nunique", fill_value=0).to_dict(),
-        "note": "Nothing is deleted from disk; exclusions live in the analysis "
-                "table only. The label-conflict exclusions are the honest choice: "
-                "identical pixels with two diagnoses mean at least one row is "
-                "wrong and there is no evidence for picking a winner.",
     }
     (OUT_DIR / "padufes_dedup.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")

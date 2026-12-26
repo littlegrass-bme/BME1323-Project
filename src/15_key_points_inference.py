@@ -219,6 +219,8 @@ def main() -> int:
                         & (np.isclose(assigns["target"], target))]
             a = a.sort_values("row_index")
             assert len(a) == len(meta), f"{m} {label}: assignment rows {len(a)}"
+            if not np.array_equal(a["DDI_ID"].to_numpy(), meta["DDI_ID"].to_numpy()):
+                raise ValueError(f"{m} {label}: assignment keys differ from the reference")
             pred_map[m] = a["pred"].to_numpy().astype(int)
 
         # ---- group-wise metrics with bootstrap CI ----
@@ -314,13 +316,7 @@ def main() -> int:
             pv = exact_mcnemar(n01, n10)
 
             diffs_f1, diffs_sens = [], []
-            rng2 = np.random.default_rng(SEED)
-            boot2 = np.empty((N_BOOT, len(y)), dtype=np.int32)
-            for b in range(N_BOOT):
-                boot2[b] = np.concatenate([rng2.choice(mm_, len(mm_), replace=True)
-                                           for mm_ in members])
-            for b in range(N_BOOT):
-                ix = boot2[b]
+            for ix in boot:
                 yb = y[ix]
                 a1 = metrics(yb, dd[ix]); a0 = metrics(yb, d0[ix])
                 diffs_f1.append(a1["f1"] - a0["f1"])

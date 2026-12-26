@@ -21,6 +21,7 @@ outputs/ddi/tables/preprocess_profile_summary.json  aggregate + group comparison
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -34,7 +35,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "ddi_data"
+DATA = Path(os.environ["BME_DATA_ROOT"]) / "ddi_data"
 IMG = DATA / "Files_files"
 PRED = ROOT / "outputs" / "ddi" / "predictions"
 TABLES = ROOT / "outputs" / "ddi" / "tables"

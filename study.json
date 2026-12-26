@@ -1,0 +1,20 @@
+{
+  "source_sha256": {
+    "ddi_data/ddi_metadata.csv": "a26ee40cb9766294c8bc4e3e62d9cd8bc1dd1fbca1881c28f724e41c827cdd2c",
+    "PAD-UFES-20/metadata.csv": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+    "PAD-UFES-20/images/imgs_part_1.zip": "0ab44f60938bf57445e12f518a8878954cc734e6b0aec6d01194e2d26b4b2dca",
+    "PAD-UFES-20/images/imgs_part_2.zip": "e2d9a3cbd58e823f5ae33163c48643e7d1b54ae3f9e145f01f8e9f16a363a60b",
+    "PAD-UFES-20/images/imgs_part_3.zip": "ecc4ef10143a43e1d01cb736773148607a78b530417eb76f2c38ad24bf5d0d2c",
+    "ddi_data/Files_files": "d6575d817905ff4726ab22694678e451067f7277b38f81a192aeb5ffaa264982"
+  },
+  "weight_sha256": {
+    "resnet50-11ad3fa6.pth": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+    "vit_b_16-c867db91.pth": "c867db91d3e12c6cbadabb610d73c24a546bf82d8c03a9fea34f43a712ddb0e9"
+  },
+  "input_images": {
+    "ddi": 656,
+    "pad": 2298
+  },
+  "pad_image_manifest_sha256": "cf55b10454065b2ddea0e1df3b8b11364e3a492b5a0ee3b0486cd96aef08063a",
+  "manifest_rule": "SHA-256 over sorted lines: filename, TAB, lowercase per-file SHA-256, LF (UTF-8)."
+}

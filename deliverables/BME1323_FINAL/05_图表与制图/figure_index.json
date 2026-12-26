@@ -1,0 +1,608 @@
+{
+  "data_sha256": "fbd88410587f428287c4f108d29a08b34cfc3164cd729856d65eb5cd2469dd47",
+  "font": "Times New Roman",
+  "chinese_font": "Microsoft YaHei",
+  "relative_to": "directory containing figure_index.json",
+  "figures": {
+    "fig01_cohorts": {
+      "width_in": 7.1399,
+      "height_in": 2.625,
+      "aspect": 2.72,
+      "min_label_pt": 9.0,
+      "n_labels": 26,
+      "language": "en",
+      "title_zh": "纳入与分析单位",
+      "files": {
+        "fig01_cohorts.pdf": {
+          "path": "01_英文插图/PDF/fig01_cohorts.pdf",
+          "sha256": "ff1c8553ab43bde7573edfd7427120e0d0e74dd5325527b1efce548427b6d166"
+        },
+        "fig01_cohorts.svg": {
+          "path": "01_英文插图/SVG/fig01_cohorts.svg",
+          "sha256": "9a826f34586707d46f222055632ed0f9a2447b24487b6b966a5b359a33a9eafc"
+        },
+        "fig01_cohorts.png": {
+          "path": "01_英文插图/PNG_720dpi/fig01_cohorts.png",
+          "sha256": "61fe61b0d0fdd53f75a3f5cf017ce9015e654e8dcec79b96bee7e908f72b6afd"
+        },
+        "fig01_cohorts_300.png": {
+          "path": "01_英文插图/PNG_300dpi/fig01_cohorts_300.png",
+          "sha256": "5e9243d05081dd0f21e0ad30a399fd180e21c9e2e227d09cb0af63c7f3ecd60f"
+        }
+      }
+    },
+    "fig01_cohorts_zh": {
+      "width_in": 7.1399,
+      "height_in": 2.625,
+      "aspect": 2.72,
+      "min_label_pt": 9.0,
+      "n_labels": 26,
+      "language": "zh",
+      "title_zh": "纳入与分析单位",
+      "files": {
+        "fig01_cohorts_zh.pdf": {
+          "path": "02_中文流程图/PDF/fig01_cohorts_zh.pdf",
+          "sha256": "9441d77eb384e4965e7ef504405b1b43e3515d0352f1b4b5fb42b0db58fb3ce8"
+        },
+        "fig01_cohorts_zh.svg": {
+          "path": "02_中文流程图/SVG/fig01_cohorts_zh.svg",
+          "sha256": "caa12a3c505ec01442f9152ab235340dd2a909779d48ff15a09bf72d6c932fdb"
+        },
+        "fig01_cohorts_zh.png": {
+          "path": "02_中文流程图/PNG_720dpi/fig01_cohorts_zh.png",
+          "sha256": "3782f1d1a7c644923880936d91e12f2d1131a7d527c7a57929907181a114e3dc"
+        },
+        "fig01_cohorts_zh_300.png": {
+          "path": "02_中文流程图/PNG_300dpi/fig01_cohorts_zh_300.png",
+          "sha256": "8c1f17540ed290dc3429915d6ebc6365421e1139c61f42e8a39ae56c5ab6e22d"
+        }
+      }
+    },
+    "fig02_validation": {
+      "width_in": 7.1399,
+      "height_in": 2.6111,
+      "aspect": 2.734,
+      "min_label_pt": 9.0,
+      "n_labels": 15,
+      "language": "en",
+      "title_zh": "外层评估与内层选择",
+      "files": {
+        "fig02_validation.pdf": {
+          "path": "01_英文插图/PDF/fig02_validation.pdf",
+          "sha256": "2b0593e7c5ea2dc25023041bd642eea6811a032755d5bf97d55d483fccf7f3f9"
+        },
+        "fig02_validation.svg": {
+          "path": "01_英文插图/SVG/fig02_validation.svg",
+          "sha256": "70bfb3ff8090cfee8cd4fdfd2fd8a4a5dee14373a4649250ce84bba26d0d764a"
+        },
+        "fig02_validation.png": {
+          "path": "01_英文插图/PNG_720dpi/fig02_validation.png",
+          "sha256": "ddd1fd7c859df48fc84719e0d80ee41642107482d068b9d2b96464d08034f6bf"
+        },
+        "fig02_validation_300.png": {
+          "path": "01_英文插图/PNG_300dpi/fig02_validation_300.png",
+          "sha256": "fc78ffaf5308f95fd95b05e49862037649ce7251c66e946826cee8b83d5050d2"
+        }
+      },
+      "paper_figure": 1
+    },
+    "fig02_validation_zh": {
+      "width_in": 7.1399,
+      "height_in": 2.6111,
+      "aspect": 2.734,
+      "min_label_pt": 9.0,
+      "n_labels": 15,
+      "language": "zh",
+      "title_zh": "外层评估与内层选择",
+      "files": {
+        "fig02_validation_zh.pdf": {
+          "path": "02_中文流程图/PDF/fig02_validation_zh.pdf",
+          "sha256": "03b3aad75207cf7728ff03f25e0c4c0736829759f98bf4a647f283a58b913ee4"
+        },
+        "fig02_validation_zh.svg": {
+          "path": "02_中文流程图/SVG/fig02_validation_zh.svg",
+          "sha256": "4eb6c2584173e12f184253f60ff3c34ca57a0b9898b86ccb48053db5c02a5b9a"
+        },
+        "fig02_validation_zh.png": {
+          "path": "02_中文流程图/PNG_720dpi/fig02_validation_zh.png",
+          "sha256": "9bbdf8e0191bf3925d2cd54463d4f12abccc8e0b836388526a83b076f337a591"
+        },
+        "fig02_validation_zh_300.png": {
+          "path": "02_中文流程图/PNG_300dpi/fig02_validation_zh_300.png",
+          "sha256": "8e8f77a75a98ee0f8996f924ade3f0e125dee4bf9c4685ce21a3413c188b856c"
+        }
+      }
+    },
+    "fig03_models": {
+      "width_in": 7.1399,
+      "height_in": 2.6806,
+      "aspect": 2.664,
+      "min_label_pt": 9.0,
+      "n_labels": 31,
+      "language": "en",
+      "title_zh": "六种分类模型",
+      "files": {
+        "fig03_models.pdf": {
+          "path": "01_英文插图/PDF/fig03_models.pdf",
+          "sha256": "09600e8f15b5fe7e78bf666190663f55e8b051a1ecc43e3add4b77557660c818"
+        },
+        "fig03_models.svg": {
+          "path": "01_英文插图/SVG/fig03_models.svg",
+          "sha256": "c194cd99822f3b6cc5de1a8dc1ea133d72811aad47be726d9905f3ba908b8b09"
+        },
+        "fig03_models.png": {
+          "path": "01_英文插图/PNG_720dpi/fig03_models.png",
+          "sha256": "a3eeba776d2e80ec6da3a21b6e27e7f3178139a639a1e7edd732f70b2edeffd5"
+        },
+        "fig03_models_300.png": {
+          "path": "01_英文插图/PNG_300dpi/fig03_models_300.png",
+          "sha256": "e9c0ac3c275a99b464d14bb5cb4a4999ca66399ec319126c6949d92d7c8545d6"
+        }
+      }
+    },
+    "fig03_models_zh": {
+      "width_in": 7.1399,
+      "height_in": 2.6806,
+      "aspect": 2.664,
+      "min_label_pt": 9.0,
+      "n_labels": 31,
+      "language": "zh",
+      "title_zh": "六种分类模型",
+      "files": {
+        "fig03_models_zh.pdf": {
+          "path": "02_中文流程图/PDF/fig03_models_zh.pdf",
+          "sha256": "c8bfd299381c24ab2cdbd710905251a777353c637961305e755913da616966f0"
+        },
+        "fig03_models_zh.svg": {
+          "path": "02_中文流程图/SVG/fig03_models_zh.svg",
+          "sha256": "c2db76fb089b0aad87740ee523a366f1ee8f83fa0383f1d1bd3ac2d74b41ad48"
+        },
+        "fig03_models_zh.png": {
+          "path": "02_中文流程图/PNG_720dpi/fig03_models_zh.png",
+          "sha256": "bf50df643d9cb5c265acf2bbb82332293517e9930191fd017a50493472ab7d5a"
+        },
+        "fig03_models_zh_300.png": {
+          "path": "02_中文流程图/PNG_300dpi/fig03_models_zh_300.png",
+          "sha256": "ae349dbb5d5e37a12645bd67b83beb2f7be4e8ee9e8a33067584539bac18c3c4"
+        }
+      }
+    },
+    "fig04_performance": {
+      "width_in": 7.1399,
+      "height_in": 3.5417,
+      "aspect": 2.016,
+      "min_label_pt": 9.0,
+      "n_labels": 131,
+      "language": "en",
+      "title_zh": "区分能力与工作点",
+      "files": {
+        "fig04_performance.pdf": {
+          "path": "01_英文插图/PDF/fig04_performance.pdf",
+          "sha256": "997ec07fae541bf44afb54548aebb3a714503a2531c66c523fba9e8fba54fc87"
+        },
+        "fig04_performance.svg": {
+          "path": "01_英文插图/SVG/fig04_performance.svg",
+          "sha256": "0023a0e4861cbae8910fccf4fbd9ce370b5f61792387b9b3333cacc291fd6a65"
+        },
+        "fig04_performance.png": {
+          "path": "01_英文插图/PNG_720dpi/fig04_performance.png",
+          "sha256": "a08db87763172c695934d3e79e240876d5c62d9ec81bb573045a6bae345a9c46"
+        },
+        "fig04_performance_300.png": {
+          "path": "01_英文插图/PNG_300dpi/fig04_performance_300.png",
+          "sha256": "a7d8ebf196fbcc92961c90d0e5eedca39cf5d1f840719ea34dd912a051cafb37"
+        }
+      }
+    },
+    "fig05_primary": {
+      "width_in": 7.1399,
+      "height_in": 3.6389,
+      "aspect": 1.962,
+      "min_label_pt": 9.0,
+      "n_labels": 100,
+      "language": "en",
+      "title_zh": "三组正确率与两端差",
+      "files": {
+        "fig05_primary.pdf": {
+          "path": "01_英文插图/PDF/fig05_primary.pdf",
+          "sha256": "5ec65764c3b028699ebc1eb9a60612f5d7852d814372405d15b169b33607e064"
+        },
+        "fig05_primary.svg": {
+          "path": "01_英文插图/SVG/fig05_primary.svg",
+          "sha256": "2d17b229521e9931b175bb1ba9ee9bfbe29955fcde91c0e02abb39bd91727b23"
+        },
+        "fig05_primary.png": {
+          "path": "01_英文插图/PNG_720dpi/fig05_primary.png",
+          "sha256": "8ee0749f03a18a6bbb505b3f0533430efa40a78e429349559cf126790acea9e5"
+        },
+        "fig05_primary_300.png": {
+          "path": "01_英文插图/PNG_300dpi/fig05_primary_300.png",
+          "sha256": "5835c34ef727d199f4211fd1e2bd6c0beab12841c1993d6b2b23dda1e7d822e7"
+        }
+      },
+      "paper_figure": 2
+    },
+    "fig06_paired": {
+      "width_in": 7.1399,
+      "height_in": 3.2083,
+      "aspect": 2.225,
+      "min_label_pt": 9.0,
+      "n_labels": 72,
+      "language": "en",
+      "title_zh": "换模型后改变了什么",
+      "files": {
+        "fig06_paired.pdf": {
+          "path": "01_英文插图/PDF/fig06_paired.pdf",
+          "sha256": "2c3f037fe360262da00980f4f48390efa1c33b585bfe77b6f19e32dc6ef69ff2"
+        },
+        "fig06_paired.svg": {
+          "path": "01_英文插图/SVG/fig06_paired.svg",
+          "sha256": "c47748046fc5901395aad11483426ebc088ac7306b41508c264c3d738fa0b4ca"
+        },
+        "fig06_paired.png": {
+          "path": "01_英文插图/PNG_720dpi/fig06_paired.png",
+          "sha256": "58c86c0f1aab571cb3999463cf68f87840f689201fbc64ce9f6470825191060d"
+        },
+        "fig06_paired_300.png": {
+          "path": "01_英文插图/PNG_300dpi/fig06_paired_300.png",
+          "sha256": "f45258c59950599cd0367474884f9950030083782bc1341a262996d3b1ff0804"
+        }
+      },
+      "paper_figure": 3
+    },
+    "fig07_reclassified": {
+      "width_in": 7.1399,
+      "height_in": 3.3056,
+      "aspect": 2.16,
+      "min_label_pt": 9.0,
+      "n_labels": 59,
+      "language": "en",
+      "title_zh": "纠正和新增的误报",
+      "files": {
+        "fig07_reclassified.pdf": {
+          "path": "01_英文插图/PDF/fig07_reclassified.pdf",
+          "sha256": "eab2edaacf39a4f013d8e0239ba44b6b74ecc417c0041bc60c04d183528d17de"
+        },
+        "fig07_reclassified.svg": {
+          "path": "01_英文插图/SVG/fig07_reclassified.svg",
+          "sha256": "30f1559ef270e8a79498da7d604f4350d5752d5ba971cf5e85caa3d6f876d109"
+        },
+        "fig07_reclassified.png": {
+          "path": "01_英文插图/PNG_720dpi/fig07_reclassified.png",
+          "sha256": "92fdb3e248de614cf6e8cd6042daff5445ecb79de32f6ccdc574812a47fcc6d7"
+        },
+        "fig07_reclassified_300.png": {
+          "path": "01_英文插图/PNG_300dpi/fig07_reclassified_300.png",
+          "sha256": "b009d4ea224e57779c4ad01c1a473c9236d173de28362024e998b330ace74e8a"
+        }
+      }
+    },
+    "fig08_thresholds": {
+      "width_in": 7.1399,
+      "height_in": 2.3194,
+      "aspect": 3.078,
+      "min_label_pt": 9.0,
+      "n_labels": 103,
+      "language": "en",
+      "title_zh": "六种工作点",
+      "files": {
+        "fig08_thresholds.pdf": {
+          "path": "01_英文插图/PDF/fig08_thresholds.pdf",
+          "sha256": "16d4527e84830175f39436ce8f4b9bbca1009c3ae9f588247c91f50842b137ab"
+        },
+        "fig08_thresholds.svg": {
+          "path": "01_英文插图/SVG/fig08_thresholds.svg",
+          "sha256": "906fc78ebab77cdc91236f2063793524d6651216b2f800a86b8271122c18bfeb"
+        },
+        "fig08_thresholds.png": {
+          "path": "01_英文插图/PNG_720dpi/fig08_thresholds.png",
+          "sha256": "205508c744a933db7c890753bd834fb38ab62859e3b94f10765786d5dec26ef6"
+        },
+        "fig08_thresholds_300.png": {
+          "path": "01_英文插图/PNG_300dpi/fig08_thresholds_300.png",
+          "sha256": "6473a863459d7bb42f99d00370a26db31a5cbba7ec36330b40f4bd47f7216416"
+        }
+      }
+    },
+    "fig09_allocations": {
+      "width_in": 7.1399,
+      "height_in": 2.8194,
+      "aspect": 2.532,
+      "min_label_pt": 9.0,
+      "n_labels": 66,
+      "language": "en",
+      "title_zh": "十次分折",
+      "files": {
+        "fig09_allocations.pdf": {
+          "path": "01_英文插图/PDF/fig09_allocations.pdf",
+          "sha256": "0e3ccd78854ee909c9476283ff0fe4995793a4b42c89c9a76a8bfcddf55887eb"
+        },
+        "fig09_allocations.svg": {
+          "path": "01_英文插图/SVG/fig09_allocations.svg",
+          "sha256": "03097ae6ba720f06dd72dbcfdd341b16083e24818d7685dfd960621390344cd5"
+        },
+        "fig09_allocations.png": {
+          "path": "01_英文插图/PNG_720dpi/fig09_allocations.png",
+          "sha256": "ab89f639d637dcf6e8284fb29d1d5f0b93e0dacf7c81a9b25a60633fdeeff4f8"
+        },
+        "fig09_allocations_300.png": {
+          "path": "01_英文插图/PNG_300dpi/fig09_allocations_300.png",
+          "sha256": "2b321b668a8e3b2eef0ea8af7ecfe51360a3fec92e5dd742ffbabca370d3dc0b"
+        }
+      }
+    },
+    "fig10_diagnoses": {
+      "width_in": 3.4869,
+      "height_in": 2.0278,
+      "aspect": 1.72,
+      "min_label_pt": 9.0,
+      "n_labels": 14,
+      "language": "en",
+      "title_zh": "年龄与良性病种",
+      "files": {
+        "fig10_diagnoses.pdf": {
+          "path": "01_英文插图/PDF/fig10_diagnoses.pdf",
+          "sha256": "2b46f4615b98b0a9227c70f25fa1852a05e4283d70891b3ab56626d11234232c"
+        },
+        "fig10_diagnoses.svg": {
+          "path": "01_英文插图/SVG/fig10_diagnoses.svg",
+          "sha256": "06a0d4dd256ca874b77a0d867ab95c1f99dffd876019c13dcfdb8ad8c25749fc"
+        },
+        "fig10_diagnoses.png": {
+          "path": "01_英文插图/PNG_720dpi/fig10_diagnoses.png",
+          "sha256": "5af81273cda4f43ff32fa92720201ddfce586476122ad40d020cc49b1e622dac"
+        },
+        "fig10_diagnoses_300.png": {
+          "path": "01_英文插图/PNG_300dpi/fig10_diagnoses_300.png",
+          "sha256": "4ff0cbcb19fbe41dbc35191236f7867a8981d5a72c15253f919579c7bed4aa4e"
+        }
+      },
+      "paper_figure": 4
+    },
+    "fig11_spectrum": {
+      "width_in": 7.1399,
+      "height_in": 3.0556,
+      "aspect": 2.337,
+      "min_label_pt": 9.0,
+      "n_labels": 62,
+      "language": "en",
+      "title_zh": "调整病种构成",
+      "files": {
+        "fig11_spectrum.pdf": {
+          "path": "01_英文插图/PDF/fig11_spectrum.pdf",
+          "sha256": "344e60d3359e1320d192e549871e4caf95cd895f918d1050130a4632ffd993c7"
+        },
+        "fig11_spectrum.svg": {
+          "path": "01_英文插图/SVG/fig11_spectrum.svg",
+          "sha256": "3b0720a14577e3a1e061bbd6a3a5aa147ed0d37ad2eb08c2d034c6017cf0d56a"
+        },
+        "fig11_spectrum.png": {
+          "path": "01_英文插图/PNG_720dpi/fig11_spectrum.png",
+          "sha256": "a0744c9a6a60154c6415deb34b69c343fbdee7b04c1030462569b47129110d03"
+        },
+        "fig11_spectrum_300.png": {
+          "path": "01_英文插图/PNG_300dpi/fig11_spectrum_300.png",
+          "sha256": "23203e1c1b47ce271422ce1c89a2a6ff8fba4916a4dc96462c94b335923e11b7"
+        }
+      }
+    },
+    "fig12_interventions": {
+      "width_in": 7.1399,
+      "height_in": 4.7917,
+      "aspect": 1.49,
+      "min_label_pt": 9.0,
+      "n_labels": 99,
+      "language": "en",
+      "title_zh": "训练策略和特征融合",
+      "files": {
+        "fig12_interventions.pdf": {
+          "path": "01_英文插图/PDF/fig12_interventions.pdf",
+          "sha256": "f0ac7cbb3556a83f4841d3bbb92aa6d87807a9028846dc2d83a9c5daec599b92"
+        },
+        "fig12_interventions.svg": {
+          "path": "01_英文插图/SVG/fig12_interventions.svg",
+          "sha256": "e8df1df9098868ab5ee3b6e0a0a33ed03760f9682f4ac44a4a18ae4d5ea0a33c"
+        },
+        "fig12_interventions.png": {
+          "path": "01_英文插图/PNG_720dpi/fig12_interventions.png",
+          "sha256": "405034a1c7688588cb2935bbaf227be182a4f48c33706bc1a6c9f5e39b357737"
+        },
+        "fig12_interventions_300.png": {
+          "path": "01_英文插图/PNG_300dpi/fig12_interventions_300.png",
+          "sha256": "103c47d6788000176bfc05728fa68f190c1df8f07f527034abd4fa80642713a8"
+        }
+      }
+    },
+    "fig13_group_dro": {
+      "width_in": 7.1399,
+      "height_in": 2.125,
+      "aspect": 3.36,
+      "min_label_pt": 9.0,
+      "n_labels": 30,
+      "language": "en",
+      "title_zh": "Group DRO 的代价",
+      "files": {
+        "fig13_group_dro.pdf": {
+          "path": "01_英文插图/PDF/fig13_group_dro.pdf",
+          "sha256": "7138eaaf92ad2af3cbb74e9624921713d722da5f71f6bcd76be7e99906eed717"
+        },
+        "fig13_group_dro.svg": {
+          "path": "01_英文插图/SVG/fig13_group_dro.svg",
+          "sha256": "bc47613293a6b811dbf7b66b6ed84536c511243ecc8fe1bf29ed69c55189eda0"
+        },
+        "fig13_group_dro.png": {
+          "path": "01_英文插图/PNG_720dpi/fig13_group_dro.png",
+          "sha256": "c7415ba7c7e500a7d29ecdebf0400cfed04a8c85608a821c3ba501bbb74747c5"
+        },
+        "fig13_group_dro_300.png": {
+          "path": "01_英文插图/PNG_300dpi/fig13_group_dro_300.png",
+          "sha256": "74d8b4176c40a5750aa4ccdb73a7e08c1e3a9a85517aae4d1a41436735ee15d6"
+        }
+      },
+      "paper_figure": 5
+    },
+    "fig14_input": {
+      "width_in": 7.1399,
+      "height_in": 2.9861,
+      "aspect": 2.391,
+      "min_label_pt": 9.0,
+      "n_labels": 52,
+      "language": "en",
+      "title_zh": "真实或估计的人口学信息",
+      "files": {
+        "fig14_input.pdf": {
+          "path": "01_英文插图/PDF/fig14_input.pdf",
+          "sha256": "21752d49488dc55e89c6d5b69396f5dd41111f0aed25a629dee06dba4e9ae795"
+        },
+        "fig14_input.svg": {
+          "path": "01_英文插图/SVG/fig14_input.svg",
+          "sha256": "a904f1cf5aa64418099927869de8a910f968c958741ad6e02249717c30a26536"
+        },
+        "fig14_input.png": {
+          "path": "01_英文插图/PNG_720dpi/fig14_input.png",
+          "sha256": "7188e8887e40d7ce240043f91e8422bd225837dc3a236f08f2610eb9fb340ca6"
+        },
+        "fig14_input_300.png": {
+          "path": "01_英文插图/PNG_300dpi/fig14_input_300.png",
+          "sha256": "d2f13dc656014f947de2146ad4ebb38091a775a33166b8cbb457e8947d86172b"
+        }
+      }
+    },
+    "fig15_controls": {
+      "width_in": 7.1399,
+      "height_in": 3.1667,
+      "aspect": 2.255,
+      "min_label_pt": 9.0,
+      "n_labels": 61,
+      "language": "en",
+      "title_zh": "优化器和尺度对照",
+      "files": {
+        "fig15_controls.pdf": {
+          "path": "01_英文插图/PDF/fig15_controls.pdf",
+          "sha256": "33e6c1060bd1f696c9a7fb9e04e40f511497af1e27667444f5bcfbf5053c06da"
+        },
+        "fig15_controls.svg": {
+          "path": "01_英文插图/SVG/fig15_controls.svg",
+          "sha256": "8c07b7b17579694cc68ecec1468bedf13425f8351207d3310574104a429a3b99"
+        },
+        "fig15_controls.png": {
+          "path": "01_英文插图/PNG_720dpi/fig15_controls.png",
+          "sha256": "018d6de126270c7da6cebd1a07a2af77bf223fe1867391cd06012c8b139d261e"
+        },
+        "fig15_controls_300.png": {
+          "path": "01_英文插图/PNG_300dpi/fig15_controls_300.png",
+          "sha256": "994e0c0935893e28f5b1e5b3d9766228991991d3d2c0d6c9b90f748b50eb9032"
+        }
+      }
+    },
+    "fig16_refits": {
+      "width_in": 7.1399,
+      "height_in": 2.7778,
+      "aspect": 2.57,
+      "min_label_pt": 9.0,
+      "n_labels": 45,
+      "language": "en",
+      "title_zh": "干预效果随分折的变化",
+      "files": {
+        "fig16_refits.pdf": {
+          "path": "01_英文插图/PDF/fig16_refits.pdf",
+          "sha256": "0d701bc8fc027fba03cc889bf53f85f0201e4e8cf02a42e2926c5c7547d53368"
+        },
+        "fig16_refits.svg": {
+          "path": "01_英文插图/SVG/fig16_refits.svg",
+          "sha256": "1007adb9cb0f28ec0efec82ac4a0f26814b40c01c545034010593c26001ad7f1"
+        },
+        "fig16_refits.png": {
+          "path": "01_英文插图/PNG_720dpi/fig16_refits.png",
+          "sha256": "66a3b21b1435cb45079d68ab41864b7380c13280d394728544b8a8cc6b0f1b51"
+        },
+        "fig16_refits_300.png": {
+          "path": "01_英文插图/PNG_300dpi/fig16_refits_300.png",
+          "sha256": "cdc401a15ffb5dfad3f63ec9b2c6ea8bea59bbd693e5a3eefc3f2486626c12c2"
+        }
+      },
+      "paper_figure": 6
+    },
+    "fig17_calibration": {
+      "width_in": 7.1399,
+      "height_in": 3.0139,
+      "aspect": 2.369,
+      "min_label_pt": 9.0,
+      "n_labels": 40,
+      "language": "en",
+      "title_zh": "温度缩放与校准",
+      "files": {
+        "fig17_calibration.pdf": {
+          "path": "01_英文插图/PDF/fig17_calibration.pdf",
+          "sha256": "af0e1e1d9538b36a1ed4f217be38de194bc39e892362d47d7b73993483b8737d"
+        },
+        "fig17_calibration.svg": {
+          "path": "01_英文插图/SVG/fig17_calibration.svg",
+          "sha256": "b092da3b4afea34572a72af49aa343579141a6362cf2d51c3a0e040ef86eaef7"
+        },
+        "fig17_calibration.png": {
+          "path": "01_英文插图/PNG_720dpi/fig17_calibration.png",
+          "sha256": "c3cbc6a6e8fac8c7a350f9a4e6d3ccbbe51179d38eee4188f156b1a0bfd77e58"
+        },
+        "fig17_calibration_300.png": {
+          "path": "01_英文插图/PNG_300dpi/fig17_calibration_300.png",
+          "sha256": "1a5248c727fec55de5e358c8c1b108f901075844ad4404d797c638038e15d6a4"
+        }
+      }
+    },
+    "fig18_preprocessing": {
+      "width_in": 7.1399,
+      "height_in": 2.2917,
+      "aspect": 3.116,
+      "min_label_pt": 9.0,
+      "n_labels": 41,
+      "language": "en",
+      "title_zh": "DDI 预处理",
+      "files": {
+        "fig18_preprocessing.pdf": {
+          "path": "01_英文插图/PDF/fig18_preprocessing.pdf",
+          "sha256": "22c54e0fd35d10a708e81773d6fcbeaad62b67e4bc2666bcac35dcebbbe6ab3a"
+        },
+        "fig18_preprocessing.svg": {
+          "path": "01_英文插图/SVG/fig18_preprocessing.svg",
+          "sha256": "5090388cad82a4a9b6257e5cfd44b00e9bb695eedd86d8a8381100deffc54cf7"
+        },
+        "fig18_preprocessing.png": {
+          "path": "01_英文插图/PNG_720dpi/fig18_preprocessing.png",
+          "sha256": "ee67c8ffd4c9bf91a7a11862b7d4199e476478195339adbcb12a5cbaf28aace3"
+        },
+        "fig18_preprocessing_300.png": {
+          "path": "01_英文插图/PNG_300dpi/fig18_preprocessing_300.png",
+          "sha256": "5bdddda7351d467b5b6c9534a34014f26197613e83730e5ce649d2751a85244b"
+        }
+      }
+    },
+    "fig19_disparities": {
+      "width_in": 7.1399,
+      "height_in": 3.25,
+      "aspect": 2.197,
+      "min_label_pt": 9.0,
+      "n_labels": 51,
+      "language": "en",
+      "title_zh": "三种差距定义",
+      "files": {
+        "fig19_disparities.pdf": {
+          "path": "01_英文插图/PDF/fig19_disparities.pdf",
+          "sha256": "faf0a326eb740f162d7d12e3ba1340555c03ed33989e28da91b11bc4ad18ec7a"
+        },
+        "fig19_disparities.svg": {
+          "path": "01_英文插图/SVG/fig19_disparities.svg",
+          "sha256": "1aae05df1080a372a791945b7a9ba3ba544b952788b9ebab5193f6058cdf045f"
+        },
+        "fig19_disparities.png": {
+          "path": "01_英文插图/PNG_720dpi/fig19_disparities.png",
+          "sha256": "4fd13a50b13cf9a8eb11d43d7aec6f77db734630f65608592fcd1b327aaf57e3"
+        },
+        "fig19_disparities_300.png": {
+          "path": "01_英文插图/PNG_300dpi/fig19_disparities_300.png",
+          "sha256": "22a490dfef0adefd41a3e8fdecff59f6414f29cd3f46fadd49101878aa8fd26d"
+        }
+      }
+    }
+  }
+}

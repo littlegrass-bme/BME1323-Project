@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>皮肤病变分类的统计复审与复现记录</title><style>
+* { box-sizing:border-box; }
+:root { --ink:#122f48; --muted:#536a7d; --water:#00668d; --green:#006d5a; --line:#bed1db; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:#edf2f5; color:var(--ink); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+nav, header, footer, h1, h2, h3, h4, blockquote, th, figcaption {
+  font-family:"Times New Roman","Microsoft YaHei",sans-serif;
+}
+main { margin:18px auto 18px max(calc(50vw - 294px), 294px); width:210mm; }
+nav { position:fixed; left:0; top:0; width:268px; height:100vh; padding:25px 20px 36px 22px;
+  overflow-y:auto; background:#f9fbfd; border-right:1px solid #ccdae2; font-size:14px; line-height:1.6; }
+nav strong { font-size:19px; color:var(--ink); }
+nav a { display:block; text-decoration:none; margin-top:11px; }
+nav a.sub { color:#51687a; font-size:13px; margin:6px 0 0 12px; }
+a { color:#006496; text-underline-offset:3px; }
+a:hover { color:#a7480b; }
+.sheet { --k:1; position:relative; width:210mm; height:296.8mm; padding:0 16mm; background:white;
+   margin:0 auto 18px; box-shadow:0 2px 12px #142c3e16; }
+header,footer { display:flex; justify-content:space-between; align-items:center; font-size:12.5px;
+   color:var(--muted); font-weight:500; letter-spacing:.3px; }
+header { height:17.5mm; padding-top:4.3mm; border-bottom:1.55px solid var(--water); }
+footer { position:absolute; left:16mm; right:16mm; bottom:0; height:15.3mm; padding-bottom:3.4mm;
+   border-top:1px solid var(--line); }
+header b { font-size:14px; color:var(--water); }
+footer b { font-size:14px; }
+article { font:calc(16.6px * var(--k))/1.7 "Times New Roman","SimSun",serif; color:#172f40;
+   padding-top:1.23em; display:flow-root; overflow-wrap:break-word; }
+.reader article, .talk article, .primer article, .defense article {font-family:"Times New Roman","Microsoft YaHei",sans-serif; line-height:1.79;}
+.audit article, .review article, .style article {line-height:1.65;}
+h1,h2,h3,h4,p,blockquote,table,figure,ol,ul { margin:0; }
+h1,h2,h3,h4 { letter-spacing:.016em; color:var(--ink); line-height:1.38; }
+h1 {font-size:1.88em; margin-bottom:.35em; font-weight:700; }
+h1 + p { font: .9em/1.6 "Times New Roman","Microsoft YaHei",sans-serif; color:var(--muted); margin-top:.23em;}
+h2 {font-size:1.47em; margin:1em 0 .59em;}
+h3 {font-size:1.14em; color:var(--water); margin:1.08em 0 .46em;}
+h4 {font-size:1em; margin-top:.8em;}
+article > :first-child { margin-top:0; }
+article > h3:first-child {font-size:1.4em; color:var(--ink); margin:0 0 .63em;}
+h2+h3 {margin-top:.6em;}
+p {margin:.7em 0; text-align:justify; text-justify:inter-ideograph; orphans:3; widows:3;}
+article > :last-child {margin-bottom:0;}
+strong { color:#124467; font-weight:700; }
+p strong {font-family:"Times New Roman","Microsoft YaHei",sans-serif; font-size:.97em;}
+ol,ul {padding-left:1.65em; margin:.48em 0;}
+li {margin:.26em 0;}
+li::marker {color:var(--water);font-weight:700}
+blockquote { padding:.68em 1em; background:#edf7f5; color:#174a48; border-left:3px solid #128374;
+   font-size:.94em; margin:1em 0; line-height:1.65; }
+code {font:.82em/1.45 Consolas,"Microsoft YaHei",monospace; color:#234e67; overflow-wrap:anywhere;}
+figure {margin:1em auto .77em; text-align:center; }
+figure img {width:100%; display:block; max-height:84mm; object-fit:contain; }
+figcaption {color:var(--muted); font-size:.79em; line-height:1.55; margin-top:.4em; text-align:left; }
+.table-wrap {margin:.8em 0 .96em;}
+table {border-collapse:collapse; width:100%; border-top:1.4px solid var(--water);
+   border-bottom:1.1px solid var(--water); font-size:.91em; line-height:1.49; font-variant-numeric:tabular-nums; }
+td,th {padding:.37em .55em; vertical-align:middle; overflow-wrap:break-word;}
+th {background:#e8f2f7; font-size:.97em; color:#123c59; border-bottom:1px solid var(--line);}
+td {border-top:1px solid #d8e3e8;}
+tr:nth-child(even) td {background:#f7fafb;}
+td:first-child {color:#193955;}
+table:is(.cols-6,.cols-7,.cols-8) {font-size:.867em;}
+table:is(.cols-7,.cols-8) :is(th,td) {padding:.34em .41em;}
+table :is(th,td)[style="text-align:right"] {white-space:nowrap;}
+table :is(th,td)[style="text-align:right"]:has(code){white-space:normal;}
+@media screen and (max-width:1110px) {
+  nav {position:static; width:100%;height:auto;max-height:210px;border-bottom:1px solid var(--line);}
+  main { margin:12px auto; }
+}
+@media screen and (max-width:804px) {
+  main,.sheet { width:100%; }
+  header, footer {font-size:11px;}
+  .sheet {height:auto; padding:0 5vw 6px;}
+  footer {position:static; margin-top:18px;}
+  article {font-size:16px!important;}
+  .table-wrap {overflow-x:auto;}
+  table:not(.cols-2) {min-width:540px;}
+  header span:last-child {display:none;}
+}
+@page {size:A4; margin:0;}
+@media print {
+  nav {display:none;}
+  body {background:white;}
+  main {margin:0;}
+  .sheet {box-shadow:none; margin:0; break-after:page;}
+  .sheet:last-child {break-after:auto;}
+  a[href]:not([href^="https:"]) {color:inherit; text-decoration:none;}
+}
+</style></head>
+<body class="review"><nav aria-label="目录"><strong>独立复核</strong><a href="#p1">从头阅读</a><a class="main" href="#sec-1">一　现在引用哪套结果</a><a class="sub" href="#sec-2">此次复审改了哪些结论</a><a class="main" href="#sec-3">二　纳入、分母与分折</a><a class="sub" href="#sec-4">先检查每一行代表谁</a><a class="sub" href="#sec-5">划分和评价采用不同单位</a><a class="main" href="#sec-6">三　分折没有交叉，为什么还要改</a><a class="sub" href="#sec-7">一项可以复核的反事实测试</a><a class="sub" href="#sec-8">现在的训练边界</a><a class="main" href="#sec-9">四　模型内部还存在哪些边界</a><a class="sub" href="#sec-10">给模型多加一列，怎样确认它从哪里来</a><a class="sub" href="#sec-11">SVM 的内部概率拟合单独查了一遍</a><a class="main" href="#sec-12">五　阈值、并列分数与分母</a><a class="sub" href="#sec-13">主规则与通用扫描</a><a class="sub" href="#sec-14">数值与历史回归</a><a class="main" href="#sec-15">六　每个 p 值在哪一组校正</a><a class="sub" href="#sec-16">校正检查的基本单位</a><a class="sub" href="#sec-17">一个会影响后续复用的标签错误</a><a class="main" href="#sec-18">七　原表怎样对应终稿</a><a class="sub" href="#sec-19">样本数冲突</a><a class="sub" href="#sec-20">扩展表去向</a><a class="main" href="#sec-21">八　差值、极差与排序怎样一起读</a><a class="sub" href="#sec-22">三个相近的问题，取数方式不同</a><a class="sub" href="#sec-23">同一个模型有两种 AUC</a><a class="main" href="#sec-24">九　同样的软件版本为何仍有差异</a><a class="sub" href="#sec-25">哪些结果变了</a><a class="sub" href="#sec-26">换一个更严的停止条件</a><a class="main" href="#sec-27">十　哪些结果能支持结论</a><a class="sub" href="#sec-28">先问模型如何改变了同一批误报</a><a class="main" href="#sec-29">十一　代码怎么缩减，哪些证据要留下</a><a class="sub" href="#sec-30">只让一套程序负责正式结果</a><a class="main" href="#sec-31">十二　原来的十八张图，现在去哪里找</a><a class="sub" href="#sec-32">补充两张常被问到的图</a><a class="sub" href="#sec-33">论文和汇报怎样衔接</a><a class="main" href="#sec-34">十三　从原项目到可以交给同学的代码包</a><a class="sub" href="#sec-35">源码入口</a><a class="sub" href="#sec-36">输出与历史记录</a><a class="main" href="#sec-37">十四　怎样核验一份新结果</a><a class="sub" href="#sec-38">先分清三种检查</a><a class="sub" href="#sec-39">已完成的独立对照</a></nav>
+<main><section class="sheet" id="p1">
+<header><b>BME1323　/　独立复核</b><span>上海科技大学　医学统计与数据分析</span></header>
+<article><h1 class="doc-title">皮肤病变分类的统计复审与复现记录</h1>
+<p>BME1323　医学统计与数据分析　｜　复审版　｜　主种子 42</p>
+<h2 id="sec-1">一　现在引用哪套结果</h2>
+<p><strong>论文、课堂汇报和读本都采用训练侧重建内折后的估计。</strong> 旧表保留在原处，便于追踪变化。查新版数字先打开终稿压缩包里的 <code>results/tables/</code>。完整精度和补充分析见 <code>results/results.json</code>。文中“百分点”表示两个百分率的差，AUC 的差沿用 0 至 1 的尺度。</p>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th style="text-align:left">问题</th><th style="text-align:left">可以核实的发现</th><th style="text-align:left">怎样向听众解释</th></tr></thead><tbody><tr><td style="text-align:left">换深度特征后，排序有无改善</td><td style="text-align:left">M4a 相对 M1 的合并 AUC，DDI 增加 0.1382，PAD 增加 0.0584</td><td style="text-align:left">两个队列分别比较。固定阈值下每个组的错误还要逐组看</td></tr><tr><td style="text-align:left">DDI 是否已消除分组差异</td><td style="text-align:left">M4a 的敏感度差为 +4.58，95% 区间 −15.00 至 +24.03</td><td style="text-align:left">区间允许两种方向。十次划分中两端的高低各有五次</td></tr><tr><td style="text-align:left">PAD 高龄组的良性病灶误报多少</td><td style="text-align:left">M4a 误报 32/115，年轻组 23/180</td><td style="text-align:left">两端特异度差为 −15.05。比较的是良性病灶，按患者估计不确定性</td></tr><tr><td style="text-align:left">改成 M4a 会不会扩大 PAD 的差距</td><td style="text-align:left">相对 M1 的有符号变化为 −4.44，区间 −15.83 至 +6.92</td><td style="text-align:left">方向还不确定。单个模型有年龄差，无法据此认定两个模型的年龄差不同</td></tr><tr><td style="text-align:left">哪项改动值得优先再验证</td><td style="text-align:left">M2 与 M4a 融合后的 AUC 在十次划分都上升。ViT 加 Group DRO 后三组极差在十次划分都缩小</td><td style="text-align:left">前者有较稳定的排序优势，后者伴随排序损失。最低组的表现是另一个问题</td></tr></tbody></table></div>
+<h3 id="sec-2">此次复审改了哪些结论</h3>
+<p>首版按全体患者预排内折。现保留外折，仅在每个外层的训练患者中再分四折。PAD 的分数、阈值和预测因此重新计算。又将主推断的重抽次数从 1,000 提高至 50,000。训练规则变动和模拟误差变化可能同时影响 p 值，不能把两个版本的差都归到一项改动上。</p>
+<p>原来“只有 ResNet 的 PAD 年龄差通过六项校正”的概括已经过期。现在两种深度特征的校正值分别为 0.01392 和 0.04740。后者靠近 0.05，讲稿保留估计值和区间。折外重抽、划分变化和患者来源分别限制了这些数字的解释范围。</p></article>
+<footer><span>验证单位、统计推断与复现</span><b>01　/　14</b></footer></section><section class="sheet" id="p2">
+<header><b>BME1323　/　独立复核</b><span>上海科技大学　医学统计与数据分析</span></header>
+<article><h2 id="sec-3">二　纳入、分母与分折</h2>
+<h3 id="sec-4">先检查每一行代表谁</h3>
+<p>DDI 的 656 张原始图像经四对近重复裁定后保留 651 张。三对各排除一张较低分辨率图像，另一对分型相冲突，两张均排除。恶性共 166 张。三组恶性图像为 45、73、48 张。没有可核实的患者对应关系，不能用图像条数代替患者人数。肤色分型来自数据集记录。</p>
+<p>PAD 的 1,641 个病灶编号中有 250 个被不同患者重用。加上患者键可以区分 1,891 个病灶。先去掉 730 张 ACK，再去掉 29 张排除记录中尚未扣除的 22 张。重复扣掉另外 7 张会使纳入数出错。</p>
+<div class="table-wrap"><table class="cols-6"><thead><tr><th style="text-align:left">PAD 队列</th><th style="text-align:right">图片</th><th style="text-align:right">病灶</th><th style="text-align:right">患者</th><th style="text-align:right">恶性病灶</th><th style="text-align:right">良性病灶</th></tr></thead><tbody><tr><td style="text-align:left">总体</td><td style="text-align:right">1,546</td><td style="text-align:right">1,236</td><td style="text-align:right">966</td><td style="text-align:right">823</td><td style="text-align:right">413</td></tr><tr><td style="text-align:left">年龄组可确定</td><td style="text-align:right">1,532</td><td style="text-align:right">1,224</td><td style="text-align:right">961</td><td style="text-align:right">820</td><td style="text-align:right">404</td></tr><tr><td style="text-align:left">仅退出年龄比较</td><td style="text-align:right">14</td><td style="text-align:right">12</td><td style="text-align:right">5</td><td style="text-align:right">3</td><td style="text-align:right">9</td></tr><tr><td style="text-align:left">年龄分析的三组良性分母</td><td style="text-align:right"></td><td style="text-align:right"></td><td style="text-align:right">154、95、100</td><td style="text-align:right"></td><td style="text-align:right">180、109、115</td></tr></tbody></table></div>
+<p>45 人有多个年龄值，其中只有 5 人跨年龄段。其余 40 人仍能分组。良性病灶只有 62/413 有活检依据，恶性为 823/823。年龄组中的诊断依据和病种比例也不同。现有比较无法把年龄、病种构成和参考标签质量对结果的影响分开。</p>
+<h3 id="sec-5">划分和评价采用不同单位</h3>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th style="text-align:left">检查</th><th style="text-align:left">DDI</th><th style="text-align:left">PAD</th></tr></thead><tbody><tr><td style="text-align:left">外层测试</td><td style="text-align:left">每张图像一次</td><td style="text-align:left">每位患者一次，其全部病灶一起进入测试</td></tr><tr><td style="text-align:left">训练与评分</td><td style="text-align:left">图像训练，图像评分</td><td style="text-align:left">按图像训练，先求同一病灶的平均概率再作一次判断</td></tr><tr><td style="text-align:left">六模型内层记录</td><td style="text-align:left">15,624 条图像预测</td><td style="text-align:left">29,664 条病灶预测</td></tr><tr><td style="text-align:left">六模型外层记录</td><td style="text-align:left">3,906 条图像预测</td><td style="text-align:left">7,416 条病灶预测</td></tr><tr><td style="text-align:left">划分边界</td><td style="text-align:left">对应外折的测试图像进入校准集 0 次</td><td style="text-align:left">训练、验证和测试间的患者交叉 0 人。重新求均值后不一致 0 条</td></tr></tbody></table></div>
+<p>PAD 多视图病灶在训练时可贡献多张照片，在评价时只计一个病灶。重抽时同一患者的所有病灶共同进出。这样保留患者内的相关性，点估计仍然是病灶加权的正确率。</p></article>
+<footer><span>验证单位、统计推断与复现</span><b>02　/　14</b></footer></section><section class="sheet" id="p3">
+<header><b>BME1323　/　独立复核</b><span>上海科技大学　医学统计与数据分析</span></header>
+<article><h2 id="sec-6">三　分折没有交叉，为什么还要改</h2>
+<p>旧流程把每个人同时分配到一个外折和一个内折。训练和测试名单互不交叉，问题出在内折编号的生成时间。生成全局编号时，分层和排序会受测试患者的标签构成影响。改变测试侧的一个标签，即使训练集和外折完全相同，内层验证名单也可能变动。</p>
+<h3 id="sec-7">一项可以复核的反事实测试</h3>
+<p>固定外折，按患者键排序，选该测试折中第一名仅有一个结局类别的患者。在内存副本里把此人的良恶性构成对调。其他患者逐项不变。比较同一训练患者在改动前后的内折归属。为排除“只是折号互换”的可能，枚举四个内折的 24 种改名方式，选择能让最多患者仍在原折的排列。</p>
+<div class="table-wrap"><table class="cols-5"><thead><tr><th style="text-align:left">留出折</th><th style="text-align:right">训练患者</th><th style="text-align:right">测试患者</th><th style="text-align:right">旧方案改换内折的人数</th><th style="text-align:right">新方案改换内折的人数</th></tr></thead><tbody><tr><td style="text-align:left">1</td><td style="text-align:right">773</td><td style="text-align:right">193</td><td style="text-align:right">230</td><td style="text-align:right">0</td></tr><tr><td style="text-align:left">2</td><td style="text-align:right">773</td><td style="text-align:right">193</td><td style="text-align:right">257</td><td style="text-align:right">0</td></tr><tr><td style="text-align:left">3</td><td style="text-align:right">771</td><td style="text-align:right">195</td><td style="text-align:right">204</td><td style="text-align:right">0</td></tr><tr><td style="text-align:left">4</td><td style="text-align:right">774</td><td style="text-align:right">192</td><td style="text-align:right">141</td><td style="text-align:right">0</td></tr><tr><td style="text-align:left">5</td><td style="text-align:right">773</td><td style="text-align:right">193</td><td style="text-align:right">259</td><td style="text-align:right">0</td></tr></tbody></table></div>
+<p>训练集人数约 770，旧规则一次改变就可影响其中 141 到 259 人。再把该测试折所有患者的两类结局互换，保持两种病灶都有的患者仍属混合组，新方案五折的变动数依然为零。该测试只检验划分，不改写原数据，也不把修改过的结局交给模型。</p>
+<h3 id="sec-8">现在的训练边界</h3>
+<ol><li>外折保持原有 966 人的逐人分配，按年龄带和患者是否有良性、恶性病灶分层，种子 42。</li><li>固定留出折以后，去掉测试患者。对余下的人重新分层，使用种子 43 随机排列并轮转分配四个内折。按“留出折、患者”二元键存储 3,864 行。每个人只在自己参与训练的四个外折中出现。</li><li>每轮用内层训练部分拟合标准化、分类器和需要学习的变换。用验证预测选超参数和工作点，再在整个外层训练集重拟合。外层测试只用于评价。</li><li>主划分外另做九次整套重拟合。主分析与重复划分都按患者划分 PAD。划分之间重复使用同一批病例，十个估计值不能当作十个独立样本。</li></ol>
+<p>这个改动消除了可以直接复现的数据依赖。它本身无法证明原来的偏差有多大，也不能说明原来每项指标都偏高。</p></article>
+<footer><span>验证单位、统计推断与复现</span><b>03　/　14</b></footer></section><section class="sheet" id="p4">
+<header><b>BME1323　/　独立复核</b><span>上海科技大学　医学统计与数据分析</span></header>
+<article><h2 id="sec-9">四　模型内部还存在哪些边界</h2>
+<h3 id="sec-10">给模型多加一列，怎样确认它从哪里来</h3>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th style="text-align:left">环节</th><th style="text-align:left">错误可能来自哪里</th><th style="text-align:left">当前做法</th></tr></thead><tbody><tr><td style="text-align:left">DDI 的自动分型输入 D3</td><td style="text-align:left">若全体训练图像先合成一份分型概率，内层验证图像可能参与上游拟合</td><td style="text-align:left">每个内层训练部分单独选分型器参数，用交叉拟合概率生成其训练输入，再预测验证部分</td></tr><tr><td style="text-align:left">交互输入 D4</td><td style="text-align:left">若变换尺度来自预测批次，单例与成批预测会不同</td><td style="text-align:left">主成分、交互项尺度都从训练部分取得。单例与整批测试的最大特征差约 1.39 × 10⁻¹⁶</td></tr><tr><td style="text-align:left">DDI 的增强 P3</td><td style="text-align:left">同一图像的增强版本进入验证或测试</td><td style="text-align:left">增强副本只跟随其原图参与训练，保留原图评估，与 P0 共用划分</td></tr><tr><td style="text-align:left">PAD 的模型选择</td><td style="text-align:left">大量照片来自同一病灶时，逐照片评价会改变病灶权重</td><td style="text-align:left">先聚合同病灶的图像概率，再按病灶算内层对数损失和阈值</td></tr><tr><td style="text-align:left">年龄与缩放</td><td style="text-align:left">新增年龄和更换输入缩放的效果可能混在一起</td><td style="text-align:left">同时给出原模型及保留相同缩放、去掉年龄的对照</td></tr></tbody></table></div>
+<h3 id="sec-11">SVM 的内部概率拟合单独查了一遍</h3>
+<p>主要结果中 M3b 使用支持向量机自带的概率拟合。它在传入的训练图像内部再次划分，无法传入患者分组。外层和选参内层依旧以患者划分，但不能把这种保护延伸到该函数内部。</p>
+<p>复核版额外采用按患者划分的五折 sigmoid 校准，在每个校准子折重新拟合标准化，重新选惩罚参数。五个外折中每折有四个选参位置和一次外层重拟合。每个位置复核五个校准划分，总计 125 个划分，未见患者交叉。</p>
+<div class="table-wrap"><table class="cols-4"><thead><tr><th style="text-align:left">指标</th><th style="text-align:right">内置概率拟合</th><th style="text-align:right">患者分组校准</th><th style="text-align:right">配对变化及 95% 区间</th></tr></thead><tbody><tr><td style="text-align:left">合并 AUC</td><td style="text-align:right">0.90045</td><td style="text-align:right">0.89994</td><td style="text-align:right">−0.00051〔−0.00142，+0.00041〕</td></tr><tr><td style="text-align:left">总体特异度</td><td style="text-align:right">81.60%</td><td style="text-align:right">80.63%</td><td style="text-align:right">−0.97〔−1.98，−0.24〕个百分点</td></tr><tr><td style="text-align:left">两端特异度差</td><td style="text-align:right">+4.59</td><td style="text-align:right">+3.41</td><td style="text-align:right">−1.18〔−4.15，+1.12〕个百分点</td></tr></tbody></table></div>
+<p>11 个病灶的判断改变，涉及 11 名患者。4 个良性病灶由阴转阳，6 个恶性病灶由阴转阳，1 个恶性病灶由阳转阴。校准实现、标准化位置和模型选择都可能影响变化，不能将影响全部归于患者分组。</p></article>
+<footer><span>验证单位、统计推断与复现</span><b>04　/　14</b></footer></section><section class="sheet" id="p5">
+<header><b>BME1323　/　独立复核</b><span>上海科技大学　医学统计与数据分析</span></header>
+<article><h2 id="sec-12">五　阈值、并列分数与分母</h2>
+<p><strong>阳性条件为分数大于或等于阈值。</strong> 当分数从高到低依次是 0.9、0.8、0.6，程序处理完 0.8 这组以后，阳性计数为 2。此时必须记下 0.8。若把下一个分数 0.6 作为切点交给实际分类程序，阳性数就会变为 3。</p>
+<h3 id="sec-13">主规则与通用扫描</h3>
+<p>主阈值只取内层良性病例实际出现过的分数，选择特异度至少达到 0.80 的最低切点。分数并列时，同分者必须一起判断。通用扫描则另含比分数最大值略高的全阴性端点。</p>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th style="text-align:left">内层良性分数</th><th style="text-align:right">特异度下限</th><th style="text-align:left">有效操作</th></tr></thead><tbody><tr><td style="text-align:left">0.1、0.2、0.3、0.3、0.9</td><td style="text-align:right">0.70</td><td style="text-align:left">选 0.9，实际达到 4/5。没有恰好 0.70 的切点</td></tr><tr><td style="text-align:left">六个分数全部相同</td><td style="text-align:right">0.80</td><td style="text-align:left">每个观测切点都会把六人都判阳性。告知最高可达值为零并停止</td></tr><tr><td style="text-align:left">0.1、0.2、0.3、0.4、0.5</td><td style="text-align:right">0.80</td><td style="text-align:left">选 0.5，低于阈值的四人正确判阴性</td></tr></tbody></table></div>
+<p>内层是否恰好命中目标、能否达到下限、外层实际能达到多少是三个问题。外层特异度可以低于目标。没有可行切点时直接报错，避免把不合格的切点写成一次完成的实验。后处理遇到非法概率或非有限值也直接停止。合法的 0 和 1 在计算对数几率时才有限化。</p>
+<h3 id="sec-14">数值与历史回归</h3>
+<ul><li>在 4,480 组带并列的模拟输入和 200 个实际切点上，总共 2,920 组有解，1,760 组按规则拒绝。全部 200 个实际切点可复现。另有 5 个非法概率用例被拒绝，两个合法边界值获接受。</li><li>六条规则涵盖特异度、敏感度、准确率、固定阈值、最大约登指数和目标约登指数。两队列共 67,932 次判断。DDI 另有 13 条去重后的附加规则，增加 50,778 次。逐项重建的 118,710 次判断中，同一病例可多次出现。</li><li>平衡准确率 BAcc 是敏感度和特异度的均值。约登指数 J = 2 × BAcc − 1。用两种尺度解释同一组判断时，无须再引入一组独立检验。</li></ul></article>
+<footer><span>验证单位、统计推断与复现</span><b>05　/　14</b></footer></section><section class="sheet" id="p6">
+<header><b>BME1323　/　独立复核</b><span>上海科技大学　医学统计与数据分析</span></header>
+<article><h2 id="sec-15">六　每个 p 值在哪一组校正</h2>
+<p>重抽样保持病例配对。每次抽到同一个病例或同一个患者时，所有相关模型都得到相同重复次数。主分析抽 50,000 次。预处理比较用 2,000 次单独配对的图像重抽。双侧尾部计数围绕重抽分布均值平移，零尾数用 1/(有效次数 + 1) 表示模拟分辨率。</p>
+<h3 id="sec-16">校正检查的基本单位</h3>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th style="text-align:left">比较对象</th><th style="text-align:left">组成一个族的条件</th><th style="text-align:right">每族项数</th></tr></thead><tbody><tr><td style="text-align:left">组间差</td><td style="text-align:left">固定队列、阈值规则、指标及重抽方案，比较六个模型各自的差</td><td style="text-align:right">6</td></tr><tr><td style="text-align:left">相对颜色基线的变化</td><td style="text-align:left">固定队列和变化指标，其他五个模型分别对 M1</td><td style="text-align:right">5</td></tr><tr><td style="text-align:left">训练干预</td><td style="text-align:left">每个队列的两套特征，各三种干预</td><td style="text-align:right">6</td></tr><tr><td style="text-align:left">特征融合与对照</td><td style="text-align:left">固定队列、指标与对照种类，分别对两个深度模型</td><td style="text-align:right">2</td></tr><tr><td style="text-align:left">人口学输入</td><td style="text-align:left">DDI 的 D2、D3、D4。PAD 的两个深度模型各有 D2、D4</td><td style="text-align:right">3 或 4</td></tr><tr><td style="text-align:left">图像预处理</td><td style="text-align:left">固定模型与指标，四个处理臂两两比较</td><td style="text-align:right">6</td></tr></tbody></table></div>
+<p>每族内将原始 p 从小到大排列。第一个乘以族内项数，第二个乘以项数减一，依次类推。取从第一项到当前项的最大值并截到 1，再按原顺序放回。按队列、指标和研究问题分组后，不能把同一篇报告中任何一次通过校正的结果都视为唯一预设主结论。</p>
+<h3 id="sec-17">一个会影响后续复用的标签错误</h3>
+<p>PAD 主分析和不分层患者重抽原本各自正确地做了六项校正，导出的两组记录却有同一个族名。若把 12 行重新合并，M4b 的两个结果都会变成 0.087。分开校正的值是 0.0474 和 0.0435。新版让两组分别使用独立名称。</p>
+<p>将所有带族名的记录按名称重组后，共 570 条、129 族，其中预处理有 60 条、10 族。独立用 statsmodels 逐族重算，检查实际条数是否等于字段 <code>m</code>，同时复算尾计数、模拟标准误和 348 个非劣界值判断。经验分布卷积的 22 行另查含边界与严格超越两种口径，不重复计入 570 条。</p></article>
+<footer><span>验证单位、统计推断与复现</span><b>06　/　14</b></footer></section><section class="sheet" id="p7">
+<header><b>BME1323　/　独立复核</b><span>上海科技大学　医学统计与数据分析</span></header>
+<article><h2 id="sec-18">七　原表怎样对应终稿</h2>
+<p><strong>用这一版报告时，数值先查定稿包中的 <code>results/results.json</code> 和 <code>results/tables/</code>。</strong> 历史表名帮助定位问题发生在哪一步。同一分析的首版、阈值修订版和患者内折修订版可能使用不同的预测，不能按显著性选一套数字。</p>
+<h3 id="sec-19">样本数冲突</h3>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th style="text-align:left">旧记录</th><th style="text-align:left">为什么不能直接照抄</th><th style="text-align:left">终稿依据</th></tr></thead><tbody><tr><td style="text-align:left">PAD Table 18 的年龄队列为 1,215 个病灶、953 人</td><td style="text-align:left">与按人核验年龄带后的锁定队列相差 9 个病灶、8 人</td><td style="text-align:left">1,224 个病灶、961 人。所有年龄数字使用同一张病灶清单</td></tr><tr><td style="text-align:left">PAD Table 24 的三组人数与病灶数</td><td style="text-align:left">两列计数的单位不同。患有多处病灶的患者只能在患者列计一次</td><td style="text-align:left">243、331、387 人对应 284、422、518 个病灶</td></tr><tr><td style="text-align:left">Table 24 最后两列的区间宽度</td><td style="text-align:left">可用假设成功率 0.80 和图像数重现。它们没有使用具体模型的分类结果</td><td style="text-align:left">新表只留计数。实测差值的区间按患者配对重抽</td></tr><tr><td style="text-align:left">原始发布表里的良恶性图片小计</td><td style="text-align:left">仅两类相加为 1,568，没把 730 张 ACK 算进去</td><td style="text-align:left">先报告原始总数 2,298，再列明排除理由和交集</td></tr></tbody></table></div>
+<h3 id="sec-20">扩展表去向</h3>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th style="text-align:left">原表</th><th style="text-align:left">定稿取数位置</th><th style="text-align:left">解释</th></tr></thead><tbody><tr><td style="text-align:left">1、2</td><td style="text-align:left"><code>thresholds.csv</code> 和 <code>threshold_secondary.csv</code></td><td style="text-align:left">每个队列各六模型、六种规则、四项指标</td></tr><tr><td style="text-align:left">3、3b、4</td><td style="text-align:left">汇总文件各队列的 <code>spectrum</code></td><td style="text-align:left">区分共同病种子集、直接标化和单病种限制</td></tr><tr><td style="text-align:left">5、7</td><td style="text-align:left"><code>models.csv</code> 与 <code>paired.csv</code></td><td style="text-align:left">输入、训练、融合有各自的参照。只有成对比较能回答变化问题</td></tr><tr><td style="text-align:left">6</td><td style="text-align:left"><code>preprocessing.csv</code></td><td style="text-align:left">四臂六组比较，保留未舍入结果</td></tr><tr><td style="text-align:left">8、9、12</td><td style="text-align:left"><code>errors</code>、<code>fusion_sek</code>、<code>endpoint_counts.csv</code></td><td style="text-align:left">错例重叠、误报与改判计数，避免按人数解释病灶数</td></tr><tr><td style="text-align:left">10、11</td><td style="text-align:left"><code>planning.csv</code>、<code>group_calibration.csv</code></td><td style="text-align:left">功效规划和分组校准分开读</td></tr><tr><td style="text-align:left">13、14</td><td style="text-align:left"><code>calibration.csv</code>、<code>paired.csv</code></td><td style="text-align:left">温度和代理分组校准，另查阈值是否重选</td></tr></tbody></table></div></article>
+<footer><span>验证单位、统计推断与复现</span><b>07　/　14</b></footer></section><section class="sheet" id="p8">
+<header><b>BME1323　/　独立复核</b><span>上海科技大学　医学统计与数据分析</span></header>
+<article><h2 id="sec-21">八　差值、极差与排序怎样一起读</h2>
+<h3 id="sec-22">三个相近的问题，取数方式不同</h3>
+<p>设同一个模型在三个组中，关心的正确率依次为 r₁、r₂、r₃。DDI 取敏感度，PAD 取特异度。两队列均用第三组减第一组，顺序固定。</p>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th style="text-align:left">要回答的问题</th><th style="text-align:left">计算方法</th><th style="text-align:left">读数时的限制</th></tr></thead><tbody><tr><td style="text-align:left">哪一端错误多</td><td style="text-align:left">有符号差 g = r₃ − r₁</td><td style="text-align:left">当 g 为负，第三组正确率较低</td></tr><tr><td style="text-align:left">改模型有没有改变方向或幅度</td><td style="text-align:left">ΔΔ = 新模型的 g 减去参照模型的 g</td><td style="text-align:left">换了方向也可能得到很大的正值</td></tr><tr><td style="text-align:left">两端距离缩小多少</td><td style="text-align:left">参照的绝对差减去新模型的绝对差</td><td style="text-align:left">不看中间组，需另列三个组的实际率</td></tr><tr><td style="text-align:left">三组最远相差多少</td><td style="text-align:left">最大组率减最小组率</td><td style="text-align:left">比较改善量时用参照减新模型</td></tr><tr><td style="text-align:left">最差的一组是否更好</td><td style="text-align:left">新模型最低组率减去参照最低组率</td><td style="text-align:left">两个最低值可能来自不同组</td></tr></tbody></table></div>
+<p>在 DDI，M1 的两端差为 −23.33 个百分点。M4a 为 +4.58。有符号变化为 +27.92，两端距离实际缩小 18.75。这里的两个数无法互换。先用未舍入的率计算，再按统一位数显示。比较极值时，保留各组联合区间投影所得的界限，避免把选出的最差组当作事先指定。</p>
+<h3 id="sec-23">同一个模型有两种 AUC</h3>
+<p>合并 AUC 用到跨外折的良恶性配对。同折 AUC 只保留两例来自同一外折的配对，按每折可比较对数加权。DDI 有 16,101 对，PAD 有 67,929 对。两种 AUC 的分母和比较对象不同。模型的跨折评分尺度若不完全一致，结论可能随口径改变。</p>
+<p>用 PAD 的 ViT 加 Group DRO 举例。AUC 非劣界值取 0.01，合并口径未通过，同折口径通过。正文先给预先选用的合并结果，再并列报告敏感性分析。三个界值分别回答允许多大损失时判断会改变，不能从中挑一个作为临床可接受损失的依据。</p></article>
+<footer><span>验证单位、统计推断与复现</span><b>08　/　14</b></footer></section><section class="sheet" id="p9">
+<header><b>BME1323　/　独立复核</b><span>上海科技大学　医学统计与数据分析</span></header>
+<article><h2 id="sec-24">九　同样的软件版本为何仍有差异</h2>
+<p><strong>固定病例、特征、划分和超参数网格后，只换一套二进制安装，部分次要工作点的判断仍会改变。</strong> 两套 Python 都是 3.9.25，NumPy、SciPy、scikit-learn 分别为 2.0.2、1.13.1、1.6.1。两边都载入 SciPy OpenBLAS。其中一边还载入 MKL，另一边载入 OpenBLAS。这个对照同时改变了多项构建细节，无法把差异归因于某一个库。</p>
+<h3 id="sec-25">哪些结果变了</h3>
+<p>八份图像特征数组逐元素一致，PAD 的内外层分配一致。在两队列六模型的主工作点，11,322 个判断都相同。六项规则合并后，DDI 有 23,436 个判断，变化 0 项。PAD 有 44,496 个判断，变化 16 项，涉及 15 名患者的 15 个病灶。八项对应良性，八项对应恶性。重复使用同一病例时，判断数大于独立病例数。</p>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th style="text-align:left">PAD 规则</th><th style="text-align:right">M1 判断变化</th><th style="text-align:right">M2 判断变化</th></tr></thead><tbody><tr><td style="text-align:left">训练特异度目标 0.80</td><td style="text-align:right">0</td><td style="text-align:right">0</td></tr><tr><td style="text-align:left">训练敏感度目标 0.80</td><td style="text-align:right">1</td><td style="text-align:right">0</td></tr><tr><td style="text-align:left">准确率靠近 0.75</td><td style="text-align:right">3</td><td style="text-align:right">0</td></tr><tr><td style="text-align:left">固定阈值 0.50</td><td style="text-align:right">3</td><td style="text-align:right">0</td></tr><tr><td style="text-align:left">最大约登指数</td><td style="text-align:right">4</td><td style="text-align:right">0</td></tr><tr><td style="text-align:left">约登指数靠近 0.50</td><td style="text-align:right">4</td><td style="text-align:right">1</td></tr></tbody></table></div>
+<h3 id="sec-26">换一个更严的停止条件</h3>
+<p>在同一套特征上重做内层选择、阈值和外层拟合。L-BFGS 的原停止容差为 10⁻⁴。两套安装下 M1 与 M2 的病灶概率最大差为 0.02244 和 0.00441。容差收紧到 10⁻⁶ 或 10⁻⁸，为每个容差分别比较时，两套环境的 14,832 个判断都相符。概率仍可能不同。四个内折和五个外折的这些拟合均未给出收敛警告。</p>
+<p>更严的设置相对主分析又会改变 M1 的一次主判断。年轻组真阴性由 149/180 增至 150/180，年长组保持 83/115，两端特异度差从 −10.60 变为 −11.16 个百分点。M2 三组真阴性计数不变。保留原设定的主分析，将这项事后检查单列。<code>solver_sensitivity.py</code> 可用同一个运行目录重做这个比较。</p></article>
+<footer><span>验证单位、统计推断与复现</span><b>09　/　14</b></footer></section><section class="sheet" id="p10">
+<header><b>BME1323　/　独立复核</b><span>上海科技大学　医学统计与数据分析</span></header>
+<article><h2 id="sec-27">十　哪些结果能支持结论</h2>
+<h3 id="sec-28">先问模型如何改变了同一批误报</h3>
+<p>PAD 主规则下，M4a 和 M1 在年长组都把 115 个良性病灶中的 32 个判为阳性。两个模型有 16 个共同错误，另外各有 16 个不同的错误。只看 32 这个总数会漏掉这些变化。年轻组则少了 8 个净误报，构成为纠正 20 个、新增 12 个。差距因此向负方向移动 4.44 个百分点。直接配对比较的校正 p 值为 0.88536。</p>
+<p><strong>这个例子解释了为什么“差距更大”不能直接读成“年长组受到更多误报”。</strong> 还要分别报告哪个组变好、哪个组变差、各有多少病例改判。</p>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th style="text-align:left">可能误读</th><th style="text-align:left">现有证据</th><th style="text-align:left">结论上限</th></tr></thead><tbody><tr><td style="text-align:left">DDI 没检出差异，说明已经公平</td><td style="text-align:left">M4a 的差值区间从 −15.00 到 +24.03 个百分点</td><td style="text-align:left">这批恶性图像不足以区分中等幅度的不利差异与有利差异</td></tr><tr><td style="text-align:left">影像模型依赖年龄捷径</td><td style="text-align:left">年龄单独已有预测力。直接输入年龄进一步降低年长组相对特异度</td><td style="text-align:left">数据中的年龄关联可能被模型利用。没有证明图像通路在利用年龄</td></tr><tr><td style="text-align:left">标化后两组可直接互换</td><td style="text-align:left">年长组只有 6 个良性色素痣。只改变其中 1 个判断，标化率就移动 8.70 个百分点</td><td style="text-align:left">标化估计受稀疏单元限制。病种构成也不能排除标签质量差异</td></tr><tr><td style="text-align:left">Group DRO 让最差组受益</td><td style="text-align:left">PAD 的 M4b 两端绝对差缩小 12.34 个百分点，三组极差缩小 10.42 个百分点。最低组率提高 7.64 个百分点，三项投影区间均跨 0</td><td style="text-align:left">两项估计分开报告，同时说明 AUC 损失</td></tr><tr><td style="text-align:left">校准改善等于错误减少</td><td style="text-align:left">温度缩放改变概率，但折内排序和重新选点后的分类保持不变</td><td style="text-align:left">Brier 分数、ECE 和固定工作点的错误回答不同问题</td></tr></tbody></table></div>
+<p>最重要的外部验证是锁定模型和规则，在有可靠患者标识的独立资料上重新估计。PAD 尤其需要补足不同年龄的同类良性病灶，并记录诊断依据。仅增加同一病灶的照片，无法解决这些问题。</p></article>
+<footer><span>验证单位、统计推断与复现</span><b>10　/　14</b></footer></section><section class="sheet" id="p11">
+<header><b>BME1323　/　独立复核</b><span>上海科技大学　医学统计与数据分析</span></header>
+<article><h2 id="sec-29">十一　代码怎么缩减，哪些证据要留下</h2>
+<h3 id="sec-30">只让一套程序负责正式结果</h3>
+<p>正式入口是解压目录中的 <code>src/reproduce.py</code>。它列出 20 个有执行顺序的阶段和 33 个分析文件。报告另需绘图、制表、包校验和敏感性检查工具。按清单打包使上传范围可以复核。本地的旧脚本、个人运行记录和逐例预测没有进入交付包。</p>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th style="text-align:left">过去重复的工作</th><th style="text-align:left">当前处理</th><th style="text-align:left">验收方法</th></tr></thead><tbody><tr><td style="text-align:left">两个队列分别维护分类器网格</td><td style="text-align:left"><code>models.py</code> 共享拟合器和选择过程，保留各自的损失单位</td><td style="text-align:left">DDI 按验证折平均损失，PAD 汇总病灶后算一次损失</td></tr><tr><td style="text-align:left">最佳参数确定后再训练一次四个内折</td><td style="text-align:left">保留获选参数的验证预测，直接定工作点</td><td style="text-align:left">比对实际阈值、逐个预测与重建判断</td></tr><tr><td style="text-align:left">多个脚本重复计算同一批重抽结果</td><td style="text-align:left">共用 <code>inference.py</code>，由 <code>precision.py</code> 统一对齐和分族</td><td style="text-align:left">查实际组大小、未舍入区间、尾部计数和校正值</td></tr><tr><td style="text-align:left">一次复跑再解压一份 PAD</td><td style="text-align:left"><code>pad_images.py</code> 校验三个原始 ZIP 后按需读图</td><td style="text-align:left">核对图像摘要、特征矩阵、队列和预测</td></tr><tr><td style="text-align:left">绘图程序各自从不同目录读表</td><td style="text-align:left">使用同一份汇总 JSON，另导出 11 张可查数的表</td><td style="text-align:left">在新目录重画，把表格和图形文件逐件对照</td></tr></tbody></table></div>
+<p>每次训练保留新的私有运行目录。<code>logs/</code> 给出各阶段执行日志，<code>run.json</code> 记录输入与代码摘要、阶段耗时和输出摘要。缺少最终记录的中断试验只能作为失败证据。历史数字脚本与旧版公共函数应当成套使用。旧输出需要追溯时，查看同一时期的提交包和源码快照。</p>
+<p>当前清单已经移除重复的基线行、重复导出和无用途的计算步骤。历史程序与正式备份继续原位保留。后续如果只改图注、字号或排版，使用汇总文件重画即可。改变病例、分折、拟合、阈值或推断时，应重新运行相应实验并给出新版本。</p></article>
+<footer><span>验证单位、统计推断与复现</span><b>11　/　14</b></footer></section><section class="sheet" id="p12">
+<header><b>BME1323　/　独立复核</b><span>上海科技大学　医学统计与数据分析</span></header>
+<article><h2 id="sec-31">十二　原来的十八张图，现在去哪里找</h2>
+<p>英文图集按分析顺序编号。论文只选六张图，依次对应图集 02、05、06、10、13、16。图集编号和论文中的 Fig. 1 至 Fig. 6 各有用途。需要核对数据时，先看图题，再查表名。</p>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th style="text-align:left">原图</th><th style="text-align:left">保留的问题</th><th style="text-align:left">英文图集或对应证据</th></tr></thead><tbody><tr><td style="text-align:left">01、03、04</td><td style="text-align:left">图像、病灶和患者在何处进入分析</td><td style="text-align:left">图 01 的纳入流程、图 02 的切分与重抽，论文表 I 列每组分母</td></tr><tr><td style="text-align:left">02</td><td style="text-align:left">原始照片是什么样</td><td style="text-align:left">浏览原数据发布页。公开包只使用汇总信息，避免再分发受许可约束的病例图</td></tr><tr><td style="text-align:left">05、06</td><td style="text-align:left">六种表示与分类器怎样配对，统计量怎样比较</td><td style="text-align:left">图 03 和 06。图 01 至 03 各有一份单独的中文版本</td></tr><tr><td style="text-align:left">07、08、10、11</td><td style="text-align:left">两个队列的排序、固定工作点与组差异</td><td style="text-align:left">图 04 至 06 并列点估计与区间，图 07 还原哪些误判改变了</td></tr><tr><td style="text-align:left">09、12、16</td><td style="text-align:left">换阈值、换图像处理、换划分，结论还成立吗</td><td style="text-align:left">图 08、09、18。其他三项阈值指标查 <code>threshold_secondary.csv</code>。运行时间只记入本机实验日志</td></tr><tr><td style="text-align:left">13</td><td style="text-align:left">同一年龄组的良性病灶有何不同，调整病种后怎样</td><td style="text-align:left">图 10、11，先看各病种人数和病灶数，再读调整区间</td></tr><tr><td style="text-align:left">14、15、17</td><td style="text-align:left">训练策略、年龄输入、特征融合与非劣界值</td><td style="text-align:left">图 12 至 16。保留同一优化器、分组权重和输入缩放的对照</td></tr><tr><td style="text-align:left">18</td><td style="text-align:left">不同模型是否在同一个病灶上误报</td><td style="text-align:left">图 07 和 <code>endpoint_counts.csv</code>。个体明细只保存在私有运行目录</td></tr></tbody></table></div>
+<h3 id="sec-32">补充两张常被问到的图</h3>
+<p>图 17 对照温度缩放前后的概率与实际患病比例。图 19 同列有符号变化、两端绝对差距缩减和三组极差缩减。前者检验概率读数，后者说明“差距缩小”究竟采用哪种定义。原先多张图都含有 AUC 或 ROC，定稿集中给出配对 AUC、折内 AUC 与实际工作点，腾出版面报告分母与误差来源。</p>
+<h3 id="sec-33">论文和汇报怎样衔接</h3>
+<p>课堂上先给出两端误报数，再问换成颜色基线能消除多少。讲到纠正 20 个、新增 12 个时，听众已经知道年轻组有 180 个良性病灶。最后说明哪些病例会妨碍推广。答疑时按问题打开病谱、训练策略或校准页。纸面报告保留完整的工作点、重抽和校正规则。</p></article>
+<footer><span>验证单位、统计推断与复现</span><b>12　/　14</b></footer></section><section class="sheet" id="p13">
+<header><b>BME1323　/　独立复核</b><span>上海科技大学　医学统计与数据分析</span></header>
+<article><h2 id="sec-34">十三　从原项目到可以交给同学的代码包</h2>
+<p>工作目录保留了开题、试验中途的分析和不同排版版本。复现时从头运行每一个编号脚本会混用这些版本。下面按用途拆分，范围对应核查时的文件清单。像 <code>cache</code> 中的私人运行目录、未展开的输入目录和版本库对象不计入下面的数量。</p>
+<h3 id="sec-35">源码入口</h3>
+<p><code>src</code> 中共有 102 个 Python 文件，另有 7 份说明、页面模板、构建脚本和备注配置。公开包使用其中 33 个分析文件，另含制图、表格、配色和校验程序，以及单独的求解器敏感性脚本。对其余文件保留历史用途记录，未沿用某个文件不代表它可以安全删除。</p>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th style="text-align:left">本地文件组</th><th style="text-align:left">所处环节</th><th style="text-align:left">需要复核结果时怎样做</th></tr></thead><tbody><tr><td style="text-align:left">DDI 的 01–15、40–45</td><td style="text-align:left">重复图像、纳入裁定、特征和预处理</td><td style="text-align:left">由正式入口调用 12、13、02、03、42、44 与共用函数，其余用于历史审计或制图</td></tr><tr><td style="text-align:left">20–29 的 Dermacon 探索</td><td style="text-align:left">早期备选队列与标签协调</td><td style="text-align:left">在原处追溯队列取舍，最终两个数据集都不依赖这一组输入</td></tr><tr><td style="text-align:left">PAD 编号脚本和 <code>src/pad</code></td><td style="text-align:left">照片核验、去重、患者分折与病灶预测</td><td style="text-align:left">先运行 35、36、39，再提取特征与交叉验证。使用当前患者训练内折</td></tr><tr><td style="text-align:left"><code>fairness</code> 与 <code>audit</code></td><td style="text-align:left">训练干预、融合、校准、配对推断和重拟合</td><td style="text-align:left">统一由 <code>src/reproduce.py</code> 选择阶段。旧的制表程序留作结果追溯</td></tr><tr><td style="text-align:left"><code>report</code> 与 <code>ieee</code></td><td style="text-align:left">课题说明、演讲工程、图集和提交用表</td><td style="text-align:left">复现科学结果无需安装 PowerPoint 或调用浏览器。重画图集只需汇总和制图依赖</td></tr></tbody></table></div>
+<h3 id="sec-36">输出与历史记录</h3>
+<p><code>outputs</code> 中清点到 400 份文件。DDI、PAD、公平性目录分别 72、53、55 份。图表、流程和审阅目录 <code>report_figures</code>、<code>workflows</code>、<code>reviewed</code> 分别 38、19、28 份。<code>audit</code> 为 16 份，<code>ieee</code> 为 102 份。目录顶层另有 17 份日志与布局记录。终稿单独从锁定运行导出，便于在本地保留以上历史证据。</p>
+<p>不要把整个项目目录或它的 Git 历史当作提交包。既有跟踪记录可能包含原始输入，即使后来新增忽略规则，旧记录仍在。需要公开代码时，从经核对的压缩包解压到一个新目录建库。将数据、权重、运行明细和个体预测一直放在库外。</p></article>
+<footer><span>验证单位、统计推断与复现</span><b>13　/　14</b></footer></section><section class="sheet" id="p14">
+<header><b>BME1323　/　独立复核</b><span>上海科技大学　医学统计与数据分析</span></header>
+<article><h2 id="sec-37">十四　怎样核验一份新结果</h2>
+<h3 id="sec-38">先分清三种检查</h3>
+<p><strong>只读论文和统计表。</strong> 解压后进入 <code>bme1323</code>，运行 <code>python verify.py</code>。这一步核验包内各项的文件摘要。用 <code>python src/ieee/tables.py --results results/results.json --out rebuilt/tables</code> 重新导出 11 张表。仅需 Python 标准库。重画全部图需要安装图形依赖和字体，详见包内说明。</p>
+<p><strong>从原始资料重做。</strong> 在包外准备两个授权数据集与两份原始权重。按 <code>README.md</code> 建环境，用 <code>src/reproduce.py check</code> 核输入，再用 <code>run</code> 指定新的私有运行目录。完整跑完后执行 <code>python verify.py --run-dir ../runs/replay-01</code>，替换为实际运行目录。校验涵盖输入版本、33 份分析源码、3 份队列清单、运行输出与最终汇总。</p>
+<p><strong>查为什么不同。</strong> 先找最早出现差异的环节。组人数变动先查病例清单和复合键，分类变化先查分折、分数和折内阈值，区间变化再查重抽样单位、次数和校正族。仅有 p 值显示位数不同，应回到未舍入值。<code>solver_sensitivity.py</code> 能在同一组特征上比较停止容差，不必重新提取图像特征。</p>
+<h3 id="sec-39">已完成的独立对照</h3>
+<div class="table-wrap"><table class="cols-3"><thead><tr><th style="text-align:left">改变的条件</th><th style="text-align:left">对照到哪一层</th><th style="text-align:left">结果</th></tr></thead><tbody><tr><td style="text-align:left">历史运行 E → F</td><td style="text-align:left">共用拟合与推断后，42 份源码、32 个阶段减为 33 份、20 个阶段</td><td style="text-align:left">14 个扩展预测文件逐键对齐 48,411 行，271,776 个数值字段一致，未发生分类翻转</td></tr><tr><td style="text-align:left">历史运行 G → H</td><td style="text-align:left">在同一套新环境中换目录，收紧异常输入检查</td><td style="text-align:left">两份汇总逐字节相同。8 个脚本版本有变，6 份过程文件有差异。这一行只比较 G 和 H</td></tr><tr><td style="text-align:left">历史运行 H → 终稿 I</td><td style="text-align:left">区分重抽族名，恢复预处理精度</td><td style="text-align:left">6 个记录的校正族名更正。60 个预处理对照保留完整区间，校正值与是否跨零的判断均未变</td></tr><tr><td style="text-align:left">用不同数值库拟合</td><td style="text-align:left">DDI 19 条规则，PAD 6 条规则</td><td style="text-align:left">主规则 11,322 次判断相同。其余规则只有 PAD 发生改判，见第九节</td></tr></tbody></table></div>
+<p>版本锁记录 Python 3.9.25 下的 35 个安装包。参考运行使用 Windows、CUDA 12.8 和单线程的 BLAS。运行后另采集数值库名称、二进制摘要与线程数，未把它当成启动前的记录。软件版本号相同仍可能加载不同的数值库。完整文件摘要和独立验收数据见终稿目录的 <code>verification.json</code>。</p></article>
+<footer><span>验证单位、统计推断与复现</span><b>14　/　14</b></footer></section></main><script>
+async function arrange(){
+ await document.fonts.ready;
+ await Promise.all([...document.images].map(im=>im.decode()));
+ const result=[];
+ for(const sheet of document.querySelectorAll(".sheet")){
+   let a=sheet.querySelector("article"), f=sheet.querySelector("footer");
+   const freeroom=()=>f.getBoundingClientRect().top-a.getBoundingClientRect().bottom;
+   let k=105;
+   for(; k>=80; k--){
+     sheet.style.setProperty("--k",k/100);
+     if(freeroom()>=14 && a.scrollWidth<=a.clientWidth+1)break;
+   }
+   result.push({page:result.length+1, scale:k/100, free:Math.round(freeroom()), over:a.scrollWidth-a.clientWidth});
+ }
+ window.pageFit=result;
+}
+arrange().catch(e=>window.fitError=String(e));
+</script></body></html>

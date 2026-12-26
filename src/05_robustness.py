@@ -37,6 +37,9 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
+from inference import compute_metrics as metrics
+from thresholds import achievable_points, youden_point
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -45,51 +48,12 @@ PRED = ROOT / "outputs" / "ddi" / "predictions"
 TABLES = ROOT / "outputs" / "ddi" / "tables"
 MODELS = ["M1", "M2", "M3a", "M3b", "M4a", "M4b"]
 RULES = ["tau80", "tau0.5", "tauJ"]
-SCHEMA_EXPECTED_PREFIX = "2."
+SCHEMA_EXPECTED_PREFIX = "3."
 
 
 def youden_threshold(p: np.ndarray, y: np.ndarray) -> float:
-    """Threshold maximising sensitivity + specificity - 1 on given scores."""
-    order = np.argsort(p)
-    ps, ys = p[order], y[order]
-    n_pos = int(ys.sum())
-    n_neg = int(len(ys) - n_pos)
-    # sweep candidate cut points between distinct scores
-    cand = np.unique(ps)
-    best_t, best_j = float(cand[0]), -np.inf
-    cum_pos = np.cumsum(ys)        # positives at or below index i
-    for t in cand:
-        k = np.searchsorted(ps, t, side="left")  # predict positive when p >= t
-        tp = n_pos - cum_pos[k - 1] if k > 0 else n_pos
-        fp = (len(ps) - k) - tp
-        sens = tp / n_pos if n_pos else 0.0
-        spec = (n_neg - fp) / n_neg if n_neg else 0.0
-        j = sens + spec - 1
-        if j > best_j:
-            best_j, best_t = j, float(t)
-    return best_t
-
-
-def metrics(y, p, d):
-    pos, neg = y == 1, y == 0
-    tp = int((d[pos] == 1).sum()); fn = int((d[pos] == 0).sum())
-    fp = int((d[neg] == 1).sum()); tn = int((d[neg] == 0).sum())
-    sens = tp / (tp + fn) if (tp + fn) else np.nan
-    spec = tn / (tn + fp) if (tn + fp) else np.nan
-    prec = tp / (tp + fp) if (tp + fp) else 0.0
-    f1 = 2 * prec * sens / (prec + sens) if (prec + sens) > 0 else 0.0
-    return dict(sens=sens, spec=spec, f1=f1, auc=rank_auc(y, p),
-                brier=float(np.mean((p - y) ** 2)), tp=tp, fn=fn, fp=fp, tn=tn)
-
-
-def rank_auc(y: np.ndarray, p: np.ndarray) -> float:
-    """Rank-based AUC (Mann-Whitney, tie-corrected), same definition as 04."""
-    pos = y == 1
-    n1, n0 = int(pos.sum()), int((~pos).sum())
-    if n1 == 0 or n0 == 0:
-        return float("nan")
-    r = stats.rankdata(p)
-    return float((r[pos].sum() - n1 * (n1 + 1) / 2.0) / (n1 * n0))
+    """Use the shared tie-aware rule. Equal J favors greater sensitivity."""
+    return youden_point(achievable_points(p, y)).cut
 
 
 def load_stats() -> dict:
@@ -341,8 +305,8 @@ def main() -> int:
         g = stats_res["gap"][m]
         print(f"{m:<6}{s['all']['sens']:>7.3f}{s['all']['spec']:>7.3f}"
               f"{s['dsens']:>+8.3f}{g['dsens_p_raw']:>9.4f}{g['dsens_p_holm']:>9.4f}")
-    print(f"  tau80 metrics identical to the sidecar: yes "
-          f"(Table5 rows tagged 'Metric source = stats_results.json')")
+    print("  tau80 metrics identical to the sidecar: yes "
+          "(Table5 rows tagged 'Metric source = stats_results.json')")
 
     # --- which conclusion changes? -----------------------------------------
     print("\n" + "=" * 78)

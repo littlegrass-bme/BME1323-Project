@@ -63,7 +63,7 @@ def clean_ax(ax, grid_axis: str = "y"):
 
 def save_fig(fig, name: str):
     out = OUT_DIR / name
-    fig.savefig(out, dpi=300, bbox_inches="tight", facecolor="white")
+    fig.savefig(out, dpi=300, bbox_inches="tight", pad_inches=0.20, facecolor="white")
     plt.close(fig)
     print(f"Saved {out.relative_to(ROOT)} ({out.stat().st_size / 1024:.1f} KB)")
 
@@ -181,7 +181,7 @@ def fig2_spectrum_and_shortcut():
     ax1.set_xticklabels(p_lbls)
     ax1.set_ylim(-0.245, 0.055)
     ax1.set_ylabel("Specificity Gap Delta_Spec (>=65 minus <50 yrs)")
-    ax1.set_title("A. PAD Benign Spectrum (NEV/SEK) Standardization")
+    ax1.set_title("A. PAD Benign Spectrum (NEV/SEK) Standardization", fontsize=10.5)
     clean_ax(ax1, "y")
     ax1.legend(loc="lower left", frameon=True, fontsize=7.8)
 
@@ -210,7 +210,7 @@ def fig2_spectrum_and_shortcut():
     ax2.set_xticklabels([a for a, _, _ in arms], fontsize=7.4)
     ax2.set_ylim(-0.57, 0.06)
     ax2.set_ylabel("Specificity Gap Delta_Spec (>=65 minus <50 yrs)")
-    ax2.set_title("B. Explicit Age Fusion Exploits Prevalence Shortcut")
+    ax2.set_title("B. Explicit Age Fusion Exploits Prevalence Shortcut", fontsize=10.5)
     clean_ax(ax2, "y")
     ax2.text(3.3, 0.015, "Adding age worsens Delta_Spec (p <= 0.003)",
              ha="center", va="bottom", fontsize=7.8, color=RED, fontweight="bold")

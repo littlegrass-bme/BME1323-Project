@@ -8,6 +8,8 @@ standard white-background academic HTML (10.5 pt body, KaTeX math) and
 from __future__ import annotations
 
 import html
+import os
+import shutil
 import re
 import subprocess
 import sys
@@ -20,7 +22,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 ROOT = Path(__file__).resolve().parents[2]
 PROP_DIR = ROOT / "deliverables" / "proposal"
-CHROME = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+CHROME = os.environ.get("CHROME_PATH") or shutil.which("chrome") or shutil.which("google-chrome")
 
 CSS = """
 @page {
@@ -389,9 +391,9 @@ def render_one(md_name: str, scratch_dir: Path | None = None) -> int:
 
 
 def main() -> int:
-    if not CHROME.exists():
-        raise FileNotFoundError(f"Chrome not found at {CHROME}")
-    scratch = Path(r"C:\Users\小草\.gemini\antigravity\brain\d7bbd47d-c0cc-4cbb-8c25-0c8d3e2c5b4f\scratch\proposal_pages")
+    if not CHROME or not Path(CHROME).is_file():
+        raise FileNotFoundError("Set CHROME_PATH to the Chrome executable.")
+    scratch = ROOT / "cache" / "proposal_pages"
     en_pages = render_one("BME1323_Pilot_Proposal_EN.md", scratch)
     zh_pages = render_one("BME1323_Pilot_Proposal_ZH.md", scratch)
     assert en_pages <= 4 and zh_pages <= 4, f"Exceeded 4-page limit: EN={en_pages}, ZH={zh_pages}"
