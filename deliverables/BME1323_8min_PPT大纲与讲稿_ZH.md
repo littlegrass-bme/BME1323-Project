@@ -176,13 +176,13 @@ Still, those intervals are wide. With 45 and 48 malignant cases, 80% power requi
 
 DDI 上单主干直接加 FairCal 会掉敏感度。所以顶部第一步先做无 API 双主干融合 `VisFusion+FC`，在严格五折里把敏感度拉到 49.4%，比 `ResNet-50` 校准版多判对 20 例。
 
-后面两步是灰区复核：融合近邻和知识卡图文分，把 240 例送去两轮复核，最终 18 例转交医生。因用到跨折选权和折外灰区，这里标为回顾性验证。看左图越往左上越理想，`P2+FC` 把准确率升到 80.3%，但跨阶段混排使合并 AUC 降了 0.012，同时分箱校准误差 `ECE10` 也升到了 0.080。
+后面两步是灰区复核：融合近邻和知识卡图文分，把 240 例送去两轮复核，最终 18 例转交医生。因用到跨折选权和折外灰区，这里标为回顾性验证。看左图越往左上越理想，`P2+FC` 把准确率升到 80.3%，但跨阶段混排使合并 AUC 降了 0.012。
 
 **英文讲稿**
 
 Single backbones lose sensitivity under FairCal, so Stage 1 uses strict five-fold dual fusion with no API: VisFusion+FC hits 49.4% sensitivity and gets 20 more cases right than calibrated ResNet-50.
 
-Stages 2 and 3 add kNN, knowledge cards, and two review rounds for 240 gray-zone cases, sending 18 to clinicians. Because weights used cross-fold data, they are retrospective. Moving top-left on the plot is better: P2+FC lifts accuracy to 80.3%, yet mixed-stage probabilities drop pooled AUC by 0.012 and raise ECE10 to 0.080.
+Stages 2 and 3 add kNN, knowledge cards, and two review rounds for 240 gray-zone cases, sending 18 to clinicians. Because weights used cross-fold data, they are retrospective. Moving top-left on the plot is better: P2+FC lifts accuracy to 80.3%, yet mixed-stage probabilities drop pooled AUC by 0.012.
 
 **提词卡**：Stage 1 strict (no API): VisFusion+FC (+20 cases) | Stages 2–3 retrospective*: 240 reviewed, 18 handoff | P2: Acc 80.3%, Se 57.2%, pooled AUC −0.012
 

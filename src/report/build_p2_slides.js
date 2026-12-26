@@ -450,7 +450,7 @@ function main() {
     accentTopCard(s, 6.88, 5.20, 6.00, 1.04, C.CRIMSON);
     s.addText([
       { text: "Strict gain: +20 cases vs. ResNet+FC (p = 0.014). ", options: { bold: true, color: C.NAVY } },
-      { text: "P2 auto-exit accuracy is 510/633 (80.6%), yet mixed-stage scores drop AUC by 0.012 and raise ECE10 to 0.080.", options: { color: C.INK } },
+      { text: "P2 auto-exit accuracy is 510/633 (80.6%), yet mixed-stage scores drop pooled AUC by 0.012.", options: { color: C.INK } },
     ], {
       x: 7.08, y: 5.36, w: 5.60, h: 0.76,
       fontFace: "Arial", fontSize: 13.5, valign: "middle", lineSpacingMultiple: 1.2, margin: 0, isTextBox: true,
