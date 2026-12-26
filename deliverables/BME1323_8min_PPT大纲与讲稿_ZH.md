@@ -2,29 +2,27 @@
 
 本文件对应 12 月 30 日课堂汇报（共 11 页主讲 + 3 页隐藏备用页），视觉风格锁定 `/makeslides` 的 **`P2`（藏蓝绯红 `navy-crimson`：`#1B365D` / `#B22222` / `#F5F5F5` 白卡）+ `C1`（居中色带封面）+ `E1`（四行停屏结尾）**，字体为 `Microsoft YaHei` + `Arial`（正文与表格 `≥ 15–16 pt`）。
 
-备注顺序按你的汇报习惯排列：**中文讲稿在前 → 英文讲稿在中 → 极简提词卡在最下**。语速按你平时汇报节奏（中文约 3.3 字/秒，11 页合计约 **7 分 30 秒**，留 30 秒缓冲）。
+备注顺序按你的汇报习惯排列：**中文讲稿在前 → 英文讲稿在中 → 极简提词卡在最下**。语速与时间预算：**口播 415 秒（6 分 55 秒）+ 翻页停顿 35 秒 = 7 分 30 秒，留 30 秒缓冲**（总计 8 分钟）。
 
-> **待补的 1 张辅助图与 3 张极简 KPI 卡（正式做 PPT 时补齐，保持每页一图）**：
-> - `Supp-A`（P2）：2×2 真实病例对比图（取自 `ddi_data/` 与 `PAD-UFES-20/`：浅/深肤色恶性；`<50 岁` 色素痣与 `≥65 岁` 脂溢性角化病）。
-> - P5 / P7 / P8 右侧改为 **1 块高对比大字 KPI 卡**（不另画第二张图，减轻听众解码负担）：P5 放深肤色漏诊 `40/48 → 17/48` 与 `80% power MDE = 28.6 pp`；P7 放 `≥65 Benign (n = 115): +16 / −16, p = 1.000`；P8 放 `Age-only AUC = 0.706; +Age gap → −25.2 pp`。
+> **视觉精简规范**：全套 11 页主讲页严格遵守**每页最多 1 张主图**。仅 P2 保留 `SuppA_clinical_samples.png`（2×2 真实病例对比图）；P5 / P7 / P8 右侧为极简大字 KPI 卡；P6 改为“顶部 3 步流程条 + 左 `Fig06` + 右 3 行精简小表”；P10 改为 3 列干净总结卡（带 `*` 注释）；P11 底部仅保留 `Questions & Discussion`。
 
 ---
 
 ## 一、Ghost Deck 结构检查
 
-| 页码 | 统一标题（Action Title） | 核心内容 | 预计时长 |
+| 页码 | 统一标题（Action Title，无冒号） | 核心内容 | 预计时长 |
 | :--- | :--- | :--- | :---: |
-| P1 | Skin Type, Age, and Fixed-Threshold Errors | `C1` 居中色带封面，直入主题 | 15 s |
-| P2 | Higher AUC hides subgroup errors under a fixed threshold | 临床两类错误代价 + 双主线解耦设计（`Fig01` + `Supp-A`） | 40 s |
-| P3 | Nested 5×4 CV and inner cutoffs prevent leakage | 患者/图像分折、80% 特异度切点、课内统计工具（`Fig02`） | 40 s |
-| P4 | Frozen backbones isolate feature effects on small cohorts | `M1`–`M4b` 与两条主线各自选配（`Fig03`） | 35 s |
-| P5 | Deep models cut DDI misses, yet small samples limit parity claims | DDI 主线敏感度 + 功效限制（`Fig05` + `Supp-B`） | 45 s |
-| P6 | Strict fusion improves sensitivity; staged review trades AUC for accuracy | SkinGuard 严格五折与回顾性两阶段（`Fig04` + `Fig06`） | 45 s |
-| P7 | Older patients stay at more false positives while younger ones gain | PAD 年龄差距 + 配对 McNemar 真相（`Fig07` + `Supp-C`） | 45 s |
-| P8 | Disease mix and age shortcuts drive the apparent age gap | NEV/SEK 构成错位 + 显式输入年龄风险（`Fig08` + `Supp-D`） | 45 s |
-| P9 | Two interventions show clear stability differences across 10 splits | `M2+M4a` vs `M4b+Group DRO` 10 套重分折（`Fig09`） | 45 s |
-| P10 | Summary across cohorts and three evidence limits | 精简 4 行英文对照表 + 三条边界 | 35 s |
-| P11 | Key Takeaways | `E1` 四行停屏结尾 + 欢迎提问 | 25 s |
+| P1 | Auditing Skin-Tone and Age Errors at Fixed Clinical Thresholds | `C1` 居中色带封面，直入主题 | 15 s |
+| P2 | Clinical Motivation and Two Study Datasets | 临床两类错误代价 + 两套独立数据集（`Fig01` + `Supp-A`） | 40 s |
+| P3 | Leak-Free Validation and Statistical Tests | 患者/图像分折、80% 特异度切点、课内统计工具（`Fig02`） | 40 s |
+| P4 | Model Progression Across Both Datasets | `M1`–`M4b` 与两条主线各自选配（`Fig03`） | 35 s |
+| P5 | DDI Results — Fewer Missed Cancers, Limited Power | DDI 主线敏感度 + 功效限制（`Fig05` + KPI 卡） | 45 s |
+| P6 | DDI Extension — Staged Review Tradeoffs | 3 步流程条 + `Fig06` + 3 行精简表（标明回顾性*） | 45 s |
+| P7 | PAD Results — Older Adults Did Not Worsen | PAD 年龄差距 + 配对 McNemar 结果（`Fig07` + KPI 卡） | 45 s |
+| P8 | PAD Mechanism — Disease Mix and Age Shortcuts | 良性病种随年龄转移 + 显式输入年龄风险（`Fig08` + KPI 卡） | 45 s |
+| P9 | PAD Mitigation — Stability Across 10 Splits | `M2+M4a` vs `M4b+Group DRO` 10 套重分折（`Fig09`） | 45 s |
+| P10 | Cross-Study Synthesis and Limitations | 3 列干净总结卡 + `*` 注释 | 35 s |
+| P11 | Four Conclusions for Fair Medical AI | `E1` 四行停屏结尾（底部仅 `Questions & Discussion`） | 25 s |
 
 ---
 
@@ -33,7 +31,7 @@
 ### P1 · 封面（`C1` 居中色带，约 15 秒）
 
 **英文投影文案**
-- Title: `Skin Type, Age, and Fixed-Threshold Errors in Skin Lesion Classification`
+- Title: `Auditing Skin-Tone and Age Errors at Fixed Clinical Thresholds`
 - Subtitle: `BME1323 Medical Statistics and Data Analysis · Final Project`
 - Presenter: `Mengyao Dai · ShanghaiTech University · Dec 30, 2026`
 
@@ -164,29 +162,27 @@ Still, those intervals are wide. With 45 and 48 malignant cases, 80% power requi
 ### P6 · DDI 扩展：SkinGuard 严格评估与回顾性复核（约 45 秒）
 
 **英文投影文案**
-- Protocol tag: `Exploratory Extension (5-fold FairCal; *retrospective weights/gray-zone)`
-- Action Title: `Strict fusion lifts sensitivity; staged review raises accuracy but lowers pooled AUC`
-- Strict 5-fold (no API): `VisFusion+FC` reaches AUC `0.740`, sensitivity `49.4%`, range `9.0 pp`
-- Retrospective* `P2+FC`: accuracy `80.3%` (`+3.84 pp` vs `P0`), sensitivity `57.2%`
-- Cross-stage tradeoff: pooled AUC drops `0.765 → 0.753` (`−1,878` mixed pairs)
+- Protocol tag: `Exploratory Extension · 5-fold FairCal (*Stages 2–3 retrospective)`
+- Action Title: `DDI Extension — Staged Review Tradeoffs`
+- Top 3-step strip: `Stage 1: VisFusion+FC (strict, no API)  →  Stage 2: Gray-zone [42.5%, 57.5%] (n = 240)*  →  Stage 3: 2-round review + 18 handoffs*`
+- Right compact table: `VisFusion+FC (0.740 | 77.6% | 49.4% | 9.0 pp)`, `P0+FC* (0.765 | 76.5% | 51.8% | 14.2 pp)`, `P2+FC* (0.753 | 80.3% | 57.2% | 10.1 pp)`
+- Footnote: `*Weights pooled across folds; gray-zone width tuned on 651 OOF records. Auto-exit accuracy: 510/633 (80.6%).`
 
-**选用图表**：`Fig04_skinguard_pipeline.png` + `Fig06_ddi_skinguard_tradeoff.png`
-
-![Fig04 SkinGuard 扩展三阶段横向流水线图](../outputs/paper_figures/Fig04_skinguard_pipeline.png)
+**选用图表**：`Fig06_ddi_skinguard_tradeoff.png`（唯一主图）
 
 ![Fig06 SkinGuard 极简二维演进图](../outputs/paper_figures/Fig06_ddi_skinguard_tradeoff.png)
 
 **中文讲稿**
 
-DDI 上单主干直接加 FairCal 会掉敏感度。所以左图第一阶段做无 API 双主干融合 `VisFusion+FC`，严格五折里把敏感度拉到 49.4%，比 `ResNet-50` 校准版多判对 20 例。
+DDI 上单主干直接加 FairCal 会掉敏感度。所以顶部第一步先做无 API 双主干融合 `VisFusion+FC`，在严格五折里把敏感度拉到 49.4%，比 `ResNet-50` 校准版多判对 20 例。
 
-后两个红框是灰区复核：融合近邻和知识卡图文分，把 240 例送去两轮复核，最终仅 18 例转交医生。因用到跨折选权和折外灰区，这里标为回顾性验证。看右图越往左上越理想，`P2+FC` 准确率升到 80.3%，但跨阶段混排让合并 AUC 降了 0.012。
+后面两步是灰区复核：融合近邻和知识卡图文分，把 240 例送去两轮复核，最终 18 例转交医生。因用到跨折选权和折外灰区，这里标为回顾性验证。看左图越往左上越理想，`P2+FC` 把准确率升到 80.3%，但跨阶段混排使合并 AUC 降了 0.012，同时分箱校准误差 `ECE10` 也升到了 0.080。
 
 **英文讲稿**
 
-Single backbones lose sensitivity under FairCal, so Stage 1 uses strict five-fold dual fusion with no API: VisFusion+FC reaches 49.4% sensitivity and gets 20 more cases right than calibrated ResNet-50.
+Single backbones lose sensitivity under FairCal, so Stage 1 uses strict five-fold dual fusion with no API: VisFusion+FC hits 49.4% sensitivity and gets 20 more cases right than calibrated ResNet-50.
 
-Stages 2 and 3 add kNN, knowledge cards, and two review rounds for 240 gray-zone cases, sending 18 to clinicians. Because weights used cross-fold data, they are retrospective. On the right, top-left is better: P2+FC hits 80.3% accuracy, yet mixed-stage probabilities drop pooled AUC by 0.012.
+Stages 2 and 3 add kNN, knowledge cards, and two review rounds for 240 gray-zone cases, sending 18 to clinicians. Because weights used cross-fold data, they are retrospective. Moving top-left on the plot is better: P2+FC lifts accuracy to 80.3%, yet mixed-stage probabilities drop pooled AUC by 0.012 and raise ECE10 to 0.080.
 
 **提词卡**：Stage 1 strict (no API): VisFusion+FC (+20 cases) | Stages 2–3 retrospective*: 240 reviewed, 18 handoff | P2: Acc 80.3%, Se 57.2%, pooled AUC −0.012
 
@@ -280,14 +276,12 @@ On the left, M2+M4a lifts AUC in all 10 splits (+0.0231 main) with no age input,
 ### P10 · 跨队列综合与三项研究局限（约 35 秒）
 
 **英文投影文案**
-- Action Title: `Summary across cohorts and three evidence limits`
-
-| Aspect | DDI Skin Tone | PAD-UFES-20 Age | SkinGuard Extension |
-| :--- | :--- | :--- | :--- |
-| Main signal | `+49 / +40` cancers caught | `−15.0 / −13.4 pp` spec gap | Acc `80.3%`, Se `57.2%` |
-| Core mechanism | Deep features beat color | SEK vs NEV mix; age shortcut | Cross-stage ranking shift |
-| Next candidate | `M4a` / `VisFusion+FC` | `M2+M4a` (first); `DRO` (option) | External validation |
-| Key limit | No patient ID; `45 vs 48` cancers | Only `6` older nevi; biopsy gap | Retrospective tuning* |
+- Action Title: `Cross-Study Synthesis and Limitations`
+- 3 clean cards (`DDI Skin Tone` | `PAD-UFES-20 Age` | `SkinGuard Extension*`), each listing `Finding` / `Why` / `Limit`:
+  - **DDI Skin Tone**: `+49 / +40 cancers caught` | `Shape and texture cut dark-skin misses` | `No patient IDs; 45 vs. 48 cancers`
+  - **PAD-UFES-20 Age**: `−15.0 / −13.4 pp spec gap` | `Benign types shift (nevi → keratoses)` | `Only 6 older nevi; fewer biopsied`
+  - **SkinGuard Extension\***: `Acc 80.3%, Se 57.2%` | `Mixed-stage scores hurt pooled AUC` | `Tuned on pooled cross-fold data*`
+- Footnote: `*Stages 2–3 use cross-fold pooled weights and OOF gray-zone width; external multi-center check needed.`
 
 **中文讲稿**
 
@@ -301,15 +295,15 @@ This table summarizes all three tracks and their limits. DDI lacks patient IDs a
 
 ---
 
-### P11 · 核心结论与致谢（`E1` 四行停屏结尾，约 25 秒）
+### P11 · 核心结论与问答（`E1` 四行停屏结尾，约 25 秒）
 
 **英文投影文案**
-- Title: `Takeaways`
-- `1. Higher AUC does not guarantee fair errors at a fixed clinical threshold.`
-- `2. Check paired McNemar counts before attributing gaps to one group worsening.`
-- `3. Disease mix and biopsy rates confound age gaps; adding age widens false positives.`
-- `4. Test M2+M4a (PAD) and VisFusion+FC (DDI) first on external cohorts.`
-- Footer: `Thank you · Questions & Discussion`
+- Title: `Four Conclusions for Fair Medical AI`
+- `01 Problem` — `Higher overall AUC does not guarantee fair errors at one fixed threshold.`
+- `02 Findings` — `DDI misses fall sharply yet stay underpowered; PAD older FPs never rose.`
+- `03 Mechanism` — `Diagnosis mix confounds age gaps; adding age worsens false alarms.`
+- `04 Next Step` — `Validate M2+M4a (PAD) and VisFusion+FC (DDI) on external data.`
+- Footer: `Questions & Discussion`
 
 **中文讲稿**
 
