@@ -285,11 +285,11 @@ On the left, M2+M4a lifts AUC in all 10 splits (+0.0231 main) with no age input,
 
 **中文讲稿**
 
-这张表汇总了三条结果和局限。重点记三条边界：DDI 缺患者编号且恶性少，排除不了中等差异；PAD 只有 6 个高龄色素痣且活检率不均；SkinGuard 后两阶段是回顾性验证，上线前需要外部多中心复核。
+这三张卡片汇总了三条结果和局限。重点记三条边界：DDI 缺患者编号且恶性少，排除不了中等差异；PAD 只有 6 个高龄色素痣且活检率不均；SkinGuard 后两阶段是回顾性验证，上线前需要外部多中心复核。
 
 **英文讲稿**
 
-This table summarizes all three tracks and their limits. DDI lacks patient IDs and has small malignant counts; PAD has only 6 older nevi with uneven biopsy rates; and SkinGuard stages 2 and 3 require external validation.
+These three cards summarize all three tracks and their limits. DDI lacks patient IDs and has small malignant counts; PAD has only 6 older nevi with uneven biopsy rates; and SkinGuard stages 2 and 3 require external validation.
 
 **提词卡**：3 clear limits: DDI (no ID, 45 vs 48) | PAD (6 older nevi, biopsy gap) | SkinGuard (retrospective*)
 
