@@ -3,7 +3,7 @@
  * - Palette P2: navy-crimson (#1B365D, #B22222, #3B5998, #F5F5F5 bg, #FFFFFF cards, ZERO green/teal)
  * - Cover C1: center-banner
  * - Closing E1: qa-matrix (4-row stop-screen)
- * - 11 Main Slides + 3 Hidden Backup Slides (B1–B3)
+ * - 10 Main Slides (Option A) + 3 Hidden Backup Slides (B1–B3)
  * - Bilingual speaker notes parsed directly from deliverables/BME1323_8min_PPT大纲与讲稿_ZH.md
  */
 const fs = require("fs");
@@ -12,7 +12,7 @@ const pptxgen = require("C:\\Users\\小草\\.gemini\\config\\skills\\makeslides\
 
 const ROOT = path.resolve(__dirname, "..", "..");
 const FIG_DIR = path.join(ROOT, "outputs", "paper_figures");
-const OUTLINE_MD = path.join(ROOT, "deliverables", "BME1323_8min_PPT大纲与讲稿_ZH.md");
+const OUTLINE_MD = path.join(ROOT, "deliverables", "presentation", "BME1323_8min_PPT大纲与讲稿_ZH.md");
 const OUT_PPTX = path.join(ROOT, "deliverables", "presentation", "BME1323_Fairness_P2_C1_E1_EN.pptx");
 
 // P2 navy-crimson (HEX without '#')
@@ -63,7 +63,7 @@ function fitImage(name, boxX, boxY, boxW, boxH) {
 function parseNotes() {
   const md = fs.readFileSync(OUTLINE_MD, "utf8");
   const notes = {};
-  for (let i = 1; i <= 11; i++) {
+  for (let i = 1; i <= 10; i++) {
     const re = new RegExp(`### P${i} ·[\\s\\S]*?\\*\\*中文讲稿\\*\\*\\s*([\\s\\S]*?)\\*\\*英文讲稿\\*\\*\\s*([\\s\\S]*?)\\*\\*提词卡\\*\\*：([^\\n]+)`);
     const m = md.match(re);
     if (!m) throw new Error(`Notes parse failed for P${i}`);
@@ -99,7 +99,7 @@ function accentTopCard(slide, x, y, w, h, accentColor) {
   });
 }
 
-function addHeader(slide, title, tag, pageNum, totalMain = 11, isBackup = false) {
+function addHeader(slide, title, tag, pageNum, totalMain = 10, isBackup = false) {
   slide.background = { color: C.BG };
   slide.addShape("rect", {
     x: 0.45, y: 0.28, w: 0.08, h: 0.46,
@@ -256,37 +256,37 @@ function main() {
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "Clinical Motivation and Two Study Datasets", "Design", 2);
+    addHeader(s, "Datasets and Clinical Goals", "Datasets", 2);
     // Left top card: Fig01_cohorts
     card(s, 0.45, 1.04, 8.00, 3.44);
     s.addImage(fitImage("Fig01_cohorts.png", 0.58, 1.16, 7.74, 3.20));
-    // Left bottom: 2 clean track cards (plain accessible English)
+    // Left bottom: 2 clean track cards (no analysis unit here; units appear on P3)
     accentTopCard(s, 0.45, 4.66, 3.90, 1.62, C.NAVY);
     s.addText("DDI Dataset (Skin Tone)", {
-      x: 0.65, y: 4.82, w: 3.50, h: 0.34,
+      x: 0.65, y: 4.82, w: 3.55, h: 0.34,
       fontFace: "Arial", fontSize: 15.5, bold: true, color: C.NAVY, margin: 0, isTextBox: true,
     });
     s.addText([
-      { text: "By image (no patient IDs)", options: { bullet: true, breakLine: true } },
-      { text: "Focus: don't miss cancers", options: { bullet: true, breakLine: true } },
-      { text: "Metric: sensitivity (166 cancers)", options: { bullet: true } },
+      { text: "651 clinical photos · 3 skin tones", options: { bullet: true, breakLine: true } },
+      { text: "Goal: sensitivity ↑ (catch cancers)", options: { bullet: true, breakLine: true } },
+      { text: "Why: missed cancer delays care", options: { bullet: true } },
     ], {
-      x: 0.65, y: 5.20, w: 3.55, h: 0.96,
-      fontFace: "Arial", fontSize: 15, color: C.INK, paraSpaceAfter: 5, margin: 0, isTextBox: true,
+      x: 0.65, y: 5.24, w: 3.55, h: 0.96,
+      fontFace: "Arial", fontSize: 14, color: C.INK, valign: "top", paraSpaceAfter: 6, margin: 0, isTextBox: true,
     });
 
     accentTopCard(s, 4.55, 4.66, 3.90, 1.62, C.CRIMSON);
     s.addText("PAD-UFES-20 Dataset (Age)", {
-      x: 4.75, y: 4.82, w: 3.50, h: 0.34,
+      x: 4.75, y: 4.82, w: 3.55, h: 0.34,
       fontFace: "Arial", fontSize: 15.5, bold: true, color: C.CRIMSON, margin: 0, isTextBox: true,
     });
     s.addText([
-      { text: "By patient (961 pts, 1,224 lesions)", options: { bullet: true, breakLine: true } },
-      { text: "Focus: avoid false alarms", options: { bullet: true, breakLine: true } },
-      { text: "Metric: specificity (404 benign)", options: { bullet: true } },
+      { text: "1,224 lesions · 3 age groups", options: { bullet: true, breakLine: true } },
+      { text: "Goal: specificity ↑ (fewer FPs)", options: { bullet: true, breakLine: true } },
+      { text: "Why: keratoses trigger extra biopsy", options: { bullet: true } },
     ], {
-      x: 4.75, y: 5.20, w: 3.55, h: 0.96,
-      fontFace: "Arial", fontSize: 15, color: C.INK, paraSpaceAfter: 5, margin: 0, isTextBox: true,
+      x: 4.75, y: 5.24, w: 3.55, h: 0.96,
+      fontFace: "Arial", fontSize: 14, color: C.INK, valign: "top", paraSpaceAfter: 6, margin: 0, isTextBox: true,
     });
 
     // Right card: Supp-A 2x2 real clinical photos
@@ -297,7 +297,7 @@ function main() {
       fontFace: "Arial", fontSize: 11, color: C.CHARCOAL, align: "center", margin: 0, isTextBox: true,
     });
 
-    addBottomBar(s, "Two separate datasets match each clinical risk: DDI by image, PAD-UFES-20 by patient.");
+    addBottomBar(s, "Two public clinical datasets target asymmetric risks: missed cancers on DDI, false alarms on PAD.");
     s.addNotes(notes.P2);
   }
 
@@ -306,7 +306,7 @@ function main() {
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "Leak-Free Validation and Statistical Tests", "Methods", 3);
+    addHeader(s, "Methods — Validation and Statistical Tests", "Methods", 3);
     card(s, 0.45, 1.04, 12.43, 3.82);
     s.addImage(fitImage("Fig02_nested_cv.png", 0.72, 1.18, 11.89, 3.54));
 
@@ -335,7 +335,7 @@ function main() {
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "Model Progression Across Both Datasets", "Models", 4);
+    addHeader(s, "Methods — Models and Feature Setup", "Methods", 4);
     card(s, 0.45, 1.04, 12.43, 5.22);
     s.addImage(fitImage("Fig03_mainline_configurations.png", 0.65, 1.22, 12.03, 4.86));
     addBottomBar(s, "Freezing pretrained ResNet-50 and ViT-B/16 controls capacity and avoids overfitting on ~1,000-case cohorts.");
@@ -347,7 +347,7 @@ function main() {
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "DDI Results — Fewer Missed Cancers, Limited Power", "Track A", 5);
+    addHeader(s, "DDI Results — Mainline Models", "DDI Results", 5);
     card(s, 0.45, 1.06, 8.20, 5.18);
     s.addImage(fitImage("Fig05_ddi_skin_sensitivity.png", 0.65, 1.32, 7.80, 4.46));
     s.addText("95% stratified image-level bootstrap CIs · FST I–II (n = 45) vs. FST V–VI (n = 48 malignant)", {
@@ -355,18 +355,17 @@ function main() {
       fontFace: "Arial", fontSize: 11.5, color: C.CHARCOAL, align: "center", margin: 0, isTextBox: true,
     });
 
-    // Right KPI summary card (replaces Supp-B mini-chart)
+    // Right KPI summary card (3 clean blocks aligned 1-to-1 with left plot)
     accentTopCard(s, 8.88, 1.06, 4.00, 5.18, C.NAVY);
-    s.addText("Key Quantitative Evidence", {
-      x: 9.10, y: 1.26, w: 3.56, h: 0.34,
+    s.addText("Key Evidence (3-Group Se ↑)", {
+      x: 9.10, y: 1.28, w: 3.56, h: 0.34,
       fontFace: "Arial", fontSize: 15.5, bold: true, color: C.NAVY, margin: 0, isTextBox: true,
     });
-    addKpiRow(s, 9.08, 1.72, 3.60, "0.599 → 0.737", "AUC jump: M1 → M4a (ViT 0.708)", C.NAVY, C.NAVY_BG);
-    addKpiRow(s, 9.08, 2.82, 3.60, "+49 Cancers", "M4a vs M1 (McNemar p = 8.4×10⁻⁹)", C.NAVY, null);
-    addKpiRow(s, 9.08, 3.82, 3.60, "40/48 → 17/48", "FST V–VI misses (26 are MF)", C.NAVY, null);
-    addKpiRow(s, 9.08, 4.92, 3.60, "28.6 pp MDE", "Gap needed for 80% power (pH = 1.0)", C.CRIMSON, C.CRIMSON_BG);
+    addKpiRow(s, 9.08, 1.88, 3.60, "M4a: 60 / 47 / 65%", "AUC 0.737 (M1: 0.599) · Range 18.0 pp", C.NAVY, C.NAVY_BG);
+    addKpiRow(s, 9.08, 3.22, 3.60, "M4b: 53 / 49 / 48%", "AUC 0.708 · Range 5.4 pp · Se 50.0%", C.NAVY, null);
+    addKpiRow(s, 9.08, 4.56, 3.60, "28.6 pp MDE", "45 vs 48 cancers: 80% power limit", C.CRIMSON, C.CRIMSON_BG);
 
-    addBottomBar(s, "pH = 1.000 reflects wide intervals on 45 vs. 48 cancers — not proof that zero skin-tone gap exists.", C.CRIMSON);
+    addBottomBar(s, "Deep features cut missed cancers sharply, yet overall Se stays 50–55% (M4a dips to 46.6% on FST III–IV) → P6.", C.NAVY);
     s.addNotes(notes.P5);
   }
 
@@ -375,7 +374,7 @@ function main() {
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "DDI Extension — Staged Review Tradeoffs", "Extension", 6);
+    addHeader(s, "DDI Results — SkinGuard Workflow", "DDI Results", 6);
     // Protocol isolation strip
     s.addShape("roundRect", {
       x: 0.45, y: 0.98, w: 12.43, h: 0.36,
@@ -383,17 +382,17 @@ function main() {
       fill: { color: "E9ECEF" },
       line: { color: C.CHARCOAL, pt: 0.6 },
     });
-    s.addText("Exploratory Extension · Single 5-fold F/C/D/E + FairCal (*Stages 2–3 tuned on pooled cross-fold data)", {
+    s.addText("DDI Workflow · Single 5-fold + FairCal (FC = label-free group score alignment; *retrospective)", {
       x: 0.60, y: 0.98, w: 12.13, h: 0.36,
-      fontFace: "Arial", fontSize: 12, bold: true, color: C.CHARCOAL,
+      fontFace: "Arial", fontSize: 11.5, bold: true, color: C.CHARCOAL,
       align: "center", valign: "middle", margin: 0, isTextBox: true,
     });
 
-    // Clean horizontal 3-step pipeline strip (replaces tiny Fig04)
+    // Clean horizontal 3-step progressive pipeline strip (NO Stage numbers)
     const steps = [
-      { label: "Stage 1 · VisFusion + FC", sub: "Strict 5-fold · no API · dual backbone", fc: C.NAVY_BG, ec: C.NAVY, tc: C.NAVY },
-      { label: "Stage 2 · SkinGuard P0 + FC*", sub: "B+Q+V blend · 240 in gray zone [42.5, 57.5%]", fc: C.CRIMSON_BG, ec: C.CRIMSON, tc: C.CRIMSON },
-      { label: "Stage 3 · SkinGuard P2 + FC*", sub: "2-round review · 633 auto-exit · 18 handoffs", fc: C.CRIMSON_BG, ec: C.CRIMSON, tc: C.CRIMSON },
+      { label: "VisFusion + FairCal", sub: "ResNet+ViT + FC · strict 5-fold, no API", fc: C.NAVY_BG, ec: C.NAVY, tc: C.NAVY },
+      { label: "SkinGuard P0 + FairCal*", sub: "+ kNN & LLM w/ cards · 240 gray-zone cases", fc: C.CRIMSON_BG, ec: C.CRIMSON, tc: C.CRIMSON },
+      { label: "SkinGuard P2 + FairCal*", sub: "BiomedCLIP + PAD ref · 633 auto, 18 handoff", fc: C.CRIMSON_BG, ec: C.CRIMSON, tc: C.CRIMSON },
     ];
     steps.forEach((st, idx) => {
       const sx = 0.45 + idx * 4.28;
@@ -427,36 +426,42 @@ function main() {
     card(s, 0.45, 2.38, 6.20, 3.86);
     s.addImage(fitImage("Fig06_ddi_skinguard_tradeoff.png", 0.65, 2.48, 5.80, 3.66));
 
-    // Bottom-right clean 3-row English comparison table
-    const th = { fill: { color: C.NAVY }, color: C.WHITE, bold: true, fontSize: 14, fontFace: "Arial", align: "center", valign: "middle" };
+    // Bottom-right clean 3-row English comparison table with ↑/↓ arrows & 3-group Se
+    const th = { fill: { color: C.NAVY }, color: C.WHITE, bold: true, fontSize: 12.5, fontFace: "Arial", align: "center", valign: "middle" };
     const td = (txt, bg, color = C.INK, bold = false, align = "center") => ({
       text: txt,
-      options: { fill: { color: bg }, color, bold, fontSize: 14, fontFace: "Arial", align, valign: "middle" },
+      options: { fill: { color: bg }, color, bold, fontSize: 12.5, fontFace: "Arial", align, valign: "middle" },
     });
     s.addTable([
-      [{ text: "Stage", options: { ...th, align: "left" } }, { text: "AUC", options: th }, { text: "Acc", options: th }, { text: "Se", options: th }, { text: "Range", options: th }],
-      [td("VisFusion + FC", C.CARD, C.NAVY, true, "left"), td("0.740", C.CARD), td("77.6%", C.CARD), td("49.4%", C.CARD), td("9.0 pp", C.CARD, C.NAVY, true)],
-      [td("P0 + FC*", C.BG, C.INK, true, "left"), td("0.765", C.BG, C.NAVY, true), td("76.5%", C.BG), td("51.8%", C.BG), td("14.2 pp", C.BG)],
-      [td("P2 + FC*", C.CARD, C.CRIMSON, true, "left"), td("0.753", C.CARD, C.CRIMSON, true), td("80.3%", C.CARD, C.CRIMSON, true), td("57.2%", C.CARD, C.CRIMSON, true), td("10.1 pp", C.CARD)],
+      [
+        { text: "Method", options: { ...th, align: "left" } },
+        { text: "AUC ↑", options: th },
+        { text: "Se ↑", options: th },
+        { text: "I–II / III–IV / V–VI Se ↑", options: th },
+        { text: "Range ↓", options: th },
+      ],
+      [td("VisFusion+FC", C.CARD, C.NAVY, true, "left"), td("0.740", C.CARD), td("49.4%", C.CARD), td("55.6 / 46.6 / 47.9%", C.CARD), td("9.0 pp", C.CARD, C.NAVY, true)],
+      [td("P0 + FC*", C.BG, C.INK, true, "left"), td("0.765", C.BG, C.NAVY, true), td("51.8%", C.BG), td("60.0 / 50.7 / 45.8%", C.BG), td("14.2 pp", C.BG)],
+      [td("P2 + FC*", C.CARD, C.CRIMSON, true, "left"), td("0.753", C.CARD, C.CRIMSON), td("57.2%", C.CARD, C.CRIMSON, true), td("62.2 / 57.5 / 52.1%", C.CARD, C.CRIMSON, true), td("10.1 pp", C.CARD)],
     ], {
       x: 6.88, y: 2.52, w: 6.00, h: 2.48,
-      colW: [1.96, 0.98, 1.00, 0.98, 1.08],
+      colW: [1.50, 0.78, 0.78, 2.04, 0.90],
       rowH: [0.56, 0.64, 0.64, 0.64],
       border: { type: "solid", pt: 0.75, color: C.BORDER },
-      margin: [6, 8, 6, 8],
+      margin: [5, 5, 5, 5],
     });
 
     // Single concise note card below table
     accentTopCard(s, 6.88, 5.20, 6.00, 1.04, C.CRIMSON);
     s.addText([
-      { text: "Strict gain: +20 cases vs. ResNet+FC (p = 0.014). ", options: { bold: true, color: C.NAVY } },
-      { text: "P2 auto-exit accuracy is 510/633 (80.6%), yet mixed-stage scores drop pooled AUC by 0.012.", options: { color: C.INK } },
+      { text: "Strict gain: +20 cases vs ResNet+FC (p = 0.014). ", options: { bold: true, color: C.NAVY } },
+      { text: "P2 Acc = 80.3% (auto-exit 80.6%), yet mixed scores drop pooled AUC −0.012.", options: { color: C.INK } },
     ], {
       x: 7.08, y: 5.36, w: 5.60, h: 0.76,
       fontFace: "Arial", fontSize: 13.5, valign: "middle", lineSpacingMultiple: 1.2, margin: 0, isTextBox: true,
     });
 
-    addBottomBar(s, "*Stages 2–3 use cross-fold pooled weights and OOF gray-zone width; external validation is required.", C.CRIMSON);
+    addBottomBar(s, "*P0 and P2 use cross-fold pooled weights and OOF gray-zone width; external validation is required.", C.CRIMSON);
     s.addNotes(notes.P6);
   }
 
@@ -465,25 +470,24 @@ function main() {
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "PAD Results — Older Adults Did Not Worsen", "Track B", 7);
+    addHeader(s, "PAD Results — Age Specificity Gap", "PAD Results", 7);
     card(s, 0.45, 1.06, 8.20, 5.18);
     s.addImage(fitImage("Fig07_pad_age_specificity.png", 0.65, 1.24, 7.80, 4.54));
-    s.addText("Patient-clustered 95% bootstrap CIs (50,000 draws) · Age <50 (n = 180) vs. ≥65 (n = 115 benign)", {
+    s.addText("Top 3 rows: base models · Bottom 2 rows: final interventions (see P9)", {
       x: 0.65, y: 5.84, w: 7.80, h: 0.30,
       fontFace: "Arial", fontSize: 11.5, color: C.CHARCOAL, align: "center", margin: 0, isTextBox: true,
     });
 
     accentTopCard(s, 8.88, 1.06, 4.00, 5.18, C.CRIMSON);
-    s.addText("Paired McNemar Check", {
-      x: 9.10, y: 1.26, w: 3.56, h: 0.34,
-      fontFace: "Arial", fontSize: 15.5, bold: true, color: C.CRIMSON, margin: 0, isTextBox: true,
+    s.addText("Benign Specificity ↑ (↑ = Fewer FPs)", {
+      x: 9.06, y: 1.28, w: 3.64, h: 0.34,
+      fontFace: "Arial", fontSize: 14, bold: true, color: C.CRIMSON, margin: 0, isTextBox: true,
     });
-    addKpiRow(s, 9.08, 1.72, 3.60, "0.919 / 0.954", "AUC of M4a / M4b (M1: 0.860)", C.NAVY, C.NAVY_BG);
-    addKpiRow(s, 9.08, 2.82, 3.60, "−15.0 / −13.4 pp", "≥65 vs <50 gap (pH = 0.014 / 0.047)", C.CRIMSON, null);
-    addKpiRow(s, 9.08, 3.82, 3.60, "+16 / −16", "≥65 benign (n=115): p = 1.000 (32 FPs)", C.CRIMSON, C.CRIMSON_BG);
-    addKpiRow(s, 9.08, 4.92, 3.60, "−8 FPs (<50)", "Young group improved (+20 / −12)", C.NAVY, null);
+    addKpiRow(s, 9.08, 1.88, 3.60, "AUC 0.919 / 0.954", "M4a / M4b overall ranking (M1: 0.860)", C.NAVY, C.NAVY_BG);
+    addKpiRow(s, 9.08, 3.22, 3.60, "−15.0 / −13.4 pp", "≥65: 72.2% vs <50: 87.2 / 85.6% (pH<0.05)", C.CRIMSON, C.CRIMSON_BG);
+    addKpiRow(s, 9.08, 4.56, 3.60, "Two Fixes → P9", "Bottom 2 rows lift ≥65 Sp (76.5% / 81.7%)", C.NAVY, null);
 
-    addBottomBar(s, "The gap widened because younger patients gained faster — total older false positives stayed flat at 32.", C.NAVY);
+    addBottomBar(s, "High overall AUC hides a 13–15 pp age specificity gap (pH < 0.05); P8 explains why, P9 tests two fixes.", C.NAVY);
     s.addNotes(notes.P7);
   }
 
@@ -492,7 +496,7 @@ function main() {
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "PAD Mechanism — Disease Mix and Age Shortcuts", "Mechanism", 8);
+    addHeader(s, "PAD Results — Diagnosis Mix and Age Shortcut", "PAD Results", 8);
     card(s, 0.45, 1.06, 8.20, 5.18);
     s.addImage(fitImage("Fig08_pad_benign_spectrum.png", 0.65, 1.24, 7.80, 4.54));
     s.addText("Benign lesions in PAD-UFES-20 age cohort (n = 404 lesions from 349 patients)", {
@@ -505,12 +509,12 @@ function main() {
       x: 9.10, y: 1.26, w: 3.56, h: 0.34,
       fontFace: "Arial", fontSize: 15.5, bold: true, color: C.NAVY, margin: 0, isTextBox: true,
     });
-    addKpiRow(s, 9.08, 1.72, 3.60, "90% vs. 95%", "<50 nevi vs ≥65 SEK (only 6 older nevi)", C.NAVY, C.NAVY_BG);
-    addKpiRow(s, 9.08, 2.82, 3.60, "72.5% Flat", "≥65 SEK Sp across M1, M4a, M4b", C.NAVY, null);
+    addKpiRow(s, 9.08, 1.72, 3.60, "10 → 61 → 95% SEK", "Sp drops 87.2 → 77.1 → 72.2% (M4a)", C.NAVY, C.NAVY_BG);
+    addKpiRow(s, 9.08, 2.82, 3.60, "50–64: NEV vs SEK", "No sig. diff in M4a & M4b (p > 0.35)", C.NAVY, null);
     addKpiRow(s, 9.08, 3.82, 3.60, "AUC = 0.706", "Age-only D1 (78% older malignant)", C.CHARCOAL, null);
     addKpiRow(s, 9.08, 4.92, 3.60, "−25.2 pp Gap", "M4a + Age (+0.007 AUC, pH < 0.002)", C.CRIMSON, C.CRIMSON_BG);
 
-    addBottomBar(s, "Explicitly adding age adds minimal ranking gain (+0.007 AUC) while pushing the gap past −25 pp.", C.CRIMSON);
+    addBottomBar(s, "50–64 shows diagnosis mix alone cannot explain the gap; adding age directly widens it past −25 pp.", C.CRIMSON);
     s.addNotes(notes.P8);
   }
 
@@ -519,67 +523,69 @@ function main() {
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "PAD Mitigation — Stability Across 10 Splits", "Mitigation", 9);
+    addHeader(s, "PAD Results — Two Mitigation Methods", "PAD Results", 9);
     card(s, 0.45, 1.04, 12.43, 3.92);
-    s.addImage(fitImage("Fig09_pad_10split_stability.png", 0.65, 1.18, 12.03, 3.64));
+    s.addText("Each dot = Modified − Original Backbone  (Above 0 = Better than unmodified base)", {
+      x: 0.65, y: 1.10, w: 12.03, h: 0.28,
+      fontFace: "Arial", fontSize: 12.5, bold: true, color: C.NAVY, align: "center", valign: "middle", margin: 0, isTextBox: true,
+    });
+    s.addImage(fitImage("Fig09_pad_10split_stability.png", 0.65, 1.38, 12.03, 3.48));
 
-    // Bottom 2 clean side-by-side comparison cards
+    // Bottom 2 clean side-by-side comparison cards highlighting ≥65 Sp ↑ gains
     accentTopCard(s, 0.45, 5.14, 6.08, 1.76, C.NAVY);
-    s.addText("M2 + M4a Feature Fusion (vs. M4a)", {
+    s.addText("M2 + M4a · Recommended (AUC ↑)", {
       x: 0.68, y: 5.30, w: 5.62, h: 0.34,
       fontFace: "Arial", fontSize: 16, bold: true, color: C.NAVY, margin: 0, isTextBox: true,
     });
     s.addText([
-      { text: "AUC up in 10 / 10 splits (+0.0231 main)", options: { bullet: true, breakLine: true } },
-      { text: "Range narrows in 9 / 10 (pH = 0.264)", options: { bullet: true, breakLine: true } },
-      { text: "No age label required at inference", options: { bullet: true } },
+      { text: "≥65 Sp ↑: ", options: { bullet: true, color: C.INK } },
+      { text: "72.2 → 76.5% (+4.3 pp)", options: { bold: true, color: C.CRIMSON } },
+      { text: " · <50: 87.2 → 86.1%", options: { color: C.CHARCOAL, breakLine: true } },
+      { text: "AUC ↑: ", options: { bullet: true, color: C.INK } },
+      { text: "0.919 → 0.942 (+0.023, 10/10 splits)", options: { bold: true, color: C.NAVY, breakLine: true } },
+      { text: "Range ↓: ", options: { bullet: true, color: C.INK } },
+      { text: "15.0 → 10.0 pp (9/10)", options: { bold: true, color: C.NAVY } },
+      { text: " · No age input", options: { color: C.CHARCOAL } },
     ], {
-      x: 0.68, y: 5.70, w: 5.62, h: 1.08,
-      fontFace: "Arial", fontSize: 15, color: C.INK, paraSpaceAfter: 4, margin: 0, isTextBox: true,
+      x: 0.68, y: 5.70, w: 5.72, h: 1.10,
+      fontFace: "Arial", fontSize: 13.5, paraSpaceAfter: 6, margin: 0, isTextBox: true,
     });
 
     accentTopCard(s, 6.80, 5.14, 6.08, 1.76, C.CRIMSON);
-    s.addText("M4b + Group DRO (vs. M4b)", {
+    s.addText("M4b + Group DRO · Recommended (Fairness ↑)", {
       x: 7.03, y: 5.30, w: 5.62, h: 0.34,
       fontFace: "Arial", fontSize: 16, bold: true, color: C.CRIMSON, margin: 0, isTextBox: true,
     });
     s.addText([
-      { text: "Range cut 3.6–10.4 pp (10/10); −11 SEK FPs", options: { bullet: true, breakLine: true } },
-      { text: "AUC drops in 10 / 10 (−0.0077; +5 <50 FPs)", options: { bullet: true, breakLine: true } },
-      { text: "vs. fixed equal-weight (1/6): +4.0 pp (pH = 0.113)", options: { bullet: true } },
+      { text: "≥65 Sp ↑: ", options: { bullet: true, color: C.INK } },
+      { text: "72.2 → 81.7% (+9.5 pp)", options: { bold: true, color: C.CRIMSON } },
+      { text: " · <50: 85.6 → 82.8%", options: { color: C.CHARCOAL, breakLine: true } },
+      { text: "Range ↓: ", options: { bullet: true, color: C.INK } },
+      { text: "13.4 → 3.0 pp (−3.6 to −10.4 pp, 10/10)", options: { bold: true, color: C.CRIMSON, breakLine: true } },
+      { text: "AUC: 0.954 → 0.946 (−0.008, 10/10) · equal 1/6: +4.0 pp", options: { bullet: true, color: C.CHARCOAL } },
     ], {
-      x: 7.03, y: 5.70, w: 5.62, h: 1.08,
-      fontFace: "Arial", fontSize: 15, color: C.INK, paraSpaceAfter: 4, margin: 0, isTextBox: true,
+      x: 7.03, y: 5.70, w: 5.72, h: 1.10,
+      fontFace: "Arial", fontSize: 13.5, paraSpaceAfter: 6, margin: 0, isTextBox: true,
     });
     s.addNotes(notes.P9);
   }
 
   // ===========================================================================
-  // P10 · Cross-Study Synthesis (3 Clean Cards + explicit * note)
+  // P10 · Final Closing Slide — Summary, Limitations, and Q&A (Option A)
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "Cross-Study Synthesis and Limitations", "Synthesis", 10);
+    addHeader(s, "Summary and Limitations", "Summary", 10, 10);
 
     const cards = [
       {
         title: "DDI · Skin Tone",
-        sub: "Image-level · Sensitivity",
+        sub: "Image-level · Sensitivity ↑",
         accent: C.NAVY,
         items: [
           ["Finding", "M4a catches +49 more cancers than M1 (p = 8.4×10⁻⁹)."],
-          ["Why", "Shape and texture features cut dark-skin misses (40 → 17 / 48)."],
+          ["Why", "Shape and texture cut dark-skin misses (40 → 17 / 48)."],
           ["Limit", "No patient IDs; 45 vs. 48 cancers limit power (<28.6 pp)."],
-        ],
-      },
-      {
-        title: "PAD-UFES-20 · Age",
-        sub: "Patient-level · Specificity",
-        accent: C.NAVY,
-        items: [
-          ["Finding", "Older adults trail by 13–15 pp, yet total FPs stayed at 32."],
-          ["Why", "Benign types shift with age (nevi → keratoses); age input hurts."],
-          ["Limit", "Only 6 older nevi; fewer older benign spots biopsied."],
         ],
       },
       {
@@ -587,101 +593,77 @@ function main() {
         sub: "Single 5-fold · FairCal",
         accent: C.CRIMSON,
         items: [
-          ["Finding", "VisFusion+FC lifts Se; P2* hits 80.3% Acc and 57.2% Se."],
-          ["Why", "Mixed-stage probabilities drop pooled AUC by 0.012."],
-          ["Limit", "Tuned on pooled cross-fold data*; needs external test."],
+          ["Finding", "VisFusion+FC R=9.0 pp; P2* hits 80.3% Acc and 57.2% Se."],
+          ["Why", "Mixed-stage scores drop pooled AUC by 0.012."],
+          ["Limit", "Pooled cross-fold weights*; needs external multi-center test."],
+        ],
+      },
+      {
+        title: "PAD-UFES-20 · Age",
+        sub: "Patient-level · Specificity ↑",
+        accent: C.NAVY,
+        items: [
+          ["Finding", "≥65 Sp flat at 72.2% (32 FPs); M2+M4a → 76.5%, DRO → 81.7%."],
+          ["Why", "Benign types shift (nevi → SEK); adding age widens gap."],
+          ["Limit", "Only 6 older nevi; uneven biopsy rates (10.4% vs 18.3%)."],
         ],
       },
     ];
 
     cards.forEach((cd, idx) => {
       const cx = 0.45 + idx * 4.22;
-      accentTopCard(s, cx, 1.24, 3.99, 4.86, cd.accent);
+      accentTopCard(s, cx, 1.16, 3.99, 4.52, cd.accent);
       s.addText(cd.title, {
-        x: cx + 0.24, y: 1.50, w: 3.51, h: 0.40,
-        fontFace: "Arial", fontSize: 19, bold: true, color: cd.accent, margin: 0, isTextBox: true,
+        x: cx + 0.24, y: 1.40, w: 3.51, h: 0.38,
+        fontFace: "Arial", fontSize: 18.5, bold: true, color: cd.accent, margin: 0, isTextBox: true,
       });
       s.addText(cd.sub, {
-        x: cx + 0.24, y: 1.90, w: 3.51, h: 0.30,
+        x: cx + 0.24, y: 1.78, w: 3.51, h: 0.28,
         fontFace: "Arial", fontSize: 13, color: C.CHARCOAL, margin: 0, isTextBox: true,
       });
       s.addShape("line", {
-        x: cx + 0.24, y: 2.30, w: 3.51, h: 0,
+        x: cx + 0.24, y: 2.16, w: 3.51, h: 0,
         line: { color: C.BORDER, pt: 0.8 },
       });
       cd.items.forEach(([k, v], j) => {
-        const iy = 2.52 + j * 1.12;
+        const iy = 2.34 + j * 1.06;
         s.addText(k.toUpperCase(), {
-          x: cx + 0.24, y: iy, w: 3.51, h: 0.26,
+          x: cx + 0.24, y: iy, w: 3.51, h: 0.24,
           fontFace: "Arial", fontSize: 11.5, bold: true, color: j === 2 ? C.CRIMSON : cd.accent,
           charSpacing: 1, margin: 0, isTextBox: true,
         });
         s.addText(v, {
-          x: cx + 0.24, y: iy + 0.27, w: 3.51, h: 0.72,
-          fontFace: "Arial", fontSize: 15, color: C.INK, lineSpacingMultiple: 1.2,
+          x: cx + 0.24, y: iy + 0.25, w: 3.51, h: 0.70,
+          fontFace: "Arial", fontSize: 14.5, color: C.INK, lineSpacingMultiple: 1.18,
           valign: "top", margin: 0, isTextBox: true,
         });
       });
     });
 
-    addBottomBar(s, "*Stages 2–3 use cross-fold pooled weights and gray-zone width selected on 651 OOF records.", C.CRIMSON);
-    s.addNotes(notes.P10);
-  }
-
-  // ===========================================================================
-  // P11 · E1 qa-matrix 4-Row Closing Takeaways (Bottom: Q&A ONLY)
-  // ===========================================================================
-  {
-    const s = pres.addSlide();
-    s.background = { color: C.BG };
-    s.addText("SUMMARY  ·  THANK YOU", {
-      x: 0.60, y: 0.44, w: 12.13, h: 0.42,
-      fontFace: "Arial", fontSize: 13.5, bold: true, charSpacing: 2, color: C.CRIMSON,
-      margin: 0, isTextBox: true,
+    // Subtle * footnote bar
+    s.addShape("rect", {
+      x: 0.45, y: 5.84, w: 12.43, h: 0.40,
+      fill: { color: C.CARD },
+      line: { color: C.BORDER, pt: 0.75 },
     });
-    s.addText("Four conclusions for fair medical AI evaluation", {
-      x: 0.60, y: 0.86, w: 12.13, h: 0.62,
-      fontFace: "Arial", fontSize: 28, bold: true, color: C.INK,
-      margin: 0, isTextBox: true,
+    s.addShape("rect", {
+      x: 0.45, y: 5.84, w: 0.08, h: 0.40,
+      fill: { color: C.CRIMSON },
+      line: { color: C.CRIMSON, pt: 0 },
+    });
+    s.addText("*P0 and P2 use cross-fold pooled weights and gray-zone width selected on 651 OOF records.", {
+      x: 0.66, y: 5.84, w: 12.05, h: 0.40,
+      fontFace: "Arial", fontSize: 12.5, bold: true, color: C.CHARCOAL,
+      valign: "middle", margin: 0, isTextBox: true,
     });
 
-    const rows = [
-      { idx: "01", label: "Problem", color: C.NAVY, text: "Higher overall AUC does not guarantee equal errors at a fixed clinical threshold." },
-      { idx: "02", label: "Findings", color: C.NAVY, text: "DDI misses drop sharply yet lack power; PAD older false alarms stayed unchanged." },
-      { idx: "03", label: "Mechanism", color: C.CRIMSON, text: "Diagnosis mix confounds age gaps, and adding age widens false alarms." },
-      { idx: "04", label: "Next Step", color: C.NAVY, text: "Validate M2+M4a (PAD) and VisFusion+FC (DDI) on external multi-center data." },
-    ];
-    rows.forEach((r, i) => {
-      const ry = 1.82 + i * 1.12;
-      card(s, 0.60, ry, 12.13, 0.90, C.CARD, C.BORDER, 0.75);
-      s.addShape("rect", {
-        x: 0.60, y: ry, w: 0.92, h: 0.90,
-        fill: { color: r.color },
-        line: { color: r.color, pt: 0 },
-      });
-      s.addText(r.idx, {
-        x: 0.60, y: ry, w: 0.92, h: 0.90,
-        fontFace: "Arial", fontSize: 22, bold: true, color: C.WHITE,
-        align: "center", valign: "middle", margin: 0, isTextBox: true,
-      });
-      s.addText(r.label, {
-        x: 1.76, y: ry, w: 2.35, h: 0.90,
-        fontFace: "Arial", fontSize: 17, bold: true, color: r.color,
-        valign: "middle", margin: 0, isTextBox: true,
-      });
-      s.addText(r.text, {
-        x: 4.18, y: ry, w: 8.30, h: 0.90,
-        fontFace: "Arial", fontSize: 16, color: C.INK,
-        valign: "middle", margin: 0, isTextBox: true,
-      });
-    });
-
+    // Prominent centered Questions & Discussion
     s.addText("Questions & Discussion", {
-      x: 0.60, y: 6.56, w: 12.13, h: 0.42,
-      fontFace: "Arial", fontSize: 15, bold: true, color: C.NAVY,
-      align: "center", margin: 0, isTextBox: true,
+      x: 0.45, y: 6.36, w: 12.43, h: 0.48,
+      fontFace: "Arial", fontSize: 18, bold: true, color: C.NAVY,
+      align: "center", valign: "middle", margin: 0, isTextBox: true,
     });
-    s.addNotes(notes.P11);
+    s.addNotes(notes.P10);
   }
 
   // ===========================================================================
@@ -691,7 +673,7 @@ function main() {
   {
     const s = pres.addSlide();
     s.hidden = true;
-    addHeader(s, "Age disparity persists across six threshold rules on PAD", "Backup B1", "B1", 11, true);
+    addHeader(s, "Age disparity persists across six threshold rules on PAD", "Backup B1", "B1", 10, true);
     const rules = [
       ["Spec ≥ 80% (Primary)", "Lowest inner benign score reaching specificity ≥ 80%", "Older benign Sp lower (−15.0 pp)"],
       ["Sens ≥ 80%", "Highest specificity with sensitivity ≥ 80%", "Same directional age gap"],
@@ -725,7 +707,7 @@ function main() {
   {
     const s = pres.addSlide();
     s.hidden = true;
-    addHeader(s, "Fixed equal subgroup weighting explains part of the Group DRO gain", "Backup B2", "B2", 11, true);
+    addHeader(s, "Fixed equal subgroup weighting explains part of the Group DRO gain", "Backup B2", "B2", 10, true);
     const hdr = { fill: { color: C.NAVY }, color: C.WHITE, bold: true, fontSize: 15.5, fontFace: "Arial", valign: "middle" };
     const rows = [
       [{ text: "Comparison (PAD-UFES-20)", options: hdr }, { text: "Signed Gap Shift", options: hdr }, { text: "Holm pH", options: hdr }, { text: "Interpretation", options: hdr }],
@@ -765,7 +747,7 @@ function main() {
   {
     const s = pres.addSlide();
     s.hidden = true;
-    addHeader(s, "Cross-stage probability mixing explains the P2 AUC drop", "Backup B3", "B3", 11, true);
+    addHeader(s, "Cross-stage probability mixing explains the P2 AUC drop", "Backup B3", "B3", 10, true);
     const hdr = { fill: { color: C.NAVY }, color: C.WHITE, bold: true, fontSize: 15.5, fontFace: "Arial", valign: "middle" };
     const rows = [
       [{ text: "Positive–Negative Pair Type", options: hdr }, { text: "Pair Count", options: hdr }, { text: "Net Ordering Change", options: hdr }, { text: "Effect on AUC", options: hdr }],

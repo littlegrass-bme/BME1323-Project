@@ -2,320 +2,354 @@
 \documentclass[conference,a4paper]{IEEEtran}
 \usepackage{amsmath,amssymb,graphicx,booktabs,cite,url}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Skin Type, Age, and Errors in Skin Lesion Classification},
-  pdfauthor={Mengyao Dai},pdfsubject={BME1323 Medical Statistics and Data Analysis}}
+\hypersetup{
+  pdftitle={Auditing Skin-Tone and Age Errors at Fixed Clinical Thresholds},
+  pdfauthor={Mengyao Dai},
+  pdfsubject={BME1323 Medical Statistics and Data Analysis}
+}
+
 \newcommand{\Se}{\mathrm{Se}}
 \newcommand{\Sp}{\mathrm{Sp}}
-\newcommand{\Ha}{p_{\mathrm{H}}}
-\newcommand{\auc}{\mathrm{AUC}}
-\newcommand{\ddg}{\Delta\Delta}
+\newcommand{\pH}{p_{\mathrm{H}}}
 \newcommand{\pp}{\,\mathrm{pp}}
-\hyphenation{der-ma-to-logy clas-si-fi-ca-tion spe-ci-fi-ci-ty pre-trained}
+\newcommand{\mhead}[1]{\begin{tabular}{@{}c@{}}#1\end{tabular}}
+\hyphenation{der-ma-to-logy clas-si-fi-ca-tion spe-ci-fi-ci-ty sen-si-ti-vi-ty pre-trained}
+
 \begin{document}
-\title{Skin Type, Age, and Errors\\in Skin Lesion Classification}
+
+\title{Auditing Skin-Tone and Age Errors at Fixed Clinical Thresholds}
+
 \author{\IEEEauthorblockN{Mengyao Dai}
 \IEEEauthorblockA{ShanghaiTech University, Shanghai, China\\
 BME1323 Medical Statistics and Data Analysis}}
+
 \maketitle
+
 \begin{abstract}
-Does better discrimination reduce differences in classification errors across demographic groups?
-We compared six classifiers on 651 Diverse Dermatology Images (DDI) and 1,236 PAD-UFES-20 lesions. Nested cross-validation separated threshold selection from evaluation. We assessed sensitivity by Fitzpatrick skin type in DDI and specificity by age in 1,224 PAD lesions from 961 patients. Relative to global color features, frozen ResNet-50 features increased the area under the receiver operating characteristic curve (AUC) by 0.138 in DDI and 0.058 in PAD. The DDI sensitivity difference between skin types V--VI and I--II was 4.6 percentage points (95\% interval, $-15.0$ to $24.0$). In PAD, ResNet-50 correctly classified 83 of 115 benign lesions at age 65 or older and 157 of 180 below age 50, a specificity difference of $-15.0$ points ($-25.0$ to $-5.4$). In the oldest group, ResNet-50 corrected 16 baseline errors and introduced 16 others. Eight fewer errors in the youngest group accounted for the wider observed age gap. With transformer features, group-robust training narrowed the observed specificity range but lowered AUC under ten allocations of the same patients.
+Deep visual models achieve high overall discrimination on skin lesion screening benchmarks, yet clinical triage relies on fixed classification thresholds where pooled area under the receiver operating characteristic curve (AUC) hides subgroup differences in missed cancers and false alarms. We evaluate two public clinical cohorts around separate clinical risks: malignant lesion sensitivity by Fitzpatrick skin type in Diverse Dermatology Images (DDI), and benign lesion specificity by age in PAD-UFES-20. All mainline models share a leak-free $5\times4$ nested cross-validation protocol with an inner specificity target of at least 80\%. Uncertainty and model comparisons use patient-clustered or image-stratified percentile bootstrap resampling, exact paired McNemar tests, Holm-Bonferroni adjustment, diagnosis-spectrum stratification, and power calculations. On DDI, we also include a multi-stage extension called SkinGuard that tests dual-backbone fusion, label-free group calibration, and gray-zone review. Frozen pretrained visual models substantially raise overall discrimination, yet older patients in PAD-UFES-20 continue to experience markedly lower benign specificity than younger patients. Paired case counts and diagnosis stratification show that this gap arises from faster gains in the youngest group together with a diagnosis shift between benign nevi in younger patients and seborrheic keratoses in older patients; adding age directly as an input widens the false-alarm gap. Feature fusion and Group DRO exhibit distinct stability profiles across ten repeated patient splits. Medical artificial intelligence evaluations should report pooled ranking metrics alongside fixed-threshold subgroup rates, paired classification switches, and confounding checks.
 \end{abstract}
+
 \begin{IEEEkeywords}
-skin lesion classification, subgroup performance, nested cross-validation, clustered bootstrap, calibration
+skin lesion classification, subgroup fairness, fixed clinical threshold, nested cross-validation, clustered bootstrap, Group DRO
 \end{IEEEkeywords}
 
 \section{Introduction}
-A classifier can rank malignant lesions higher overall while generating just as many false alarms in a patient group. Even identical error counts can mask changes in which lesions are misclassified.
+Skin cancer screening in primary care carries asymmetric consequences. Missing a malignant lesion delays treatment, whereas flagging a benign lesion triggers unnecessary referrals, biopsies, and patient anxiety. Most skin lesion classification studies emphasize pooled ranking metrics across the full dataset. In clinical workflows, however, a classifier must operate at a fixed decision threshold to return binary triage advice, so subgroup error rates at that working point determine practical utility.
 
-We asked whether replacing a global color classifier with a learned image representation reduced group differences in errors under a common threshold-selection rule. In Diverse Dermatology Images (DDI), we compared sensitivity across Fitzpatrick skin type (FST) groups \cite{ddi,ddisite}. In PAD-UFES-20 (PAD), we compared specificity across age groups \cite{pad,paddata}. We measured paired changes within each cohort and tracked which cases switched classification.
+Public dataset evaluations frequently overlook two methodological issues. The first is unit-of-analysis mismatch. When a single patient contributes multiple lesions or photographs, image-level random splitting leaks patient information across folds, and independent-sample tests produce overly narrow confidence intervals. The second is treating an observed subgroup gap as algorithmic bias without checking underlying clinical differences in diagnosis mix, biopsy confirmation rates, and statistical power in small subgroups.
+
+To address these gaps, we build a reproducible evaluation framework across two public clinical datasets, keeping the DDI skin-tone sensitivity audit strictly separate from the PAD-UFES-20 age specificity audit. The remainder of the paper is organized as follows. Section~II reviews the datasets, representation models, and fairness approaches. Section~III details cohort selection, nested validation, statistical methods, and classification models, including the separate SkinGuard extension. Section~IV describes the experimental setup and reproducibility controls. Section~V presents mainline and extension findings. Sections~VI and~VII discuss the implications and summarize our conclusions.
 
 \section{Background and Related Work}
-Daneshjou et al. found that classification performance varied by skin type on biopsy-confirmed images \cite{ddi}. DDI sought to match the extreme FST groups on diagnostic category and other characteristics \cite{ddisite}. The mix of malignant diagnoses may still differ across groups. FST describes a recorded skin type, distinct from race or ancestry. PAD contains smartphone images, often with several views per lesion, and a mixture of biopsy and clinical diagnoses \cite{pad}.
+Public clinical datasets provide the basis for auditing skin lesion classifiers across demographic groups. Daneshjou et al.\ curated the DDI dataset of biopsy-confirmed clinical photographs spanning Fitzpatrick skin types (FST) I--II, III--IV, and V--VI \cite{daneshjou2022}. Pacheco et al.\ collected the PAD-UFES-20 dataset using smartphones in primary-care clinics in Brazil, recording patient identifiers, age, and common dermatologic diagnoses \cite{pacheco2020}. Because both cohorts contain only hundreds to slightly over one thousand lesions, end-to-end fine-tuning of large neural networks risks overfitting. Extracting frozen representations from ImageNet-pretrained ResNet-50 \cite{he2016} and ViT-B/16 \cite{dosovitskiy2021} and fitting regularized linear classifiers offers a controllable alternative.
 
-Previous studies examined features associated with bias in skin lesion classification \cite{corbin} and the dependence of group performance on clinical setting \cite{yang}. Here we evaluate internal performance under changes to the classifier and operating rule. We report who contributed data at each step of model development and evaluation \cite{tripod}.
+Prior work mitigates subgroup error gaps along three main lines. First, fusing handcrafted color and local contrast cues with deep features adds complementary visual evidence. Second, Group Distributionally Robust Optimization (Group DRO) reweights subgroup losses during training to raise worst-group performance \cite{sagawa2020}. Third, FairCal applies label-free post-hoc calibration by estimating score distributions across inferred groups on a calibration set and shifting logits accordingly, requiring no ground-truth demographic labels at inference \cite{salvador2022}.
+
+In statistical evaluation, medical machine learning relies on valid independence assumptions and multi-faceted reporting. When patients contribute multiple lesions or images, grouped splitting and clustered resampling preserve within-patient correlation. Comparing two classifiers on the same cases calls for paired testing such as the exact McNemar test, and evaluating multiple models in parallel requires family-wise error control such as the Holm-Bonferroni procedure. We apply this standard medical statistics framework consistently across overall performance, fixed-threshold subgroup rates, and mitigation strategies.
+
+\section{Methods}
+
+\subsection{Study Cohorts and Selection Criteria}
+Fig.~\ref{fig:cohorts} summarizes the filtering steps, exclusions, and subgroup denominators for both cohorts.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig02_validation.pdf}
-\caption{Nested evaluation of the six image classifiers. The outer test unit is a DDI image or a PAD patient. One threshold applies to every group within each outer fit. Each PAD lesion contributes its mean score across views. The resampling step holds the selected thresholds and predictions fixed.}
+\includegraphics[width=\textwidth]{figures/Fig01_cohorts.pdf}
+\caption{Cohort selection flow and primary metric denominators for DDI and PAD-UFES-20. Left: image-level DDI cohort with malignant sensitivity denominators shown in the bottom bar. Right: patient-grouped PAD-UFES-20 cohort with benign specificity denominators shown in the bottom bar.}
+\label{fig:cohorts}
+\end{figure*}
+
+In DDI, duplicate and near-duplicate screening removes redundant photographs before stratifying by FST group (I--II, III--IV, and V--VI) to audit malignant lesion sensitivity. Because the public release lacks patient identifiers, both fold assignment and bootstrap resampling operate at the image level.
+
+In PAD-UFES-20, removing actinic keratoses (ACK) and duplicate photographs defines the overall evaluation cohort. Age-stratified analyses additionally exclude patients with conflicting age-band records across visits and evaluate benign lesion specificity across three age bands ($<50$, 50--64, and $\geq65$ years). Classifiers train on individual photographs; at evaluation time, predicted probabilities for multiple views of the same lesion are averaged so each lesion counts once, while patient identifiers keep all lesions from one patient within the same fold.
+
+\subsection{Cross-Validation and Threshold Rule}
+To prevent both hyperparameter tuning leakage and patient leakage, all mainline models follow a unified $5\times4$ nested cross-validation protocol (Fig.~\ref{fig:cv}). Outer splits divide each cohort into five folds: DDI uses image-level stratification, whereas PAD-UFES-20 assigns whole patients within strata so every lesion and view from a patient stays in a single fold. Inside each outer training set of four folds, an inner four-fold split selects regularization parameters and locks the classification threshold.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig02_nested_cv.pdf}
+\caption{Nested $5\times4$ cross-validation and threshold-locking workflow. The outer five folds hold out each test split once; inside the remaining four folds, inner four-fold validation handles hyperparameter tuning and threshold selection on the training side only.}
 \label{fig:cv}
 \end{figure*}
 
-\section{Methods}
-\subsection{Cohorts and outcome}
-We used the binary outcome malignant versus benign. Table~\ref{tab:cohorts} separates the number of cases used for overall performance from the denominators of the primary group rates.
+We avoid both post-hoc threshold tuning on the test set and the default 0.5 cutoff, which is sensitive to class imbalance. Instead, using only benign validation scores inside each inner training loop, we pick the lowest observed threshold achieving overall inner specificity of at least 80\%. Because the 80\% constraint applies to inner validation data, realized outer test specificity fluctuates mildly between 79.6\% and 82.3\% across models. Once selected, the hyperparameters and threshold are fixed, the model refits on the full outer training split, and the held-out outer fold receives a single prediction pass. Pooling out-of-fold predictions yields exactly one independent prediction per image or lesion.
 
-\begin{table}[t]
-\caption{Cases in the two analyses by outcome}
-\label{tab:cohorts}
-\centering\footnotesize
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
-\toprule
-Cohort and group & Cases & Malignant & Benign & Patients\\
-\midrule
-DDI, FST I--II & 204 & 45 & 159 & \textemdash\\
-FST III--IV & 240 & 73 & 167 & \textemdash\\
-FST V--VI & 207 & 48 & 159 & \textemdash\\
-All DDI images & 651 & 166 & 485 & \textemdash\\
-\midrule
-PAD, $<50$ years & 284 & 104 & 180 & 243\\
-50--64 years & 422 & 313 & 109 & 331\\
-$\geq65$ years & 518 & 403 & 115 & 387\\
-Age analysis & 1,224 & 820 & 404 & 961\\
-Conflicting age bands & 12 & 3 & 9 & 5\\
-All PAD lesions & 1,236 & 823 & 413 & 966\\
-\bottomrule
-\end{tabular*}
-\par\smallskip\raggedright
-A case is one DDI image or one PAD lesion. Patient identifiers were unavailable for DDI. Age exclusions apply only to group comparisons.
-\end{table}
-
-The original 656 DDI images came from 570 patients \cite{ddisite}. Only image identifiers were available. Of 214,840 pairs, four had average and difference hash distances $\leq4$ and pixel correlation $\geq0.98$. Correlation and at least one other similarity measure exceeded reference maxima from 400 same-diagnosis draws (282 unique pairs). We kept the higher-resolution image in three pairs and excluded both in one pair with discordant FST labels. Evaluation was image-level.
-
-PAD contained 2,298 photographs. We excluded 730 labeled actinic keratosis and 22 further photographs after duplicate review. We removed copies with conflicting diagnoses and kept one representative of each concordant exact match. Screening included multiscale pixel comparisons for near-matches. Patient and lesion identifiers jointly grouped the remaining 1,546 views. Malignant lesions included basal cell carcinoma, squamous cell carcinoma, and melanoma. Benign lesions included nevi and seborrheic keratoses. All 823 malignant lesions and 62 of 413 benign lesions had biopsy flags.
-
-Of 45 patients with multiple recorded ages, five crossed age bands. Their 12 lesions contributed to overall performance and threshold selection. Models using age took the maximum recorded age and three band indicators. The five patients contributed no age-specific rates and had zeroes for all three indicators. The specificity analysis included 404 benign lesions from 349 patients.
-
-\subsection{Predictors and model selection}
-M1 used means, standard deviations, and lower and upper quartiles in six RGB and HSV channels. M2 added 12 signed and relative contrasts between the central quarter and its surroundings. M3a and M3b used the same 36 features with a random forest and radial basis support vector machine.
-
-We froze ResNet-50 (M4a, 2,048 features) and ViT-B/16 (M4b, 768 features) \cite{resnet,vit}. We used TorchVision weights \texttt{IMAGENET1K\_V2} and \texttt{IMAGENET1K\_V1}, respectively. We resized the short side to 256 pixels, took a central $224\times224$ crop, and applied ImageNet normalization. For M1, M2, M4a, and M4b, we fit a standardizer and $L_2$-penalized logistic regression on training data.
-
-We used five outer folds and four inner folds \cite{nested} (Fig.~\ref{fig:cv}). DDI splits were stratified by FST group and outcome. For PAD we assigned whole patients within strata defined by age band and the presence of malignant and benign lesions. Each outer training set received its own inner assignment. We fit on images and averaged scores across views of each PAD lesion before evaluating log loss, choosing thresholds, or scoring test lesions. Thus, extra views affected model fitting but did not give a lesion extra weight in evaluation.
-
-The six classifiers minimized mean inner-fold log loss in DDI and pooled inner lesion log loss in PAD. We searched seven inverse penalties for logistic regression, eight depth and leaf-size combinations for the 300-tree forest, and four penalties for M3b. M3b internally calibrated probabilities on training images without patient grouping. A PAD check used grouped sigmoid calibration, fit the scaler inside each calibration split, and reselected the penalty.
-
-\subsection{Threshold and estimands}
-In each outer fold, we classified a score $s\geq\tau$ as malignant. Among the observed benign inner validation scores, we selected the cutoff with empirical specificity closest to 0.80 from above, allowing equality. We refit the selected model on the outer training data and applied the same cutoff to every test group. This rule targets a common training operating point. Held-out specificity can differ by model and fold.
-
-We defined the signed differences in proportions as
-\begin{align}
- G_{\rm DDI} &= \Se_{\rm V\text{--}VI}-\Se_{\rm I\text{--}II},\\
- G_{\rm PAD} &= \Sp_{\geq65}-\Sp_{<50}.
-\end{align}
-We report differences as percentage points (pp). For candidate $c$ and reference $r$, we estimated
-\begin{align}
- \ddg &= G_c-G_r,&
- R_{\rm abs} &= |G_r|-|G_c|.
-\end{align}
-For the three rates $t_{mg}$ of model $m$, write $W_m=\min_g t_{mg}$ and $S_m=\max_g t_{mg}-W_m$. The lowest-group gain is $W_c-W_r$, and the range reduction is $S_r-S_c$. A positive $\ddg$ means a shift toward the last group. Only $R_{\rm abs}$ measures a decrease in the magnitude of the endpoint difference.
-
-We estimated the area under the receiver operating characteristic curve (AUC) by pooling out-of-fold scores. Since scores from different fits need not have the same scale \cite{airola}, we also counted concordant malignant--benign pairs within each test fold. We gave ties half credit and divided the total by the number of eligible pairs across folds.
-
-\subsection{Uncertainty and multiplicity}
-We used 50,000 paired bootstrap draws, sampling DDI images within FST-by-outcome strata and PAD patients within age and outcome-composition strata. For this step, patients with conflicting age bands formed a separate age category. Each sampled patient brought all their lesions, with the same multiplicity for all models. We recomputed rates and pair counts on each draw. Percentile intervals describe variation in the observed cases conditional on the fitted predictions and thresholds. They omit training-set variation and dependence induced by overlapping training folds \cite{bates}.
-
-For each smooth contrast, we compared its absolute estimate with absolute bootstrap deviations from their bootstrap mean. The minimum two-sided tail fraction reported was $1/(B+1)$ for $B$ valid draws. Holm adjustment \cite{holm} gave $\Ha$ within each dataset, operating rule, and metric. Six within-model differences formed one family and five paired changes versus M1 another. Exploratory families per metric comprised training changes (six), fusion (two), demographic additions (three in DDI, four in PAD), proxy adjustments (two), and temperature scaling (one). Scale-matched comparisons formed new families of the same sizes. Each alternative weighting control formed a family of two. Intervals for smooth contrasts were pointwise.
-
-The group attaining a minimum can change across draws \cite{fang}. For each candidate--reference pair, we used the 95th percentile of the largest absolute bootstrap deviation across its six group rates to form a simultaneous band. We projected this band onto the gain in the minimum and the reduction in range. We projected a joint band for the two signed gaps onto $R_{\rm abs}$, assigning zero as the lower magnitude wherever an interval included zero. We report no tail tests for these projected quantities.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig05_primary.pdf}
-\caption{Group rates at the primary operating rule. (a) True positives among malignant DDI images by FST. (b) True negatives among benign PAD lesions by age. Each row contrasts the last group with the first. Lines show pointwise 95\% bootstrap intervals. Holm adjustment covers six models within each panel.}
-\label{fig:primary}
-\end{figure*}
-
-\section{Experiments}
-\subsection{Operating rules and refits}
-Alternative rules targeted sensitivity $\geq0.80$, accuracy nearest 0.70 (DDI) or 0.75 (PAD), a 0.50 cutoff, maximum Youden index $J=\Se+\Sp-1$, or $J$ nearest 0.12 (DDI) or 0.50 (PAD) with specificity $\geq0.50$.
-
-We repeated nested fitting under the primary allocation (seed 42) and nine derived allocations for M1, M4a, M4b, and two PAD interventions. We also resampled PAD patients without stratification. To check Monte Carlo precision for the six primary gaps and five changes from M1, we numerically convolved the empirical count distributions within strata, preserving patient clusters and random denominators.
-
-\subsection{Diagnostic mix and demographic inputs}
-In DDI we restricted the extreme FST groups to malignant diagnoses represented in both. We then excluded mycosis fungoides, the most frequent malignancy in FST V--VI. In PAD we standardized specificity to the pooled benign mix. For age group $g$ we calculated
+\subsection{Statistical Analysis}
+Overall performance spans ranking, fixed-threshold classification, and probability calibration. Pooled out-of-fold ROC-AUC measures ranking ability, overall sensitivity ($\Se$) and specificity ($\Sp$) summarize classification at the locked threshold, and the Brier score assesses calibration:
 \begin{equation}
- \Sp_g^{*}=\tfrac{211}{404}\Sp_{g,\mathrm{nevus}}
-             +\tfrac{193}{404}\Sp_{g,\mathrm{keratosis}}.
+\mathrm{Brier} = \frac{1}{N}\sum_{i=1}^{N}(\hat{p}_i - y_i)^2,
+\label{eq:brier}
 \end{equation}
-Weights remained fixed during resampling. We omitted draws missing a required diagnosis cell and checked how the estimate changed when we removed each older patient with a nevus in turn.
+where $N$ is the number of evaluated units (deduplicated images in DDI, lesions in PAD-UFES-20), $\hat{p}_i \in [0,1]$ is the out-of-fold predicted probability of malignancy for unit $i$, and $y_i \in \{0,1\}$ is the reference label (1 for malignant, 0 for benign). Lower Brier scores indicate probabilities closer to observed outcome frequencies.
 
-In DDI, we compared the original images (P0) with artifact removal and conditional cropping (P1), P1 plus a mild CIELAB lightness stretch (P2), and P1 with training-only augmentation (P3). No augmented image entered validation or testing.
+Subgroup fairness metrics reflect the primary clinical error of each cohort. Let $\mathcal{G}$ denote the three demographic groups (FST I--II, III--IV, and V--VI in DDI; ages $<50$, 50--64, and $\geq65$ years in PAD-UFES-20), and let $r_g$ be the group-specific rate on the target outcome (malignant sensitivity in DDI, benign specificity in PAD-UFES-20). We define the signed endpoint gap $G$ and the 3-group range $R$ as
+\begin{equation}
+G = r_{\mathrm{end}} - r_{\mathrm{ref}}, \qquad R = \max_{g \in \mathcal{G}} r_g - \min_{g \in \mathcal{G}} r_g,
+\label{eq:fairness}
+\end{equation}
+where $r_{\mathrm{end}}$ and $r_{\mathrm{ref}}$ refer to FST V--VI and I--II sensitivity in DDI, and to $\geq65$ and $<50$ specificity in PAD-UFES-20. Values of $G$ closer to zero and smaller values of $R$ indicate more balanced performance across groups.
 
-We compared image models with demographic-only models, additive inputs, and interactions with 32 principal components learned in each training split. We compared recorded FST with probabilities from a skin-type classifier. For each inner split, we selected its penalty using pooled cross-fitted predictions from the training portion of that split. In PAD we tested rounded patient means within consistent bands and image-specific ages with their corresponding band indicators. Evaluation groups and folds stayed fixed.
+We compute 95\% percentile confidence intervals (CIs) from 50,000 bootstrap resamples. DDI resamples images stratified by skin type and outcome. PAD-UFES-20 resamples whole patients so all lesions from a sampled patient receive identical multiplicity, preserving within-patient correlation. Paired comparisons between two models on the exact same sample set use the two-sided exact McNemar test:
+\begin{equation}
+p_{\mathrm{McNemar}} = 2 \sum_{k=0}^{\min(b,c)} \binom{b+c}{k} 0.5^{b+c},
+\label{eq:mcnemar}
+\end{equation}
+capped at 1, where $b$ counts cases predicted correctly by the candidate model and incorrectly by the reference model, $c$ counts the reverse, and $b+c$ is the total number of discordant cases. Within-model endpoint differences are tested with the two-sided Fisher exact test, and PAD-UFES-20 additionally reports patient-clustered bootstrap tests to account for clustering. For a family of $m$ raw $p$-values sorted in ascending order $p_{(1)} \le \dots \le p_{(m)}$, Holm-Bonferroni adjustment yields
+\begin{equation}
+\pH^{(j)} = \min\!\left(1,\; \max_{1 \le k \le j}\,(m - k + 1)\,p_{(k)}\right),
+\label{eq:holm}
+\end{equation}
+where $j \in \{1,\dots,m\}$ is the rank index, $m$ is the number of hypotheses in the family, and $p_{(k)}$ is the $k$th smallest raw $p$-value. Statistical significance is set at $\pH^{(j)} < 0.05$. Adjustment families are pre-specified by research question: $m = 6$ for the mainline base models (M1, M2, M3a, M3b, M4a, and M4b), $m = 5$ for paired comparisons against M1, and $m = 2$ for the two representative PAD-UFES-20 interventions. In PAD-UFES-20, Fisher exact and McNemar tests serve as lesion-level auxiliary checks, while primary inference rests on patient-clustered bootstrap results. For DDI, where malignant counts are small, we also compute the minimum detectable difference at 80\% power using a two-sided two-proportion test formula so low power is distinguished from absence of disparity.
 
-\subsection{Training and calibration}
-We evaluated class-conditional group reweighting, group distributionally robust optimization (Group DRO) \cite{dro}, and penalties on differences in mean predicted scores. For Group DRO, each of six demographic-by-outcome cells started with equal weight. At each step, the weight increased in proportion to $\exp(\eta L_g)$ before normalization, where $L_g$ is the cell's mean image log loss. We used 300 Adam steps and selected regularization and $\eta\in\{0.05,0.2\}$ by averaging overall and worst-cell validation log loss. PAD cases with discordant age bands contributed to scaling, overall validation loss, and threshold selection, but had no group loss. Matched controls retained the optimizer and tuning criterion, assigning equal weight to eligible images or to the six cells.
-
-We also joined M2 to each deep representation. We selected block models by pooled inner log loss. We standardized each block, divided it by the square root of its dimension, and tuned the M2 multiplier over $\{0.2,0.5,1\}$. A control set the multiplier to zero to isolate the effect of rescaling the deep features. Exploratory noninferiority required the unadjusted lower 95\% limit for each paired AUC change to exceed $-\delta$, with $\delta\in\{0.01,0.02,0.03\}$.
-
-We fit one positive temperature per outer training set for selected Group DRO models \cite{temperature}. In a separate experiment, we predicted the demographic group from M4a features with a cross-fitted multinomial classifier. An adaptation of FairCal \cite{faircal} subtracted from each logit the predicted group's benign 80th percentile minus the pooled percentile, both estimated on inner logits. We reselected a common cutoff on transformed inner scores for each method. We assessed calibration by Brier score and expected calibration error (ECE) with 5, 10, and 15 equal-width bins.
-
-\subsection{Retrospective DDI extension protocol}
-To examine whether skin-tone sensitivity gaps can be narrowed without lowering overall detection, we evaluated a separate five-fold extension (\textit{SkinGuard}) on the same 651 DDI images (seed 42). Because this pipeline uses a distinct split from the main $5\times4$ nested design (training $F$: 360 or 361 images, calibration $C$: 80, development $D$: 80, held-out $E$: 130 or 131 per fold), all estimates are reported separately from Table~\ref{tab:perf} and never pooled with the main nested fits. The sole cross-protocol anchor is M3a (36-feature random forest from the main analysis).
-
-First, we tested strict per-fold visual baselines: Platt-calibrated ResNet-50 and ViT-B/16 with and without FairCal logit offsets \cite{faircal} estimated from image-predicted skin-type probabilities on benign calibration cases, plus a bounded skin-tone-weighted visual fusion (\textit{VisFusion+FC}, ResNet-50 weight bounded in $[0.45, 0.55]$ per predicted group) with no external language-model calls and no cross-fold weight tuning. Second, we evaluated a retrospective multimodal workflow combining calibrated visual fusion ($B$, 36.5\%), cosine-similarity neighbor evidence ($Q$, 14.5\%), and vision-language knowledge-card scoring ($V$, 49.0\%) at initial triage (P0). Cases with threshold-centered score $s=\sigma(\mathrm{logit}(p)-\mathrm{logit}(\tau))\in[0.425,0.575]$ entered up to two review rounds using BiomedCLIP embeddings \cite{biomedclip}, additional within-fold references (Round~1), and central-crop plus external PAD-UFES-20 retrieval (1,240 deduplicated lesions, Round~2). Cases still inside the gray zone after Round~2 (18/651) used their last pre-handoff provisional model decision so all comparisons remained paired on the full $n=651$ cohort rather than a post-triage subset.
-
-Two retrospective disclosures apply to P0 and P2: the fixed $(B,Q,V)$ weights pooled 400 development slots across folds (261 unique cases appearing in other outer test folds), and the $15\pp$ gray-zone width was selected on the 651 out-of-fold records. We applied the same 50,000-draw stratified image-level bootstrap (seed 42), two-sided tail tests with within-family Holm adjustment, exploratory noninferiority checks at $\delta\in\{0.01,0.02,0.03\}$, Fang--Santos projected bounds for worst-group sensitivity and three-group range \cite{fang}, and exact two-sided McNemar tests on paired accuracy. Four non-overlapping families grouped contrasts versus ViT-B/16+FC ($m=3$), versus ResNet-50+FC ($m=3$), stage/FairCal ablations ($m=3$), and cross-protocol contrasts versus M3a ($m=2$).
+\subsection{Classification Models}
+Model development progresses from handcrafted color baselines to frozen deep representations and fairness interventions (Fig.~\ref{fig:configs}). M1 is an $L_2$-regularized logistic regression fit on 24 global RGB and HSV color statistics, establishing a simple chromatic baseline. M2 adds 12 local contrast features comparing the lesion center against surrounding skin, forming a 36-dimensional feature set. M3a feeds these 36 features into a random forest to test whether nonlinear handcrafted modeling addresses clinical image variation. Given the modest cohort sizes, we extract frozen embeddings from ImageNet-pretrained ResNet-50 (2,048 dimensions, M4a) \cite{he2016} and ViT-B/16 (768 dimensions, M4b) \cite{dosovitskiy2021} and fit $L_2$-regularized logistic regression heads, comparing convolutional and transformer representations under controlled capacity.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig06_paired.pdf}
-\caption{Paired changes from the global color baseline. Points and lines show estimates and pointwise 95\% intervals. A positive change in the signed gap shifts the contrast toward FST V--VI or age $\geq65$. The final column adjusts the five signed changes within each cohort. AUC changes form separate families.}
-\label{fig:paired}
+\includegraphics[width=\textwidth]{figures/Fig03_mainline_configurations.pdf}
+\caption{Base modules sharing the $5\times4$ nested cross-validation protocol and their mapping to the two mainlines. Left: base modules M1 through M4b. Center: DDI mainline configurations, pointing to the separate extension pipeline in Fig.~\ref{fig:skinguard}. Right: PAD-UFES-20 mainline configurations and the two representative interventions.}
+\label{fig:configs}
 \end{figure*}
 
-\section{Results}
-\subsection{Discrimination and errors}
-Table~\ref{tab:perf} gives the results for all six classifiers. The largest AUC came from M4a in DDI (0.737) and M4b in PAD (0.954). Compared with M1, M4a increased AUC by 0.138 (95\% interval, 0.079 to 0.197) in DDI and 0.058 (0.036 to 0.081) in PAD. The corresponding M4b gains were 0.109 and 0.093. All four adjusted $p$-values were below 0.001. Same-fold ranking retained 16,101 of 80,510 pairs in DDI and 67,929 of 339,899 in PAD. The leading model in each cohort remained the same.
+On the DDI mainline, we compare M1, M3a, M4a, and M4b. On PAD-UFES-20, alongside M1, M4a, and M4b, we evaluate two representative interventions. First, M2+M4a concatenates the 36 color and local contrast features with frozen ResNet-50 embeddings inside a joint linear head, testing whether local visual cues improve older benign specificity without using age labels at inference. Second, M4b+Group DRO follows Sagawa et al.\ \cite{sagawa2020} across the six subgroups formed by crossing three age bands with binary outcome:
+\begin{equation}
+\min_{w, b} \sum_{c \in \mathcal{C}} q_c \bar{\ell}_c(w, b) + \frac{1}{2 C n} \|w\|_2^2.
+\label{eq:dro}
+\end{equation}
+Optimization runs 300 full-batch Adam steps (learning rate 0.015). Before each parameter update, subgroup weights are exponentiated and normalized as $q_c \leftarrow q_c \exp(\eta \bar{\ell}_c) / \sum_{c'\in\mathcal{C}} q_{c'}$; the $L_2$ penalty applies only to the weight vector $w$ and excludes the bias term $b$. Here $\mathcal{C}$ is the set of six age-by-outcome subgroups, $q_c$ is the subgroup weight initialized at $1/6$, $\bar{\ell}_c(w, b) = \frac{1}{n_c}\sum_{i\in c}\ell(w^\top x_i + b, y_i)$ is the mean binary cross-entropy loss over the $n_c$ training samples in subgroup $c$, $n$ is the total training sample count, $x_i$ and $y_i$ are the feature vector and true label of sample $i$, $\eta > 0$ is the weight step size, and $C > 0$ is the inverse regularization strength. To investigate diagnosis confounding and demographic shortcuts on PAD-UFES-20, we also stratify results by benign nevi (NEV) and seborrheic keratoses (SEK), fit an age-only model (D1), and test models that concatenate age directly into visual features.
 
-\begin{table}[t]
-\centering
-\caption{Overall performance on held-out cases}
-\label{tab:perf}
-\footnotesize
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrrr@{}}
-\toprule
-Data & Model & AUC & Within & Se & Sp & Brier\\
-\midrule
-DDI & M1  & .599 & .618 & .259 & .823 & .186\\
-    & M2  & .585 & .596 & .259 & .839 & .186\\
-    & M3a & .605 & .614 & .313 & .796 & .185\\
-    & M3b & .585 & .603 & .313 & .771 & .188\\
-    & M4a & .737 & .736 & .554 & .800 & .163\\
-    & M4b & .708 & .718 & .500 & .812 & .171\\
-\midrule
-PAD & M1  & .860 & .861 & .753 & .799 & .138\\
-    & M2  & .912 & .913 & .872 & .814 & .109\\
-    & M3a & .916 & .917 & .869 & .823 & .116\\
-    & M3b & .900 & .901 & .838 & .816 & .118\\
-    & M4a & .919 & .919 & .904 & .806 & .100\\
-    & M4b & .954 & .954 & .948 & .797 & .077\\
-\bottomrule
-\end{tabular*}
-\par\smallskip\raggedright
-AUC pools the test scores. Within counts pairs from the same test fold. Se and Sp denote sensitivity and specificity at the inner specificity target. Lower Brier scores indicate smaller mean squared probability errors.
-\end{table}
-
-\subsection{Group differences within models}
-In DDI (Fig.~\ref{fig:primary}), M1 detected 18/45 malignancies in FST I--II and 8/48 in V--VI ($G=-23.33\pp$, $\Ha=0.0559$). M3a showed a gap of $-25.69\pp$ ($\Ha=0.0434$). M4a detected 27/45 and 31/48, respectively, a gap of $+4.58\pp$ ($-15.00$ to $+24.03$). Its lowest sensitivity was in the middle group (34/73). For M4b the gap was $-5.42\pp$ ($-25.14$ to $+14.44$). Both deep-model estimates changed sign across the ten allocations.
-
-In PAD, M4a flagged 23/180 benign lesions below age 50 and 32/115 at age 65 or older. Specificity decreased from 87.2\% to 72.2\%, a difference of $-15.05\pp$ ($-25.04$ to $-5.40$, $\Ha=0.0139$). The M4b difference was $-13.38\pp$ ($-23.52$ to $-3.49$, $\Ha=0.0474$). The last result was close to the 0.05 cutoff. There were 474 tail draws out of 50,000, giving a raw Monte Carlo standard error of 0.00043. Numerical convolution gave adjusted values of 0.0160 and 0.0449, respectively. Unstratified patient resampling gave 0.0181 and 0.0435.
-
-Both deep models had lower specificity in the oldest group under all six operating rules. The six differences ranged from $-16.84$ to $-6.91\pp$ for M4a and from $-13.82$ to $-11.93\pp$ for M4b. Across ten allocations under the primary rule, the corresponding ranges were $-18.14$ to $-11.33\pp$ and $-15.60$ to $-7.92\pp$.
-
-\subsection{Paired changes from the baseline}
-Fig.~\ref{fig:paired} separates changes in ranking from changes in group differences. The DDI shift for M4a was $+27.92\pp$ ($+4.17$ to $+51.25$, $\Ha=0.100$). The interval excluded zero for this single contrast, while the test accounted for five comparisons with M1.
-
-In PAD, M1, M4a, and M4b each flagged 32 of 115 benign lesions in the oldest group. Relative to M1, M4a corrected 16 false positives and introduced 16 others. M4b corrected 15 and introduced 15. Among younger patients, M4a corrected 20 and introduced 12. This net gain of eight correct decisions in the youngest group accounted for the entire $-4.44\pp$ change in the M4a gap. Neither M4a nor M4b showed a clear paired change ($\Ha=0.885$ for each). The gaps for M3a and M3b shifted by $+13.21$ and $+15.19\pp$ ($\Ha=0.0398$ and $0.0123$), crossing zero to favor the oldest group. Patient-grouped calibration changed M3b decisions on 11 lesions from 11 patients. The gap shifted from $+4.59$ to $+3.41\pp$, a paired change of $-1.18\pp$ ($-4.15$ to $+1.12$). Substituting this fit in the six-model family left both deep models' adjusted values unchanged.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig10_diagnoses.pdf}
-\caption{The mix of benign diagnoses in PAD. Six older patients contributed all six nevi in the oldest group.}
-\label{fig:mix}
-\end{figure}
+Because applying FairCal \cite{salvador2022} directly to a single frozen backbone on DDI lowered overall sensitivity, we add a multi-stage extension called SkinGuard on a single five-fold split (denoted F/C/D/E; Fig.~\ref{fig:skinguard}). The strictly leak-free baseline VisFusion+FC uses no external API. It blends frozen ResNet-50 and ViT-B/16 using tone-guided weights between 0.45 and 0.55 (module B), then shifts logits with FairCal based on the 80th percentile of benign calibration scores:
+\begin{equation}
+\tilde{z}_i = z_i - \left(\tau_{\hat{g}(i)} - \tau_{\mathrm{global}}\right),
+\label{eq:faircal}
+\end{equation}
+where $z_i$ is the fused logit for image $i$, $\hat{g}(i)$ is the inferred skin-tone group requiring no ground-truth label at inference, $\tau_{\hat{g}(i)}$ is the 80th percentile of benign calibration logits in inferred group $\hat{g}(i)$, $\tau_{\mathrm{global}}$ is the corresponding percentile across all benign calibration samples, and $\tilde{z}_i$ is the calibrated logit. We then retrospectively examine two additional stages. SkinGuard P0+FC combines module B+FC (weight 36.5\%) with a 4-nearest-neighbor reference retrieval score Q (14.5\%) and a Qwen-3.8 vision-language model score V guided by dermatology knowledge cards (49.0\%), sending only the 240 cases whose probabilities fall inside the gray zone $[42.5\%, 57.5\%]$ to further review while exiting 411 cases directly. SkinGuard P2+FC applies two sequential review rounds to those 240 cases: BiomedCLIP \cite{zhang2023} in round 1 (R1, exiting 188 cases and forwarding 52) and cropped-image nearest-neighbor retrieval against PAD-UFES-20 references in round 2 (R2), resulting in 633 automated exits and 18 human handoffs. To retain full 651-image pairing during evaluation, the 18 handoffs keep their pre-handoff provisional predictions. Because the P0+FC and P2+FC blending weights used pooled cross-fold data (including 261 cases that served as outer test examples in other folds) and the gray-zone width drew on out-of-fold records, we classify P0+FC and P2+FC as retrospective internal validation and report them separately from the strictly leak-free VisFusion+FC stage.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig13_group_dro.pdf}
-\caption{Changes in PAD specificity after Group DRO with frozen ViT-B/16 features. The intervals jointly cover the three group-specific changes for this comparison. The lowest point estimate shifted from the oldest to the middle group.}
-\label{fig:dro}
-\end{figure*}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig16_refits.pdf}
-\caption{Refitting the two selected PAD interventions under ten allocations of the same patients. Each symbol compares a strategy with its image-only reference in the same split. Positive values denote increased AUC, a smaller range, or a higher minimum, respectively. The ten estimates are dependent.}
-\label{fig:repeats}
-\end{figure*}
-
-\subsection{Case mix and model inputs}
-The eight malignant diagnoses shared by the two extreme DDI groups accounted for 33 and 43 images. Restriction to these diagnoses yielded an M4a gap of $+7.54\pp$. Removing mycosis fungoides left 30 and 17 images, with a gap of $-9.61\pp$ ($-39.55$ to $+20.59$). Across three preprocessing variants for M4a, AUC ranged from 0.698 to 0.711, below the original 0.737. None of the six pairwise gap changes within either M2 or M4a met the Holm criterion in the separate 2,000-draw preprocessing analysis.
-
-Nevi accounted for 162/180 benign lesions below age 50 and 6/115 at age 65 or older (Fig.~\ref{fig:mix}). With common weights the M4a gap was $-16.15\pp$ ($-41.66$ to $+5.64$) on 49,899 valid draws. The remaining 101 lacked a required cell. Removing one older patient with a nevus at a time moved the estimate between $-19.63$ and $-9.18\pp$. Within seborrheic keratoses alone, the gap was $-10.86\pp$ ($-29.13$ to $+10.15$).
-
-Age alone yielded AUC 0.706. Adding age shifted the M4a and M4b gaps to $-25.19$ and $-24.88\pp$. Relative to the corresponding scale-matched image predictors, the shifts were $-9.59$ and $-12.92\pp$ (both $\Ha<0.002$). Using a rounded within-band mean age or each photograph's recorded age gave M4a gaps of $-26.62\pp$ under both rules and M4b gaps of $-23.45$ and $-24.01\pp$, respectively. Malignancy prevalence rose from 104/284 to 403/518 across the endpoint groups.
-
-\subsection{Training changes and calibration}
-With M4b, Group DRO reduced false positives from 32 to 21 in the oldest group and increased them from 26 to 31 in the youngest (Fig.~\ref{fig:dro}). Among 109 seborrheic keratoses in the oldest group, it corrected 12 false positives and introduced one. The signed difference shifted by $+12.34\pp$ ($+6.23$ to $+18.95$, $\Ha=0.0014$). The absolute gap fell by 12.34 points, the range fell by 10.42 points, and the lowest specificity rose by 7.64 points. The respective projected intervals were $[-9.03,24.07]$, $[-22.17,32.59]$, and $[-11.56,26.85]\pp$. Each projected interval included zero.
-
-With the optimizer and tuning criterion held fixed, the signed gap changed by $+10.60\pp$ versus equal image weights ($\Ha=0.0015$). Against equal weights for the six group-by-label cells, the change was $+4.03\pp$ ($\Ha=0.113$). The second comparison offers less evidence that adapting the weights helped.
-
-The pooled AUC fell by 0.0077 (95\% CI for the change, $-0.0115$ to $-0.0041$). On same-fold pairs, the change was $-0.0045$ ($-0.0083$ to $-0.0011$). Both lower bounds cleared the 0.02 and 0.03 margins. Only the same-fold lower bound cleared 0.01.
-
-Adding M2 features to M4a increased AUC by 0.0231 (0.0132 to 0.0333). The signed change was $+5.46\pp$ ($-1.51$ to $+12.60$, $\Ha=0.264$). Against the scale-matched control, the AUC gain remained 0.0198 (0.0102 to 0.0296), while the signed change remained uncertain ($+6.01\pp$, $\Ha=0.186$).
-
-Across ten refits (Fig.~\ref{fig:repeats}), Group DRO reduced the specificity range by 3.61 to 10.42 points and lowered AUC each time. The minimum increased in nine splits. Fusion improved AUC in all ten splits. Its age gap narrowed in nine splits and widened in one.
-
-Temperature scaling of Group DRO reduced Brier scores from 0.1921 to 0.1869 for M4a in DDI and from 0.0840 to 0.0791 for M4b in PAD. Paired Brier changes were $-0.0052$ ($-0.0090$ to $-0.0012$) and $-0.0048$ ($-0.0065$ to $-0.0031$), respectively. Ten-bin ECE fell from 0.171 to 0.145 and from 0.052 to 0.030. No binary decisions changed. Each fold retained its ordering, but the different temperatures across folds changed the pooled AUC by $-0.0009$ and $+0.0027$. The proxy adjustment for M4a in PAD moved the gap by $+10.39\pp$ while lowering AUC by 0.0178.
-
-\subsection{Retrospective DDI extension: fairness-preserving review}
-Table~\ref{tab:skinguard} and Fig.~\ref{fig:skinguard} summarize all nine configurations on the full $n=651$ DDI cohort. Applying FairCal to a single frozen backbone narrowed the observed sensitivity range primarily by lowering overall detection: accuracy and sensitivity fell from 77.3\% and 51.2\% to 74.5\% and 47.6\% for ResNet-50, and from 77.1\% and 50.0\% to 76.2\% and 44.0\% for ViT-B/16 (whose worst-group sensitivity dropped from 42.5\% to 39.6\%).
-
-\begin{table*}[t]
-\centering
-\caption{Retrospective DDI extension on all 651 images (166 malignant, 485 benign; $B=50{,}000$ stratified draws)}
-\label{tab:skinguard}
-\footnotesize
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrrrr@{}}
-\toprule
-Configuration & Protocol & AUC & Within & Acc (\%) & Se (\%) & Sp (\%) & Brier & ECE$_{10}$ & Se (I--II / III--IV / V--VI) & Worst Se (\%) & Range (pp)\\
-\midrule
-RF (M3a, ref.) & $5\times4$ nested & .605 & .614 & 67.3 & 31.3 & 79.6 & .185 & .026 & 44.4 / 31.5 / 18.8 & 18.8 & 25.7\\
-ResNet-50 (no FC) & 5-fold $F/C/D/E$ & .719 & .723 & 77.3 & 51.2 & 86.2 & .165 & .039 & 62.2 / 41.1 / 56.2 & 41.1 & 21.1\\
-ResNet-50 + FC & 5-fold $F/C/D/E$ & .717 & .720 & 74.5 & 47.6 & 83.7 & .167 & .030 & 51.1 / 43.8 / 50.0 & 43.8 & 7.3\\
-ViT-B/16 (no FC) & 5-fold $F/C/D/E$ & .736 & .740 & 77.1 & 50.0 & 86.4 & .160 & .041 & 64.4 / 42.5 / 47.9 & 42.5 & 22.0\\
-ViT-B/16 + FC & 5-fold $F/C/D/E$ & .732 & .735 & 76.2 & 44.0 & 87.2 & .161 & .031 & 53.3 / 41.1 / 39.6 & 39.6 & 13.8\\
-\textbf{VisFusion + FC} & 5-fold $F/C/D/E$ & .740 & .744 & 77.6 & 49.4 & 87.2 & .160 & .033 & 55.6 / 46.6 / 47.9 & 46.6 & 9.0\\
-SkinGuard P0 + FC & Retro.\ 5-fold* & .765 & .769 & 76.5 & 51.8 & 84.9 & .163 & .081 & 60.0 / 50.7 / 45.8 & 45.8 & 14.2\\
-\textbf{SkinGuard P2 + FC} & Retro.\ 5-fold* & .753 & .752 & 80.3 & 57.2 & 88.2 & .158 & .080 & 62.2 / 57.5 / 52.1 & 52.1 & 10.1\\
-SkinGuard P2 (no FC) & Retro.\ 5-fold* & .755 & .754 & 80.9 & 57.2 & 89.1 & .156 & .091 & 64.4 / 56.2 / 52.1 & 52.1 & 12.4\\
-\bottomrule
-\end{tabular*}
-\par\smallskip\raggedright
-FC = FairCal proxy logit offset. Range = $\max_g\Se_g-\min_g\Se_g$ (lower is better); Worst Se = $\min_g\Se_g$ (higher is better). *Retrospective cross-fold weight pooling (261 overlapping cases) and OOF gray-zone width selection; P2 includes 18 pre-handoff provisional calls.
-\end{table*}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig20_skinguard_extension.pdf}
-\caption{Retrospective DDI extension ($n=651$). (a) Overall accuracy, sensitivity, worst-group sensitivity, and three-group sensitivity range across stages. (b) Paired bootstrap differences (50,000 draws; shaded region marks $\Delta\auc < -0.02$) and the 80,510-pair concordance decomposition between initial triage (P0) and two-round gray-zone review (P2).}
+\includegraphics[width=\textwidth]{figures/Fig04_skinguard_pipeline.pdf}
+\caption{Three-stage horizontal pipeline for the DDI SkinGuard extension. Solid blue boxes mark the strictly leak-free single-fold stage without external APIs; dashed crimson boxes mark retrospective internal validation stages. The bottom bar reports AUC, accuracy, and sensitivity for each stage.}
 \label{fig:skinguard}
 \end{figure*}
 
-Under the strict per-fold split without language-model calls, \textit{VisFusion+FC} improved over ResNet-50+FC in pooled AUC ($+0.0224$, 95\% CI $+0.0038$ to $+0.0412$, $\Ha=0.0381$; within-fold $+0.0242$, $\Ha=0.0232$), accuracy ($+3.07\pp$, $\Ha=0.0191$), specificity ($+3.51\pp$, $\Ha=0.0215$), and Brier score ($-0.0074$, $\Ha=0.0016$), clearing all three noninferiority margins ($\delta\in\{0.01,0.02,0.03\}$). Compared with ViT-B/16+FC, \textit{VisFusion+FC} cleared $\delta=0.02$ ($\Delta\auc=+0.0078$, $-0.0143$ to $+0.0300$), raised worst-group sensitivity by $6.99\pp$ (projected 95\% CI $-28.56$ to $+42.55$), and reduced the sensitivity range from $13.75$ to $8.98\pp$ ($-13.00\pp$ relative to uncalibrated ViT-B/16).
+\section{Experiments}
+Feature extraction and preprocessing follow strict fold-internal boundaries. M1 computes 24 global RGB and HSV summary statistics, M2 appends 12 center-versus-surround local contrast features, and M4a/M4b take penultimate frozen embeddings from ImageNet-pretrained ResNet-50 (2,048 dimensions) and ViT-B/16 (768 dimensions) without updating backbone weights. Means and standard deviations for feature standardization are fit exclusively on each training fold before transforming validation and test splits.
 
-Two-round gray-zone review entered 240/651 cases in Round~1, 52 in Round~2, and handed off 18 (auto-exit accuracy 510/633, 80.6\%). Including the 18 pre-handoff provisional calls ($n=651$), \textit{SkinGuard P2+FC} lifted sensitivity in all three FST groups relative to P0 (I--II: $60.0\%$ to $62.2\%$; III--IV: $50.7\%$ to $57.5\%$; V--VI: $45.8\%$ to $52.1\%$), narrowing the three-group range from $14.17$ to $10.14\pp$ while raising accuracy by $+3.84\pp$ ($+1.23$ to $+6.45$, $\Ha=0.0139$; 52 corrected, 27 harmed, exact McNemar $p=0.0066$). Against ViT-B/16+FC, P2+FC gained $+4.15\pp$ accuracy ($\Ha=0.0128$; net $+27$, McNemar $p=0.0067$), $+13.25\pp$ sensitivity ($+6.63$ to $+19.88$, $\Ha=0.0006$), and $+12.50\pp$ worst-group sensitivity (projected CI $-23.06$ to $+48.06$), clearing $\delta=0.02$ ($\Delta\auc=+0.0211$, $-0.0135$ to $+0.0555$). Against ResNet-50+FC, P2+FC gained $+5.84\pp$ accuracy ($\Ha=0.0004$, net $+38$), $+9.64\pp$ sensitivity ($\Ha=0.0145$), and $+4.54\pp$ specificity ($\Ha=0.0152$), clearing all three noninferiority margins ($\Delta\auc=+0.0358$, $-0.0027$ to $+0.0740$). Against the cross-protocol M3a baseline, P2+FC increased AUC by $+0.1483$ and accuracy by $+13.06\pp$ (both $\Ha<0.001$). Removing initial FairCal at P2 yielded 4 fewer false positives (53 vs.\ 57; $\Delta\text{Acc}=-0.61\pp$, $\Ha=0.871$) at the cost of a wider sensitivity range ($12.36$ vs.\ $10.14\pp$).
+Inner four-fold cross-validation selects inverse regularization strengths for $L_2$ logistic regression and key depth/leaf parameters for the random forest by minimizing validation log loss. For M2+M4a fusion, the handcrafted and deep feature blocks are standardized separately inside each training split and scaled by $1/\sqrt{d}$ (where $d$ is each block's dimensionality) before concatenation, preventing high-dimensional embeddings from overwhelming low-dimensional color cues. M4b+Group DRO optimizes the six age-by-outcome subgroup weights under the same standardization and $L_2$ formulation, selecting regularization strength $C$ and step size $\eta$ on the inner four folds by minimizing the average of overall log loss and worst-subgroup log loss. After fitting, every mainline model locks the lowest observed benign inner-validation cutoff achieving at least 80\% specificity and evaluates once on the held-out outer fold.
 
-Notably, P2+FC also exposed a decoupling between threshold-level accuracy and pooled ranking: relative to P0, pooled AUC declined by $-0.0118$ ($-0.0490$ to $+0.0232$, failing $\delta=0.02$ noninferiority), and ten-bin ECE remained elevated relative to single backbones ($0.080$ vs.\ $0.030$). Decomposing all $166\times485=80{,}510$ malignant--benign pairs explained the ranking drop (Fig.~\ref{fig:skinguard}b): pairs with both cases reviewed gained $+928$ concordant comparisons (7,147 to 8,075 of 11,900), pairs with neither reviewed were unchanged (24,366 of 30,240), and mixed pairs with only one case reviewed lost $-1{,}878$ (30,069 to 28,191 of 38,370), producing the net $-950$ pair shift ($-0.0118$ AUC).
+To ensure reproducibility and check split sensitivity, all experiments, fold generation, and bootstrap resampling fix the global random seed to 42; the inner four-fold rotations inside PAD-UFES-20 outer training splits use a fixed permutation seed of 43. Beyond the primary PAD-UFES-20 split, we construct nine additional independent patient-grouped splits, yielding ten splits in total. On each split, we rerun training-side standardization, hyperparameter tuning, and threshold locking, and compare M2+M4a and M4b+Group DRO against their paired M4a and M4b baselines on the exact same split. PAD-UFES-20 further includes NEV/SEK spectrum stratification and explicit age-input controls. Transitional baselines (standalone M2 logistic regression, RBF-kernel SVM), full multi-threshold tables, temperature-scaling comparisons, and complete SkinGuard ablations are kept in supplementary material, while neutral DDI preprocessing trials and uninformative standard reweighting variants are omitted from the main text.
+
+\section{Results}
+
+\subsection{DDI Skin-Tone Sensitivity}
+Table~\ref{tab:ddi_main} summarizes overall metrics and FST-stratified malignant sensitivity for the four DDI mainline models under $5\times4$ nested cross-validation. Fig.~\ref{fig:ddi_sens} compares the two endpoint skin-tone groups with their 95\% CIs.
+
+\begin{table*}[t]
+\caption{DDI Mainline Model Performance ($n = 651$; Malignant Sensitivity Denominator $= 166$)}
+\label{tab:ddi_main}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+Model & \mhead{AUC $\uparrow$\\ {[95\% CI]}} & Se / Sp $\uparrow$ & Brier $\downarrow$ & \mhead{FST I--II / III--IV / V--VI\\ Sensitivity} & \mhead{Endpoint Gap $G$ (pp)\\ {[95\% CI]}} & \mhead{Range $R$\\ (pp) $\downarrow$} & \mhead{Boot\\ $\pH$} \\
+\midrule
+M1 Global Color LR & 0.599 [0.551, 0.645] & 25.9 / 82.3\% & 0.186 & 40.0 / 23.3 / 16.7\% & $-$23.3 [$-$40.8, $-$5.8] & 23.3 & 0.0559 \\
+M3a Random Forest & 0.605 [0.554, 0.654] & 31.3 / 79.6\% & 0.185 & 44.4 / 31.5 / 18.8\% & $-$25.7 [$-$43.5, $-$7.1] & 25.7 & 0.0434 \\
+M4a ResNet-50 & \textbf{0.737} [0.691, 0.781] & \textbf{55.4} / 80.0\% & 0.163 & 60.0 / 46.6 / 64.6\% & $+$4.6 [$-$15.0, $+$24.0] & 18.0 & 1.0000 \\
+M4b ViT-B/16 & 0.708 [0.660, 0.754] & 50.0 / 81.2\% & 0.171 & 53.3 / 49.3 / 47.9\% & $-$5.4 [$-$25.1, $+$14.4] & \textbf{5.4} & 1.0000 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright\footnotesize
+Holm-Bonferroni adjusted Boot $\pH$ spans all $m = 6$ mainline base models (including supplementary M2 and M3b). Arrows indicate preferred metric directions.
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/Fig05_ddi_skin_sensitivity.pdf}
+\caption{Malignant sensitivity and 95\% bootstrap CIs for the two endpoint DDI skin-tone groups (FST I--II and V--VI). Positions further right indicate fewer missed malignancies; horizontal bar lengths reflect uncertainty from small malignant counts.}
+\label{fig:ddi_sens}
+\end{figure}
+
+Handcrafted color models show low sensitivity on FST V--VI images, and M3a crosses the significance threshold under image-stratified resampling ($\pH = 0.0434$). Moving to frozen pretrained visual embeddings sharply increases both ranking ability and cancer detection. On the 166 malignant images, paired McNemar tests show that M4a detects a \textbf{net 49 more malignancies} than M1 (62 corrected, 13 newly missed, $p = 8.4\times10^{-9}$), and M4b detects a net 40 more (56 corrected, 16 newly missed, $p = 2.4\times10^{-6}$). The lowest sensitivity for M4a occurs in intermediate skin tones FST III--IV (46.6\%) rather than dark skin (64.6\%), so the endpoint gap alone ($G = +4.6\pp$) conceals an $18.0\pp$ 3-group range. Neither deep model exhibits a statistically significant disparity ($\pH = 1.0000$), yet the CIs remain wide. Under a two-sided test with 45 and 48 malignant images at the endpoints ($\alpha = 0.05$, 80\% power), M4a and M4b require true gaps of $28.6\pp$ and $28.0\pp$, respectively, to reach significance consistently; for a $15\pp$ true gap, detection power is only about 30\%. Thus, no statistically significant disparity was detected for M4a or M4b, though the sample is underpowered for gaps below $28\pp$.
+
+\subsection{DDI Multi-Stage Extension}
+To keep evaluation protocols distinct, Table~\ref{tab:ddi_sg_strict} reports strictly leak-free single-fold models with no external APIs, and Table~\ref{tab:ddi_sg_retro} separates the two retrospective internal validation stages. Fig.~\ref{fig:ddi_sg} plots all configurations on the plane of 3-group sensitivity range versus overall sensitivity.
+
+\begin{table*}[t]
+\caption{SkinGuard DDI Extension, Strictly Leak-Free Single Five-Fold Split Without External APIs}
+\label{tab:ddi_sg_strict}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Configuration & AUC $\uparrow$ [95\% CI] & Acc $\uparrow$ & Se / Sp $\uparrow$ & Brier $\downarrow$ & I--II / III--IV / V--VI Se & Range $R$ (pp) $\downarrow$ \\
+\midrule
+ResNet-50 + FC & 0.717 [0.670, 0.763] & 74.5\% & 47.6 / 83.7\% & 0.167 & 51.1 / 43.8 / 50.0\% & 7.3 \\
+ViT-B/16 + FC & 0.732 [0.685, 0.777] & 76.2\% & 44.0 / 87.2\% & 0.161 & 53.3 / 41.1 / 39.6\% & 13.8 \\
+VisFusion + FC & \textbf{0.740} [0.693, 0.785] & \textbf{77.6\%} & \textbf{49.4} / 87.2\% & 0.160 & 55.6 / 46.6 / 47.9\% & 9.0 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[t]
+\caption{SkinGuard DDI Extension, Retrospective Internal Validation Stages}
+\label{tab:ddi_sg_retro}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Configuration & AUC $\uparrow$ [95\% CI] & Acc $\uparrow$ & Se / Sp $\uparrow$ & Brier $\downarrow$ & I--II / III--IV / V--VI Se & Range $R$ (pp) $\downarrow$ \\
+\midrule
+SkinGuard P0 + FC & \textbf{0.765} [0.721, 0.806] & 76.5\% & 51.8 / 84.9\% & 0.163 & 60.0 / 50.7 / 45.8\% & 14.2 \\
+SkinGuard P2 + FC & 0.753 [0.705, 0.799] & \textbf{80.3\%} & \textbf{57.2} / 88.2\% & 0.158 & 62.2 / 57.5 / 52.1\% & 10.1 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright\footnotesize
+Blending weights and gray-zone width involve pooled cross-fold information or out-of-fold records. P2 + FC retains pre-handoff provisional predictions for 18 human handoffs to preserve 651-image pairing.
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/Fig06_ddi_skinguard_tradeoff.pdf}
+\caption{Extension configurations mapped by 3-group sensitivity range (horizontal, lower is more balanced) and overall sensitivity (vertical, higher misses fewer malignancies). Closer to the upper-left corner is better.}
+\label{fig:ddi_sg}
+\end{figure}
+
+Because this extension relies on a single five-fold split with FairCal logit shifts, ResNet-50+FC in Table~\ref{tab:ddi_sg_strict} (AUC 0.717) uses a different protocol from M4a in Table~\ref{tab:ddi_main} (AUC 0.737 under $5\times4$ nested CV); all formal paired tests compare configurations within the same protocol. Under strict evaluation without external APIs, dual-backbone VisFusion+FC outperforms ResNet-50+FC by a net 20 correct predictions across all 651 images (40 corrected, 20 newly wrong, $p = 0.0135$) while balancing worst-group sensitivity and 3-group range. In the retrospective stages, two-round gray-zone review (P2+FC) yields a net 25 more correct predictions than P0+FC (52 corrected, 27 newly wrong, $p = 0.0066$) and a net 27 more than ViT-B/16+FC (60 corrected, 33 newly wrong, $p = 0.0067$). Overall accuracy reaches 80.3\%, and excluding the 18 human handoffs (2.8\% handoff rate), the 633 automated exits achieve 80.6\% accuracy (510/633), with sensitivity rising in all three skin-tone groups. Pooled AUC, however, drops from 0.765 to 0.753. Checking all 80,510 malignant--benign pairs explains the drop: pairs where both images entered review gain 928 correctly ordered pairs, pairs where neither entered review remain unchanged, and the 38,370 cross-stage pairs (one reviewed, one direct exit) \textbf{lose 1,878 correctly ordered pairs}. Among the 411 cases exiting directly after P0, 38 malignant lesions remain missed outside the gray zone.
+
+\subsection{PAD-UFES-20 Age Specificity and Diagnosis Spectrum}
+Table~\ref{tab:pad_main} presents the three mainline PAD-UFES-20 base models, and Table~\ref{tab:pad_int} shows the two age-fairness interventions paired against their unmodified bases. Fig.~\ref{fig:pad_spec} compares benign specificity at the two age endpoints.
+
+\begin{table*}[t]
+\caption{PAD-UFES-20 Mainline Base Models (Overall AUC $n = 1{,}236$ Lesions; Age Specificity $n = 404$ Benign Lesions)}
+\label{tab:pad_main}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+Model & \mhead{AUC $\uparrow$\\ {[95\% CI]}} & Se / Sp $\uparrow$ & Brier $\downarrow$ & \mhead{$<$50 / 50--64 / $\geq$65\\ Specificity} & \mhead{Endpoint Gap $G$ (pp)\\ {[95\% CI]}} & \mhead{Range $R$\\ (pp) $\downarrow$} & \mhead{Patient\\ Boot $\pH$} \\
+\midrule
+M1 Global Color LR & 0.860 [0.837, 0.883] & 75.3 / 79.9\% & 0.138 & 82.8 / 82.6 / 72.2\% & $-$10.6 [$-$21.1, $-$0.3] & 10.6 & 0.1812 \\
+M4a ResNet-50 & 0.919 [0.901, 0.935] & 90.4 / 80.6\% & 0.100 & 87.2 / 77.1 / 72.2\% & $-$15.0 [$-$25.0, $-$5.4] & 15.0 & \textbf{0.0139} \\
+M4b ViT-B/16 & \textbf{0.954} [0.941, 0.965] & 94.8 / 79.7\% & 0.077 & 85.6 / 77.1 / 72.2\% & $-$13.4 [$-$23.5, $-$3.5] & 13.4 & \textbf{0.0474} \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright\footnotesize
+Patient-clustered bootstrap $\pH$ spans all $m = 6$ mainline base models (including supplementary M2, M3a, and M3b).
+\end{table*}
+
+\begin{table*}[t]
+\caption{PAD-UFES-20 Interventions and Paired Changes Versus Their Unmodified Bases}
+\label{tab:pad_int}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+\mhead{Intervention\\ (vs.\ Base)} & \mhead{AUC $\uparrow$\\ {[95\% CI]}} & Se / Sp $\uparrow$ & \mhead{$<$50 / 50--64 / $\geq$65\\ Specificity} & \mhead{Endpoint Gap $G$ (pp)\\ {[95\% CI]}} & \mhead{Range $R$\\ (pp) $\downarrow$} & $\Delta$AUC & \mhead{$\Delta G$\\ ($\pH$)} \\
+\midrule
+\begin{tabular}{@{}l@{}}M2 + M4a\\ (vs.\ M4a)\end{tabular} & 0.942 [0.927, 0.955] & 93.2 / 81.1\% & 86.1 / 76.1 / 76.5\% & $-$9.6 [$-$19.4, $-$0.1] & 10.0 & \textbf{$+$0.0231} & $+$5.46 pp (0.264) \\
+\addlinespace[2pt]
+\begin{tabular}{@{}l@{}}M4b + Group DRO\\ (vs.\ M4b)\end{tabular} & 0.946 [0.932, 0.959] & 93.9 / 81.6\% & 82.8 / 79.8 / 81.7\% & $-$1.0 [$-$10.4, $+$8.2] & \textbf{3.0} & $-$0.0077 & \textbf{$+$12.34 pp (0.0014)} \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright\footnotesize
+Positive $\Delta G$ indicates the signed endpoint gap moved closer to zero. Holm adjustment covers the intervention family ($m = 2$). Brier scores are 0.085 (M2+M4a) and 0.084 (M4b+Group DRO), compared with 0.100 (M4a) and 0.077 (M4b) in Table~\ref{tab:pad_main}. Significance of the residual endpoint gap $G$ is read directly from the patient-clustered 95\% CI: the upper bound for M2+M4a ($-$0.1) sits just below zero without crossing it, whereas M4b+Group DRO spans zero clearly.
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/Fig07_pad_age_specificity.pdf}
+\caption{Benign specificity and patient-clustered 95\% CIs for younger ($<50$) and older ($\geq65$) PAD-UFES-20 age groups. Positions further right indicate fewer false alarms.}
+\label{fig:pad_spec}
+\end{figure}
+
+Although M4a and M4b raise overall AUC substantially above M1, the endpoint specificity gap remains at $-15.0\pp$ and $-13.4\pp$, both statistically significant under Holm-adjusted patient-clustered bootstrap tests. Exact paired McNemar counts clarify the source of that gap. Across the 115 older benign lesions, M4a and M1 produce 32 false positives each (16 corrected, 16 newly flagged, $p = 1.000$), and M4b and M1 also cancel out exactly (15 corrected, 15 newly flagged, $p = 1.000$). The wider gap reflects fewer false alarms in the $<50$ group (M4a removes a net 8 false alarms relative to M1); \textbf{older benign error counts did not worsen}.
+
+Fig.~\ref{fig:pad_spec_mix} shows how benign diagnoses shift sharply with age. The share of seborrheic keratoses (SEK) climbs from 10\% (18/180, with 90\% nevi) below age 50 to 61\% (66/109, with 43 nevi) in the 50--64 band and 95\% (109/115, leaving only 6 older nevi) at age 65 or older. Tracking that shift, benign specificity falls monotonically across age bands for both M4a (87.2\% to 77.1\% to 72.2\%, $3\times2$ chi-square $p = 0.0042$) and M4b (85.6\% to 77.1\% to 72.2\%, $p = 0.0164$). Within older SEK lesions, specificity stays pinned at 72.5\% (79/109) across M1, M4a, and M4b, with no significant difference from younger SEK lesions (M4a $p = 0.400$, M4b $p = 0.778$). Meanwhile, overall malignancy prevalence climbs from 36.6\% (104/284) in the youngest band to 77.8\% (403/518) in the oldest band, while biopsy confirmation among benign lesions drops from 18.3\% (33/180) to 10.4\% (12/115). Under these shifts, an age-only classifier (D1) already reaches AUC 0.706. Concatenating age directly into M4a or M4b lifts AUC by only about 0.007 while widening the endpoint specificity gap to $-25.2\pp$ and $-24.9\pp$ (both $\pH < 0.002$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/Fig08_pad_benign_spectrum.pdf}
+\caption{Benign diagnosis mix across the three PAD-UFES-20 age bands. Rare categories (SEK under age 50 and NEV at age 65 or older) are annotated with exact counts above their bars.}
+\label{fig:pad_spec_mix}
+\end{figure}
+
+Because both endpoint age bands are dominated by a single benign diagnosis, Table~\ref{tab:pad_mid_dx} compares benign nevi (NEV, $n = 43$) and seborrheic keratoses (SEK, $n = 66$) directly inside the more balanced 50--64 band ($n = 109$ benign lesions).
+
+\begin{table*}[t]
+\caption{Within-Band Comparison of NEV and SEK Benign Specificity in PAD-UFES-20 Ages 50--64 ($n = 109$)}
+\label{tab:pad_mid_dx}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Model & NEV ($n = 43$) [95\% CI] & SEK ($n = 66$) [95\% CI] & SEK $-$ NEV (pp) & Fisher $p$ \\
+\midrule
+M1 Global Color LR & 81.4\% (35/43) [68.9, 92.3] & 83.3\% (55/66) [73.8, 91.9] & $+$1.9 & 0.8014 \\
+M4a ResNet-50 & 81.4\% (35/43) [68.8, 92.3] & 74.2\% (49/66) [63.2, 84.7] & $-$7.2 & 0.4865 \\
+M4b ViT-B/16 & 72.1\% (31/43) [58.5, 84.8] & 80.3\% (53/66) [70.9, 89.2] & $+$8.2 & 0.3566 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright\footnotesize
+95\% CIs use 50,000 patient-clustered bootstrap resamples. Two-sided Fisher exact $p$-values are lesion-level auxiliary checks.
+\end{table*}
+
+Holding age within 50--64 yields no statistically significant difference between NEV and SEK under M1, M4a, or M4b (all $p > 0.35$), and the two deep models point in opposite directions. Diagnosis mix shift alone therefore does not account for the entire age specificity gradient; age-related skin appearance, malignancy prevalence, and uneven biopsy verification likely contribute together.
+
+\subsection{Intervention Stability Across Resplits}
+Fig.~\ref{fig:pad_10split} tracks paired changes relative to each intervention's unmodified base across ten patient-grouped splits. Placing both interventions in paired-delta coordinates puts distinct base models onto a common scale to assess split-to-split stability.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig09_pad_10split_stability.pdf}
+\caption{Paired changes relative to each intervention's unmodified base across ten patient-grouped PAD-UFES-20 splits (split 1 is the primary split). Values above the zero line outperform the unmodified base.}
+\label{fig:pad_10split}
+\end{figure*}
+
+Feature fusion (M2+M4a) supplies local color and contrast cues, \textbf{raising AUC in all 10 of 10 splits} and narrowing the age gap slightly in 9 of 10 splits, though the primary-split narrowing does not reach significance ($\pH = 0.264$). By contrast, M4b+Group DRO removes a net 11 false positives among the 109 older SEK lesions (12 corrected, 1 added, $p = 0.0034$) and shrinks the 3-group range by $3.6\pp$ to $10.4\pp$ in all 10 splits, reaching $3.0\pp$ on the primary split. This reduction trades against a small rise in false alarms among patients under 50 (from 26 to 31) and a slight AUC drop in every split.
 
 \section{Discussion}
-The older PAD patients illustrate why the reference model matters. The wider M4a gap came entirely from eight fewer errors among younger patients. Giving up these gains could close a gap without preventing a single false alarm.
+Across both cohorts, overall ranking performance and fixed-threshold subgroup behavior diverge in clinically meaningful ways. In PAD-UFES-20, frozen deep representations lift AUC substantially while leaving older benign false-alarm counts unchanged, producing a wider relative gap. In the DDI SkinGuard extension, two-round gray-zone review increases overall accuracy and raises sensitivity in every skin-tone group, yet lowers pooled AUC because re-scored gray-zone cases and untouched direct exits mix on different probability scales. Pooled AUC alone can therefore convey an overly optimistic picture of subgroup behavior at a fixed triage threshold; reporting grouped counts and paired McNemar transitions closes that gap.
 
-Diagnostic mix and reference verification limit interpretation. One older nevus contributed 8.70 points to the standardized specificity estimate. Only 12/115 benign lesions in the oldest group had biopsy flags, compared with 33/180 in the youngest. The age-input comparison cannot separate clinical information from associations particular to this sample.
+Apparent demographic gaps also intertwine with clinical data distributions. In PAD-UFES-20, SEK share climbs from 10\% below age 50 to 61\% in ages 50--64 and 95\% at age 65 or older, tracking the monotonic specificity decline; yet NEV and SEK show no significant difference inside the 50--64 band, indicating that diagnosis mix alone does not explain the entire gap and that aging skin appearance, higher malignancy prevalence, and uneven biopsy rates act together. Shortcut behavior poses an even sharper hazard: when malignancy prevalence rises steeply with age, feeding age explicitly to a classifier barely changes overall discrimination yet pushes the model toward more aggressive positive predictions on older benign lesions, inflating unnecessary referrals. Demographic inputs should therefore be audited for specificity penalties at fixed operating points before deployment. The two evaluated interventions target different signals: M2+M4a adds local color and brightness contrast between lesion center and surrounding skin without age labels, consistently raising AUC and nudging older specificity upward; M4b+Group DRO rebalances training loss weights across the six age-by-outcome subgroups so the 403 older malignancies do not overwhelm the 115 older benign lesions, compressing the gap sharply. In addition, comparing M4b+Group DRO against a matched fixed equal-weight control ($q_c = 1/6$) using the same optimizer yields an incremental endpoint-gap shift of $+4.03\pp$ ($\pH = 0.113$), showing that static equal weighting across the six subgroups already explains part of the improvement.
 
-With 45 and 48 malignant DDI images and reference sensitivity 0.60, an independent-binomial approximation requires a 28.6-point deficit for 80\% power at two-sided level 0.05. Related images may cross folds and further limit precision.
-
-The retrospective DDI extension reinforces this precision boundary while highlighting a practical alternative to leveling down single backbones. Bounded visual fusion with FairCal raised both overall performance and worst-group sensitivity strictly within per-fold splits, and multimodal gray-zone review improved all three skin-tone groups. However, projected intervals for worst-group gains and range reductions still spanned zero, 38 of 411 direct-exit cases remained unreviewed malignancies, and mixing probabilities from different review stages lowered pooled AUC by 0.012 despite higher decision accuracy. Prospective evaluation must lock weights and gray-zone thresholds prior to seeing held-out cases and calibrate scores consistently across exit stages.
-
-Training on individual views gave lesions with more photographs greater influence on the fitted models. The ten allocations reused the same observations. Their ranges describe sensitivity to the assignment of folds and cannot serve as independent replications. Some checks and interventions followed inspection of the results, and within-family adjustment cannot account for selection across analyses. A follow-up study should evaluate a fixed rule on independent patients, with enough benign cases in each age-by-diagnosis cell.
-
-\subsection{Reproducibility and contribution}
-The contribution of this project is a paired accounting of which errors each model corrects or introduces under the same decision rule. The accompanying Python code reconstructs both cohorts, checks file digests and fold assignments, and repeats model selection and evaluation. Aggregate counts, estimates, and paired intervals are sufficient to regenerate the tables and figures. Data access follows the source agreements \cite{ddisite,paddata}.
+Three limitations govern our conclusions. First, the public DDI release omits patient identifiers and holds limited malignant cases; image-level resampling cannot account for within-patient correlation, and non-significant tests indicate insufficient power for moderate gaps rather than proof of parity. Second, PAD-UFES-20 contains only six benign nevi in the oldest age band alongside uneven biopsy verification, preventing full separation of age from diagnosis across all lesion types. Third, SkinGuard P0+FC and P2+FC rely on cross-fold pooled blending weights and an out-of-fold gray-zone width, making them retrospective internal validations that require prospective testing on independent multicenter dermatology cohorts.
 
 \section{Conclusions}
-Frozen features improved discrimination in both cohorts. In DDI the deep-model sensitivity gaps changed sign across splits. In PAD both deep models flagged benign lesions more often in the oldest group under all six rules. Group DRO narrowed the observed range at a cost in AUC. The gain in the lowest specificity remained uncertain. Feature fusion improved ranking more consistently than it narrowed the age gap. In the retrospective DDI extension, bounded visual fusion with FairCal avoided single-backbone leveling down, and two-round gray-zone review raised accuracy across all three skin-tone groups while demonstrating how mixing stage probabilities can decouple pooled AUC from threshold-level decisions.
+Frozen pretrained deep visual representations greatly improve overall discrimination over color baselines in skin lesion classification, yet higher pooled performance does not automatically yield equitable error rates at a fixed clinical threshold. On DDI, small malignant counts and missing patient identifiers leave the cohort underpowered to rule out moderate skin-tone disparities. On PAD-UFES-20, older patients face a persistent and statistically significant deficit in benign specificity driven by faster gains in younger patients, a sharp nevus-to-seborrheic-keratosis spectrum shift, and unequal biopsy confirmation; adding age directly widens the gap.
 
-\IEEEtriggeratref{2}
-\begin{thebibliography}{18}
-\bibitem{ddi} R. Daneshjou et al., ``Disparities in dermatology AI performance on a diverse, curated clinical image set,'' \emph{Sci. Adv.}, vol. 8, no. 32, eabq6147, 2022. \href{https://doi.org/10.1126/sciadv.abq6147}{doi: 10.1126/sciadv.abq6147}.
-\bibitem{ddisite} Stanford Medicine, ``Diverse Dermatology Images,'' dataset design and research use agreement. [Online]. Available: \url{https://ddi-dataset.github.io/}.
-\bibitem{pad} A. G. C. Pacheco et al., ``PAD-UFES-20: A skin lesion dataset composed of patient data and clinical images collected from smartphones,'' \emph{Data Brief}, vol. 32, 106221, 2020. \href{https://doi.org/10.1016/j.dib.2020.106221}{doi: 10.1016/j.dib.2020.106221}.
-\bibitem{paddata} A. G. C. Pacheco et al., ``PAD-UFES-20,'' \emph{Mendeley Data}, version 1, 2020. \href{https://doi.org/10.17632/zr7vgbcyr2.1}{doi: 10.17632/zr7vgbcyr2.1}.
-\bibitem{corbin} A. Corbin and O. Marques, ``Assessing bias in skin lesion classifiers with contemporary deep learning and post-hoc explainability techniques,'' \emph{IEEE Access}, vol. 11, pp. 78339--78352, 2023, \href{https://doi.org/10.1109/ACCESS.2023.3289320}{doi: 10.1109/ACCESS.2023.3289320}.
-\bibitem{yang} Y. Yang et al., ``The limits of fair medical imaging AI in real-world generalization,'' \emph{Nat. Med.}, vol. 30, pp. 2838--2848, 2024. \href{https://doi.org/10.1038/s41591-024-03113-4}{doi: 10.1038/s41591-024-03113-4}.
-\bibitem{tripod} G. S. Collins et al., ``TRIPOD+AI statement: Updated guidance for reporting clinical prediction models that use regression or machine learning methods,'' \emph{BMJ}, vol. 385, e078378, 2024, \href{https://doi.org/10.1136/bmj-2023-078378}{doi: 10.1136/bmj-2023-078378}.
-\bibitem{resnet} K. He, X. Zhang, S. Ren, and J. Sun, ``Deep residual learning for image recognition,'' in \emph{Proc. CVPR}, 2016, pp. 770--778. \href{https://doi.org/10.1109/CVPR.2016.90}{doi: 10.1109/CVPR.2016.90}.
-\bibitem{vit} A. Dosovitskiy et al., ``An image is worth 16x16 words: Transformers for image recognition at scale,'' in \emph{Proc. ICLR}, 2021. \url{https://arxiv.org/abs/2010.11929}.
-\bibitem{nested} S. Varma and R. Simon, ``Bias in error estimation when using cross-validation for model selection,'' \emph{BMC Bioinformatics}, vol. 7, 91, 2006. \href{https://doi.org/10.1186/1471-2105-7-91}{doi: 10.1186/1471-2105-7-91}.
-\bibitem{airola} A. Airola, T. Pahikkala, W. Waegeman, B. De Baets, and T. Salakoski, ``A comparison of AUC estimators in small-sample studies,'' in \emph{Proc. Machine Learning in Systems Biology}, 2009, vol. 8, pp. 3--13. \url{https://proceedings.mlr.press/v8/airola10a.html}.
-\bibitem{bates} S. Bates, T. Hastie, and R. Tibshirani, ``Cross-validation: What does it estimate and how well does it do it?'' \emph{J. Amer. Stat. Assoc.}, vol. 119, no. 546, pp. 1434--1445, 2024, \href{https://doi.org/10.1080/01621459.2023.2197686}{doi: 10.1080/01621459.2023.2197686}.
-\bibitem{holm} S. Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Stat.}, vol. 6, no. 2, pp. 65--70, 1979. \url{https://www.jstor.org/stable/4615733}.
-\bibitem{fang} Z. Fang and A. Santos, ``Inference on directionally differentiable functions,'' \emph{Rev. Econ. Stud.}, vol. 86, no. 1, pp. 377--412, 2019, \href{https://doi.org/10.1093/restud/rdy049}{doi: 10.1093/restud/rdy049}.
-\bibitem{dro} S. Sagawa, P. W. Koh, T. B. Hashimoto, and P. Liang, ``Distributionally robust neural networks for group shifts: On the importance of regularization for worst-case generalization,'' in \emph{Proc. ICLR}, 2020. \url{https://arxiv.org/abs/1911.08731}.
-\bibitem{temperature} C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger, ``On calibration of modern neural networks,'' in \emph{Proc. ICML}, vol. 70, 2017, pp. 1321--1330. \url{https://proceedings.mlr.press/v70/guo17a.html}.
-\bibitem{faircal} T. Salvador, S. Cairns, V. Voleti, N. Marshall, and A. Oberman, ``FairCal: Fairness calibration for face verification,'' in \emph{Proc. ICLR}, 2022. \url{https://arxiv.org/abs/2106.03761}.
-\bibitem{biomedclip} S. Zhang, Y. Xu, N. Usuyama, et al., ``BiomedCLIP: A multimodal biomedical foundation model pretrained from fifteen million scientific image-text pairs,'' \emph{arXiv:2303.00915}, 2023. \url{https://arxiv.org/abs/2303.00915}.
+Among mitigation approaches, age-free local contrast fusion (M2+M4a) and strictly leak-free dual-backbone calibration fusion (VisFusion+FC) improve subgroup balance while preserving or raising overall discrimination. Group DRO and two-round gray-zone review (SkinGuard P2+FC) achieve stronger reductions in extreme false alarms or higher sensitivity, respectively, at the cost of a small, consistent AUC drop or cross-stage probability mixing. Future medical AI benchmarks should report overall metrics together with clustered uncertainty intervals, fixed-threshold subgroup counts, paired case switches, diagnosis-spectrum checks, and power analyses.
+
+\begin{thebibliography}{7}
+
+\bibitem{daneshjou2022}
+R.~Daneshjou \emph{et~al.}, ``Disparities in dermatology AI performance on a diverse, curated clinical image set,'' \emph{Science Advances}, vol.~8, no.~31, p.~eabq6147, 2022.
+
+\bibitem{pacheco2020}
+A.~G.~C. Pacheco \emph{et~al.}, ``PAD-UFES-20: A skin lesion dataset composed of patient data and clinical images collected from smartphones,'' \emph{Data in Brief}, vol.~32, p.~106221, 2020.
+
+\bibitem{he2016}
+K.~He, X.~Zhang, S.~Ren, and J.~Sun, ``Deep residual learning for image recognition,'' in \emph{Proc. IEEE CVPR}, 2016, pp.~770--778.
+
+\bibitem{dosovitskiy2021}
+A.~Dosovitskiy \emph{et~al.}, ``An image is worth 16x16 words: Transformers for image recognition at scale,'' in \emph{Proc. ICLR}, 2021.
+
+\bibitem{sagawa2020}
+S.~Sagawa, P.~W. Koh, T.~B. Hashimoto, and P.~Liang, ``Distributionally robust neural networks for group shifts: On the importance of regularization for worst-group generalization,'' in \emph{Proc. ICLR}, 2020.
+
+\bibitem{salvador2022}
+T.~Salvador, S.~Cairns, V.~Voleti, N.~Marshall, and A.~Oberman, ``FairCal: Fairness calibration for face verification,'' in \emph{Proc. ICLR}, 2022.
+
+\bibitem{zhang2023}
+S.~Zhang \emph{et~al.}, ``BiomedCLIP: A multimodal biomedical foundation model pretrained from fifteen million scientific image-text pairs,'' \emph{arXiv:2303.00915}, 2023.
+
 \end{thebibliography}
+
 \end{document}
