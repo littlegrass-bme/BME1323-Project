@@ -1,0 +1,52 @@
+{
+  "check_1_target_completion": {
+    "status": "PASS",
+    "deleted_count": 49,
+    "expected_count": 49,
+    "remaining": []
+  },
+  "check_2_whitelist_intact": {
+    "status": "PASS",
+    "keep_count": 189,
+    "missing": [],
+    "size_changed": []
+  },
+  "check_3_entry_syntax": {
+    "status": "PASS",
+    "node_check_rc": 0
+  },
+  "check_4_zero_broken_links": {
+    "status": "PASS",
+    "tex_images": 9,
+    "broken_tex": [],
+    "md_images": 9,
+    "broken_md": []
+  },
+  "check_5_space_stats": {
+    "status": "PASS",
+    "file_bytes_released": 16680614,
+    "file_mb_released": 15.91,
+    "disk_free_before_bytes": 47888105472,
+    "disk_free_after_bytes": 47904903168,
+    "disk_free_delta_mb": 16.02,
+    "empty_dirs_removed": [
+      "deliverables/presentation/render_check_p2/BME1323_Fairness_P2_C1_E1_EN_png",
+      "deliverables/presentation/render_check_p2",
+      "deliverables/paper/figures",
+      "deliverables/paper",
+      "deliverables/ieee/presentation"
+    ]
+  },
+  "addon_bme1323_final_removed": {
+    "status": "PASS",
+    "deleted_count": 154,
+    "file_bytes_released": 32765997,
+    "file_mb_released": 31.25,
+    "disk_free_delta_mb": 31.57,
+    "remaining_keep_count": 35,
+    "remaining_keep_missing": [],
+    "remaining_keep_size_changed": []
+  },
+  "total_released_mb": 47.16,
+  "total_deleted_files": 203
+}

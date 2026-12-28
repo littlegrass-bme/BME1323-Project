@@ -1,0 +1,1924 @@
+{
+  "generated_at": "2026-12-28",
+  "scope": "deliverables",
+  "summary": {
+    "total_files": 238,
+    "keep_count": 189,
+    "keep_mb": 40.81,
+    "cleanup_count": 49,
+    "cleanup_mb": 15.91
+  },
+  "keep_dirs": [
+    "deliverables/proposal",
+    "deliverables/ieee/paper",
+    "deliverables/BME1323_FINAL"
+  ],
+  "keep_files": [
+    {
+      "path": "deliverables/BME1323_FINAL/01_作业提交/BME1323_Fairness_EN.pptx",
+      "size_bytes": 1807502,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/01_作业提交/BME1323_Final_Report_EN.pdf",
+      "size_bytes": 386174,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/01_作业提交/BME1323_Report_and_Code.zip",
+      "size_bytes": 1065981,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": false,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/02_英文汇报/BME1323_Fairness_EN_All.pdf",
+      "size_bytes": 299347,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/02_英文汇报/BME1323_Fairness_EN_Talk.pdf",
+      "size_bytes": 276011,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/02_英文汇报/BME1323_Slide_Math.pdf",
+      "size_bytes": 57456,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/02_英文汇报/BME1323_Slide_Math.tex",
+      "size_bytes": 10828,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/02_英文汇报/BME1323_答辩手册_ZH.pdf",
+      "size_bytes": 524536,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/03_中文论文/BME1323_中文论文大纲_ZH.html",
+      "size_bytes": 19273,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/03_中文论文/BME1323_中文论文大纲_ZH.md",
+      "size_bytes": 8318,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/03_中文论文/BME1323_中文论文大纲_ZH.pdf",
+      "size_bytes": 294290,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/03_中文论文/BME1323_研究报告_ZH.html",
+      "size_bytes": 1495091,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/03_中文论文/BME1323_研究报告_ZH.md",
+      "size_bytes": 38669,
+      "mtime": "2026-12-26 22:09",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/03_中文论文/BME1323_研究报告_ZH.pdf",
+      "size_bytes": 1369742,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/04_学习读本/BME1323_读懂实验_ZH.html",
+      "size_bytes": 763711,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/04_学习读本/BME1323_读懂实验_ZH.md",
+      "size_bytes": 23983,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/04_学习读本/BME1323_读懂实验_ZH.pdf",
+      "size_bytes": 945424,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PDF/fig01_cohorts.pdf",
+      "size_bytes": 63314,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PDF/fig02_validation.pdf",
+      "size_bytes": 57059,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PDF/fig03_models.pdf",
+      "size_bytes": 61178,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PDF/fig04_performance.pdf",
+      "size_bytes": 56856,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PDF/fig05_primary.pdf",
+      "size_bytes": 59150,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PDF/fig06_paired.pdf",
+      "size_bytes": 44969,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PDF/fig07_reclassified.pdf",
+      "size_bytes": 69080,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PDF/fig08_thresholds.pdf",
+      "size_bytes": 64642,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PDF/fig09_allocations.pdf",
+      "size_bytes": 59162,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PDF/fig10_diagnoses.pdf",
+      "size_bytes": 51393,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PDF/fig11_spectrum.pdf",
+      "size_bytes": 64661,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PDF/fig12_interventions.pdf",
+      "size_bytes": 63031,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PDF/fig13_group_dro.pdf",
+      "size_bytes": 48255,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PDF/fig14_input.pdf",
+      "size_bytes": 58328,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PDF/fig15_controls.pdf",
+      "size_bytes": 60190,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PDF/fig16_refits.pdf",
+      "size_bytes": 56626,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PDF/fig17_calibration.pdf",
+      "size_bytes": 60957,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PDF/fig18_preprocessing.pdf",
+      "size_bytes": 57226,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PDF/fig19_disparities.pdf",
+      "size_bytes": 57689,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PDF/fig20_skinguard_extension.pdf",
+      "size_bytes": 48113,
+      "mtime": "2026-12-26 22:08",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_300dpi/fig01_cohorts_300.png",
+      "size_bytes": 187632,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_300dpi/fig02_validation_300.png",
+      "size_bytes": 180481,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_300dpi/fig03_models_300.png",
+      "size_bytes": 223146,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_300dpi/fig04_performance_300.png",
+      "size_bytes": 260596,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_300dpi/fig05_primary_300.png",
+      "size_bytes": 293373,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_300dpi/fig06_paired_300.png",
+      "size_bytes": 181003,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_300dpi/fig07_reclassified_300.png",
+      "size_bytes": 184680,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_300dpi/fig08_thresholds_300.png",
+      "size_bytes": 213300,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_300dpi/fig09_allocations_300.png",
+      "size_bytes": 125558,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_300dpi/fig10_diagnoses_300.png",
+      "size_bytes": 65163,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_300dpi/fig11_spectrum_300.png",
+      "size_bytes": 195504,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_300dpi/fig12_interventions_300.png",
+      "size_bytes": 341392,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_300dpi/fig13_group_dro_300.png",
+      "size_bytes": 129878,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_300dpi/fig14_input_300.png",
+      "size_bytes": 200029,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_300dpi/fig15_controls_300.png",
+      "size_bytes": 225515,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_300dpi/fig16_refits_300.png",
+      "size_bytes": 103052,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_300dpi/fig17_calibration_300.png",
+      "size_bytes": 166062,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_300dpi/fig18_preprocessing_300.png",
+      "size_bytes": 165895,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_300dpi/fig19_disparities_300.png",
+      "size_bytes": 167402,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_300dpi/fig20_skinguard_extension_300.png",
+      "size_bytes": 74940,
+      "mtime": "2026-12-26 22:08",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_720dpi/fig01_cohorts.png",
+      "size_bytes": 496363,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_720dpi/fig02_validation.png",
+      "size_bytes": 486518,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_720dpi/fig03_models.png",
+      "size_bytes": 597490,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_720dpi/fig04_performance.png",
+      "size_bytes": 616173,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_720dpi/fig05_primary.png",
+      "size_bytes": 713172,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_720dpi/fig06_paired.png",
+      "size_bytes": 472885,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_720dpi/fig07_reclassified.png",
+      "size_bytes": 494538,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_720dpi/fig08_thresholds.png",
+      "size_bytes": 560139,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_720dpi/fig09_allocations.png",
+      "size_bytes": 342635,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_720dpi/fig10_diagnoses.png",
+      "size_bytes": 170952,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_720dpi/fig11_spectrum.png",
+      "size_bytes": 507492,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_720dpi/fig12_interventions.png",
+      "size_bytes": 878190,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_720dpi/fig13_group_dro.png",
+      "size_bytes": 341588,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_720dpi/fig14_input.png",
+      "size_bytes": 542503,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_720dpi/fig15_controls.png",
+      "size_bytes": 586412,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_720dpi/fig16_refits.png",
+      "size_bytes": 280593,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_720dpi/fig17_calibration.png",
+      "size_bytes": 420931,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_720dpi/fig18_preprocessing.png",
+      "size_bytes": 417497,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_720dpi/fig19_disparities.png",
+      "size_bytes": 446849,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/PNG_720dpi/fig20_skinguard_extension.png",
+      "size_bytes": 201406,
+      "mtime": "2026-12-26 22:08",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/SVG/fig01_cohorts.svg",
+      "size_bytes": 102664,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/SVG/fig02_validation.svg",
+      "size_bytes": 94149,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/SVG/fig03_models.svg",
+      "size_bytes": 109403,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/SVG/fig04_performance.svg",
+      "size_bytes": 124329,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/SVG/fig05_primary.svg",
+      "size_bytes": 128084,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/SVG/fig06_paired.svg",
+      "size_bytes": 90617,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/SVG/fig07_reclassified.svg",
+      "size_bytes": 96130,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/SVG/fig08_thresholds.svg",
+      "size_bytes": 126706,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/SVG/fig09_allocations.svg",
+      "size_bytes": 100664,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/SVG/fig10_diagnoses.svg",
+      "size_bytes": 55149,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/SVG/fig11_spectrum.svg",
+      "size_bytes": 119170,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/SVG/fig12_interventions.svg",
+      "size_bytes": 148985,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/SVG/fig13_group_dro.svg",
+      "size_bytes": 72924,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/SVG/fig14_input.svg",
+      "size_bytes": 105552,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/SVG/fig15_controls.svg",
+      "size_bytes": 116525,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/SVG/fig16_refits.svg",
+      "size_bytes": 84323,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/SVG/fig17_calibration.svg",
+      "size_bytes": 102848,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/SVG/fig18_preprocessing.svg",
+      "size_bytes": 95294,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/SVG/fig19_disparities.svg",
+      "size_bytes": 110004,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/01_英文插图/SVG/fig20_skinguard_extension.svg",
+      "size_bytes": 57594,
+      "mtime": "2026-12-26 22:08",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/02_中文流程图/PDF/fig01_cohorts_zh.pdf",
+      "size_bytes": 51877,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/02_中文流程图/PDF/fig02_validation_zh.pdf",
+      "size_bytes": 61295,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/02_中文流程图/PDF/fig03_models_zh.pdf",
+      "size_bytes": 67976,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/02_中文流程图/PNG_300dpi/fig01_cohorts_zh_300.png",
+      "size_bytes": 208667,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/02_中文流程图/PNG_300dpi/fig02_validation_zh_300.png",
+      "size_bytes": 197944,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/02_中文流程图/PNG_300dpi/fig03_models_zh_300.png",
+      "size_bytes": 225575,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/02_中文流程图/PNG_720dpi/fig01_cohorts_zh.png",
+      "size_bytes": 532765,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/02_中文流程图/PNG_720dpi/fig02_validation_zh.png",
+      "size_bytes": 475304,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/02_中文流程图/PNG_720dpi/fig03_models_zh.png",
+      "size_bytes": 571749,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/02_中文流程图/SVG/fig01_cohorts_zh.svg",
+      "size_bytes": 106269,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/02_中文流程图/SVG/fig02_validation_zh.svg",
+      "size_bytes": 114097,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/02_中文流程图/SVG/fig03_models_zh.svg",
+      "size_bytes": 137213,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/03_数据与脚本/README.md",
+      "size_bytes": 3938,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/03_数据与脚本/redraw.py",
+      "size_bytes": 1739,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/03_数据与脚本/requirements-figures.txt",
+      "size_bytes": 46,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/03_数据与脚本/results/figure_atlas.tex",
+      "size_bytes": 11947,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/03_数据与脚本/results/paired_workflows.tex",
+      "size_bytes": 2261,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/03_数据与脚本/results/results.json",
+      "size_bytes": 714940,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/03_数据与脚本/results/tables/calibration.csv",
+      "size_bytes": 1227,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/03_数据与脚本/results/tables/empirical_check.csv",
+      "size_bytes": 4753,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/03_数据与脚本/results/tables/endpoint_counts.csv",
+      "size_bytes": 16308,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/03_数据与脚本/results/tables/group_calibration.csv",
+      "size_bytes": 13938,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/03_数据与脚本/results/tables/models.csv",
+      "size_bytes": 20012,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/03_数据与脚本/results/tables/paired.csv",
+      "size_bytes": 65876,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/03_数据与脚本/results/tables/planning.csv",
+      "size_bytes": 1290,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/03_数据与脚本/results/tables/preprocessing.csv",
+      "size_bytes": 9027,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/03_数据与脚本/results/tables/refits.csv",
+      "size_bytes": 20113,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/03_数据与脚本/results/tables/threshold_secondary.csv",
+      "size_bytes": 33610,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/03_数据与脚本/results/tables/thresholds.csv",
+      "size_bytes": 23457,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/03_数据与脚本/src/fairness/palette.py",
+      "size_bytes": 600,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/03_数据与脚本/src/ieee/figures.py",
+      "size_bytes": 38442,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/03_数据与脚本/src/ieee/sheet.py",
+      "size_bytes": 6648,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/03_数据与脚本/src/ieee/tables.py",
+      "size_bytes": 6654,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/04_制图参考/BME1323_IEEE制图与英文写作指南_ZH.md",
+      "size_bytes": 22329,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/04_制图参考/BME1323_IEEE制图与英文写作指南_ZH.pdf",
+      "size_bytes": 549600,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/04_制图参考/IEEE_参考图实测.csv",
+      "size_bytes": 2903,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/BME1323_Figure_Atlas_EN.pdf",
+      "size_bytes": 1103269,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/BME1323_Methods_EN_ZH.pdf",
+      "size_bytes": 357929,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/05_图表与制图/figure_index.json",
+      "size_bytes": 23331,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/06_复审记录/BME1323_复审与复现实验_ZH.html",
+      "size_bytes": 56416,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/06_复审记录/BME1323_复审与复现实验_ZH.md",
+      "size_bytes": 30176,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/06_复审记录/BME1323_复审与复现实验_ZH.pdf",
+      "size_bytes": 616657,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/06_复审记录/holm_families.csv",
+      "size_bytes": 7601,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/06_复审记录/PAD_补充分析/age_changes.csv",
+      "size_bytes": 1612,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/06_复审记录/PAD_补充分析/age_encoding.csv",
+      "size_bytes": 1691,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/06_复审记录/PAD_补充分析/BME1323_PAD补充核查_ZH.html",
+      "size_bytes": 16113,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/06_复审记录/PAD_补充分析/BME1323_PAD补充核查_ZH.md",
+      "size_bytes": 5416,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/06_复审记录/PAD_补充分析/BME1323_PAD补充核查_ZH.pdf",
+      "size_bytes": 253681,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/06_复审记录/PAD_补充分析/details.json",
+      "size_bytes": 5720,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/06_复审记录/PAD_补充分析/pad_sensitivity.py",
+      "size_bytes": 12305,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/06_复审记录/PAD_补充分析/patient_changes.csv",
+      "size_bytes": 1033,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/06_复审记录/PAD_补充分析/patient_weighting.csv",
+      "size_bytes": 1792,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/06_复审记录/verification.json",
+      "size_bytes": 38194,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/06_复审记录/课程要求核对.md",
+      "size_bytes": 5930,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/index.html",
+      "size_bytes": 34365,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/README.md",
+      "size_bytes": 3401,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_FINAL/SHA256SUMS.txt",
+      "size_bytes": 18720,
+      "mtime": "2026-12-17 00:35",
+      "git_tracked": true,
+      "category": "A-归档快照(默认保留)",
+      "reason": "153/154 受 Git 跟踪的 12/16 冻结归档目录，默认保留；如用户确认可另行归档/移除"
+    },
+    {
+      "path": "deliverables/BME1323_答辩与统计问答手册_ZH.md",
+      "size_bytes": 16247,
+      "mtime": "2026-12-27 02:50",
+      "git_tracked": true,
+      "category": "A-最终交付物",
+      "reason": "最新受 Git 跟踪的中文底稿与答辩/统计说明文档"
+    },
+    {
+      "path": "deliverables/BME1323_论文中文底稿_带图版.md",
+      "size_bytes": 37246,
+      "mtime": "2026-12-28 22:04",
+      "git_tracked": true,
+      "category": "A-最终交付物",
+      "reason": "最新受 Git 跟踪的中文底稿与答辩/统计说明文档"
+    },
+    {
+      "path": "deliverables/BME1323_项目说明与统计补足_ZH.md",
+      "size_bytes": 24766,
+      "mtime": "2026-12-27 01:44",
+      "git_tracked": true,
+      "category": "A-最终交付物",
+      "reason": "最新受 Git 跟踪的中文底稿与答辩/统计说明文档"
+    },
+    {
+      "path": "deliverables/ieee/paper/BME1323_Final_Report_EN.pdf",
+      "size_bytes": 385589,
+      "mtime": "2026-12-16 22:12",
+      "git_tracked": true,
+      "category": "A-最终交付物",
+      "reason": "最新英文 IEEE 论文终稿源码、图件或 22:15 打包的 Overleaf 上传包"
+    },
+    {
+      "path": "deliverables/ieee/paper/figures/Fig01_cohorts.pdf",
+      "size_bytes": 65264,
+      "mtime": "2026-12-27 01:31",
+      "git_tracked": true,
+      "category": "A-最终交付物",
+      "reason": "最新英文 IEEE 论文终稿源码、图件或 22:15 打包的 Overleaf 上传包"
+    },
+    {
+      "path": "deliverables/ieee/paper/figures/Fig02_nested_cv.pdf",
+      "size_bytes": 62157,
+      "mtime": "2026-12-27 01:31",
+      "git_tracked": true,
+      "category": "A-最终交付物",
+      "reason": "最新英文 IEEE 论文终稿源码、图件或 22:15 打包的 Overleaf 上传包"
+    },
+    {
+      "path": "deliverables/ieee/paper/figures/Fig03_mainline_configurations.pdf",
+      "size_bytes": 70596,
+      "mtime": "2026-12-27 01:31",
+      "git_tracked": true,
+      "category": "A-最终交付物",
+      "reason": "最新英文 IEEE 论文终稿源码、图件或 22:15 打包的 Overleaf 上传包"
+    },
+    {
+      "path": "deliverables/ieee/paper/figures/Fig04_skinguard_pipeline.pdf",
+      "size_bytes": 75436,
+      "mtime": "2026-12-27 01:31",
+      "git_tracked": true,
+      "category": "A-最终交付物",
+      "reason": "最新英文 IEEE 论文终稿源码、图件或 22:15 打包的 Overleaf 上传包"
+    },
+    {
+      "path": "deliverables/ieee/paper/figures/Fig05_ddi_skin_sensitivity.pdf",
+      "size_bytes": 45233,
+      "mtime": "2026-12-27 01:31",
+      "git_tracked": true,
+      "category": "A-最终交付物",
+      "reason": "最新英文 IEEE 论文终稿源码、图件或 22:15 打包的 Overleaf 上传包"
+    },
+    {
+      "path": "deliverables/ieee/paper/figures/Fig06_ddi_skinguard_tradeoff.pdf",
+      "size_bytes": 48024,
+      "mtime": "2026-12-27 01:31",
+      "git_tracked": true,
+      "category": "A-最终交付物",
+      "reason": "最新英文 IEEE 论文终稿源码、图件或 22:15 打包的 Overleaf 上传包"
+    },
+    {
+      "path": "deliverables/ieee/paper/figures/Fig07_pad_age_specificity.pdf",
+      "size_bytes": 48101,
+      "mtime": "2026-12-27 01:31",
+      "git_tracked": true,
+      "category": "A-最终交付物",
+      "reason": "最新英文 IEEE 论文终稿源码、图件或 22:15 打包的 Overleaf 上传包"
+    },
+    {
+      "path": "deliverables/ieee/paper/figures/Fig08_pad_benign_spectrum.pdf",
+      "size_bytes": 45957,
+      "mtime": "2026-12-27 01:31",
+      "git_tracked": true,
+      "category": "A-最终交付物",
+      "reason": "最新英文 IEEE 论文终稿源码、图件或 22:15 打包的 Overleaf 上传包"
+    },
+    {
+      "path": "deliverables/ieee/paper/figures/Fig09_pad_10split_stability.pdf",
+      "size_bytes": 49578,
+      "mtime": "2026-12-27 01:31",
+      "git_tracked": true,
+      "category": "A-最终交付物",
+      "reason": "最新英文 IEEE 论文终稿源码、图件或 22:15 打包的 Overleaf 上传包"
+    },
+    {
+      "path": "deliverables/ieee/paper/IEEEtran.cls",
+      "size_bytes": 276162,
+      "mtime": "2026-12-16 21:30",
+      "git_tracked": true,
+      "category": "A-最终交付物",
+      "reason": "最新英文 IEEE 论文终稿源码、图件或 22:15 打包的 Overleaf 上传包"
+    },
+    {
+      "path": "deliverables/ieee/paper/main.tex",
+      "size_bytes": 43340,
+      "mtime": "2026-12-28 22:04",
+      "git_tracked": true,
+      "category": "A-最终交付物",
+      "reason": "最新英文 IEEE 论文终稿源码、图件或 22:15 打包的 Overleaf 上传包"
+    },
+    {
+      "path": "deliverables/ieee/paper.zip",
+      "size_bytes": 956533,
+      "mtime": "2026-12-28 22:15",
+      "git_tracked": false,
+      "category": "A-最终交付物",
+      "reason": "最新英文 IEEE 论文终稿源码、图件或 22:15 打包的 Overleaf 上传包"
+    },
+    {
+      "path": "deliverables/presentation/BME1323_8min_PPT大纲与讲稿_ZH.md",
+      "size_bytes": 17629,
+      "mtime": "2026-12-28 22:04",
+      "git_tracked": true,
+      "category": "A-最终交付物",
+      "reason": "最新 12/28 答辩 PPT 与中英文讲稿"
+    },
+    {
+      "path": "deliverables/presentation/BME1323_Fairness_P2_C1_E1_EN.pptx",
+      "size_bytes": 2573440,
+      "mtime": "2026-12-28 22:05",
+      "git_tracked": true,
+      "category": "A-最终交付物",
+      "reason": "最新 12/28 答辩 PPT 与中英文讲稿"
+    },
+    {
+      "path": "deliverables/proposal/BME1323_Fall2026_Rubric_for_Project_Proposal_Report.pdf",
+      "size_bytes": 418179,
+      "mtime": "2026-12-14 14:03",
+      "git_tracked": false,
+      "category": "A-硬性保护",
+      "reason": "用户明确要求不动 deliverables/proposal/"
+    },
+    {
+      "path": "deliverables/proposal/BME1323_Pilot_Proposal_EN - 副本.md",
+      "size_bytes": 23554,
+      "mtime": "2026-12-08 19:47",
+      "git_tracked": false,
+      "category": "A-硬性保护",
+      "reason": "用户明确要求不动 deliverables/proposal/"
+    },
+    {
+      "path": "deliverables/proposal/BME1323_Pilot_Proposal_EN.md",
+      "size_bytes": 19981,
+      "mtime": "2026-12-08 19:49",
+      "git_tracked": true,
+      "category": "A-硬性保护",
+      "reason": "用户明确要求不动 deliverables/proposal/"
+    },
+    {
+      "path": "deliverables/proposal/BME1323_Pilot_Proposal_IEEE_Polished/figures/extended_roadmap.pdf",
+      "size_bytes": 88863,
+      "mtime": "2026-12-08 20:55",
+      "git_tracked": false,
+      "category": "A-硬性保护",
+      "reason": "用户明确要求不动 deliverables/proposal/"
+    },
+    {
+      "path": "deliverables/proposal/BME1323_Pilot_Proposal_IEEE_Polished/figures/prop_fig1_ddi_pilot_en.png",
+      "size_bytes": 439285,
+      "mtime": "2026-12-08 21:00",
+      "git_tracked": false,
+      "category": "A-硬性保护",
+      "reason": "用户明确要求不动 deliverables/proposal/"
+    },
+    {
+      "path": "deliverables/proposal/BME1323_Pilot_Proposal_IEEE_Polished/figures/prop_fig2_spectrum_confounding_en.png",
+      "size_bytes": 263732,
+      "mtime": "2026-12-14 14:11",
+      "git_tracked": false,
+      "category": "A-硬性保护",
+      "reason": "用户明确要求不动 deliverables/proposal/"
+    },
+    {
+      "path": "deliverables/proposal/BME1323_Pilot_Proposal_IEEE_Polished/IEEEtran.cls",
+      "size_bytes": 276162,
+      "mtime": "2026-12-08 21:00",
+      "git_tracked": false,
+      "category": "A-硬性保护",
+      "reason": "用户明确要求不动 deliverables/proposal/"
+    },
+    {
+      "path": "deliverables/proposal/BME1323_Pilot_Proposal_IEEE_Polished/main.tex",
+      "size_bytes": 20811,
+      "mtime": "2026-12-14 14:21",
+      "git_tracked": false,
+      "category": "A-硬性保护",
+      "reason": "用户明确要求不动 deliverables/proposal/"
+    },
+    {
+      "path": "deliverables/proposal/BME1323_Pilot_Proposal_IEEE_Polished/README.txt",
+      "size_bytes": 872,
+      "mtime": "2026-12-08 21:00",
+      "git_tracked": false,
+      "category": "A-硬性保护",
+      "reason": "用户明确要求不动 deliverables/proposal/"
+    },
+    {
+      "path": "deliverables/proposal/BME1323_Pilot_Proposal_ZH.md",
+      "size_bytes": 18457,
+      "mtime": "2026-12-08 19:39",
+      "git_tracked": true,
+      "category": "A-硬性保护",
+      "reason": "用户明确要求不动 deliverables/proposal/"
+    },
+    {
+      "path": "deliverables/proposal/BME1323_Research_Roadmap_Editable.pptx",
+      "size_bytes": 27174,
+      "mtime": "2026-12-08 20:55",
+      "git_tracked": false,
+      "category": "A-硬性保护",
+      "reason": "用户明确要求不动 deliverables/proposal/"
+    },
+    {
+      "path": "deliverables/proposal/Evaluating_and_Improving_Demographic_Fairness_in_Benign_and_Malignant_Skin_Lesion_Classification.zip",
+      "size_bytes": 816497,
+      "mtime": "2026-12-14 14:24",
+      "git_tracked": false,
+      "category": "A-硬性保护",
+      "reason": "用户明确要求不动 deliverables/proposal/"
+    },
+    {
+      "path": "deliverables/proposal/figures/extended_roadmap.png",
+      "size_bytes": 903408,
+      "mtime": "2026-12-08 19:46",
+      "git_tracked": false,
+      "category": "A-硬性保护",
+      "reason": "用户明确要求不动 deliverables/proposal/"
+    },
+    {
+      "path": "deliverables/proposal/figures/prop_fig1_ddi_pilot_en.png",
+      "size_bytes": 439285,
+      "mtime": "2026-12-07 23:23",
+      "git_tracked": true,
+      "category": "A-硬性保护",
+      "reason": "用户明确要求不动 deliverables/proposal/"
+    },
+    {
+      "path": "deliverables/proposal/figures/prop_fig2_spectrum_confounding_en.png",
+      "size_bytes": 263732,
+      "mtime": "2026-12-14 14:11",
+      "git_tracked": true,
+      "category": "A-硬性保护",
+      "reason": "用户明确要求不动 deliverables/proposal/"
+    },
+    {
+      "path": "deliverables/proposal/figures/prop_fig3_mitigation_tradeoff_en.png",
+      "size_bytes": 328114,
+      "mtime": "2026-12-07 23:23",
+      "git_tracked": true,
+      "category": "A-硬性保护",
+      "reason": "用户明确要求不动 deliverables/proposal/"
+    },
+    {
+      "path": "deliverables/proposal/Mengyao_Dai_2024591034_Project_Proposal_Report.pdf",
+      "size_bytes": 833960,
+      "mtime": "2026-12-14 14:24",
+      "git_tracked": false,
+      "category": "A-硬性保护",
+      "reason": "用户明确要求不动 deliverables/proposal/"
+    }
+  ],
+  "cleanup_candidates": [
+    {
+      "path": "deliverables/BME1323_Final_Report_and_Code.zip",
+      "size_bytes": 895726,
+      "mtime": "2026-12-16 15:16",
+      "git_tracked": false,
+      "category": "B1-旧打包残留",
+      "reason": "2026-12-16 早期打包压缩包，未受 Git 跟踪"
+    },
+    {
+      "path": "deliverables/BME1323_全库审计与收尾建议_ZH.html",
+      "size_bytes": 49603,
+      "mtime": "2026-12-16 15:47",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/BME1323_全库审计与收尾建议_ZH.md",
+      "size_bytes": 26582,
+      "mtime": "2026-12-16 15:47",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/BME1323_全库审计与收尾建议_ZH.pdf",
+      "size_bytes": 592738,
+      "mtime": "2026-12-16 15:47",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/BME1323_本科生项目读本_ZH.html",
+      "size_bytes": 109200,
+      "mtime": "2026-12-16 15:36",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/BME1323_本科生项目读本_ZH.md",
+      "size_bytes": 31146,
+      "mtime": "2026-12-16 15:36",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/BME1323_本科生项目读本_ZH.pdf",
+      "size_bytes": 737824,
+      "mtime": "2026-12-16 15:36",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/BME1323_项目总览与论文底稿_ZH.html",
+      "size_bytes": 96710,
+      "mtime": "2026-12-16 15:08",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/BME1323_项目总览与论文底稿_ZH.md",
+      "size_bytes": 34211,
+      "mtime": "2026-12-26 19:39",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/BME1323_项目总览与论文底稿_ZH.pdf",
+      "size_bytes": 719016,
+      "mtime": "2026-12-16 15:08",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/ieee/BME1323_Figure_Atlas_EN.pdf",
+      "size_bytes": 1103659,
+      "mtime": "2026-12-16 22:06",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/ieee/BME1323_IEEE制图与英文写作指南_ZH.html",
+      "size_bytes": 42353,
+      "mtime": "2026-12-16 22:44",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/ieee/BME1323_IEEE制图与英文写作指南_ZH.md",
+      "size_bytes": 21968,
+      "mtime": "2026-12-16 22:40",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/ieee/BME1323_IEEE制图与英文写作指南_ZH.pdf",
+      "size_bytes": 546963,
+      "mtime": "2026-12-16 22:44",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/ieee/BME1323_复审与复现实验_ZH.md",
+      "size_bytes": 13062,
+      "mtime": "2026-12-16 23:01",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/ieee/BME1323_研究报告_ZH.html",
+      "size_bytes": 1494600,
+      "mtime": "2026-12-16 22:16",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/ieee/BME1323_研究报告_ZH.md",
+      "size_bytes": 34998,
+      "mtime": "2026-12-16 22:55",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/ieee/BME1323_研究报告_ZH.pdf",
+      "size_bytes": 1365874,
+      "mtime": "2026-12-16 22:16",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/ieee/BME1323_答辩手册_ZH.html",
+      "size_bytes": 26745,
+      "mtime": "2026-12-16 22:33",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/ieee/BME1323_答辩手册_ZH.md",
+      "size_bytes": 13453,
+      "mtime": "2026-12-16 22:33",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/ieee/BME1323_答辩手册_ZH.pdf",
+      "size_bytes": 524536,
+      "mtime": "2026-12-16 22:33",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/ieee/BME1323_读懂实验_ZH.html",
+      "size_bytes": 763693,
+      "mtime": "2026-12-16 22:21",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/ieee/BME1323_读懂实验_ZH.md",
+      "size_bytes": 23864,
+      "mtime": "2026-12-16 22:55",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/ieee/BME1323_读懂实验_ZH.pdf",
+      "size_bytes": 944180,
+      "mtime": "2026-12-16 22:21",
+      "git_tracked": false,
+      "category": "B3-旧版衍生文档导出",
+      "reason": "2026-12-16 早期中文衍生报告/读本/HTML/PDF 副本，未受 Git 跟踪，早于 12/27-12/28 终稿"
+    },
+    {
+      "path": "deliverables/ieee/presentation/BME1323_Fairness_EN.pptx",
+      "size_bytes": 1807576,
+      "mtime": "2026-12-16 21:41",
+      "git_tracked": false,
+      "category": "B2-旧版PPT目录",
+      "reason": "2026-12-16 早期英文 PPT 与 PDF，已被 deliverables/presentation/ 替代，未受 Git 跟踪"
+    },
+    {
+      "path": "deliverables/ieee/presentation/BME1323_Fairness_EN_All.pdf",
+      "size_bytes": 299464,
+      "mtime": "2026-12-16 21:42",
+      "git_tracked": false,
+      "category": "B2-旧版PPT目录",
+      "reason": "2026-12-16 早期英文 PPT 与 PDF，已被 deliverables/presentation/ 替代，未受 Git 跟踪"
+    },
+    {
+      "path": "deliverables/ieee/presentation/BME1323_Fairness_EN_Talk.pdf",
+      "size_bytes": 276106,
+      "mtime": "2026-12-16 21:42",
+      "git_tracked": false,
+      "category": "B2-旧版PPT目录",
+      "reason": "2026-12-16 早期英文 PPT 与 PDF，已被 deliverables/presentation/ 替代，未受 Git 跟踪"
+    },
+    {
+      "path": "deliverables/ieee/presentation/BME1323_Slide_Math.pdf",
+      "size_bytes": 57394,
+      "mtime": "2026-12-16 21:37",
+      "git_tracked": false,
+      "category": "B2-旧版PPT目录",
+      "reason": "2026-12-16 早期英文 PPT 与 PDF，已被 deliverables/presentation/ 替代，未受 Git 跟踪"
+    },
+    {
+      "path": "deliverables/ieee/presentation/BME1323_Slide_Math.tex",
+      "size_bytes": 10768,
+      "mtime": "2026-12-16 22:11",
+      "git_tracked": false,
+      "category": "B2-旧版PPT目录",
+      "reason": "2026-12-16 早期英文 PPT 与 PDF，已被 deliverables/presentation/ 替代，未受 Git 跟踪"
+    },
+    {
+      "path": "deliverables/paper/BME1323_Final_Report_EN.pdf",
+      "size_bytes": 262070,
+      "mtime": "2026-12-16 14:27",
+      "git_tracked": false,
+      "category": "B2-旧版论文目录",
+      "reason": "2026-12-08/12-16 早期英文论文草稿，已被 deliverables/ieee/paper/ 替代，未受 Git 跟踪"
+    },
+    {
+      "path": "deliverables/paper/figures/flow02_validation_EN.pdf",
+      "size_bytes": 53969,
+      "mtime": "2026-12-16 12:09",
+      "git_tracked": false,
+      "category": "B2-旧版论文目录",
+      "reason": "2026-12-08/12-16 早期英文论文草稿，已被 deliverables/ieee/paper/ 替代，未受 Git 跟踪"
+    },
+    {
+      "path": "deliverables/paper/figures/flow03_disparity_EN.pdf",
+      "size_bytes": 60223,
+      "mtime": "2026-12-16 12:09",
+      "git_tracked": false,
+      "category": "B2-旧版论文目录",
+      "reason": "2026-12-08/12-16 早期英文论文草稿，已被 deliverables/ieee/paper/ 替代，未受 Git 跟踪"
+    },
+    {
+      "path": "deliverables/paper/figures/model_gaps.pdf",
+      "size_bytes": 59034,
+      "mtime": "2026-12-16 12:10",
+      "git_tracked": false,
+      "category": "B2-旧版论文目录",
+      "reason": "2026-12-08/12-16 早期英文论文草稿，已被 deliverables/ieee/paper/ 替代，未受 Git 跟踪"
+    },
+    {
+      "path": "deliverables/paper/IEEEtran.cls",
+      "size_bytes": 276162,
+      "mtime": "2026-12-08 21:00",
+      "git_tracked": false,
+      "category": "B2-旧版论文目录",
+      "reason": "2026-12-08/12-16 早期英文论文草稿，已被 deliverables/ieee/paper/ 替代，未受 Git 跟踪"
+    },
+    {
+      "path": "deliverables/paper/main.tex",
+      "size_bytes": 29973,
+      "mtime": "2026-12-16 14:27",
+      "git_tracked": false,
+      "category": "B2-旧版论文目录",
+      "reason": "2026-12-08/12-16 早期英文论文草稿，已被 deliverables/ieee/paper/ 替代，未受 Git 跟踪"
+    },
+    {
+      "path": "deliverables/presentation/render_check_p2/BME1323_Fairness_P2_C1_E1_EN.pdf",
+      "size_bytes": 919304,
+      "mtime": "2026-12-28 20:40",
+      "git_tracked": false,
+      "category": "B1-临时渲染缓存",
+      "reason": "旧版 PPT (20:40) 转出的 PDF 与 13 张 PNG 预览缓存，可由新 PPT 重新导出"
+    },
+    {
+      "path": "deliverables/presentation/render_check_p2/BME1323_Fairness_P2_C1_E1_EN_png/slide_01.png",
+      "size_bytes": 55778,
+      "mtime": "2026-12-28 20:40",
+      "git_tracked": false,
+      "category": "B1-临时渲染缓存",
+      "reason": "旧版 PPT (20:40) 转出的 PDF 与 13 张 PNG 预览缓存，可由新 PPT 重新导出"
+    },
+    {
+      "path": "deliverables/presentation/render_check_p2/BME1323_Fairness_P2_C1_E1_EN_png/slide_02.png",
+      "size_bytes": 643110,
+      "mtime": "2026-12-28 20:40",
+      "git_tracked": false,
+      "category": "B1-临时渲染缓存",
+      "reason": "旧版 PPT (20:40) 转出的 PDF 与 13 张 PNG 预览缓存，可由新 PPT 重新导出"
+    },
+    {
+      "path": "deliverables/presentation/render_check_p2/BME1323_Fairness_P2_C1_E1_EN_png/slide_03.png",
+      "size_bytes": 204033,
+      "mtime": "2026-12-28 20:40",
+      "git_tracked": false,
+      "category": "B1-临时渲染缓存",
+      "reason": "旧版 PPT (20:40) 转出的 PDF 与 13 张 PNG 预览缓存，可由新 PPT 重新导出"
+    },
+    {
+      "path": "deliverables/presentation/render_check_p2/BME1323_Fairness_P2_C1_E1_EN_png/slide_04.png",
+      "size_bytes": 290572,
+      "mtime": "2026-12-28 20:40",
+      "git_tracked": false,
+      "category": "B1-临时渲染缓存",
+      "reason": "旧版 PPT (20:40) 转出的 PDF 与 13 张 PNG 预览缓存，可由新 PPT 重新导出"
+    },
+    {
+      "path": "deliverables/presentation/render_check_p2/BME1323_Fairness_P2_C1_E1_EN_png/slide_05.png",
+      "size_bytes": 146975,
+      "mtime": "2026-12-28 20:40",
+      "git_tracked": false,
+      "category": "B1-临时渲染缓存",
+      "reason": "旧版 PPT (20:40) 转出的 PDF 与 13 张 PNG 预览缓存，可由新 PPT 重新导出"
+    },
+    {
+      "path": "deliverables/presentation/render_check_p2/BME1323_Fairness_P2_C1_E1_EN_png/slide_06.png",
+      "size_bytes": 152715,
+      "mtime": "2026-12-28 20:40",
+      "git_tracked": false,
+      "category": "B1-临时渲染缓存",
+      "reason": "旧版 PPT (20:40) 转出的 PDF 与 13 张 PNG 预览缓存，可由新 PPT 重新导出"
+    },
+    {
+      "path": "deliverables/presentation/render_check_p2/BME1323_Fairness_P2_C1_E1_EN_png/slide_07.png",
+      "size_bytes": 149024,
+      "mtime": "2026-12-28 20:40",
+      "git_tracked": false,
+      "category": "B1-临时渲染缓存",
+      "reason": "旧版 PPT (20:40) 转出的 PDF 与 13 张 PNG 预览缓存，可由新 PPT 重新导出"
+    },
+    {
+      "path": "deliverables/presentation/render_check_p2/BME1323_Fairness_P2_C1_E1_EN_png/slide_08.png",
+      "size_bytes": 160407,
+      "mtime": "2026-12-28 20:40",
+      "git_tracked": false,
+      "category": "B1-临时渲染缓存",
+      "reason": "旧版 PPT (20:40) 转出的 PDF 与 13 张 PNG 预览缓存，可由新 PPT 重新导出"
+    },
+    {
+      "path": "deliverables/presentation/render_check_p2/BME1323_Fairness_P2_C1_E1_EN_png/slide_09.png",
+      "size_bytes": 188656,
+      "mtime": "2026-12-28 20:40",
+      "git_tracked": false,
+      "category": "B1-临时渲染缓存",
+      "reason": "旧版 PPT (20:40) 转出的 PDF 与 13 张 PNG 预览缓存，可由新 PPT 重新导出"
+    },
+    {
+      "path": "deliverables/presentation/render_check_p2/BME1323_Fairness_P2_C1_E1_EN_png/slide_10.png",
+      "size_bytes": 93021,
+      "mtime": "2026-12-28 20:40",
+      "git_tracked": false,
+      "category": "B1-临时渲染缓存",
+      "reason": "旧版 PPT (20:40) 转出的 PDF 与 13 张 PNG 预览缓存，可由新 PPT 重新导出"
+    },
+    {
+      "path": "deliverables/presentation/render_check_p2/BME1323_Fairness_P2_C1_E1_EN_png/slide_11.png",
+      "size_bytes": 99996,
+      "mtime": "2026-12-28 20:40",
+      "git_tracked": false,
+      "category": "B1-临时渲染缓存",
+      "reason": "旧版 PPT (20:40) 转出的 PDF 与 13 张 PNG 预览缓存，可由新 PPT 重新导出"
+    },
+    {
+      "path": "deliverables/presentation/render_check_p2/BME1323_Fairness_P2_C1_E1_EN_png/slide_12.png",
+      "size_bytes": 91028,
+      "mtime": "2026-12-28 20:40",
+      "git_tracked": false,
+      "category": "B1-临时渲染缓存",
+      "reason": "旧版 PPT (20:40) 转出的 PDF 与 13 张 PNG 预览缓存，可由新 PPT 重新导出"
+    },
+    {
+      "path": "deliverables/presentation/render_check_p2/BME1323_Fairness_P2_C1_E1_EN_png/slide_13.png",
+      "size_bytes": 80552,
+      "mtime": "2026-12-28 20:40",
+      "git_tracked": false,
+      "category": "B1-临时渲染缓存",
+      "reason": "旧版 PPT (20:40) 转出的 PDF 与 13 张 PNG 预览缓存，可由新 PPT 重新导出"
+    }
+  ]
+}

@@ -35,7 +35,7 @@
 
 **中文讲稿**
 
-大家好，我是戴梦瑶。我做的课题是皮肤癌筛查 AI 在肤色和年龄上的公平性分析。平时评价模型一般看准确率或者 AUC，但是实际应用的时候必须要划一条固定的阈值来决定良性和恶性。所以我想探究阈值固定了以后，不同肤色和年龄人群的错判情况怎么样，以及应该怎么去评价他们的公平性问题。
+大家好，我是戴梦瑶。我做的课题是皮肤癌筛查 AI 在肤色和年龄上的公平性分析。平时评价模型一般看准确率或者 AUC，但是实际应用的时候必须要划一条固定的阈值来决定良性和恶性。所以我想看看，阈值固定下来以后，不同肤色和年龄人群的错判情况怎么样，又该怎么去评价公平性。
 
 **英文讲稿**
 
@@ -54,11 +54,11 @@ Hello everyone, I'm Mengyao Dai. My project audits skin-tone and age fairness in
 
 **中文讲稿**
 
-这次我选择了两套公开临床照片数据集。左边是 DDI 肤色数据集，一共有 651 张照片，分为浅、中、深这三种肤色。这里我主要关注的是敏感度，也就是真正的恶性癌症能够查出多少，越高越好，因为漏诊会耽误治疗。右边是 PAD 年龄数据集，一共有 1,224 个病灶，我按照 50 岁和 65 岁给它分成了三个年龄组。这里我主要看的是特异度，也就是真正的良性能够找出来多少，同样也是越高越好，因为老年人常见的老年斑形状不太规则，容易被误报为癌症，让病人白白被送去做侵入性的活检。
+这次我选择了两套公开临床照片数据集。左边是 DDI 肤色数据集，一共有 651 张照片，分为浅、中、深这三种肤色。这里我主要看敏感度，也就是真正的恶性病变能查出多少，越高越好，不然漏诊会耽误治疗。右边是 PAD 年龄数据集，排除 12 个跨访视年龄冲突病灶后一共是 1,224 个病灶，我按 50 岁和 65 岁分成三个年龄组。这里我主要看特异度，也就是真正的良性能识别出多少，同样越高越好，因为老年人常见的老年斑形状不太规则，容易被误报成癌症，让病人白白去做侵入性活检。
 
 **英文讲稿**
 
-I use two public clinical photo datasets. Left is DDI, with 651 photos across three skin tones; I track sensitivity (higher is better) because missed cancers delay treatment. Right is PAD-UFES-20, with 1,224 lesions across three age groups; I track specificity (higher is better) because keratoses in older adults trigger unnecessary biopsies.
+I use two public clinical photo datasets. Left is DDI, with 651 photos across three skin tones; I track sensitivity (higher is better) because missed cancers delay treatment. Right is PAD-UFES-20, with 1,224 lesions after excluding 12 age-conflict cases across three age groups; I track specificity (higher is better) because keratoses in older adults trigger unnecessary biopsies.
 
 **提词卡**：DDI (651 photos, sensitivity ↑) | PAD (1,224 lesions, specificity ↑)
 
@@ -72,7 +72,7 @@ I use two public clinical photo datasets. Left is DDI, with 651 photos across th
 
 **中文讲稿**
 
-这里是我的数据分析方法。第一就是分析单位：由于 DDI 没有患者编号，所以我是按图像分析的；而 PAD 有编号，所以全都是以患者为单位，内层和外层打包的时候都确保同一个患者在同一折里面，防止泄露。第二，我用的是 5×4 嵌套交叉验证，外层的 5 折留着做测试，内层的 4 折调参，并且在良性样本里取特异度不低于 80% 的最低分数用作阈值，测试折不参与调参。第三，统计工具上，95% 置信区间用 5 万次 Bootstrap 进行重抽样，配对以及组间的对比用精确 McNemar 检验和 Fisher 精确检验，多模型的比较用了 Holm 校正。
+这里是我的数据分析方法。第一就是分析单位：由于 DDI 没有患者编号，所以我是按图像分析的；而 PAD 有患者编号，所以按患者来划分，内层和外层都确保同一个患者的照片在同一折里，防止数据泄露。第二，我用的是 5×4 嵌套交叉验证，外层的 5 折留着做测试，内层的 4 折调参，并且在良性样本里取特异度不低于 80% 的最低分数用作阈值，测试折不参与调参。第三是统计检验：我用 5 万次 Bootstrap 算 95% 置信区间，配对比较用 McNemar 检验，组间比较用 Fisher 精确检验，多模型比较再做 Holm 校正。
 
 **英文讲稿**
 
@@ -90,7 +90,7 @@ Three steps ensure valid evaluation: image-level splits on DDI and patient-group
 
 **中文讲稿**
 
-左边是五个我用到的基础模块。M1 是普通的 24 维全局颜色逻辑回归，M2 在它的基础上增加了 12 种局部对比度特征，M3a 把这 36 个特征喂给随机森林，M4a 和 M4b 分别是冻结主干的 ResNet-50 和 ViT-B/16，在顶层训练 L2 逻辑回归头。中间是在 DDI 上跑了 4 个主线，再加上我自己设计的 SkinGuard 工作流。最右边是在 PAD 上分析年龄，额外加了把手工特征和深度特征拼接的方法，以及给最差亚组增加权重的 Group DRO。
+左边是我用到的五个基础模块。M1 是普通的 24 维全局颜色逻辑回归，M2 在它的基础上增加了 12 种局部对比度特征，M3a 把这 36 个特征喂给随机森林，M4a 和 M4b 分别用冻结主干的 ResNet-50 和 ViT-B/16 提取特征，再在顶层训练 L2 逻辑回归头。中间是 DDI 上的 4 个主线配置，再加上我自己设计的 SkinGuard 工作流。最右边是在 PAD 上分析年龄，额外加了把手工特征和深度特征拼接的方法，以及给最差亚组增加权重的 Group DRO。
 
 **英文讲稿**
 
@@ -108,7 +108,7 @@ Left shows five base blocks: M1 color logistic regression, M2 adding local contr
 
 **中文讲稿**
 
-这是 DDI 的结果，横轴敏感度越往右越好，蓝色是浅肤色，红色是深肤色。上面这两个传统方法，深肤色敏感度都是偏低的；换成了深度模型以后，深浅这两组都往右边移，并且比较接近。M4a 的 AUC 到了 0.737，三组肤色的极差却有 18 个百分点；M4b 的极差更小，但整体敏感度比较低。同时两端的癌症因为只有 45 和 48 例，80% 的把握度需要差到 28.6 个百分点才能测出来，所以小样本下没法判断两种深度特征能不能让差异消失，总敏感度也还比较低。
+这是 DDI 的结果，横轴敏感度越往右越好，蓝色是浅肤色，红色是深肤色。上面这两个传统方法，深肤色敏感度都是偏低的；换成了深度模型以后，深浅这两组都往右边移，并且比较接近。M4a 的 AUC 到了 0.737，但三组肤色的极差还有 18 个百分点；M4b 的极差更小，不过整体敏感度偏低。而且两端的恶性病例只有 45 和 48 例，按 80% 的检验效能算，差距要达到 28.6 个百分点才能稳定检出，所以这个样本量还不足以判断差异是不是真的消失了，整体敏感度也偏低。
 
 **英文讲稿**
 
@@ -131,7 +131,7 @@ On DDI, right means fewer missed cancers (blue light skin, red dark skin). Froze
 
 第一步 VisFusion 加 FairCal，把刚才两个深度模型按估计肤色加权融合再校准。第二步 SkinGuard P0，在前面基础上加入了相似病例检索和带皮肤科知识卡的多模态模型。第三步 SkinGuard P2，相比 P0 对落在中间阈值附近的 240 个病例做两轮复核：先用 BiomedCLIP 复审，再用裁剪图对照外部 PAD 数据库做相似病例比对，最后 651 例里有 633 例自动结案、18 例转交人工核对。
 
-下面图表越偏向左上角代表敏感度越高、极差越小。SkinGuard P2 加 FairCal 表现最好，三组敏感度都最高，总准确率到了 80.3%，极差也压回到 10.1 个百分点，不过 AUC 略微有一点下降。
+下面图表越偏向左上角代表敏感度越高、极差越小。SkinGuard P2 加 FairCal 表现最好，三组敏感度都最高，总准确率到了 80.3%，极差也压回到 10.1 个百分点，不过合并 AUC 略微下降了一点，因为灰区复核改变了局部概率尺度，和没复核的样本混排拉低了整体排序，细节我放在备用页 B3 里。
 
 **英文讲稿**
 
@@ -139,7 +139,7 @@ Here I use a single five-fold split with FairCal (FC), a label-free method align
 
 First, the three top boxes: VisFusion + FC blends frozen ResNet-50 and ViT without APIs; SkinGuard P0 adds retrieval and a knowledge-card VLM, flagging 240 gray-zone cases; SkinGuard P2 reviews those 240 cases via BiomedCLIP and cropped PAD references, auto-exiting 633 cases and handing 18 to clinicians.
 
-Below, top-left is better: P2 + FC lifts all three skin tones, reaches 80.3% accuracy, and narrows the range from 14.2 to 10.1 pp, with a slight pooled AUC drop and retrospective cross-fold weights needing external testing.
+Below, top-left is better: P2 + FC lifts all three skin tones, reaches 80.3% accuracy, and narrows the range from 14.2 to 10.1 pp, with a slight pooled AUC drop from mixing re-scored gray-zone and direct-exit probability scales (details in backup B3), and retrospective cross-fold weights needing external testing.
 
 **提词卡**：1st: 3 boxes (P2 = BiomedCLIP + PAD ref) → 2nd: table & plot (P2* top-left, slight AUC dip)
 
@@ -153,7 +153,7 @@ Below, top-left is better: P2 + FC lifts all three skin tones, reaches 80.3% acc
 
 **中文讲稿**
 
-下面是对 PAD 年龄的分析，横轴特异度越往右越好，代表把良性认成恶性的越少。前三行是基础模型，最下面两行是我后来选用的改进方法。虽然这两个深度模型的 AUC 已经很高，到了零点九几，但 65 岁以上高龄组的特异度还是只有 72.2%，比 50 岁以下低了十几个百分点，差距比较显著。
+下面是对 PAD 年龄的分析，横轴特异度越往右越好，代表把良性认成恶性的越少。前三行是基础模型，最下面两行是我后来选用的改进方法。虽然两个深度模型的 AUC 都很高，到了零点九几，但 65 岁以上高龄组的特异度还是只有 72.2%，比 50 岁以下低了十几个百分点，差距比较显著。
 
 **英文讲稿**
 
@@ -171,11 +171,11 @@ On PAD, right means fewer false alarms. Top three rows are base models; bottom t
 
 **中文讲稿**
 
-看良性病种图，从年轻到高龄，老年斑（学名 SEK，脂溢性角化病）的占比一路升高，深度模型的特异度也跟着同步下降。不过，我在样本最均衡的 50 到 64 岁组内部直接比较了色素痣和老年斑，结果在不同的深度模型下都没有显著差异，说明除了病种本身以外，还混有与年龄相关的皮肤外观或活检差异。另外我试过直接把年龄输给模型，因为高龄组恶性占比很高，强行加进去反而让模型走捷径，把特异度差距拉大到负 25 个百分点以上。
+看良性病种图，从年轻到高龄，老年斑（学名 SEK，脂溢性角化病）的占比一路升高，深度模型的特异度也跟着同步下降。不过，我在病种最均衡的 50 到 64 岁组内部直接比较了色素痣和老年斑，两个深度模型下都没有显著差异，说明除了病种本身，还混有和年龄相关的皮肤外观或活检差异。另外我试过把年龄直接输给模型，但因为高龄组恶性占比很高，模型反而借着年龄走捷径，把特异度差距拉大到了负 25 个百分点左右。
 
 **英文讲稿**
 
-Across the three age bands, SEK share rises steadily as specificity drops. Yet inside the balanced 50–64 group, comparing nevi and SEK shows no significant difference under either deep model (p > 0.35), showing other age-related factors also contribute. Adding age directly creates a shortcut because malignancy prevalence is high in older patients, widening the gap past −25 pp.
+Across the three age bands, SEK share rises steadily as specificity drops. Yet inside the balanced 50–64 group, comparing nevi and SEK shows no significant difference under either deep model (p > 0.35), showing other age-related factors also contribute. Adding age directly creates a shortcut because malignancy prevalence is high in older patients, widening the gap to about −25 pp.
 
 **提词卡**：10→61→95% SEK | 50–64 NEV vs SEK non-sig. | +Age → −25.2 pp shortcut
 
@@ -190,7 +190,7 @@ Across the three age bands, SEK share rises steadily as specificity drops. Yet i
 
 **中文讲稿**
 
-这里对比了我在 PAD 上最终选用的两种改进方法。在 10 次患者重分折下，每个点都是改进版本减去原始深度模型，高于 0 就是更好。左下角是在 M4a 的深度特征上拼接手工特征，不需要年龄标签，高龄特异度从 72.2% 升到 76.5%，年轻组几乎不变，AUC 持续提高。右下角是在 M4b 上加了 Group DRO 动态加权，高龄特异度提高到 81.7%，年轻组稍微下降到 82.8%，极差在这 10 次里都降低了，代价是 AUC 略微下降。
+这里对比了我在 PAD 上最终选用的两种改进方法。在 10 次患者重分折下，每个点都是改进版本减去原始深度模型，高于 0 就是更好。左下角是在 M4a 的深度特征上拼接手工特征，不需要年龄标签，高龄特异度从 72.2% 升到 76.5%，年轻组几乎不变，AUC 持续提高。右下角是在 M4b 上加了 Group DRO 动态加权，高龄特异度提高到 81.7%，年轻组稍微下降到 82.8%，极差在 10 次里全部降低，代价是 AUC 略微下降。
 
 **英文讲稿**
 
@@ -208,7 +208,7 @@ Across 10 patient splits, dots above zero beat each method's own base. M2+M4a fu
 
 **中文讲稿**
 
-这是我这一次的回顾：DDI 上深度模型缩小了深浅肤色的差距；我设计的 SkinGuard 工作流把准确率提高到了 80.3%；而在 PAD 上，不同年龄的差距主要由病种分布引起，推荐的两种改进方法在整体性能和公平性上各有优势。谢谢大家，欢迎提问。
+最后简单回顾一下：在 DDI 上，深度模型缩小了深浅肤色的差距；我设计的 SkinGuard 工作流把准确率提高到了 80.3%；在 PAD 上，年龄差距由病种分布变化、高龄外观和活检差异共同驱动，直接输入年龄反而会走捷径放大差距，而我推荐的两种改进方法在整体性能和公平性上各有侧重。谢谢大家，欢迎提问。
 
 【答辩高频 3 问（简短中文）】
 1. **为什么不直接端到端微调深度网络？** 两套数据都只有几百到一千多例，微调千万参数极易过拟合且难复现。冻结主干只训 L2 逻辑回归，既控容量又能公平对比不同特征。
@@ -217,7 +217,7 @@ Across 10 patient splits, dots above zero beat each method's own base. M2+M4a fu
 
 **英文讲稿**
 
-In brief: DDI deep features narrow the skin-tone gap but stay limited by small sample size; SkinGuard P2 reaches 80.3% accuracy pending external testing; and PAD's age gap reflects diagnosis mix and age shortcuts, with M2+M4a and Group DRO offering two practical tradeoffs. Thank you—happy to take questions.
+In brief: DDI deep features narrow the skin-tone gap but stay limited by small sample size; SkinGuard P2 reaches 80.3% accuracy pending external testing; and PAD's age gap reflects diagnosis shift, age-related appearance and biopsy differences, plus age shortcuts, with M2+M4a and Group DRO offering two practical tradeoffs. Thank you—happy to take questions.
 
 **提词卡**：Brief recap → Q&A (notes have 3 quick ZH backup answers)
 

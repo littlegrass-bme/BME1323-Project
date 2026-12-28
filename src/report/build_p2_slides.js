@@ -8,7 +8,15 @@
  */
 const fs = require("fs");
 const path = require("path");
-const pptxgen = require("C:\\Users\\小草\\.gemini\\config\\skills\\makeslides\\engine-pptx\\node_modules\\pptxgenjs");
+let pptxgen;
+try {
+  pptxgen = require("pptxgenjs");
+} catch (_) {
+  pptxgen = require(
+    process.env.PPTXGENJS_PATH ||
+      "C:\\Users\\小草\\.gemini\\config\\skills\\makeslides\\engine-pptx\\node_modules\\pptxgenjs"
+  );
+}
 
 const ROOT = path.resolve(__dirname, "..", "..");
 const FIG_DIR = path.join(ROOT, "outputs", "paper_figures");
@@ -391,7 +399,7 @@ function main() {
     // Clean horizontal 3-step progressive pipeline strip (NO Stage numbers)
     const steps = [
       { label: "VisFusion + FairCal", sub: "ResNet+ViT + FC · strict 5-fold, no API", fc: C.NAVY_BG, ec: C.NAVY, tc: C.NAVY },
-      { label: "SkinGuard P0 + FairCal*", sub: "+ kNN & LLM w/ cards · 240 gray-zone cases", fc: C.CRIMSON_BG, ec: C.CRIMSON, tc: C.CRIMSON },
+      { label: "SkinGuard P0 + FairCal*", sub: "+ kNN & VLM w/ cards · 240 gray-zone cases", fc: C.CRIMSON_BG, ec: C.CRIMSON, tc: C.CRIMSON },
       { label: "SkinGuard P2 + FairCal*", sub: "BiomedCLIP + PAD ref · 633 auto, 18 handoff", fc: C.CRIMSON_BG, ec: C.CRIMSON, tc: C.CRIMSON },
     ];
     steps.forEach((st, idx) => {
@@ -562,7 +570,7 @@ function main() {
       { text: " · <50: 85.6 → 82.8%", options: { color: C.CHARCOAL, breakLine: true } },
       { text: "Range ↓: ", options: { bullet: true, color: C.INK } },
       { text: "13.4 → 3.0 pp (−3.6 to −10.4 pp, 10/10)", options: { bold: true, color: C.CRIMSON, breakLine: true } },
-      { text: "AUC: 0.954 → 0.946 (−0.008, 10/10) · equal 1/6: +4.0 pp", options: { bullet: true, color: C.CHARCOAL } },
+      { text: "AUC: 0.954 → 0.946 (−0.008, 10/10)", options: { bullet: true, color: C.CHARCOAL } },
     ], {
       x: 7.03, y: 5.70, w: 5.72, h: 1.10,
       fontFace: "Arial", fontSize: 13.5, paraSpaceAfter: 6, margin: 0, isTextBox: true,
