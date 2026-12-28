@@ -1,9 +1,0 @@
-﻿scheme,part,patients,images,malignant_patients,malignant_images,benign_patients,patients_straddling_split
-cut3_4 (<40 | 40-60 | >=60),train,123,173,13,18,110,0
-cut3_4 (<40 | 40-60 | >=60),train | <40,65,93,2,3,63,0
-cut3_4 (<40 | 40-60 | >=60),train | 40-60,40,53,3,3,37,0
-cut3_4 (<40 | 40-60 | >=60),train | >=60,18,27,8,12,10,0
-cut3_4 (<40 | 40-60 | >=60),test,32,43,4,5,28,0
-cut3_4 (<40 | 40-60 | >=60),test | <40,17,22,1,1,16,0
-cut3_4 (<40 | 40-60 | >=60),test | 40-60,10,16,1,2,9,0
-cut3_4 (<40 | 40-60 | >=60),test | >=60,5,5,2,2,3,0

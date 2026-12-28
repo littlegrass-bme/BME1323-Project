@@ -1,4 +1,0 @@
-﻿file,local_reference_path,md5_observed,md5_expected,match,dataset,dataset_version,doi,arxiv,license,publication_date
-Skin_Metadata_official.csv,cache\dermacon\_official_ref\Skin_Metadata_official.csv,0f74f664dae01c7cf8095d91ebc1d5f6,0f74f664dae01c7cf8095d91ebc1d5f6,True,DermaCon-IN Dataset Release v1.0,4,10.7910/DVN/W7OUZM,2506.06099v2,CC BY-NC-SA 4.0,2025-05-16
-train_split_official.csv,cache\dermacon\_official_ref\train_split_official.csv,89ffe5aabf31b2a993c62e201a1821b6,89ffe5aabf31b2a993c62e201a1821b6,True,DermaCon-IN Dataset Release v1.0,4,10.7910/DVN/W7OUZM,2506.06099v2,CC BY-NC-SA 4.0,2025-05-16
-test_split_official.csv,cache\dermacon\_official_ref\test_split_official.csv,1f514fb4f38178c00d173935b6513dd3,1f514fb4f38178c00d173935b6513dd3,True,DermaCon-IN Dataset Release v1.0,4,10.7910/DVN/W7OUZM,2506.06099v2,CC BY-NC-SA 4.0,2025-05-16
