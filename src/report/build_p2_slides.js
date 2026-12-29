@@ -50,6 +50,9 @@ const RATIOS = {
   "Fig08_pad_benign_spectrum.png": 1046 / 633,
   "Fig09_pad_10split_stability.png": 2141 / 658,
   "SuppA_clinical_samples.png": 1365 / 1470,
+  "icon_skintone.png": 1,
+  "icon_age.png": 1,
+  "icon_limits.png": 1,
 };
 
 function fitImage(name, boxX, boxY, boxW, boxH) {
@@ -641,33 +644,42 @@ function main() {
 
     const cards = [
       {
+        icon: "icon_skintone.png",
         title: "Skin Tone Fairness",
         sub: "Malignant sensitivity ↑",
         accent: C.NAVY,
-        items: [
-          ["Base models", "Frozen ResNet-50 and ViT sharply cut dark-skin missed cancers."],
-          ["Workflow", "SkinGuard P2 + FairCal lifts overall sensitivity and accuracy while keeping range low."],
-          ["Power", "Small malignant counts limit power for detecting moderate skin-tone gaps."],
+        tint: C.NAVY_BG,
+        pill: "P2 + FC* · 80.3% Acc · 10.1 pp Range",
+        bullets: [
+          "Deep models cut dark-skin misses",
+          "SkinGuard P2* lifts Se & Acc",
+          "Power limit: 28.6 pp MDE",
         ],
       },
       {
+        icon: "icon_age.png",
         title: "Age Fairness",
         sub: "Benign specificity ↑",
         accent: C.NAVY,
-        items: [
-          ["Finding", "High AUC hides lower older-adult specificity; adding age directly widens the gap."],
-          ["Drivers", "Benign diagnosis shift (nevi → SEK), age appearance, and biopsy rates act together."],
-          ["Mitigation", "Feature fusion steadily lifts AUC; Group DRO narrows the age range to 3 pp."],
+        tint: C.NAVY_BG,
+        pill: "Older Sp: 72.2% → 81.7% (DRO)",
+        bullets: [
+          "High AUC hides older false alarms",
+          "SEK shift, appearance & biopsy drive gap",
+          "Fusion lifts AUC; DRO cuts range to 3.0 pp",
         ],
       },
       {
-        title: "Limitations & Future Work",
-        sub: "Scope & next steps",
+        icon: "icon_limits.png",
+        title: "Limitations & Next Steps",
+        sub: "Scope & future validation",
         accent: C.CRIMSON,
-        items: [
-          ["Data limits", "No patient IDs on DDI; uneven biopsy rates and excluded ACK lesions on PAD."],
-          ["Validation", "SkinGuard P0/P2 use retrospective cross-fold tuning and need external testing."],
-          ["Next steps", "Prospective multicenter validation with patient IDs and precancerous ACK."],
+        tint: C.CRIMSON_BG,
+        pill: "Prospective Multicenter Validation",
+        bullets: [
+          "DDI lacks patient IDs",
+          "PAD has uneven biopsy & excludes ACK",
+          "P0/P2* need external testing",
         ],
       },
     ];
@@ -675,34 +687,46 @@ function main() {
     cards.forEach((cd, idx) => {
       const cx = 0.45 + idx * 4.22;
       accentTopCard(s, cx, 1.16, 3.99, 4.52, cd.accent);
+      // Left icon + right title/subtitle
+      s.addImage(fitImage(cd.icon, cx + 0.22, 1.38, 0.60, 0.60));
       s.addText(cd.title, {
-        x: cx + 0.24, y: 1.40, w: 3.51, h: 0.38,
-        fontFace: "Arial", fontSize: 18.5, bold: true, color: cd.accent, margin: 0, isTextBox: true,
+        x: cx + 0.94, y: 1.39, w: 2.86, h: 0.34,
+        fontFace: "Arial", fontSize: 16.5, bold: true, color: cd.accent,
+        valign: "middle", margin: 0, isTextBox: true,
       });
       s.addText(cd.sub, {
-        x: cx + 0.24, y: 1.78, w: 3.51, h: 0.28,
-        fontFace: "Arial", fontSize: 13, color: C.CHARCOAL, margin: 0, isTextBox: true,
+        x: cx + 0.94, y: 1.73, w: 2.86, h: 0.24,
+        fontFace: "Arial", fontSize: 12.5, color: C.CHARCOAL,
+        valign: "middle", margin: 0, isTextBox: true,
       });
-      s.addShape("line", {
-        x: cx + 0.24, y: 2.16, w: 3.51, h: 0,
-        line: { color: C.BORDER, pt: 0.8 },
+      // Highlighted KPI pill
+      s.addShape("roundRect", {
+        x: cx + 0.22, y: 2.18, w: 3.55, h: 0.62,
+        rectRadius: 0.08,
+        fill: { color: cd.tint },
+        line: { color: cd.accent, pt: 0.9 },
       });
-      cd.items.forEach(([k, v], j) => {
-        const iy = 2.28 + j * 1.10;
-        s.addText(k.toUpperCase(), {
-          x: cx + 0.24, y: iy, w: 3.51, h: 0.24,
-          fontFace: "Arial", fontSize: 11.5, bold: true, color: cd.accent,
-          charSpacing: 1, margin: 0, isTextBox: true,
-        });
-        s.addText(v, {
-          x: cx + 0.24, y: iy + 0.25, w: 3.51, h: 0.72,
-          fontFace: "Arial", fontSize: 13.5, color: C.INK, lineSpacingMultiple: 1.14,
+      s.addText(cd.pill, {
+        x: cx + 0.28, y: 2.18, w: 3.43, h: 0.62,
+        fontFace: "Arial", fontSize: 13, bold: true, color: cd.accent,
+        align: "center", valign: "middle", margin: 0, isTextBox: true,
+      });
+      // 3 scannable bullets with generous spacing
+      s.addText(
+        cd.bullets.map((b, j) => ({
+          text: b,
+          options: { bullet: true, breakLine: j < cd.bullets.length - 1 },
+        })),
+        {
+          x: cx + 0.24, y: 3.04, w: 3.51, h: 2.38,
+          fontFace: "Arial", fontSize: 14, color: C.INK,
+          lineSpacingMultiple: 1.24, paraSpaceAfter: 16,
           valign: "top", margin: 0, isTextBox: true,
-        });
-      });
+        }
+      );
     });
 
-    // Subtle * footnote bar
+    // Plain-English * footnote bar (no OOF jargon)
     s.addShape("rect", {
       x: 0.45, y: 5.84, w: 12.43, h: 0.40,
       fill: { color: C.CARD },
@@ -713,7 +737,7 @@ function main() {
       fill: { color: C.CRIMSON },
       line: { color: C.CRIMSON, pt: 0 },
     });
-    s.addText("*P0 and P2 use cross-fold pooled weights and gray-zone width selected on 651 OOF records.", {
+    s.addText("*P0 and P2 tune fusion weights and gray-zone width across all 5 folds; external validation is needed.", {
       x: 0.66, y: 5.84, w: 12.05, h: 0.40,
       fontFace: "Arial", fontSize: 12.5, bold: true, color: C.CHARCOAL,
       valign: "middle", margin: 0, isTextBox: true,

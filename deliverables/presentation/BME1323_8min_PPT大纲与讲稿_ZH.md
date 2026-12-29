@@ -224,11 +224,11 @@ Across 10 patient splits, dots above zero beat each method's own base. M2+M4a fu
 
 **英文投影文案**
 - Title: `Summary and Limitations`
-- 3 cards (`Skin Tone Fairness`, `Age Fairness`, `Limitations & Future Work`) + `*` note + `Questions & Discussion`
+- 3 cards with icons + KPI pills (`Skin Tone Fairness`, `Age Fairness`, `Limitations & Next Steps`) + `*` note + `Questions & Discussion`
 
 **中文讲稿**
 
-简单总结一下。肤色方面，冻结深度模型显著减少深肤色漏诊，SkinGuard P2 加 FairCal 进一步抬高敏感度和准确率，但中等差距仍受小样本限制。年龄方面，高龄组特异度偏低由病种变化、高龄外观和活检差异共同驱动，直接输入年龄会走捷径，特征融合和 Group DRO 分别改善 AUC 和极差。后续工作需要在包含患者编号、并保留癌前病变 ACK 的多中心数据里做前瞻验证。谢谢大家，欢迎提问。
+简单总结一下。肤色方面，冻结深度模型减少了深肤色漏诊，SkinGuard P2 加 FairCal 把准确率做到 80.3%、三组极差 10.1 个百分点；不过由于样本量小，需要差到 28.6 个百分点以上才有把握检出显著差距。年龄方面，高龄组特异度偏低由老年斑占比上升、外观差异和活检率不均共同驱动，直接输入年龄会走捷径；特征融合稳涨 AUC，Group DRO 把高龄特异度从 72.2% 提到 81.7%，三组极差压到 3.0 个百分点。局限在于 DDI 缺乏患者编号、PAD 活检率不均且剔除了癌前病变 ACK，SkinGuard 的 P0 和 P2 也在五折合并结果上调了参数，需要独立外部测试。后续工作是在带患者编号并保留 ACK 的多中心数据里做前瞻验证。谢谢大家，欢迎提问。
 
 【答辩高频 3 问（简短中文）】
 1. 为什么不直接端到端微调深度网络？两套数据都只有几百到一千多例，微调上千万参数容易过拟合，复现性也差。冻结主干只训 L2 逻辑回归，能控制模型容量，也能公平比较不同特征。
