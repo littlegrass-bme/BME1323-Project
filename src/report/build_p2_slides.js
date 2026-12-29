@@ -39,6 +39,7 @@ const C = {
 };
 
 const RATIOS = {
+  "Fig00_clinical_background.png": 7.7 / 4.45,
   "Fig01_cohorts.png": 2141 / 825,
   "Fig02_nested_cv.png": 2141 / 700,
   "Fig03_mainline_configurations.png": 2141 / 908,
@@ -53,6 +54,7 @@ const RATIOS = {
 
 function fitImage(name, boxX, boxY, boxW, boxH) {
   const r = RATIOS[name];
+  if (!r) throw new Error(`Missing aspect ratio for image: ${name}`);
   let w = boxW;
   let h = w / r;
   if (h > boxH) {
@@ -271,38 +273,38 @@ function main() {
     s.addImage(fitImage("Fig00_clinical_background.png", 0.56, 1.48, 7.60, 4.38));
 
     // Right stacked cards: Clinical Stakes & Prior Work / Gap
-    accentTopCard(s, 8.48, 1.04, 4.40, 2.52, C.CRIMSON);
+    accentTopCard(s, 8.48, 1.04, 4.40, 2.54, C.CRIMSON);
     s.addText("Asymmetric Clinical Stakes", {
       x: 8.70, y: 1.24, w: 3.96, h: 0.34,
-      fontFace: "Arial", fontSize: 16, bold: true, color: C.CRIMSON, margin: 0, isTextBox: true,
+      fontFace: "Arial", fontSize: 15.5, bold: true, color: C.CRIMSON, margin: 0, isTextBox: true,
     });
     s.addText([
       { text: "Missed cancer: ", options: { bullet: true, bold: true, color: C.INK } },
-      { text: "melanoma is ~1% of cases yet causes >80% of skin cancer deaths (ACS/SEER).", options: { color: C.INK, breakLine: true } },
-      { text: "Benign false alarms: ", options: { bullet: true, bold: true, color: C.INK } },
-      { text: "only ~4% of biopsied lesions are melanoma; SEK mimics cancer in older adults (Petty '19; Moscarella '21).", options: { color: C.INK, breakLine: true } },
+      { text: "~1% of cases, >80% of deaths (ACS/SEER).", options: { color: C.INK, breakLine: true } },
+      { text: "False alarms: ", options: { bullet: true, bold: true, color: C.INK } },
+      { text: "~4% biopsy yield; SEK mimics cancer (Petty '19; Moscarella '21).", options: { color: C.INK, breakLine: true } },
       { text: "Triage reality: ", options: { bullet: true, bold: true, color: C.INK } },
-      { text: "decisions rely on one fixed threshold.", options: { color: C.INK } },
+      { text: "decisions rely on one fixed cutoff.", options: { color: C.INK } },
     ], {
-      x: 8.70, y: 1.66, w: 3.96, h: 1.76,
-      fontFace: "Arial", fontSize: 13.5, lineSpacingMultiple: 1.18, paraSpaceAfter: 6, margin: 0, isTextBox: true,
+      x: 8.70, y: 1.68, w: 3.96, h: 1.72,
+      fontFace: "Arial", fontSize: 12.5, lineSpacingMultiple: 1.15, paraSpaceAfter: 6, valign: "top", margin: 0, isTextBox: true,
     });
 
     accentTopCard(s, 8.48, 3.74, 4.40, 2.54, C.NAVY);
     s.addText("Prior Work and Study Gap", {
       x: 8.70, y: 3.94, w: 3.96, h: 0.34,
-      fontFace: "Arial", fontSize: 16, bold: true, color: C.NAVY, margin: 0, isTextBox: true,
+      fontFace: "Arial", fontSize: 15.5, bold: true, color: C.NAVY, margin: 0, isTextBox: true,
     });
     s.addText([
-      { text: "Skin-tone audits: ", options: { bullet: true, bold: true, color: C.INK } },
-      { text: "DDI shows 29–46 pp drops at fixed cutoffs (Daneshjou '22).", options: { color: C.INK, breakLine: true } },
-      { text: "Age audits: ", options: { bullet: true, bold: true, color: C.INK } },
-      { text: "gaps noted on ISIC, HAM10000 & PAD (Abbasi '20; MEDFAIR '23; Khan '25).", options: { color: C.INK, breakLine: true } },
-      { text: "Gap: ", options: { bullet: true, bold: true, color: C.NAVY } },
-      { text: "separate model bias from lesion mix, biopsy rates & small-sample power.", options: { color: C.INK } },
+      { text: "Skin tone: ", options: { bullet: true, bold: true, color: C.INK } },
+      { text: "29–46 pp fixed-cutoff drops on DDI (Daneshjou '22).", options: { color: C.INK, breakLine: true } },
+      { text: "Age: ", options: { bullet: true, bold: true, color: C.INK } },
+      { text: "gaps on ISIC, HAM10000 & PAD (Abbasi '20; MEDFAIR '23; Khan '25).", options: { color: C.INK, breakLine: true } },
+      { text: "Study gap: ", options: { bullet: true, bold: true, color: C.NAVY } },
+      { text: "separate bias, lesion mix & power.", options: { color: C.INK } },
     ], {
-      x: 8.70, y: 4.36, w: 3.96, h: 1.78,
-      fontFace: "Arial", fontSize: 13.5, lineSpacingMultiple: 1.18, paraSpaceAfter: 6, margin: 0, isTextBox: true,
+      x: 8.70, y: 4.38, w: 3.96, h: 1.72,
+      fontFace: "Arial", fontSize: 12.5, lineSpacingMultiple: 1.15, paraSpaceAfter: 6, valign: "top", margin: 0, isTextBox: true,
     });
 
     addBottomBar(s, "High pooled AUC hides fixed-threshold subgroup errors across both skin tone and age.", C.NAVY);
@@ -327,7 +329,7 @@ function main() {
     s.addText([
       { text: "651 clinical photos · 3 skin tones", options: { bullet: true, breakLine: true } },
       { text: "Goal: sensitivity ↑ (catch cancers)", options: { bullet: true, breakLine: true } },
-      { text: "Why: missed cancer delays care", options: { bullet: true } },
+      { text: "Unit: image-level (no patient ID)", options: { bullet: true } },
     ], {
       x: 0.65, y: 5.24, w: 3.55, h: 0.96,
       fontFace: "Arial", fontSize: 14, color: C.INK, valign: "top", paraSpaceAfter: 6, margin: 0, isTextBox: true,
@@ -341,7 +343,7 @@ function main() {
     s.addText([
       { text: "1,224 lesions · 3 age groups", options: { bullet: true, breakLine: true } },
       { text: "Goal: specificity ↑ (fewer FPs)", options: { bullet: true, breakLine: true } },
-      { text: "Why: keratoses trigger extra biopsy", options: { bullet: true } },
+      { text: "Unit: patient-level (grouped folds)", options: { bullet: true } },
     ], {
       x: 4.75, y: 5.24, w: 3.55, h: 0.96,
       fontFace: "Arial", fontSize: 14, color: C.INK, valign: "top", paraSpaceAfter: 6, margin: 0, isTextBox: true,
@@ -355,7 +357,7 @@ function main() {
       fontFace: "Arial", fontSize: 11, color: C.CHARCOAL, align: "center", margin: 0, isTextBox: true,
     });
 
-    addBottomBar(s, "Two public clinical datasets target asymmetric risks: missed cancers on DDI, false alarms on PAD.");
+    addBottomBar(s, "Two public cohorts with distinct units and targets: image-level sensitivity on DDI, patient-level specificity on PAD.");
     s.addNotes(notes.P3);
   }
 
@@ -423,7 +425,7 @@ function main() {
     addKpiRow(s, 9.08, 3.22, 3.60, "M4b: 53 / 49 / 48%", "AUC 0.708 · Range 5.4 pp · Se 50.0%", C.NAVY, null);
     addKpiRow(s, 9.08, 4.56, 3.60, "28.6 pp MDE", "45 vs 48 cancers: 80% power limit", C.CRIMSON, C.CRIMSON_BG);
 
-    addBottomBar(s, "Deep features cut missed cancers sharply, yet overall Se stays 50–55% (M4a dips to 46.6% on FST III–IV) → P6.", C.NAVY);
+    addBottomBar(s, "Deep features cut missed cancers sharply, yet overall Se stays 50–55% (M4a dips to 46.6% on FST III–IV) → P7.", C.NAVY);
     s.addNotes(notes.P6);
   }
 
@@ -531,7 +533,7 @@ function main() {
     addHeader(s, "PAD Results — Age Specificity Gap", "PAD Results", 8);
     card(s, 0.45, 1.06, 8.20, 5.18);
     s.addImage(fitImage("Fig07_pad_age_specificity.png", 0.65, 1.24, 7.80, 4.54));
-    s.addText("Top 3 rows: base models · Bottom 2 rows: final interventions (see P9)", {
+    s.addText("Top 3 rows: base models · Bottom 2 rows: final interventions (see P10)", {
       x: 0.65, y: 5.84, w: 7.80, h: 0.30,
       fontFace: "Arial", fontSize: 11.5, color: C.CHARCOAL, align: "center", margin: 0, isTextBox: true,
     });
@@ -570,7 +572,7 @@ function main() {
     addKpiRow(s, 9.08, 1.72, 3.60, "10 → 61 → 95% SEK", "Sp drops 87.2 → 77.1 → 72.2% (M4a)", C.NAVY, C.NAVY_BG);
     addKpiRow(s, 9.08, 2.82, 3.60, "50–64: NEV vs SEK", "No sig. diff in M4a & M4b (p > 0.35)", C.NAVY, null);
     addKpiRow(s, 9.08, 3.82, 3.60, "AUC = 0.706", "Age-only D1 (78% older malignant)", C.CHARCOAL, null);
-    addKpiRow(s, 9.08, 4.92, 3.60, "−25.2 pp Gap", "M4a + Age (+0.007 AUC, pH < 0.002)", C.CRIMSON, C.CRIMSON_BG);
+    addKpiRow(s, 9.08, 4.92, 3.60, "−25.2 pp Gap", "M4a + Age (+0.007 AUC, pH < 0.001)", C.CRIMSON, C.CRIMSON_BG);
 
     addBottomBar(s, "50–64 confirms multiple drivers beyond diagnosis mix; adding age directly widens the gap to ~−25 pp.", C.CRIMSON);
     s.addNotes(notes.P9);
