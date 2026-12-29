@@ -1,9 +1,9 @@
-# BME1323 8 分钟英文 PPT 大纲与双语演讲稿（精简终版 · 10 页）
+# BME1323 7 分钟英文 PPT 大纲与双语演讲稿（精简终版 · 11 页）
 
-对应 12 月 30 日课堂汇报（**封面 1 页 + 正文 9 页，共 10 页主讲 + 3 页隐藏备用页**），配色为 `P2` 藏蓝绯红 + `C1` 居中色带封面。
+对应 12 月 30 日课堂汇报（**封面 1 页 + 正文 10 页，共 11 页主讲 + 3 页隐藏备用页**），配色为 `P2` 藏蓝绯红 + `C1` 居中色带封面。
 
-- **时长控制**：中文口播全篇约 **1,380 字**，正常语速约 **6 分 15 秒～6 分 50 秒**，精准贴合 7 分钟口播要求并留足翻页停顿余量。
-- **口播规范**：单人独立项目，中文全程第一人称单数“我”，禁用“我们”；不逐个念次要小数点；P10 结尾只做极简回顾，并附 **3 个简短中文高频答辩 Q&A**（不重复正文与 B1–B3）。
+- **时长控制**：中文口播全篇约 **1,500 字**，正常语速约 **6 分 40 秒～7 分钟**，精准贴合 7 分钟口播要求并留足翻页停顿余量。
+- **口播规范**：单人独立项目，中文全程第一人称单数“我”，禁用“我们”；全篇尽量使用陈述句；P11 结尾做极简回顾并附 **3 个简短中文高频答辩 Q&A**（不重复正文与 B1–B3）。
 
 ---
 
@@ -12,15 +12,16 @@
 | 页码 | 统一标题（Action Title） | 右侧标签 | 核心内容 |
 | :--- | :--- | :---: | :--- |
 | P1（封面） | Auditing Skin-Tone and Age Errors at Fixed Clinical Thresholds | — | 标题页：固定阈值下查错判与公平性 |
-| P2 | Datasets and Clinical Goals | `Datasets` | 两套公开数据集、指标与关注理由 |
-| P3 | Methods — Validation and Statistical Tests | `Methods` | 分析单位、5×4 嵌套 CV 与阈值锁定、统计检验 |
-| P4 | Methods — Models and Feature Setup | `Methods` | 冻结主干接 L2 逻辑回归（非微调、非零样本） |
-| P5 | DDI Results — Mainline Models | `DDI Results` | 深度模型收窄深浅差距，但样本小且总敏感度偏低 |
-| P6 | DDI Results — SkinGuard Workflow | `DDI Results` | 先讲 3 步迭代（含 BiomedCLIP + PAD 外部复核），再看表图 |
-| P7 | PAD Results — Age Specificity Gap | `PAD Results` | 高 AUC 下高龄特异度仍明显偏低 |
-| P8 | PAD Results — Diagnosis Mix and Age Shortcut | `PAD Results` | 90% 痣 vs 95% 老年斑 SEK，直接输入年龄走捷径 |
-| P9 | PAD Results — Two Mitigation Methods | `PAD Results` | 特征融合稳涨 AUC；Group DRO 强压极差 |
-| P10 | Summary and Limitations | `Summary` | 极简三句回顾 + 3 个中文高频 Q&A（备注栏） |
+| P2 | Background — Clinical Motivation and Prior Work | `Background` | 生存率落差、老年斑误报、DDI 掉点与年龄研究缺口 |
+| P3 | Datasets and Clinical Goals | `Datasets` | 两套公开数据集、指标与关注理由 |
+| P4 | Methods — Validation and Statistical Tests | `Methods` | 分析单位、5×4 嵌套 CV 与阈值锁定、统计检验 |
+| P5 | Methods — Models and Feature Setup | `Methods` | 冻结主干接 L2 逻辑回归输出头 |
+| P6 | DDI Results — Mainline Models | `DDI Results` | 深度模型收窄深浅差距，样本量限检出能力 |
+| P7 | DDI Results — SkinGuard Workflow | `DDI Results` | 先讲 3 步流程各加了什么，再看表图 |
+| P8 | PAD Results — Age Specificity Gap | `PAD Results` | 高 AUC 下高龄特异度仍明显偏低 |
+| P9 | PAD Results — Diagnosis Mix and Age Shortcut | `PAD Results` | 90% 痣 vs 95% 老年斑 SEK，直接输入年龄走捷径 |
+| P10 | PAD Results — Two Mitigation Methods | `PAD Results` | 特征融合稳涨 AUC；Group DRO 强压极差 |
+| P11 | Summary and Limitations | `Summary` | 极简三句回顾 + Future work + 3 个高频 Q&A（备注栏） |
 
 ---
 
@@ -35,17 +36,36 @@
 
 **中文讲稿**
 
-大家好，我是戴梦瑶。我做的课题是皮肤癌筛查 AI 在肤色和年龄上的公平性评估。皮肤癌早期 5 年生存率超过 99%，一旦转移就降到 36%，漏诊代价极大；反过来，老年斑误报又会带来不必要活检。现有研究已经能把整体 AUC 做得很高，但临床必须用固定阈值决策，所以我专门把肤色和年龄拆开，区分哪些是模型偏差、哪些是病种分布和小样本限制。
+大家好，我是戴梦瑶。今天我汇报的课题是固定临床阈值下的皮肤病变 AI 肤色与年龄错误审计。
 
 **英文讲稿**
 
-Hello everyone, I'm Mengyao Dai. Early melanoma has >99% five-year survival versus 36% once metastatic, while false alarms on benign keratoses drive unnecessary biopsies. Prior work achieves high pooled AUC, yet clinical triage relies on a fixed threshold—so I audit skin-tone and age errors separately to decouple algorithmic bias from diagnosis mix and small-sample limits.
+Hello everyone, I'm Mengyao Dai. Today I present an audit of skin-tone and age errors in skin lesion screening AI at fixed clinical thresholds.
 
-**提词卡**：Mengyao Dai | Fixed threshold vs AUC | Skin tone & age fairness
+**提词卡**：Mengyao Dai | Skin-tone & age fairness | Fixed clinical threshold
 
 ---
 
-### P2 · 正文第 1 页：数据集与临床目标（`Datasets`）
+### P2 · 正文第 1 页：临床背景与前人研究（`Background`）
+
+**英文投影文案**
+- Title: `Background — Clinical Motivation and Prior Work`
+- Left: `Fig00_clinical_background.png` (`SEER survival cliff` + `DDI fixed-cutoff drop`)
+- Right cards: `Asymmetric Clinical Stakes` · `Prior Work & Study Gap`
+
+**中文讲稿**
+
+先看临床背景。左图显示黑色素瘤局限期 5 年生存率超过 99%，一旦远处转移就跌到 36%，漏诊代价极大；反过来，老年常见的脂溢性角化病常模仿恶性，误报会推高不必要活检。再看右图，前人研究在 DDI 固定阈值下已经发现深肤色敏感度明显偏低，而在 ISIC、HAM10000 和 PAD 上同样存在年龄差距。现有工作多聚焦整体 AUC，所以我把肤色和年龄拆开，专门在固定阈值下区分模型偏差、病种混杂和小样本限制。
+
+**英文讲稿**
+
+First, clinical motivation. Early melanoma has over 99% five-year survival versus 36% once metastatic, while benign keratoses mimicking malignancy drive unnecessary biopsies. On the right, prior DDI audits reveal sharp fixed-threshold sensitivity drops in darker skin, alongside age gaps reported on ISIC, HAM10000, and PAD. My project audits fixed-threshold errors across both skin tone and age while separating algorithmic bias from diagnosis mix and sample-size limits.
+
+**提词卡**：SEER >99%→36% | SEK biopsies | DDI 41→12%, 69→23% | Age gap under-audited
+
+---
+
+### P3 · 正文第 2 页：数据集与临床目标（`Datasets`）
 
 **英文投影文案**
 - Title: `Datasets and Clinical Goals`
@@ -64,7 +84,7 @@ I use two public clinical photo datasets. Left is DDI, with 651 photos across th
 
 ---
 
-### P3 · 正文第 2 页：验证流程与统计方法（`Methods`）
+### P4 · 正文第 3 页：验证流程与统计方法（`Methods`）
 
 **英文投影文案**
 - Title: `Methods — Validation and Statistical Tests`
@@ -82,7 +102,7 @@ Three steps ensure valid evaluation: image-level splits on DDI and patient-group
 
 ---
 
-### P4 · 正文第 3 页：模型与特征设置（`Methods`）
+### P5 · 正文第 4 页：模型与特征设置（`Methods`）
 
 **英文投影文案**
 - Title: `Methods — Models and Feature Setup`
@@ -100,7 +120,7 @@ Left shows five base blocks: M1 color logistic regression, M2 adding local contr
 
 ---
 
-### P5 · 正文第 4 页：DDI 主线结果（`DDI Results`）
+### P6 · 正文第 5 页：DDI 主线结果（`DDI Results`）
 
 **英文投影文案**
 - Title: `DDI Results — Mainline Models`
@@ -118,7 +138,7 @@ On DDI, right means fewer missed cancers (blue light skin, red dark skin). Froze
 
 ---
 
-### P6 · 正文第 5 页：DDI SkinGuard 流程（`DDI Results`）
+### P7 · 正文第 6 页：DDI SkinGuard 流程（`DDI Results`）
 
 **英文投影文案**
 - Title: `DDI Results — SkinGuard Workflow`
@@ -145,7 +165,7 @@ Below, top-left is better: P2 + FC lifts all three skin tones, reaches 80.3% acc
 
 ---
 
-### P7 · 正文第 6 页：PAD 年龄特异度差距（`PAD Results`）
+### P8 · 正文第 7 页：PAD 年龄特异度差距（`PAD Results`）
 
 **英文投影文案**
 - Title: `PAD Results — Age Specificity Gap`
@@ -163,7 +183,7 @@ On PAD, right means fewer false alarms. Top three rows are base models; bottom t
 
 ---
 
-### P8 · 正文第 7 页：PAD 病种构成与年龄捷径（`PAD Results`）
+### P9 · 正文第 8 页：PAD 病种构成与年龄捷径（`PAD Results`）
 
 **英文投影文案**
 - Title: `PAD Results — Diagnosis Mix and Age Shortcut`
@@ -181,7 +201,7 @@ Across the three age bands, SEK share rises steadily as specificity drops. Yet i
 
 ---
 
-### P9 · 正文第 8 页：PAD 两种改进方法（`PAD Results`）
+### P10 · 正文第 9 页：PAD 两种改进方法（`PAD Results`）
 
 **英文投影文案**
 - Title: `PAD Results — Two Mitigation Methods`
@@ -200,7 +220,7 @@ Across 10 patient splits, dots above zero beat each method's own base. M2+M4a fu
 
 ---
 
-### P10 · 正文第 9 页：总结、局限与答辩 3 问（`Summary`）
+### P11 · 正文第 10 页：总结、局限与答辩 3 问（`Summary`）
 
 **英文投影文案**
 - Title: `Summary and Limitations`

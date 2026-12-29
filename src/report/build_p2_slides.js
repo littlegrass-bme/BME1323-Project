@@ -71,7 +71,7 @@ function fitImage(name, boxX, boxY, boxW, boxH) {
 function parseNotes() {
   const md = fs.readFileSync(OUTLINE_MD, "utf8");
   const notes = {};
-  for (let i = 1; i <= 10; i++) {
+  for (let i = 1; i <= 11; i++) {
     const re = new RegExp(`### P${i} ·[\\s\\S]*?\\*\\*中文讲稿\\*\\*\\s*([\\s\\S]*?)\\*\\*英文讲稿\\*\\*\\s*([\\s\\S]*?)\\*\\*提词卡\\*\\*：([^\\n]+)`);
     const m = md.match(re);
     if (!m) throw new Error(`Notes parse failed for P${i}`);
@@ -107,7 +107,7 @@ function accentTopCard(slide, x, y, w, h, accentColor) {
   });
 }
 
-function addHeader(slide, title, tag, pageNum, totalMain = 10, isBackup = false) {
+function addHeader(slide, title, tag, pageNum, totalMain = 11, isBackup = false) {
   slide.background = { color: C.BG };
   slide.addShape("rect", {
     x: 0.45, y: 0.28, w: 0.08, h: 0.46,
@@ -260,11 +260,61 @@ function main() {
   }
 
   // ===========================================================================
-  // P2 · Clinical Risk & Dual-Track Design (Fig01 + Supp-A)
+  // P2 · Background — Clinical Motivation and Prior Work (Fig00)
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "Datasets and Clinical Goals", "Datasets", 2);
+    addHeader(s, "Background — Clinical Motivation and Prior Work", "Background", 2);
+
+    // Left main card: Fig00_clinical_background.png
+    card(s, 0.45, 1.04, 7.82, 5.24);
+    s.addImage(fitImage("Fig00_clinical_background.png", 0.56, 1.48, 7.60, 4.38));
+
+    // Right stacked cards: Clinical Stakes & Prior Work / Gap
+    accentTopCard(s, 8.48, 1.04, 4.40, 2.52, C.CRIMSON);
+    s.addText("Asymmetric Clinical Stakes", {
+      x: 8.70, y: 1.24, w: 3.96, h: 0.34,
+      fontFace: "Arial", fontSize: 16, bold: true, color: C.CRIMSON, margin: 0, isTextBox: true,
+    });
+    s.addText([
+      { text: "Missed cancer: ", options: { bullet: true, bold: true, color: C.INK } },
+      { text: "5-yr survival drops from >99% to 36% (NCI SEER).", options: { color: C.INK, breakLine: true } },
+      { text: "Benign false alarms: ", options: { bullet: true, bold: true, color: C.INK } },
+      { text: "SEK mimics melanoma and drives unnecessary biopsies (Petty '19; Moscarella '21).", options: { color: C.INK, breakLine: true } },
+      { text: "Triage reality: ", options: { bullet: true, bold: true, color: C.INK } },
+      { text: "decisions rely on one fixed threshold.", options: { color: C.INK } },
+    ], {
+      x: 8.70, y: 1.66, w: 3.96, h: 1.76,
+      fontFace: "Arial", fontSize: 13.5, lineSpacingMultiple: 1.18, paraSpaceAfter: 6, margin: 0, isTextBox: true,
+    });
+
+    accentTopCard(s, 8.48, 3.74, 4.40, 2.54, C.NAVY);
+    s.addText("Prior Work and Study Gap", {
+      x: 8.70, y: 3.94, w: 3.96, h: 0.34,
+      fontFace: "Arial", fontSize: 16, bold: true, color: C.NAVY, margin: 0, isTextBox: true,
+    });
+    s.addText([
+      { text: "Skin-tone audits: ", options: { bullet: true, bold: true, color: C.INK } },
+      { text: "DDI shows 29–46 pp drops at fixed cutoffs (Daneshjou '22).", options: { color: C.INK, breakLine: true } },
+      { text: "Age audits: ", options: { bullet: true, bold: true, color: C.INK } },
+      { text: "gaps noted on ISIC, HAM10000 & PAD (Abbasi '20; MEDFAIR '23; Khan '25).", options: { color: C.INK, breakLine: true } },
+      { text: "Gap: ", options: { bullet: true, bold: true, color: C.NAVY } },
+      { text: "separate model bias from lesion mix, biopsy rates & small-sample power.", options: { color: C.INK } },
+    ], {
+      x: 8.70, y: 4.36, w: 3.96, h: 1.78,
+      fontFace: "Arial", fontSize: 13.5, lineSpacingMultiple: 1.18, paraSpaceAfter: 6, margin: 0, isTextBox: true,
+    });
+
+    addBottomBar(s, "High pooled AUC hides fixed-threshold subgroup errors across both skin tone and age.", C.NAVY);
+    s.addNotes(notes.P2);
+  }
+
+  // ===========================================================================
+  // P3 · Clinical Risk & Dual-Track Design (Fig01 + Supp-A)
+  // ===========================================================================
+  {
+    const s = pres.addSlide();
+    addHeader(s, "Datasets and Clinical Goals", "Datasets", 3);
     // Left top card: Fig01_cohorts
     card(s, 0.45, 1.04, 8.00, 3.44);
     s.addImage(fitImage("Fig01_cohorts.png", 0.58, 1.16, 7.74, 3.20));
@@ -306,11 +356,7 @@ function main() {
     });
 
     addBottomBar(s, "Two public clinical datasets target asymmetric risks: missed cancers on DDI, false alarms on PAD.");
-    s.addText("Context: Early melanoma >99% vs 36% 5-yr survival (SEER); SEK drives biopsies (JAMA Derm '19) · DDI '22 · PAD '20 · DRO '20 · FairCal '22 · MEDFAIR '23", {
-      x: 0.45, y: 7.00, w: 12.43, h: 0.26,
-      fontFace: "Arial", fontSize: 10.5, color: C.CHARCOAL, align: "center", margin: 0, isTextBox: true,
-    });
-    s.addNotes(notes.P2);
+    s.addNotes(notes.P3);
   }
 
   // ===========================================================================
@@ -318,7 +364,7 @@ function main() {
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "Methods — Validation and Statistical Tests", "Methods", 3);
+    addHeader(s, "Methods — Validation and Statistical Tests", "Methods", 4);
     card(s, 0.45, 1.04, 12.43, 3.82);
     s.addImage(fitImage("Fig02_nested_cv.png", 0.72, 1.18, 11.89, 3.54));
 
@@ -339,27 +385,27 @@ function main() {
         fontFace: "Arial", fontSize: 15, color: C.INK, paraSpaceAfter: 5, margin: 0, isTextBox: true,
       });
     });
-    s.addNotes(notes.P3);
-  }
-
-  // ===========================================================================
-  // P4 · Model Progression (Fig03)
-  // ===========================================================================
-  {
-    const s = pres.addSlide();
-    addHeader(s, "Methods — Models and Feature Setup", "Methods", 4);
-    card(s, 0.45, 1.04, 12.43, 5.22);
-    s.addImage(fitImage("Fig03_mainline_configurations.png", 0.65, 1.22, 12.03, 4.86));
-    addBottomBar(s, "Freezing pretrained ResNet-50 and ViT-B/16 controls capacity and avoids overfitting on ~1,000-case cohorts.");
     s.addNotes(notes.P4);
   }
 
   // ===========================================================================
-  // P5 · Track A: DDI Skin-Tone Sensitivity (Fig05 + KPI card)
+  // P5 · Model Progression (Fig03)
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "DDI Results — Mainline Models", "DDI Results", 5);
+    addHeader(s, "Methods — Models and Feature Setup", "Methods", 5);
+    card(s, 0.45, 1.04, 12.43, 5.22);
+    s.addImage(fitImage("Fig03_mainline_configurations.png", 0.65, 1.22, 12.03, 4.86));
+    addBottomBar(s, "Freezing pretrained ResNet-50 and ViT-B/16 controls capacity and avoids overfitting on ~1,000-case cohorts.");
+    s.addNotes(notes.P5);
+  }
+
+  // ===========================================================================
+  // P6 · Track A: DDI Skin-Tone Sensitivity (Fig05 + KPI card)
+  // ===========================================================================
+  {
+    const s = pres.addSlide();
+    addHeader(s, "DDI Results — Mainline Models", "DDI Results", 6);
     card(s, 0.45, 1.06, 8.20, 5.18);
     s.addImage(fitImage("Fig05_ddi_skin_sensitivity.png", 0.65, 1.32, 7.80, 4.46));
     s.addText("95% stratified image-level bootstrap CIs · FST I–II (n = 45) vs. FST V–VI (n = 48 malignant)", {
@@ -378,15 +424,15 @@ function main() {
     addKpiRow(s, 9.08, 4.56, 3.60, "28.6 pp MDE", "45 vs 48 cancers: 80% power limit", C.CRIMSON, C.CRIMSON_BG);
 
     addBottomBar(s, "Deep features cut missed cancers sharply, yet overall Se stays 50–55% (M4a dips to 46.6% on FST III–IV) → P6.", C.NAVY);
-    s.addNotes(notes.P5);
+    s.addNotes(notes.P6);
   }
 
   // ===========================================================================
-  // P6 · DDI Extension — Staged Review Tradeoffs (SINGLE main Fig06 + 3-step bar + 3-row table)
+  // P7 · DDI Extension — Staged Review Tradeoffs (SINGLE main Fig06 + 3-step bar + 3-row table)
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "DDI Results — SkinGuard Workflow", "DDI Results", 6);
+    addHeader(s, "DDI Results — SkinGuard Workflow", "DDI Results", 7);
     // Protocol isolation strip
     s.addShape("roundRect", {
       x: 0.45, y: 0.98, w: 12.43, h: 0.36,
@@ -474,15 +520,15 @@ function main() {
     });
 
     addBottomBar(s, "*P0 and P2 use cross-fold pooled weights and OOF gray-zone width; external validation is required.", C.CRIMSON);
-    s.addNotes(notes.P6);
+    s.addNotes(notes.P7);
   }
 
   // ===========================================================================
-  // P7 · Track B: PAD Age Specificity (Fig07 + KPI card)
+  // P8 · Track B: PAD Age Specificity (Fig07 + KPI card)
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "PAD Results — Age Specificity Gap", "PAD Results", 7);
+    addHeader(s, "PAD Results — Age Specificity Gap", "PAD Results", 8);
     card(s, 0.45, 1.06, 8.20, 5.18);
     s.addImage(fitImage("Fig07_pad_age_specificity.png", 0.65, 1.24, 7.80, 4.54));
     s.addText("Top 3 rows: base models · Bottom 2 rows: final interventions (see P9)", {
@@ -497,10 +543,10 @@ function main() {
     });
     addKpiRow(s, 9.08, 1.88, 3.60, "AUC 0.919 / 0.954", "M4a / M4b overall ranking (M1: 0.860)", C.NAVY, C.NAVY_BG);
     addKpiRow(s, 9.08, 3.22, 3.60, "−15.0 / −13.4 pp", "≥65: 72.2% vs <50: 87.2 / 85.6% (pH<0.05)", C.CRIMSON, C.CRIMSON_BG);
-    addKpiRow(s, 9.08, 4.56, 3.60, "Two Fixes → P9", "Bottom 2 rows lift ≥65 Sp (76.5% / 81.7%)", C.NAVY, null);
+    addKpiRow(s, 9.08, 4.56, 3.60, "Two Fixes → P10", "Bottom 2 rows lift ≥65 Sp (76.5% / 81.7%)", C.NAVY, null);
 
-    addBottomBar(s, "High overall AUC hides a 13–15 pp age specificity gap (pH < 0.05); P8 explains why, P9 tests two fixes.", C.NAVY);
-    s.addNotes(notes.P7);
+    addBottomBar(s, "High overall AUC hides a 13–15 pp age specificity gap (pH < 0.05); P9 explains why, P10 tests two fixes.", C.NAVY);
+    s.addNotes(notes.P8);
   }
 
   // ===========================================================================
@@ -508,7 +554,7 @@ function main() {
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "PAD Results — Diagnosis Mix and Age Shortcut", "PAD Results", 8);
+    addHeader(s, "PAD Results — Diagnosis Mix and Age Shortcut", "PAD Results", 9);
     card(s, 0.45, 1.06, 8.20, 5.18);
     s.addImage(fitImage("Fig08_pad_benign_spectrum.png", 0.65, 1.24, 7.80, 4.54));
     s.addText("Benign lesions in PAD-UFES-20 age cohort (n = 404 lesions from 349 patients)", {
@@ -527,15 +573,15 @@ function main() {
     addKpiRow(s, 9.08, 4.92, 3.60, "−25.2 pp Gap", "M4a + Age (+0.007 AUC, pH < 0.002)", C.CRIMSON, C.CRIMSON_BG);
 
     addBottomBar(s, "50–64 confirms multiple drivers beyond diagnosis mix; adding age directly widens the gap to ~−25 pp.", C.CRIMSON);
-    s.addNotes(notes.P8);
+    s.addNotes(notes.P9);
   }
 
   // ===========================================================================
-  // P9 · Track B Interventions & 10-Split Stability (Fig09)
+  // P10 · Track B Interventions & 10-Split Stability (Fig09)
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "PAD Results — Two Mitigation Methods", "PAD Results", 9);
+    addHeader(s, "PAD Results — Two Mitigation Methods", "PAD Results", 10);
     card(s, 0.45, 1.04, 12.43, 3.92);
     s.addText("Each dot = Modified − Original Backbone  (Above 0 = Better than unmodified base)", {
       x: 0.65, y: 1.10, w: 12.03, h: 0.28,
@@ -579,15 +625,15 @@ function main() {
       x: 7.03, y: 5.70, w: 5.72, h: 1.10,
       fontFace: "Arial", fontSize: 13.5, paraSpaceAfter: 6, margin: 0, isTextBox: true,
     });
-    s.addNotes(notes.P9);
+    s.addNotes(notes.P10);
   }
 
   // ===========================================================================
-  // P10 · Final Closing Slide — Summary, Limitations, and Q&A (Option A)
+  // P11 · Final Closing Slide — Summary, Limitations, and Q&A (Option A)
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "Summary and Limitations", "Summary", 10, 10);
+    addHeader(s, "Summary and Limitations", "Summary", 11, 11);
 
     const cards = [
       {
@@ -671,16 +717,16 @@ function main() {
 
     // Prominent centered Questions & Discussion
     s.addText("Questions & Discussion", {
-      x: 0.45, y: 6.36, w: 12.43, h: 0.48,
-      fontFace: "Arial", fontSize: 18, bold: true, color: C.NAVY,
+      x: 0.45, y: 6.32, w: 12.43, h: 0.38,
+      fontFace: "Arial", fontSize: 17, bold: true, color: C.NAVY,
       align: "center", valign: "middle", margin: 0, isTextBox: true,
     });
     s.addText("Future work: multicenter prospective validation with patient IDs and precancerous ACK lesions included.", {
-      x: 0.45, y: 6.88, w: 12.43, h: 0.28,
-      fontFace: "Arial", fontSize: 11.5, color: C.CHARCOAL,
+      x: 0.45, y: 6.72, w: 12.43, h: 0.24,
+      fontFace: "Arial", fontSize: 11, color: C.CHARCOAL,
       align: "center", valign: "middle", margin: 0, isTextBox: true,
     });
-    s.addNotes(notes.P10);
+    s.addNotes(notes.P11);
   }
 
   // ===========================================================================
@@ -690,7 +736,7 @@ function main() {
   {
     const s = pres.addSlide();
     s.hidden = true;
-    addHeader(s, "Age disparity persists across six threshold rules on PAD", "Backup B1", "B1", 10, true);
+    addHeader(s, "Age disparity persists across six threshold rules on PAD", "Backup B1", "B1", 11, true);
     const rules = [
       ["Spec ≥ 80% (Primary)", "Lowest inner benign score reaching specificity ≥ 80%", "Older benign Sp lower (−15.0 pp)"],
       ["Sens ≥ 80%", "Highest specificity with sensitivity ≥ 80%", "Same directional age gap"],
@@ -724,7 +770,7 @@ function main() {
   {
     const s = pres.addSlide();
     s.hidden = true;
-    addHeader(s, "Fixed equal subgroup weighting explains part of the Group DRO gain", "Backup B2", "B2", 10, true);
+    addHeader(s, "Fixed equal subgroup weighting explains part of the Group DRO gain", "Backup B2", "B2", 11, true);
     const hdr = { fill: { color: C.NAVY }, color: C.WHITE, bold: true, fontSize: 15.5, fontFace: "Arial", valign: "middle" };
     const rows = [
       [{ text: "Comparison (PAD-UFES-20)", options: hdr }, { text: "Signed Gap Shift", options: hdr }, { text: "Holm pH", options: hdr }, { text: "Interpretation", options: hdr }],
@@ -764,7 +810,7 @@ function main() {
   {
     const s = pres.addSlide();
     s.hidden = true;
-    addHeader(s, "Cross-stage probability mixing explains the P2 AUC drop", "Backup B3", "B3", 10, true);
+    addHeader(s, "Cross-stage probability mixing explains the P2 AUC drop", "Backup B3", "B3", 11, true);
     const hdr = { fill: { color: C.NAVY }, color: C.WHITE, bold: true, fontSize: 15.5, fontFace: "Arial", valign: "middle" };
     const rows = [
       [{ text: "Positive–Negative Pair Type", options: hdr }, { text: "Pair Count", options: hdr }, { text: "Net Ordering Change", options: hdr }, { text: "Effect on AUC", options: hdr }],
