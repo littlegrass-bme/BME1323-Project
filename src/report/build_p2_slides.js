@@ -72,21 +72,22 @@ function fitImage(name, boxX, boxY, boxW, boxH) {
 
 function parseNotes() {
   const md = fs.readFileSync(OUTLINE_MD, "utf8");
+  const clean = (s) => s.replace(/`/g, "").replace(/\*\*/g, "");
   const notes = {};
   for (let i = 1; i <= 11; i++) {
     const re = new RegExp(`### P${i} ·[\\s\\S]*?\\*\\*中文讲稿\\*\\*\\s*([\\s\\S]*?)\\*\\*英文讲稿\\*\\*\\s*([\\s\\S]*?)\\*\\*提词卡\\*\\*：([^\\n]+)`);
     const m = md.match(re);
     if (!m) throw new Error(`Notes parse failed for P${i}`);
-    const zh = m[1].trim().replace(/\r\n/g, "\n");
-    const en = m[2].trim().replace(/\r\n/g, "\n");
-    const cue = m[3].trim();
+    const zh = clean(m[1].trim().replace(/\r\n/g, "\n"));
+    const en = clean(m[2].trim().replace(/\r\n/g, "\n"));
+    const cue = clean(m[3].trim());
     notes[`P${i}`] = `【中文讲稿】\n${zh}\n\n[English Script]\n${en}\n\n[Cue Card] ${cue}`;
   }
   for (const b of ["B1", "B2", "B3"]) {
     const re = new RegExp(`### ${b} ·[\\s\\S]*?- \\*\\*中文短答\\*\\*：([^\\n]+)\\s*- \\*\\*英文短答\\*\\*：([^\\n]+)`);
     const m = md.match(re);
     if (!m) throw new Error(`Notes parse failed for ${b}`);
-    notes[b] = `【中文短答】\n${m[1].trim()}\n\n[English Short Answer]\n${m[2].trim()}`;
+    notes[b] = `【中文短答】\n${clean(m[1].trim())}\n\n[English Short Answer]\n${clean(m[2].trim())}`;
   }
   return notes;
 }
