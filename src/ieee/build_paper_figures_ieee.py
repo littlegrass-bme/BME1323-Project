@@ -701,13 +701,19 @@ def fig06_ddi_skinguard(sg: dict, height: float = 176.0) -> Sheet:
     )
     coords = {k: (span(pt_xy(k)[0], *b_x), span(pt_xy(k)[1], *b_y)) for k, *_ in pts}
 
-    # Workflow arrows ONLY (NO arrows from ResNet-50 or ViT-B/16!)
-    for a, b in (("VisFusion_FC", "SG_P0_FC"), ("SG_P0_FC", "SG_P2_FC")):
+    # Workflow arrows for BOTH no-FC (NAVY) and +FC (CRIMSON)
+    # (NO arrows from ResNet-50 or ViT-B/16!)
+    for a, b, col in (
+        ("VisFusion_noFC", "SG_P0_noFC", NAVY),
+        ("SG_P0_noFC", "SG_P2_noFC", NAVY),
+        ("VisFusion_FC", "SG_P0_FC", CRIMSON),
+        ("SG_P0_FC", "SG_P2_FC", CRIMSON),
+    ):
         x0, y0 = coords[a]
         x1, y1 = coords[b]
         dx, dy = x1 - x0, y1 - y0
         d = (dx * dx + dy * dy) ** 0.5
-        arrow(s, x0 + dx / d * 6.5, y0 + dy / d * 6.5, x1 - dx / d * 7.0, y1 - dy / d * 7.0, CRIMSON, lw=0.78, ls="--")
+        arrow(s, x0 + dx / d * 6.5, y0 + dy / d * 6.5, x1 - dx / d * 7.0, y1 - dy / d * 7.0, col, lw=0.78, ls="--")
 
     for k, col, mk in pts:
         x, y = coords[k]
