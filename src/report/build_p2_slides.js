@@ -140,8 +140,8 @@ function addHeader(slide, title, tag, pageNum, totalMain = 11, isBackup = false)
     line: { color: C.BORDER, pt: 0.9 },
   });
   // Clean footer
-  slide.addText("Auditing Skin-Tone and Age Errors at Fixed Clinical Thresholds", {
-    x: 0.45, y: 7.06, w: 8.5, h: 0.28,
+  slide.addText("Evaluating and Improving Skin Tone and Age Fairness at Fixed Clinical Thresholds", {
+    x: 0.45, y: 7.06, w: 10.5, h: 0.28,
     fontFace: "Arial", fontSize: 11, color: C.CHARCOAL,
     margin: 0, isTextBox: true,
   });
@@ -196,7 +196,7 @@ function main() {
   const notes = parseNotes();
   const pres = new pptxgen();
   pres.layout = "LAYOUT_WIDE";
-  pres.title = "Auditing Skin-Tone and Age Errors at Fixed Clinical Thresholds";
+  pres.title = "Evaluating and Improving Skin Tone and Age Fairness at Fixed Clinical Thresholds";
   pres.author = "Mengyao Dai";
   pres.subject = "BME1323 Medical Statistics and Data Analysis Final Project";
 
@@ -221,9 +221,9 @@ function main() {
       fill: { color: C.CRIMSON },
       line: { color: C.CRIMSON, pt: 0 },
     });
-    s.addText("Auditing Skin-Tone and Age Errors\nat Fixed Clinical Thresholds", {
-      x: 0.8, y: 2.38, w: 11.73, h: 1.50,
-      fontFace: "Arial", fontSize: 34, bold: true, color: C.WHITE,
+    s.addText("Evaluating and Improving Skin Tone and Age Fairness\nat Fixed Clinical Thresholds", {
+      x: 0.55, y: 2.38, w: 12.23, h: 1.50,
+      fontFace: "Arial", fontSize: 28, bold: true, color: C.WHITE,
       align: "center", valign: "middle", lineSpacingMultiple: 1.18, margin: 0, isTextBox: true,
     });
     s.addText("A Paired Statistical Study on DDI and PAD-UFES-20", {

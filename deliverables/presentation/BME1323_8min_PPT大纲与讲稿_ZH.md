@@ -11,7 +11,7 @@
 
 | 页码 | 统一标题（Action Title） | 右侧标签 | 核心内容 |
 | :--- | :--- | :---: | :--- |
-| P1（封面） | Auditing Skin-Tone and Age Errors at Fixed Clinical Thresholds | — | 标题页：固定阈值下查错判与公平性 |
+| P1（封面） | Evaluating and Improving Skin Tone and Age Fairness at Fixed Clinical Thresholds | — | 标题页：固定阈值下评估与改进公平性 |
 | P2 | Background — Clinical Motivation and Prior Work | `Background` | 生存率落差、老年斑误报、DDI 掉点与年龄研究缺口 |
 | P3 | Datasets and Clinical Goals | `Datasets` | 两套公开数据集、指标与关注理由 |
 | P4 | Methods — Validation and Statistical Tests | `Methods` | 分析单位、5×4 嵌套 CV 与阈值锁定、统计检验 |
@@ -30,7 +30,7 @@
 ### P1 · 封面（标题页）
 
 **英文投影文案**
-- Title: `Auditing Skin-Tone and Age Errors at Fixed Clinical Thresholds`
+- Title: `Evaluating and Improving Skin Tone and Age Fairness at Fixed Clinical Thresholds`
 - Subtitle: `A Paired Statistical Study on DDI and PAD-UFES-20`
 - Presenter: `Mengyao Dai · ShanghaiTech University · December 30, 2026`
 
