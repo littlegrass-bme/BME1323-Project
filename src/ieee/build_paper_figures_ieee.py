@@ -642,19 +642,25 @@ def fig07_pad_age(ca: dict) -> Sheet:
 
 
 # ==============================================================================
-# Fig06: DDI SkinGuard 2D Tradeoff (Single-column, direct concise callouts)
+# Fig06: DDI SkinGuard 2D Tradeoff — 10 Complete Points (Blue=no FC, Red=+FC)
 # ==============================================================================
-def fig06_ddi_skinguard(ca: dict) -> Sheet:
-    s = Sheet(height=168, width=SINGLE)
-    models = {r["model"]: r for r in ca["skinguard_compact"]["models"]}
+def fig06_ddi_skinguard(sg: dict, height: float = 176.0) -> Sheet:
+    s = Sheet(height=height, width=SINGLE)
+    models = sg["models"]
 
-    b_x = (36, 240, 5.5, 16.5)
-    b_y = (132, 12, 41, 61)
+    def pt_xy(k: str) -> tuple[float, float]:
+        m = models[k]
+        r_pp = (m["range"]["point"] if isinstance(m["range"], dict) else m["range"]) * 100.0
+        se_pct = (m["sens"]["point"] if isinstance(m["sens"], dict) else m["sens"]) * 100.0
+        return r_pp, se_pct
 
-    for tk in (6, 8, 10, 12, 14, 16):
+    b_x = (34, 242, 5.5, 23.8)
+    b_y = (122, 10, 42, 60)
+
+    for tk in (6, 9, 12, 15, 18, 21):
         xx = span(tk, *b_x)
         s.line(xx, b_y[1], xx, b_y[0], GRID, 0.5)
-        s.text(xx, b_y[0] + 8.0, f"{tk}", size=7.2, color=GRAY)
+        s.text(xx, b_y[0] + 7.5, f"{tk}", size=7.2, color=GRAY)
     for tk in (45, 50, 55, 60):
         yy = span(tk, *b_y)
         s.line(b_x[0], yy, b_x[1], yy, GRID, 0.5)
@@ -662,54 +668,78 @@ def fig06_ddi_skinguard(ca: dict) -> Sheet:
     s.line(b_x[0], b_y[0], b_x[1], b_y[0], SLATE, 0.72)
     s.line(b_x[0], b_y[1], b_x[0], b_y[0], SLATE, 0.72)
 
-    s.text((b_x[0] + b_x[1]) / 2, b_y[0] + 20.0, "3-Group Sensitivity Range, R (pp)", bold=True, size=7.7, color=INK)
+    s.text((b_x[0] + b_x[1]) / 2, b_y[0] + 19.0, "3-Group Sensitivity Range, R (pp)", bold=True, size=7.6, color=INK)
     s.ax.text(
-        9.5,
+        9.0,
         (b_y[0] + b_y[1]) / 2,
         "Overall Sensitivity (%)",
         va="center",
         ha="center",
         rotation=90,
-        fontsize=7.7,
+        fontsize=7.6,
         fontweight="bold",
         color=INK,
     )
 
-    # Restrained top-left Better arrow
-    arrow(s, b_x[0] + 15, b_y[1] + 14, b_x[0] + 6, b_y[1] + 5, NAVY, lw=0.85, scale=6.0)
-    s.left(b_x[0] + 18, b_y[1] + 11.0, "Better", size=6.7, color=NAVY)
+    # Restrained top-left Better indicator
+    arrow(s, b_x[0] + 14, b_y[1] + 13, b_x[0] + 5.5, b_y[1] + 4.5, NAVY, lw=0.85, scale=5.8)
+    s.left(b_x[0] + 17, b_y[1] + 10.5, "Better", size=6.5, color=NAVY)
 
+    # 10 points: color encodes FC status (NAVY = no FC, CRIMSON = +FC),
+    # shape encodes model family uniformly!
     pts = (
-        ("ResNet50_FC", "ResNet-50+FC", SLATE, "s", (0, -9.5), "center"),
-        ("ViT_FC", "ViT-B/16+FC", SLATE, "P", (-4.0, 9.5), "center"),
-        ("VisFusion_FC", "VisFusion+FC", NAVY, "D", (0, 10.5), "center"),
-        ("SG_P0_FC", "P0+FC*", CRIMSON, "o", (0, 10.0), "center"),
-        ("SG_P2_FC", "P2+FC*", CRIMSON, "^", (8.0, -7.5), "left"),
+        ("ResNet50_raw", NAVY, "s"),
+        ("ResNet50_FC", CRIMSON, "s"),
+        ("ViT_raw", NAVY, "P"),
+        ("ViT_FC", CRIMSON, "P"),
+        ("VisFusion_noFC", NAVY, "D"),
+        ("VisFusion_FC", CRIMSON, "D"),
+        ("SG_P0_noFC", NAVY, "o"),
+        ("SG_P0_FC", CRIMSON, "o"),
+        ("SG_P2_noFC", NAVY, "^"),
+        ("SG_P2_FC", CRIMSON, "^"),
     )
-    coords = {k: (span(models[k]["range_pp"], *b_x), span(models[k]["sens"] * 100, *b_y)) for k, *_ in pts}
-    seq = ("ViT_FC", "VisFusion_FC", "SG_P0_FC", "SG_P2_FC")
-    for a, b in zip(seq[:-1], seq[1:]):
+    coords = {k: (span(pt_xy(k)[0], *b_x), span(pt_xy(k)[1], *b_y)) for k, *_ in pts}
+
+    # Workflow arrows ONLY (NO arrows from ResNet-50 or ViT-B/16!)
+    for a, b in (("VisFusion_FC", "SG_P0_FC"), ("SG_P0_FC", "SG_P2_FC")):
         x0, y0 = coords[a]
         x1, y1 = coords[b]
         dx, dy = x1 - x0, y1 - y0
         d = (dx * dx + dy * dy) ** 0.5
-        arrow(s, x0 + dx / d * 7, y0 + dy / d * 7, x1 - dx / d * 7.5, y1 - dy / d * 7.5, GRAY, lw=0.72, ls="--")
+        arrow(s, x0 + dx / d * 6.5, y0 + dy / d * 6.5, x1 - dx / d * 7.0, y1 - dy / d * 7.0, CRIMSON, lw=0.78, ls="--")
 
-    for k, lbl, col, mk, (dx, dy), aln in pts:
+    for k, col, mk in pts:
         x, y = coords[k]
         s.ax.plot(
             x,
             y,
             marker=mk,
             linestyle="none",
-            markersize=6.0,
-            mfc=WHITE if k == "SG_P0_FC" else col,
-            mec=CRIMSON if k == "SG_P0_FC" else INK,
-            mew=0.95 if k == "SG_P0_FC" else 0.65,
+            markersize=5.6 if mk != "P" else 6.0,
+            mfc=col,
+            mec=INK,
+            mew=0.55,
             zorder=5,
         )
-        t = s.text(x + dx, y + dy, lbl, align=aln, size=6.6, bold=(k in ("VisFusion_FC", "SG_P2_FC")), color=col)
-        t.set_bbox({"facecolor": WHITE, "edgecolor": "none", "pad": 0.4})
+
+    # Clean 2-row legend: Row 1 = Color (FC status), Row 2 = Shape (model family)
+    ly1 = 153.5
+    for lx, col, txt in ((72, NAVY, "no FC"), (138, CRIMSON, "+ FC")):
+        s.ax.plot(lx, ly1, marker="o", linestyle="none", markersize=4.6, mfc=col, mec=INK, mew=0.5, zorder=5)
+        s.left(lx + 6.5, ly1, txt, size=6.6, bold=True, color=col)
+
+    ly2 = 165.5
+    shapes_leg = (
+        (10, "s", "ResNet"),
+        (56, "P", "ViT"),
+        (89, "D", "VisFusion"),
+        (145, "o", "P0*"),
+        (182, "^", "P2*"),
+    )
+    for lx, mk, txt in shapes_leg:
+        s.ax.plot(lx, ly2, marker=mk, linestyle="none", markersize=4.3, mfc=SLATE, mec=INK, mew=0.45, zorder=5)
+        s.left(lx + 5.5, ly2, txt, size=6.2, color=INK)
 
     return s
 
@@ -881,7 +911,7 @@ def main() -> None:
         ("Fig03_mainline_configurations", fig03_mainline_configurations),
         ("Fig04_skinguard_pipeline", lambda: fig04_skinguard_pipeline(sg)),
         ("Fig05_ddi_skin_sensitivity", lambda: fig05_ddi_skin(ca)),
-        ("Fig06_ddi_skinguard_tradeoff", lambda: fig06_ddi_skinguard(ca)),
+        ("Fig06_ddi_skinguard_tradeoff", lambda: fig06_ddi_skinguard(sg)),
         ("Fig07_pad_age_specificity", lambda: fig07_pad_age(ca)),
         ("Fig08_pad_benign_spectrum", lambda: fig08_pad_spectrum(res, ca)),
         ("Fig09_pad_10split_stability", fig09_pad_10split),

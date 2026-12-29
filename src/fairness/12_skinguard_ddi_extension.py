@@ -49,10 +49,12 @@ MODEL_ORDER = (
     "ResNet50_FC",
     "ViT_raw",
     "ViT_FC",
+    "VisFusion_noFC",
     "VisFusion_FC",
+    "SG_P0_noFC",
     "SG_P0_FC",
-    "SG_P2_FC",
     "SG_P2_noFC",
+    "SG_P2_FC",
 )
 
 MODEL_META = {
@@ -61,7 +63,9 @@ MODEL_META = {
     "ResNet50_FC": ("ResNet-50 + FC", "5-fold F/C/D/E", "Frozen ResNet-50 + Platt + FairCal"),
     "ViT_raw": ("ViT-B/16 (no FC)", "5-fold F/C/D/E", "Frozen ViT-B/16 + Platt"),
     "ViT_FC": ("ViT-B/16 + FC", "5-fold F/C/D/E", "Frozen ViT-B/16 + Platt + FairCal"),
+    "VisFusion_noFC": ("VisFusion (no FC)", "5-fold F/C/D/E", "Skin-tone-weighted B (0.45-0.55), no FairCal"),
     "VisFusion_FC": ("VisFusion + FC", "5-fold F/C/D/E", "Skin-tone-weighted B (0.45-0.55) + FairCal"),
+    "SG_P0_noFC": ("SkinGuard P0 (no FC)", "Retrospective 5-fold*", "B+Q+V (36.5/14.5/49.0%), no FairCal"),
     "SG_P0_FC": ("SkinGuard P0 + FC", "Retrospective 5-fold*", "B+Q+V (36.5/14.5/49.0%) + FairCal, initial"),
     "SG_P2_FC": ("SkinGuard P2 + FC", "Retrospective 5-fold*", "B+Q+V + FairCal + 2-round review (n=651)"),
     "SG_P2_noFC": ("SkinGuard P2 (no FC)", "Retrospective 5-fold*", "B+Q+V + 2-round review, no P0 FairCal"),
@@ -181,6 +185,7 @@ def load_all_predictions() -> tuple[pd.DataFrame, dict, dict, dict]:
         ("ResNet50_FC", "resnet_platt", 1),
         ("ViT_raw", "vit_platt", 0),
         ("ViT_FC", "vit_platt", 1),
+        ("VisFusion_noFC", "dynamic_narrow_platt", 0),
         ("VisFusion_FC", "dynamic_narrow_platt", 1),
     ):
         sub = vb[(vb.arm == arm) & (vb.fair == fc)].set_index("id", verify_integrity=True).sort_index()
@@ -191,6 +196,11 @@ def load_all_predictions() -> tuple[pd.DataFrame, dict, dict, dict]:
         assert np.array_equal(folds, sg_folds)
         preds[name] = {"prob": sub.prob.to_numpy(float), "pred": sub.pred.to_numpy(int), "folds": folds}
 
+    preds["SG_P0_noFC"] = {
+        "prob": sg_frames[0].prob.to_numpy(float),
+        "pred": sg_frames[0].pred.to_numpy(int),
+        "folds": sg_folds,
+    }
     preds["SG_P0_FC"] = {
         "prob": sg_frames[1].prob.to_numpy(float),
         "pred": sg_frames[1].pred.to_numpy(int),
