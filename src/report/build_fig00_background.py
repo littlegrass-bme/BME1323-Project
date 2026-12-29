@@ -9,8 +9,8 @@ Strictly aligned with P2 navy-crimson palette (<=3 hues, ZERO green/teal):
   WHITE   = #FFFFFF
 
 Data sources (all verified from literature):
-  (a) Melanoma 5-year relative survival (NCI SEER, 2015–2021, ACS):
-      Localized >99%, Regional 76%, Distant 36%.
+  (a) Melanoma burden (American Cancer Society / NCI SEER):
+      Accounts for ~1% of all skin cancers, yet >80% of skin cancer deaths.
   (b) Prior skin-AI fixed-threshold sensitivity on DDI (Daneshjou et al., Sci. Adv. 2022):
       ModelDerm: FST I–II 41% vs V–VI 12%
       DeepDerm:  FST I–II 69% vs V–VI 23%
@@ -45,13 +45,13 @@ def main() -> None:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.7, 4.45), dpi=300)
     fig.subplots_adjust(left=0.085, right=0.975, top=0.81, bottom=0.19, wspace=0.30)
 
-    # ---- Panel (a): Melanoma 5-Year Relative Survival ----
-    stages = ["Localized\n(Early)", "Regional\n(Spread)", "Distant\n(Metastatic)"]
-    surv = [99.0, 76.0, 36.0]
-    labels = [">99%", "76%", "36%"]
-    colors = [NAVY, SLATE, CRIMSON]
+    # ---- Panel (a): Melanoma Share of Cases vs. Skin Cancer Deaths ----
+    cats = ["Share of\nSkin Cancers", "Share of\nSkin Cancer Deaths"]
+    vals = [1.0, 80.0]
+    labels = ["~1%", ">80%"]
+    colors = [NAVY, CRIMSON]
 
-    bars = ax1.bar(stages, surv, width=0.58, color=colors, edgecolor=INK, linewidth=0.6, zorder=3)
+    bars = ax1.bar(cats, vals, width=0.50, color=colors, edgecolor=INK, linewidth=0.6, zorder=3)
     for b, lbl, col in zip(bars, labels, colors):
         ax1.text(
             b.get_x() + b.get_width() / 2,
@@ -59,17 +59,17 @@ def main() -> None:
             lbl,
             ha="center",
             va="bottom",
-            fontsize=11.5,
+            fontsize=12.5,
             fontweight="bold",
             color=col,
         )
 
-    ax1.set_ylim(0, 118)
+    ax1.set_ylim(0, 102)
     ax1.set_yticks([0, 25, 50, 75, 100])
     ax1.set_yticklabels(["0%", "25%", "50%", "75%", "100%"], fontsize=9, color=GRAY)
-    ax1.tick_params(axis="x", labelsize=9.2, colors=INK, length=0, pad=7)
-    ax1.set_ylabel("5-Year Relative Survival", fontsize=9.8, fontweight="bold", color=INK)
-    ax1.set_title("(a) Melanoma Survival by Stage\n(NCI SEER, 2015–2021)", fontsize=10.5, fontweight="bold", color=INK, pad=10)
+    ax1.tick_params(axis="x", labelsize=9.3, colors=INK, length=0, pad=7)
+    ax1.set_ylabel("Percentage (%)", fontsize=9.8, fontweight="bold", color=INK)
+    ax1.set_title("(a) Melanoma Burden\n(ACS / NCI SEER)", fontsize=10.5, fontweight="bold", color=INK, pad=10)
     ax1.yaxis.grid(True, color=GRID, linewidth=0.7, zorder=0)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
@@ -78,17 +78,17 @@ def main() -> None:
     ax1.spines["left"].set_linewidth(0.85)
     ax1.spines["bottom"].set_linewidth(0.85)
 
-    # Subtle cliff annotation
+    # Clear callout emphasizing lethality disparity (points cleanly at bar side)
     ax1.annotate(
-        "−63 pp\ndelay cost",
-        xy=(2.0, 44.0),
-        xytext=(1.12, 104.0),
+        "High miss cost",
+        xy=(0.73, 71.0),
+        xytext=(0.12, 46.0),
         ha="center",
         va="center",
-        fontsize=8.3,
+        fontsize=8.6,
         fontweight="bold",
         color=CRIMSON,
-        arrowprops={"arrowstyle": "-|>", "color": CRIMSON, "lw": 1.0, "connectionstyle": "arc3,rad=-0.22"},
+        arrowprops={"arrowstyle": "-|>", "color": CRIMSON, "lw": 1.0, "connectionstyle": "arc3,rad=-0.18"},
     )
 
     # ---- Panel (b): Prior Skin-AI Fixed-Threshold Sensitivity Drop on DDI ----
@@ -129,7 +129,7 @@ def main() -> None:
     fig.text(
         0.5,
         0.045,
-        "Sources: NCI SEER (2015–2021, ACS); Daneshjou et al., Science Advances (2022) — AUC gap 0.09–0.11 vs. sensitivity gap 29–46 pp.",
+        "Sources: ACS / NCI SEER (melanoma ~1% of cases, >80% of deaths); Daneshjou et al., Science Advances (2022).",
         ha="center",
         va="center",
         fontsize=7.6,

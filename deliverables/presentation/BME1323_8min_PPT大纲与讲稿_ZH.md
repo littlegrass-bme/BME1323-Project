@@ -36,11 +36,11 @@
 
 **中文讲稿**
 
-大家好，我是戴梦瑶。今天我汇报的课题是固定临床阈值下的皮肤病变 AI 肤色与年龄错误审计。
+大家好，我是戴梦瑶。我做的课题是皮肤癌筛查 AI 在肤色和年龄上的公平性分析。
 
 **英文讲稿**
 
-Hello everyone, I'm Mengyao Dai. Today I present an audit of skin-tone and age errors in skin lesion screening AI at fixed clinical thresholds.
+Hello everyone, I'm Mengyao Dai. My project analyzes skin-tone and age fairness in skin cancer screening AI at fixed clinical thresholds.
 
 **提词卡**：Mengyao Dai | Skin-tone & age fairness | Fixed clinical threshold
 
@@ -55,11 +55,11 @@ Hello everyone, I'm Mengyao Dai. Today I present an audit of skin-tone and age e
 
 **中文讲稿**
 
-先看临床背景。左图显示黑色素瘤局限期 5 年生存率超过 99%，一旦远处转移就跌到 36%，漏诊代价极大；反过来，老年常见的脂溢性角化病常模仿恶性，误报会推高不必要活检。再看右图，前人研究在 DDI 固定阈值下已经发现深肤色敏感度明显偏低，而在 ISIC、HAM10000 和 PAD 上同样存在年龄差距。现有工作多聚焦整体 AUC，所以我把肤色和年龄拆开，专门在固定阈值下区分模型偏差、病种混杂和小样本限制。
+先看背景。左图显示，黑色素瘤虽然只占全部皮肤癌的约 1%，却造成了超过 80% 的皮肤癌死亡，所以漏诊代价非常高；反过来，全球活检肿瘤里黑色素瘤检出率只有约 4%，老年人常见的老年斑很容易被误报，引发不必要活检。再看右图，前人研究在 DDI 固定阈值下已经看到深肤色敏感度大幅偏低，同时 ISIC、HAM10000 和 PAD 上也存在年龄差距。现有工作大多盯着整体 AUC，所以我把肤色和年龄分开，在固定阈值下区分模型偏差、病种混杂和小样本限制。
 
 **英文讲稿**
 
-First, clinical motivation. Early melanoma has over 99% five-year survival versus 36% once metastatic, while benign keratoses mimicking malignancy drive unnecessary biopsies. On the right, prior DDI audits reveal sharp fixed-threshold sensitivity drops in darker skin, alongside age gaps reported on ISIC, HAM10000, and PAD. My project audits fixed-threshold errors across both skin tone and age while separating algorithmic bias from diagnosis mix and sample-size limits.
+First, background. On the left, melanoma accounts for ~1% of skin cancers yet causes >80% of skin cancer deaths, making missed cancers costly; meanwhile, only ~4% of biopsied lesions are melanoma, and benign keratoses in older adults trigger unnecessary biopsies. On the right, prior DDI studies report sharp sensitivity drops in dark skin at fixed cutoffs, alongside age gaps on ISIC, HAM10000, and PAD. My project separates algorithmic bias from diagnosis mix and small-sample limits at fixed thresholds.
 
 **提词卡**：SEER >99%→36% | SEK biopsies | DDI 41→12%, 69→23% | Age gap under-audited
 
@@ -74,7 +74,7 @@ First, clinical motivation. Early melanoma has over 99% five-year survival versu
 
 **中文讲稿**
 
-我选了两套公开临床数据集。左边是 DDI，共 651 张照片、三种肤色，我重点看敏感度，因为恶性漏诊会延误治疗。右边是 PAD-UFES-20，排除 12 个跨访视年龄冲突病灶后剩 1,224 个病灶、分三个年龄组，我重点看特异度，因为老年人常见的老年斑容易误报成癌症，带来不必要活检。
+我选了两套公开临床数据集。左边是 DDI，共 651 张照片、分三种肤色，因为缺乏患者编号，我按图像划分，重点看恶性敏感度。右边是 PAD-UFES-20，排除 12 个年龄冲突病灶后有 1,224 个病灶、分三个年龄组，这里有患者编号，我把同一患者捆在同一折里防止泄漏，重点看良性特异度。
 
 **英文讲稿**
 
@@ -92,7 +92,7 @@ I use two public clinical photo datasets. Left is DDI, with 651 photos across th
 
 **中文讲稿**
 
-方法上我有三步。第一是分析单位：DDI 缺乏患者编号，按图像划分；PAD 有患者编号，所以按患者划分，确保同一个人都在同一折里防止泄漏。第二是 5×4 嵌套交叉验证：外层留作测试，内层调参，并把阈值卡在刚好判对 80% 良性的位置作为横向比较的统计锚点。第三是假设检验，用来检验不同肤色或年龄组的达标率有没有显著差异，具体用的四个课内检验方法列在右框里。
+验证流程上，我用 5×4 嵌套交叉验证：外层 5 折留作测试，内层 4 折调参，并把阈值卡在刚好判对 80% 良性的位置，作为横向比较的统计锚点。右框是假设检验，用来判断不同肤色或年龄组的达标率是否存在显著差异，具体的四个课内检验方法都列在上面。
 
 **英文讲稿**
 

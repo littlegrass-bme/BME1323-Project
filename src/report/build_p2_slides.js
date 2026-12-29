@@ -278,9 +278,9 @@ function main() {
     });
     s.addText([
       { text: "Missed cancer: ", options: { bullet: true, bold: true, color: C.INK } },
-      { text: "5-yr survival drops from >99% to 36% (NCI SEER).", options: { color: C.INK, breakLine: true } },
+      { text: "melanoma is ~1% of cases yet causes >80% of skin cancer deaths (ACS/SEER).", options: { color: C.INK, breakLine: true } },
       { text: "Benign false alarms: ", options: { bullet: true, bold: true, color: C.INK } },
-      { text: "SEK mimics melanoma and drives unnecessary biopsies (Petty '19; Moscarella '21).", options: { color: C.INK, breakLine: true } },
+      { text: "only ~4% of biopsied lesions are melanoma; SEK mimics cancer in older adults (Petty '19; Moscarella '21).", options: { color: C.INK, breakLine: true } },
       { text: "Triage reality: ", options: { bullet: true, bold: true, color: C.INK } },
       { text: "decisions rely on one fixed threshold.", options: { color: C.INK } },
     ], {
