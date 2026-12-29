@@ -408,7 +408,7 @@ function main() {
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "DDI Results — Mainline Models", "DDI Results", 6);
+    addHeader(s, "Skin-Tone Fairness — Mainline Models", "Skin Tone", 6);
     card(s, 0.45, 1.06, 8.20, 5.18);
     s.addImage(fitImage("Fig05_ddi_skin_sensitivity.png", 0.65, 1.32, 7.80, 4.46));
     s.addText("95% stratified image-level bootstrap CIs · FST I–II (n = 45) vs. FST V–VI (n = 48 malignant)", {
@@ -435,7 +435,7 @@ function main() {
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "DDI Results — SkinGuard Workflow", "DDI Results", 7);
+    addHeader(s, "Skin-Tone Fairness — SkinGuard Workflow", "Skin Tone", 7);
     // Protocol isolation strip
     s.addShape("roundRect", {
       x: 0.45, y: 0.98, w: 12.43, h: 0.36,
@@ -443,17 +443,17 @@ function main() {
       fill: { color: "E9ECEF" },
       line: { color: C.CHARCOAL, pt: 0.6 },
     });
-    s.addText("DDI Workflow · Single 5-fold + FairCal (FC = label-free group score alignment; *retrospective)", {
+    s.addText("Skin-Tone Extension · Single 5-fold with FairCal (FC) ablation (*retrospective)", {
       x: 0.60, y: 0.98, w: 12.13, h: 0.36,
       fontFace: "Arial", fontSize: 11.5, bold: true, color: C.CHARCOAL,
       align: "center", valign: "middle", margin: 0, isTextBox: true,
     });
 
-    // Clean horizontal 3-step progressive pipeline strip (NO Stage numbers)
+    // Clean horizontal 3-step progressive pipeline strip (NO Stage numbers, NO FairCal)
     const steps = [
-      { label: "VisFusion + FairCal", sub: "ResNet+ViT + FC · strict 5-fold, no API", fc: C.NAVY_BG, ec: C.NAVY, tc: C.NAVY },
-      { label: "SkinGuard P0 + FairCal*", sub: "+ kNN & VLM w/ cards · 240 gray-zone cases", fc: C.CRIMSON_BG, ec: C.CRIMSON, tc: C.CRIMSON },
-      { label: "SkinGuard P2 + FairCal*", sub: "BiomedCLIP + PAD ref · 633 auto, 18 handoff", fc: C.CRIMSON_BG, ec: C.CRIMSON, tc: C.CRIMSON },
+      { label: "VisFusion", sub: "ResNet+ViT fusion · strict 5-fold, no API", fc: C.NAVY_BG, ec: C.NAVY, tc: C.NAVY },
+      { label: "SkinGuard P0*", sub: "+ kNN & VLM w/ cards · 240 gray-zone cases", fc: C.CRIMSON_BG, ec: C.CRIMSON, tc: C.CRIMSON },
+      { label: "SkinGuard P2*", sub: "BiomedCLIP + PAD ref · 633 auto, 18 handoff", fc: C.CRIMSON_BG, ec: C.CRIMSON, tc: C.CRIMSON },
     ];
     steps.forEach((st, idx) => {
       const sx = 0.45 + idx * 4.28;
@@ -487,29 +487,30 @@ function main() {
     card(s, 0.45, 2.38, 6.20, 3.86);
     s.addImage(fitImage("Fig06_ddi_skinguard_tradeoff.png", 0.65, 2.48, 5.80, 3.66));
 
-    // Bottom-right clean 3-row English comparison table with ↑/↓ arrows & 3-group Se
-    const th = { fill: { color: C.NAVY }, color: C.WHITE, bold: true, fontSize: 12.5, fontFace: "Arial", align: "center", valign: "middle" };
+    // Bottom-right clean 3-row English comparison table with Acc ↑, ↑/↓ arrows & 3-group Se
+    const th = { fill: { color: C.NAVY }, color: C.WHITE, bold: true, fontSize: 11.5, fontFace: "Arial", align: "center", valign: "middle" };
     const td = (txt, bg, color = C.INK, bold = false, align = "center") => ({
       text: txt,
-      options: { fill: { color: bg }, color, bold, fontSize: 12.5, fontFace: "Arial", align, valign: "middle" },
+      options: { fill: { color: bg }, color, bold, fontSize: 11.5, fontFace: "Arial", align, valign: "middle" },
     });
     s.addTable([
       [
         { text: "Method", options: { ...th, align: "left" } },
         { text: "AUC ↑", options: th },
+        { text: "Acc ↑", options: th },
         { text: "Se ↑", options: th },
-        { text: "I–II / III–IV / V–VI Se ↑", options: th },
+        { text: "3-Group Se ↑", options: th },
         { text: "Range ↓", options: th },
       ],
-      [td("VisFusion+FC", C.CARD, C.NAVY, true, "left"), td("0.740", C.CARD), td("49.4%", C.CARD), td("55.6 / 46.6 / 47.9%", C.CARD), td("9.0 pp", C.CARD, C.NAVY, true)],
-      [td("P0 + FC*", C.BG, C.INK, true, "left"), td("0.765", C.BG, C.NAVY, true), td("51.8%", C.BG), td("60.0 / 50.7 / 45.8%", C.BG), td("14.2 pp", C.BG)],
-      [td("P2 + FC*", C.CARD, C.CRIMSON, true, "left"), td("0.753", C.CARD, C.CRIMSON), td("57.2%", C.CARD, C.CRIMSON, true), td("62.2 / 57.5 / 52.1%", C.CARD, C.CRIMSON, true), td("10.1 pp", C.CARD)],
+      [td("VisFusion+FC", C.CARD, C.NAVY, true, "left"), td("0.740", C.CARD), td("77.6%", C.CARD), td("49.4%", C.CARD), td("55.6 / 46.6 / 47.9%", C.CARD), td("9.0 pp", C.CARD, C.NAVY, true)],
+      [td("P0 + FC*", C.BG, C.INK, true, "left"), td("0.765", C.BG, C.NAVY, true), td("76.5%", C.BG), td("51.8%", C.BG), td("60.0 / 50.7 / 45.8%", C.BG), td("14.2 pp", C.BG)],
+      [td("P2 + FC*", C.CARD, C.CRIMSON, true, "left"), td("0.753", C.CARD, C.CRIMSON), td("80.3%", C.CARD, C.CRIMSON, true), td("57.2%", C.CARD, C.CRIMSON, true), td("62.2 / 57.5 / 52.1%", C.CARD, C.CRIMSON, true), td("10.1 pp", C.CARD)],
     ], {
       x: 6.88, y: 2.52, w: 6.00, h: 2.48,
-      colW: [1.50, 0.78, 0.78, 2.04, 0.90],
+      colW: [1.28, 0.68, 0.72, 0.68, 1.84, 0.80],
       rowH: [0.56, 0.64, 0.64, 0.64],
       border: { type: "solid", pt: 0.75, color: C.BORDER },
-      margin: [5, 5, 5, 5],
+      margin: [5, 4, 5, 4],
     });
 
     // Single concise note card below table
@@ -531,7 +532,7 @@ function main() {
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "PAD Results — Age Specificity Gap", "PAD Results", 8);
+    addHeader(s, "Age Fairness — Specificity Gap", "Age", 8);
     card(s, 0.45, 1.06, 8.20, 5.18);
     s.addImage(fitImage("Fig07_pad_age_specificity.png", 0.65, 1.24, 7.80, 4.54));
     s.addText("Top 3 rows: base models · Bottom 2 rows: final interventions (see P10)", {
@@ -557,7 +558,7 @@ function main() {
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "PAD Results — Diagnosis Mix and Age Shortcut", "PAD Results", 9);
+    addHeader(s, "Age Fairness — Diagnosis Mix and Age Shortcut", "Age", 9);
     card(s, 0.45, 1.06, 8.20, 5.18);
     s.addImage(fitImage("Fig08_pad_benign_spectrum.png", 0.65, 1.24, 7.80, 4.54));
     s.addText("Benign lesions in PAD-UFES-20 age cohort (n = 404 lesions from 349 patients)", {
@@ -584,7 +585,7 @@ function main() {
   // ===========================================================================
   {
     const s = pres.addSlide();
-    addHeader(s, "PAD Results — Two Mitigation Methods", "PAD Results", 10);
+    addHeader(s, "Age Fairness — Two Mitigation Methods", "Age", 10);
     card(s, 0.45, 1.04, 12.43, 3.92);
     s.addText("Each dot = Modified − Original Backbone  (Above 0 = Better than unmodified base)", {
       x: 0.65, y: 1.10, w: 12.03, h: 0.28,
@@ -640,33 +641,33 @@ function main() {
 
     const cards = [
       {
-        title: "DDI · Skin Tone",
-        sub: "Image-level · Sensitivity ↑",
+        title: "Skin Tone Fairness",
+        sub: "Malignant sensitivity ↑",
         accent: C.NAVY,
         items: [
-          ["Finding", "M4a catches +49 more cancers than M1 (p = 8.4×10⁻⁹)."],
-          ["Why", "Shape and texture cut dark-skin misses (40 → 17 / 48)."],
-          ["Limit", "No patient IDs; 45 vs. 48 cancers limit power (<28.6 pp)."],
+          ["Base models", "Frozen ResNet-50 and ViT sharply cut dark-skin missed cancers."],
+          ["Workflow", "SkinGuard P2 + FairCal lifts overall sensitivity and accuracy while keeping range low."],
+          ["Power", "Small malignant counts limit power for detecting moderate skin-tone gaps."],
         ],
       },
       {
-        title: "SkinGuard Extension*",
-        sub: "Single 5-fold · FairCal",
+        title: "Age Fairness",
+        sub: "Benign specificity ↑",
+        accent: C.NAVY,
+        items: [
+          ["Finding", "High AUC hides lower older-adult specificity; adding age directly widens the gap."],
+          ["Drivers", "Benign diagnosis shift (nevi → SEK), age appearance, and biopsy rates act together."],
+          ["Mitigation", "Feature fusion steadily lifts AUC; Group DRO narrows the age range to 3 pp."],
+        ],
+      },
+      {
+        title: "Limitations & Future Work",
+        sub: "Scope & next steps",
         accent: C.CRIMSON,
         items: [
-          ["Finding", "VisFusion+FC R=9.0 pp; P2* hits 80.3% Acc and 57.2% Se."],
-          ["Why", "Mixed-stage scores drop pooled AUC by 0.012."],
-          ["Limit", "Pooled cross-fold weights*; needs external multi-center test."],
-        ],
-      },
-      {
-        title: "PAD-UFES-20 · Age",
-        sub: "Patient-level · Specificity ↑",
-        accent: C.NAVY,
-        items: [
-          ["Finding", "≥65 Sp flat at 72.2% (32 FPs); M2+M4a → 76.5%, DRO → 81.7%."],
-          ["Why", "Benign types shift (nevi → SEK); adding age widens gap."],
-          ["Limit", "Only 6 older nevi; uneven biopsy rates (10.4% vs 18.3%)."],
+          ["Data limits", "No patient IDs on DDI; uneven biopsy rates and excluded ACK lesions on PAD."],
+          ["Validation", "SkinGuard P0/P2 use retrospective cross-fold tuning and need external testing."],
+          ["Next steps", "Prospective multicenter validation with patient IDs and precancerous ACK."],
         ],
       },
     ];
@@ -687,15 +688,15 @@ function main() {
         line: { color: C.BORDER, pt: 0.8 },
       });
       cd.items.forEach(([k, v], j) => {
-        const iy = 2.34 + j * 1.06;
+        const iy = 2.28 + j * 1.10;
         s.addText(k.toUpperCase(), {
           x: cx + 0.24, y: iy, w: 3.51, h: 0.24,
-          fontFace: "Arial", fontSize: 11.5, bold: true, color: j === 2 ? C.CRIMSON : cd.accent,
+          fontFace: "Arial", fontSize: 11.5, bold: true, color: cd.accent,
           charSpacing: 1, margin: 0, isTextBox: true,
         });
         s.addText(v, {
-          x: cx + 0.24, y: iy + 0.25, w: 3.51, h: 0.70,
-          fontFace: "Arial", fontSize: 14.5, color: C.INK, lineSpacingMultiple: 1.18,
+          x: cx + 0.24, y: iy + 0.25, w: 3.51, h: 0.72,
+          fontFace: "Arial", fontSize: 13.5, color: C.INK, lineSpacingMultiple: 1.14,
           valign: "top", margin: 0, isTextBox: true,
         });
       });
@@ -720,13 +721,8 @@ function main() {
 
     // Prominent centered Questions & Discussion
     s.addText("Questions & Discussion", {
-      x: 0.45, y: 6.32, w: 12.43, h: 0.38,
+      x: 0.45, y: 6.38, w: 12.43, h: 0.42,
       fontFace: "Arial", fontSize: 17, bold: true, color: C.NAVY,
-      align: "center", valign: "middle", margin: 0, isTextBox: true,
-    });
-    s.addText("Future work: multicenter prospective validation with patient IDs and precancerous ACK lesions included.", {
-      x: 0.45, y: 6.72, w: 12.43, h: 0.24,
-      fontFace: "Arial", fontSize: 11, color: C.CHARCOAL,
       align: "center", valign: "middle", margin: 0, isTextBox: true,
     });
     s.addNotes(notes.P11);
