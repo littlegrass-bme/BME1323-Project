@@ -306,6 +306,10 @@ function main() {
     });
 
     addBottomBar(s, "Two public clinical datasets target asymmetric risks: missed cancers on DDI, false alarms on PAD.");
+    s.addText("Context: Early melanoma >99% vs 36% 5-yr survival (SEER); SEK drives biopsies (JAMA Derm '19) · DDI '22 · PAD '20 · DRO '20 · FairCal '22 · MEDFAIR '23", {
+      x: 0.45, y: 7.00, w: 12.43, h: 0.26,
+      fontFace: "Arial", fontSize: 10.5, color: C.CHARCOAL, align: "center", margin: 0, isTextBox: true,
+    });
     s.addNotes(notes.P2);
   }
 
@@ -669,6 +673,11 @@ function main() {
     s.addText("Questions & Discussion", {
       x: 0.45, y: 6.36, w: 12.43, h: 0.48,
       fontFace: "Arial", fontSize: 18, bold: true, color: C.NAVY,
+      align: "center", valign: "middle", margin: 0, isTextBox: true,
+    });
+    s.addText("Future work: multicenter prospective validation with patient IDs and precancerous ACK lesions included.", {
+      x: 0.45, y: 6.88, w: 12.43, h: 0.28,
+      fontFace: "Arial", fontSize: 11.5, color: C.CHARCOAL,
       align: "center", valign: "middle", margin: 0, isTextBox: true,
     });
     s.addNotes(notes.P10);
