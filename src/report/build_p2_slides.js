@@ -649,11 +649,11 @@ function main() {
         sub: "Malignant sensitivity ↑",
         accent: C.NAVY,
         tint: C.NAVY_BG,
-        pill: "P2 + FC* · 80.3% Acc · 10.1 pp Range",
+        pill: "Range: 14.2 → 10.1 pp (P2 + FC*)",
         bullets: [
-          "Deep models cut dark-skin misses",
-          "SkinGuard P2* lifts Se & Acc",
-          "Power limit: 28.6 pp MDE",
+          "Deep features cut dark-skin misses",
+          "SkinGuard P2+FC* narrows skin-tone gap",
+          "Larger malignant samples needed",
         ],
       },
       {
@@ -662,11 +662,11 @@ function main() {
         sub: "Benign specificity ↑",
         accent: C.NAVY,
         tint: C.NAVY_BG,
-        pill: "Older Sp: 72.2% → 81.7% (DRO)",
+        pill: "Range: 13.4 → 3.0 pp (Group DRO)",
         bullets: [
-          "High AUC hides older false alarms",
-          "SEK shift, appearance & biopsy drive gap",
-          "Fusion lifts AUC; DRO cuts range to 3.0 pp",
+          "High AUC hides older benign false alarms",
+          "SEK shift & age appearance drive the gap",
+          "Fusion & DRO trade off AUC vs. fairness",
         ],
       },
       {
@@ -675,11 +675,11 @@ function main() {
         sub: "Scope & future validation",
         accent: C.CRIMSON,
         tint: C.CRIMSON_BG,
-        pill: "Prospective Multicenter Validation",
+        pill: "External Clinical Validation",
         bullets: [
-          "DDI lacks patient IDs",
-          "PAD has uneven biopsy & excludes ACK",
-          "P0/P2* need external testing",
+          "Single-center data & small subgroups",
+          "P0/P2* need independent external test",
+          "Include ACK & real clinical cost cutoffs",
         ],
       },
     ];
