@@ -72,7 +72,7 @@ I use two public clinical photo datasets. Left is DDI, with 651 photos across th
 
 **中文讲稿**
 
-方法上我有三步。第一是分析单位：DDI 没有患者编号，按图像划分；PAD 有患者编号，所以按患者划分，确保同一个人都在同一折里防止泄漏。第二是 5×4 嵌套交叉验证：外层留作测试，内层调参，并把阈值卡在刚好判对 80% 良性的位置作为横向比较的统计锚点。第三是假设检验，用来检验不同肤色或年龄组的达标率有没有显著差异，具体用的四个课内检验方法列在右框里。
+方法上我有三步。第一是分析单位：DDI 缺乏患者编号，按图像划分；PAD 有患者编号，所以按患者划分，确保同一个人都在同一折里防止泄漏。第二是 5×4 嵌套交叉验证：外层留作测试，内层调参，并把阈值卡在刚好判对 80% 良性的位置作为横向比较的统计锚点。第三是假设检验，用来检验不同肤色或年龄组的达标率有没有显著差异，具体用的四个课内检验方法列在右框里。
 
 **英文讲稿**
 
@@ -94,7 +94,7 @@ Three steps ensure valid evaluation: image-level splits on DDI and patient-group
 
 **英文讲稿**
 
-Left shows five base blocks: M1 color logistic regression, M2 adding local contrast, M3a random forest, and frozen ResNet-50 (M4a) and ViT-B/16 (M4b) with an L2 logistic head to avoid overfitting (neither fine-tuned nor zero-shot). Center lists DDI plus SkinGuard; right lists PAD plus M2+M4a fusion and M4b+Group DRO.
+Left shows five base blocks: M1 color logistic regression, M2 adding local contrast, M3a random forest, and frozen ResNet-50 (M4a) and ViT-B/16 (M4b) with an L2 logistic head to avoid overfitting (frozen backbone plus linear head). Center lists DDI plus SkinGuard; right lists PAD plus M2+M4a fusion and M4b+Group DRO.
 
 **提词卡**：Frozen backbones + L2 LR (not fine-tuned, not zero-shot) | DDI + SkinGuard | PAD + fusion & DRO
 
@@ -108,7 +108,7 @@ Left shows five base blocks: M1 color logistic regression, M2 adding local contr
 
 **中文讲稿**
 
-这是 DDI 结果，越往右漏诊越少。传统方法在深肤色上明显偏低；换成深度模型后两边都往右移。M4a 的 AUC 到了 0.737，但三组极差还有 18 个百分点，掉下去的是中间肤色 47%。另外两端恶性只有 45 和 48 例，80% 效能下需要差 28.6 个百分点才能检出，所以没法断定差异已经消失。
+这是 DDI 结果，越往右漏诊越少。传统方法在深肤色上明显偏低；换成深度模型后两边都往右移。M4a 的 AUC 到了 0.737，但三组极差还有 18 个百分点，掉下去的是中间肤色 47%。另外两端恶性只有 45 和 48 例，80% 效能下需要差 28.6 个百分点才能检出，所以现有样本量仅支持检验大差距，中等差距仍有待更大样本验证。
 
 **英文讲稿**
 
@@ -171,7 +171,7 @@ On PAD, right means fewer false alarms. Top three rows are base models; bottom t
 
 **中文讲稿**
 
-随着年龄升高，老年斑 SEK 占比一路上涨，特异度同步下降。但我在病种最均衡的 50 到 64 岁组内比了色素痣和老年斑，并没有显著差异，说明除了病种，还混有高龄外观和活检率差异。直接把年龄输给模型也不行，模型会借高龄高患病率走捷径，把差距拉大到约负 25 个百分点。
+随着年龄升高，老年斑 SEK 占比一路上涨，特异度同步下降。但我在病种最均衡的 50 到 64 岁组内比了色素痣和老年斑，两者差异在统计上接近，说明除病种外，高龄外观和活检率差异也在共同起作用。直接把年龄输给模型会让模型借高龄高患病率走捷径，把差距拉大到约负 25 个百分点。
 
 **英文讲稿**
 
@@ -190,7 +190,7 @@ Across the three age bands, SEK share rises steadily as specificity drops. Yet i
 
 **中文讲稿**
 
-最后看 10 次患者重分折下的两种改进，我把左右两张图的纵轴都统一成了相对原模型的净收益：左边是 AUC 提升，右边是极差缩减量，高于 0 就是更好。M2+M4a 不输入年龄，10 次里全部稳涨 AUC；M4b+Group DRO 在 10 次里全部压缩极差，主分折压到了 3.0 个百分点，代价是 AUC 略微下降。
+最后看 10 次患者重分折下的两种改进，我把左右两张图的纵轴都统一成了相对原模型的净收益：左边是 AUC 提升，右边是极差缩减量，高于 0 就是更好。M2+M4a 仅用图像特征，10 次里全部稳涨 AUC；M4b+Group DRO 在 10 次里全部压缩极差，主分折压到了 3.0 个百分点，代价是 AUC 略微下降。
 
 **英文讲稿**
 
@@ -212,7 +212,7 @@ Across 10 patient splits, dots above zero beat each method's own base. M2+M4a fu
 
 【答辩高频 3 问（简短中文）】
 1. **为什么不直接端到端微调深度网络？** 两套数据都只有几百到一千多例，微调千万参数极易过拟合且难复现。冻结主干只训 L2 逻辑回归，既控容量又能公平对比不同特征。
-2. **为什么主线锁 80% 特异度而不是 90% 敏感度？** DDI 恶性少且基线判别力弱，硬卡 90% 敏感度会让特异度崩到接近 0%，失去模型区分度；换其他阈值方向一致（见备用页 B1）。
+2. **为什么主线锁 80% 特异度？** DDI 恶性少且基线判别力弱，硬卡 90% 敏感度会让特异度崩到接近 0%，失去模型区分度；换其他阈值方向一致（见备用页 B1）。
 3. **PAD 活检率不均怎么影响结论？** 高龄良性仅 10.4% 做了病理活检（年轻组 18.3%），肉眼可能漏标少量早期恶性，会人为压低表观特异度，所以不能直接归为算法歧视。
 
 **英文讲稿**

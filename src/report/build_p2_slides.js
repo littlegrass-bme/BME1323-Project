@@ -526,7 +526,7 @@ function main() {
     addKpiRow(s, 9.08, 3.82, 3.60, "AUC = 0.706", "Age-only D1 (78% older malignant)", C.CHARCOAL, null);
     addKpiRow(s, 9.08, 4.92, 3.60, "−25.2 pp Gap", "M4a + Age (+0.007 AUC, pH < 0.002)", C.CRIMSON, C.CRIMSON_BG);
 
-    addBottomBar(s, "50–64 shows diagnosis mix alone cannot explain the gap; adding age directly widens it past −25 pp.", C.CRIMSON);
+    addBottomBar(s, "50–64 confirms multiple drivers beyond diagnosis mix; adding age directly widens the gap to ~−25 pp.", C.CRIMSON);
     s.addNotes(notes.P8);
   }
 
